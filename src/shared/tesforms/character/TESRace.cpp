@@ -12449,10 +12449,10 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_Slider(ScatterEntr
     const uint32_t freeSlots = freeCount;
     if (freeSlots)
     {
-        const uint32_t mask = capacity - 1;
+        const uint32_t uimask = capacity - 1;
         do
         {
-            freeHint = (freeHint - 1) & mask;
+            freeHint = (freeHint - 1) & uimask;
             ScatterEntry* pentry = &apTable[freeHint];
             if (!pentry->next)
                 presult = pentry;
@@ -12487,9 +12487,9 @@ BSTScatterTableEntry_TESRace_ptr_IDLE_CHATTER_VALUE* BSTScatterTableKernel_GetNe
     BSTScatterTableEntry_TESRace_ptr_IDLE_CHATTER_VALUE* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_TESRace_ptr_IDLE_CHATTER_VALUE* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -12525,9 +12525,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BONE_MODIFIER_MIN_MAX(BS
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -12563,9 +12563,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BoneBaseScales(BSTScatte
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

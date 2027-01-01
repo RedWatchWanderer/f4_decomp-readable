@@ -4998,14 +4998,14 @@ NiNode* TESObjectCELL::Load3D() {
 
         for (size_t i = 0; i < 4; ++i) {
             memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBoundNode), 16, true);
-            BSMultiBoundNode* quadrant = memory ? BSMultiBoundNode_ctor(memory) : 0;
-            quadrant->cullMode = 1;
+            BSMultiBoundNode* plandnode = memory ? BSMultiBoundNode_ctor(memory) : 0;
+            plandnode->cullMode = 1;
             memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBound), 0, false);
             BSMultiBound* pmultibound = memory ? BSMultiBound_ctor(memory) : 0;
             memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBoundAABB), 16, true);
             pmultibound->spShape = memory ? BSMultiBoundAABB_ctor(memory) : 0;
-            quadrant->bound = pmultibound;
-            landNode->AttachChild(quadrant, true);
+            plandnode->bound = pmultibound;
+            landNode->AttachChild(plandnode, true);
         }
 
         NiNode* statics = NiNode::Create();
@@ -5766,17 +5766,17 @@ public:
 // src: PC_PDB_2019 0x1403b3590
 TESObjectREFR* TESObjectCELL::IsCombinedObjectRef(unsigned int auiRefID)
 {
-    TESObjectREFR* pRef = nullptr;
+    TESObjectREFR* pretref = nullptr;
     TESForm* pform = TESForm::GetFormByNumericID(auiRefID);
     if (pform) {
-        pRef = pform->IsReference();
-        if (pRef) {
-            TESObjectCELL* pCell = pRef->parentCell;
-            if (!pCell || !pCell->IsCombinedObjectRef(*pRef))
-                pRef = nullptr;
+        pretref = pform->IsReference();
+        if (pretref) {
+            TESObjectCELL* pCell = pretref->parentCell;
+            if (!pCell || !pCell->IsCombinedObjectRef(*pretref))
+                pretref = nullptr;
         }
     }
-    return pRef;
+    return pretref;
 }
 }   // namespace ns_TESObjectCELL_IsCombinedObjectRef_uint
 
@@ -5886,7 +5886,7 @@ struct Fl_32_48It { __int64* p; Fl_32_48It(__int64* q) : p(q) {} __int64& operat
     ;
     ;
     ;
-    bool vret = false;
+    bool bresult = false;
     ;
     lockList = ExtraDataList_GetLockList((__int64)(self->spExtraList.pPtr));
     if (lockList != (__int64)0) {
@@ -5894,7 +5894,7 @@ struct Fl_32_48It { __int64* p; Fl_32_48It(__int64* q) : p(q) {} __int64& operat
         if (eformType == (unsigned int)45) {
             actorBase = (__int64)Actor_GetActorBase((__int64)(arActor));
             v1035 = (unsigned char)(actorBase == reinterpret_cast<__int64>(lockList));
-            vret = (((unsigned char)(v1035)) != 0); goto L_ret;
+            bresult = (((unsigned char)(v1035)) != 0); goto L_ret;
         }
         if (eformType == (unsigned int)94) {
             v1039 = 0;
@@ -5909,10 +5909,10 @@ struct Fl_32_48It { __int64* p; Fl_32_48It(__int64* q) : p(q) {} __int64& operat
 
             }
 
-            vret = v1039; goto L_ret;
+            bresult = v1039; goto L_ret;
         }
     }
-    L_ret:; return vret;
+    L_ret:; return bresult;
 }
 }   // namespace ns_TESObjectCELL_GetActorInLockList
 
@@ -19714,12 +19714,12 @@ uint32_t SkipVisibleDistantFadeFunc(const NiPointer_TESObjectREFR* aspRef)
         NiAVObject* pNav = TESObjectREFR_Get3D(aspRef->m_pObject);
         if (pNav && pNav->HasFadeNodeFlag())
         {
-            if (BSFadeNode* node = pNav->IsFadeNode())
+            if (BSFadeNode* pfn = pNav->IsFadeNode())
             {
-                node->previousMaxAlpha = 1.0f;
-                node->currentDecalFade = 1.0f;
-                node->currentFade = 1.0f;
-                uint64_t& nodeFlags = node->m_uFlags;
+                pfn->previousMaxAlpha = 1.0f;
+                pfn->currentDecalFade = 1.0f;
+                pfn->currentFade = 1.0f;
+                uint64_t& nodeFlags = pfn->m_uFlags;
                 nodeFlags |= uint64_t(1) << 37;
             }
         }

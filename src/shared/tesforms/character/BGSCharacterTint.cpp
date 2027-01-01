@@ -944,14 +944,14 @@ void BGSCharacterTint::Entries::LoadFromBuffer(const Template::Groups* apTemplat
         if (apTemplate) {
             Template::Entry* entry = FindTemplateEntry(apTemplate, usidLink);
             if (entry) {
-                Entry* tint = Entry::Create(*entry);
+                Entry* pentry = Entry::Create(*entry);
                 float fvalue = 0.0f;
                 uint32_t uicolor = 0;
                 Read(arStreamer, uicolor);
                 Read(arStreamer, fvalue);
-                fvalue *= real_42c80000; tint->ucAlpha = (uint8_t)(int64_t)fvalue;
-                if (tint->GetType() == 1) {
-                    tint->uiColor = uicolor;
+                fvalue *= real_42c80000; pentry->ucAlpha = (uint8_t)(int64_t)fvalue;
+                if (pentry->GetType() == 1) {
+                    pentry->uiColor = uicolor;
                 }
                 uint32_t capacity = allocator.capacity;
                 BSTArrayBase* arr = &base;
@@ -963,7 +963,7 @@ void BGSCharacterTint::Entries::LoadFromBuffer(const Template::Groups* apTemplat
                 if (index != 0xffffffff) {
                     Entry** slot = &static_cast<Entry**>(allocator.data)[index];
                     if (slot) {
-                        *slot = tint;
+                        *slot = pentry;
                     }
                 }
                 continue;
@@ -6373,9 +6373,9 @@ BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* BSTScatterTableKer
 {
     BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

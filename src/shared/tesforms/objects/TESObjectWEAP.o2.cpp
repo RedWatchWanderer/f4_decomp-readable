@@ -621,9 +621,9 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_MELEE_ATTACK_SPEED(HashTable* table
 {
     HashEntry* presult = 0;
     if (table->freeCount != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->freeOffset = (table->freeOffset - 1) & mask;
+            table->freeOffset = (table->freeOffset - 1) & uimask;
             HashEntry* pentry = &apTable[table->freeOffset];
             if (pentry->pNext == 0) {
                 presult = pentry;

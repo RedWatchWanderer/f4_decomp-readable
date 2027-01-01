@@ -835,21 +835,21 @@ void BipedAnim::Revert()
 // src: PC_PDB_2019 0x1401bfe50
 bool BipedAnim::FadeNodeOrParentCulled(NiAVObject* apObj)
 {
-    bool bCulled = false;
+    bool bretVal = false;
     if (apObj)
     {
         NiNode* pparent = apObj->m_pkParent;
         bool bfadeNode = false;
-        while (pparent && !bCulled && !bfadeNode)
+        while (pparent && !bretVal && !bfadeNode)
         {
-            bCulled = (pparent->m_uFlags & 1) != 0;
-            if (!bCulled && pparent->IsFadeNode())
+            bretVal = (pparent->m_uFlags & 1) != 0;
+            if (!bretVal && pparent->IsFadeNode())
             {
                 pparent = pparent->m_pkParent;
                 bfadeNode = true;
                 if (pparent)
                 {
-                    bCulled = (pparent->m_uFlags & 1) != 0;
+                    bretVal = (pparent->m_uFlags & 1) != 0;
                 }
             }
             else
@@ -858,7 +858,7 @@ bool BipedAnim::FadeNodeOrParentCulled(NiAVObject* apObj)
             }
         }
     }
-    return bCulled;
+    return bretVal;
 }
 
 // @f4 0x1401c08e0  shared/misc/BipedAnim.cpp:3204
@@ -2106,10 +2106,10 @@ void BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(void* apThis, bool** ap
 
 bool BipedAnim::FindSkinnedNode(NiAVObject* apAVObject)
 {
-	bool bResult = false;
-	bool* pResult = &bResult;
+	bool bretVal = false;
+	bool* pResult = &bretVal;
 	BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(apAVObject, &pResult);
-	return bResult;
+	return bretVal;
 }
 
 
@@ -4288,23 +4288,23 @@ int BipedAnim_lambda_b5488091_operator_call(TraversalVisitor* visitor, Traversal
 int BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(TraversalNode* node, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (node) {
-        result = BipedAnim_lambda_b5488091_operator_call(visitor, node);
-        if (result == 2) {
-            result = 0;
+        econtrol = BipedAnim_lambda_b5488091_operator_call(visitor, node);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = node->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x1401c6ac0  bsmain/bsnodevisitation.h:431
@@ -4373,23 +4373,23 @@ int BipedAnim_lambda_bb9b499b_operator_call(TraversalVisitor* visitor, Traversal
 int BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BipedAnim_lambda_bb9b499b_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BipedAnim_lambda_bb9b499b_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b
 

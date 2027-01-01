@@ -532,8 +532,8 @@ extern "C" bool BGSEntryPoint_HandleEntryPoint(uint32_t ep, void* actor, void* g
 void BSAnimationGraphManager::TargetFunc(Fn_563000* arFunctor) {
     MemTagGuard tag(0x73);
     LockGuard guard(&slUpdateLock);
-    for (uint32_t i = 0; i < spGraphA.iSize; ++i) {
-        void* graph = spGraphA.Data()[i];
+    for (uint32_t uigraph = 0; uigraph < spGraphA.iSize; ++uigraph) {
+        void* graph = spGraphA.Data()[uigraph];
         if (graph) {
             BGSEntryPoint_HandleEntryPoint(arFunctor->eEntryPoint, arFunctor->pOwner, graph);
         }

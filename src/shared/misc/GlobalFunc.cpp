@@ -600,9 +600,9 @@ extern bool RecurseAndGetObjectIndexInSceneGraph_NiAVObject_int(void *owner, con
 // src: reasoned optional index lookup with an invalid-index sentinel.
 int32_t GetObjectIndexInSceneGraph(void *apRoot, const void *apObject, bool abIgnoreDecals,
                             bool abIgnoreSkinnedDecals) {
-  uint32_t index = 0;
-  if (RecurseAndGetObjectIndexInSceneGraph_NiAVObject_int(apRoot, apObject, &index, abIgnoreDecals, abIgnoreSkinnedDecals))
-    return static_cast<int32_t>(index);
+  uint32_t iindex = 0;
+  if (RecurseAndGetObjectIndexInSceneGraph_NiAVObject_int(apRoot, apObject, &iindex, abIgnoreDecals, abIgnoreSkinnedDecals))
+    return static_cast<int32_t>(iindex);
   return -1;
 }
 
@@ -731,8 +731,8 @@ bool RecurseAndGetGeometryIndexInSceneGraph_GlobalFunc(uint64_t object, void* co
 
 uint32_t GetGeometryIndexInSceneGraph_GlobalFunc(uint64_t apRoot, void* apObject, uint8_t abIgnoreDecals, uint8_t abRestrictToBlocks, uint8_t abIgnoreSkinnedDecals)
 {
-    uint32_t count = 0;
-    return RecurseAndGetGeometryIndexInSceneGraph_GlobalFunc(apRoot, apObject, &count, abIgnoreDecals, abRestrictToBlocks, abIgnoreSkinnedDecals) ? count : -1;
+    uint32_t iindex = 0;
+    return RecurseAndGetGeometryIndexInSceneGraph_GlobalFunc(apRoot, apObject, &iindex, abIgnoreDecals, abRestrictToBlocks, abIgnoreSkinnedDecals) ? iindex : -1;
 }
 
 // @f4 0x1401cf220  shared/misc/GlobalFunc.cpp:1021
@@ -740,8 +740,8 @@ bool RecurseAndGetGeometryIndexInSceneGraph_BSShaderProperty(uint64_t object, vo
 
 uint32_t GetGeometryIndexInSceneGraph_BSShaderProperty(uint64_t apRoot, void* apShaderProperty, uint8_t abIgnoreDecals, uint8_t abRestrictToBlocks, uint8_t abIgnoreSkinnedDecals)
 {
-    uint32_t count = 0;
-    return RecurseAndGetGeometryIndexInSceneGraph_BSShaderProperty(apRoot, apShaderProperty, &count, abIgnoreDecals, abRestrictToBlocks, abIgnoreSkinnedDecals) ? count : -1;
+    uint32_t iindex = 0;
+    return RecurseAndGetGeometryIndexInSceneGraph_BSShaderProperty(apRoot, apShaderProperty, &iindex, abIgnoreDecals, abRestrictToBlocks, abIgnoreSkinnedDecals) ? iindex : -1;
 }
 
 // @f4 0x1401cf260  shared/misc/GlobalFunc.cpp:1086
@@ -2169,23 +2169,23 @@ int EditorMarkerRemover_operator_call(TraversalVisitor* visitor, TraversalNode* 
 int BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = EditorMarkerRemover_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = EditorMarkerRemover_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover
 
@@ -4049,12 +4049,12 @@ void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_alloc
 {
     if (_Built && 0x10 <= _Myres)
     {
-        uint8_t* ptr = data;
+        uint8_t* _Ptr = data;
         if (1 <= _Newsize)
-            memcpy_2(this, ptr, _Newsize);
+            memcpy_2(this, _Ptr, _Newsize);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
     }
     _Myres = 0xf;
     _Mysize = _Newsize;
@@ -4135,11 +4135,11 @@ void std_deque_Json_Reader_ErrorInfo::std_deque_Json_Reader_ErrorInfo_std_alloca
 {
     while (!empty())
         pop_back();
-    for (uint64_t count = _Mapsize; count > 0;)
+    for (uint64_t _Block = _Mapsize; _Block > 0;)
     {
-        --count;
-        if (_Map[count])
-            Free_1401d2200(_Map[count]);
+        --_Block;
+        if (_Map[_Block])
+            Free_1401d2200(_Map[_Block]);
     }
     if (_Map)
         Free_1401d2200(_Map);

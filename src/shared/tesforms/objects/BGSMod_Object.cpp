@@ -3460,11 +3460,11 @@ void BSVisit_TraverseScenegraphNodes_lambda_81b9bb63(uint8_t* object, void** con
 
 int BGSMod_Object_lambda_8f9b1b20_operator_call(Holder* holder, void* aspParent)
 {
-    uint8_t result;
+    uint8_t bfoundAttachPoint;
     void* context[2];
     context[0] = aspParent;
-    context[1] = &result;
-    result = 0;
+    context[1] = &bfoundAttachPoint;
+    bfoundAttachPoint = 0;
     BSVisit_TraverseScenegraphNodes_lambda_81b9bb63(holder->arRoot, context);
     return BSContainer::Continue;
 }
@@ -3701,9 +3701,9 @@ void BSCRC32_GenerateCRC_uint64(uint32_t*,const void*,uint32_t);
 // Scales the value the source points at and returns the result.
 uint32_t BSCRC32_CRC_BGSMod_Attachment_Mod_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, (const void*)(*aData), aInitialValue);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, (const void*)(*aData), aInitialValue);
+    return uiCRC;
 }
 
 // @f4 0x1402f4440  bscore/BSTScatterTable.h:606
@@ -4402,13 +4402,13 @@ void BGSMod_Attachment_LoadDataT_100_ForEachStackEntry_lambda_1f42233b(BGSMod_At
     if (source->uiStackCount == 0)
         return;
 
-    int ok = 1;
+    int eres = 1;
 
     uint32_t index = source->uiStackCount - 1;
     while (index != 0)
     {
         --index;
-        if (ok != 1)
+        if (eres != 1)
             return;
 
         NiObject* element = source->elements[index];
@@ -4422,15 +4422,15 @@ void BGSMod_Attachment_LoadDataT_100_ForEachStackEntry_lambda_1f42233b(BGSMod_At
                     *arFunctor->uiattached = BGSMod_Attachment_Mod_Attach3D_NiNode(arFunctor->__this, candidate, current, *arFunctor->apSuffix);
             }
         }
-        ok = (*arFunctor->uiattached == 0);
+        eres = (*arFunctor->uiattached == 0);
     }
 
-    if (ok != 1)
+    if (eres != 1)
         return;
 
     for (index = 0; index < source->uiStackCount; ++index)
     {
-        if (ok != 1)
+        if (eres != 1)
             return;
 
         NiObject* element = source->elements[index];
@@ -4444,7 +4444,7 @@ void BGSMod_Attachment_LoadDataT_100_ForEachStackEntry_lambda_1f42233b(BGSMod_At
                     *arFunctor->uiattached = BGSMod_Attachment_Mod_Attach3D_NiNode(arFunctor->__this, candidate, current, *arFunctor->apSuffix);
             }
         }
-        ok = (*arFunctor->uiattached == 0);
+        eres = (*arFunctor->uiattached == 0);
     }
 }
 }   // namespace ns_BGSMod_Attachment_LoadDataT_100_ForEachStackEntry_lambda_1f42233b
@@ -5980,9 +5980,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_B
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -6018,9 +6018,9 @@ BSTScatterTableEntry_BGSMod_Attachment_Mod_ptr_TESObjectMISC_ptr* BSTScatterTabl
 {
     BSTScatterTableEntry_BGSMod_Attachment_Mod_ptr_TESObjectMISC_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

@@ -730,18 +730,18 @@ extern "C" void BSSimpleList_EffectSetting_Insert(BSSimpleList<void*>* self, voi
     }
     void* val = apNewItem;
     bool bdone = false;
-    BSSimpleList<void*>* prev = 0;
+    BSSimpleList<void*>* pkPrev = 0;
     BSSimpleList<void*>* pkCur = self;
     while (pkCur && !bdone) {
         if (!pkCur->m_item) {
             pkCur->m_item = val;
             bdone = true;
         } else if (apCompareFn(val, pkCur->m_item) <= 0) {
-            if (!prev) {
+            if (!pkPrev) {
                 BSSimpleList_EffectSetting_AddHead(self, &apNewItem, apAllocateFn, apArg);
             } else {
                 BSSimpleList<void*>* n = apAllocateFn ? apAllocateFn(val, apArg) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
-                prev->m_pkNext = n;
+                pkPrev->m_pkNext = n;
                 n->m_pkNext = pkCur;
             }
             bdone = true;
@@ -750,7 +750,7 @@ extern "C" void BSSimpleList_EffectSetting_Insert(BSSimpleList<void*>* self, voi
             pkCur->m_pkNext = n;
             bdone = true;
         }
-        prev = pkCur;
+        pkPrev = pkCur;
         pkCur = pkCur->m_pkNext;
     }
 }

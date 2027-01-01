@@ -624,9 +624,9 @@ void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_BGSKeyword_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *aData, aInitialValue);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 
 // @f4 0x1405691d0  bscore/BSTScatterTable.h:606
@@ -1446,10 +1446,10 @@ ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSAttractionRule(ScatterTa
     ScatterTableEntry* presult = nullptr;
     uint32_t freeCount = table->freeCount;
     if (freeCount != 0) {
-        uint32_t mask = table->bucketCount - 1;
+        uint32_t uimask = table->bucketCount - 1;
         uint32_t index = table->freeCursor;
         do {
-            table->freeCursor = (index - 1) & mask;
+            table->freeCursor = (index - 1) & uimask;
             ScatterTableEntry* pentry = &apTable[table->freeCursor];
             index = table->freeCursor;
             if (!pentry->next)

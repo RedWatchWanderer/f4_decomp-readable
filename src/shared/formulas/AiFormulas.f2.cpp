@@ -79,9 +79,9 @@ void AiFormulas::CalculateDetectionEventFormula(DetectionFormulaData &arDetectio
   float ftargetActionValue = detection.iTargetActionSound * fSneakActionMult.uValue.f;
   detection.fSoundDetectionLevel = fSneakSoundBaseValue.uValue.f;
   if (detection.fDeafness < 100.0f) {
-    float hearing = (100.0f - detection.fDeafness) / 100.0f;
+    float fdeaf = (100.0f - detection.fDeafness) / 100.0f;
     float los = detection.b360LOS ? 1.0f : fSneakSoundLosMult.uValue.f;
-    float sound = los * distance * fSneakSoundsMult.uValue.f * ftargetActionValue * hearing;
+    float sound = los * distance * fSneakSoundsMult.uValue.f * ftargetActionValue * fdeaf;
     detection.fSoundDetectionLevel += sound > 0 ? sound : 0;
   }
   detection.fVisualDetectionLevel = fSneakVisualBaseValue.uValue.f;
@@ -89,10 +89,10 @@ void AiFormulas::CalculateDetectionEventFormula(DetectionFormulaData &arDetectio
     float flightMult = detection.bExterior ? fSneakLightExteriorMult.uValue.f
                                           : fSneakLightMult.uValue.f;
     float flight = detection.fModifiedLightLevel * flightMult + fDetectionSneakLightMod.uValue.f;
-    float vision = (100.0f - detection.fBlindness) / 100.0f;
+    float fblind = (100.0f - detection.fBlindness) / 100.0f;
     detection.fVisualDetectionLevel +=
         distance * fmodPerception * fSneakSkillMult.uValue.f +
-        distance * flight * vision;
+        distance * flight * fblind;
   }
 }
 }   // namespace ns_AiFormulas_CalculateDetectionEventFormula

@@ -1220,18 +1220,18 @@ void BSTArray_ForEach_lambda_49bfad98(void* context, void* record, uint64_t valu
 bool BGSDismembermentManager_FindValidOffset(BGSDismembermentManager* unused, const NiNode* apBone, uint64_t arInput, void* arShapeArray, uint64_t aOffset)
 {
     float flastdiff = FLT_MAX;
-    bool done = false;
+    bool returnValue = false;
 
     uint64_t args[5] = {
         arInput,
         (uint64_t)&apBone,
         aOffset,
         (uint64_t)&flastdiff,
-        (uint64_t)&done,
+        (uint64_t)&returnValue,
     };
 
     BSTArray_ForEach_lambda_49bfad98(arShapeArray, args, arInput);
-    return done;
+    return returnValue;
 }
 }   // namespace ns_BGSDismembermentManager_FindValidOffset
 
@@ -8175,23 +8175,23 @@ int BSDismember_lambda_ab6f60cb_operator_call(TraversalVisitor* visitor, Travers
 int BSVisit_TraverseScenegraphAVObjects_lambda_ab6f60cb(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BSDismember_lambda_ab6f60cb_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BSDismember_lambda_ab6f60cb_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_ab6f60cb(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_ab6f60cb(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_ab6f60cb
 
@@ -9295,30 +9295,30 @@ uint32_t BSDismember_lambda_9a7bc4a3_operator_call(Visitor* visitor, NiNode* nod
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_9a7bc4a3(NiAVObject* ap3D, Visitor* visitor)
 {
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (ap3D)
     {
         NiNode* pnode = ap3D->IsNode();
         if (pnode)
         {
-            result = BSDismember_lambda_9a7bc4a3_operator_call(visitor, pnode);
-            if (result == 2)
+            econtrol = BSDismember_lambda_9a7bc4a3_operator_call(visitor, pnode);
+            if (econtrol == 2)
             {
-                result = 0;
+                econtrol = 0;
             }
             else
             {
                 uint32_t icount = pnode->m_kChildren.m_usSize;
-                for (uint32_t i = 0; i < icount && result != 1; ++i)
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i)
                 {
                     NiAVObject* pthing = pnode->m_kChildren.m_pBase[i];
                     if (pthing)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_9a7bc4a3(pthing, visitor);
+                        econtrol = BSVisit_TraverseScenegraphNodes_lambda_9a7bc4a3(pthing, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_9a7bc4a3
 
@@ -9366,30 +9366,30 @@ uint32_t BSDismember_lambda_9eb2dc37_operator_call(Visitor* visitor, NiNode* nod
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_9eb2dc37(NiAVObject* ap3D, Visitor* visitor)
 {
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (ap3D)
     {
         NiNode* pnode = ap3D->IsNode();
         if (pnode)
         {
-            result = BSDismember_lambda_9eb2dc37_operator_call(visitor, pnode);
-            if (result == 2)
+            econtrol = BSDismember_lambda_9eb2dc37_operator_call(visitor, pnode);
+            if (econtrol == 2)
             {
-                result = 0;
+                econtrol = 0;
             }
             else
             {
                 uint32_t icount = pnode->m_kChildren.m_usSize;
-                for (uint32_t i = 0; i < icount && result != 1; ++i)
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i)
                 {
                     NiAVObject* pthing = pnode->m_kChildren.m_pBase[i];
                     if (pthing)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_9eb2dc37(pthing, visitor);
+                        econtrol = BSVisit_TraverseScenegraphNodes_lambda_9eb2dc37(pthing, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_9eb2dc37
 
@@ -12850,9 +12850,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_F
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

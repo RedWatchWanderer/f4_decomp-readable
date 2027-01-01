@@ -805,11 +805,11 @@ bool Cmd_RemoveAllItems_Execute(const SCRIPT_PARAMETER* apParameters, const char
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pMoveToContainer,
             &iownership))
         return false;
-    uint8_t retain = 0;
+    uint8_t bowner = 0;
     if (iownership)
-        retain = 1;
+        bowner = 1;
     if (apRefObject) {
-        apRefObject->RemoveAllItems(pMoveToContainer, retain != 0);
+        apRefObject->RemoveAllItems(pMoveToContainer, bowner != 0);
         pPlayer->CheckForQuestTargetUpdate(apRefObject);
     }
     return true;
@@ -1277,10 +1277,10 @@ unsigned char Script_ToggleMotionBlur(void*, void*, Arg2* apArg2)
 {
 	if (apArg2)
 	{
-	unsigned __int64 r0 = apArg2->Get3D();
-	if (r0)
+	unsigned __int64 pobj3D = apArg2->Get3D();
+	if (pobj3D)
 	{
-	BSShaderProperty_ToggleMotionBlurRecurse(r0);
+	BSShaderProperty_ToggleMotionBlurRecurse(pobj3D);
 	}
 	}
 	return 1;
@@ -1510,8 +1510,8 @@ bool Script_SetSizeFunction(const ScriptParameter* apParameters, const uint8_t* 
     }
 
     if (Actor* pActor = dynamic_cast<Actor*>(apRefObject)) {
-        if (ActorProcess* process = Actor_GetCharController(pActor)) {
-            bhkCharacterController_SetSize(process, fvalue);
+        if (ActorProcess* pcon = Actor_GetCharController(pActor)) {
+            bhkCharacterController_SetSize(pcon, fvalue);
         }
     }
     return true;
@@ -9330,27 +9330,27 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
 bool Cmd_AddToMap_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    bool changed = false;
+    bool bmarker_added = false;
     TESObjectREFR* pmarker = 0;
     int iEnableFastTravel = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pmarker, &iEnableFastTravel))
         return false;
     if (pmarker && pmarker->GetMapMarkerData()) {
         if (!pmarker->GetMapMarkerData()->GetVisible())
-            changed = true;
+            bmarker_added = true;
         pmarker->GetMapMarkerData()->SetVisible(true);
         pmarker->AddChange(0x80000000);
         if (iEnableFastTravel) {
             if (!pmarker->GetMapMarkerData()->GetTravelLoc())
-                changed = true;
+                bmarker_added = true;
             pmarker->GetMapMarkerData()->SetTravelLoc(true);
         }
-        if (changed) {
+        if (bmarker_added) {
             char mapAdded[260];
             const char* format = sMapMarkerAdded_uValue_str;
             FormatTextBuffer(mapAdded, sizeof(mapAdded), format, pmarker->GetMapMarkerData()->GetLocationName());
             SendHUDMessage_ShowHUDMessage(mapAdded, 0, true, true);
-            TravelMarkerStateChange_NotifyOfChange(pmarker->GetHandle(), pmarker->GetMapMarkerData(), 0, changed);
+            TravelMarkerStateChange_NotifyOfChange(pmarker->GetHandle(), pmarker->GetMapMarkerData(), 0, bmarker_added);
         }
     }
     afReturnValue = 1.0f;

@@ -164,14 +164,14 @@ bool TESRegionGrassObjectList::RemoveTOL(TESRegionGrassObject *apObject) {
   if (!apObject)
     return false;
   if (apObject->GetObjectA()) {
-    TESRegionGrassObject *pFound =
+    TESRegionGrassObject *premove =
         Find(apObject->GetObjectA()->formID,
              apObject->GetParentTexture() ? apObject->GetParentTexture()->formID : -1);
-    if (pFound) {
-      Remove(pFound);
+    if (premove) {
+      Remove(premove);
       --iCount;
       if (bOwnsTESRegionGrassObjectMemory)
-        delete pFound;
+        delete premove;
       return true;
     }
   }
@@ -250,13 +250,13 @@ struct TESRegionGrassObjectList
 
 void TESRegionGrassObjectList::TESRegionGrassObjectList_Clear()
 {
-    TESRegionGrassObject* item = m_item;
-    while (item)
+    TESRegionGrassObject* premove = m_item;
+    while (premove)
     {
         PopFront();
         if (bOwnsTESRegionGrassObjectMemory)
-            delete item;
-        item = m_item;
+            delete premove;
+        premove = m_item;
     }
     iCount = 0;
 }
@@ -335,11 +335,11 @@ TESRegionGrassObjectList* TESRegionGrassObjectList::Copy(TESRegionGrassObjectLis
         }
 
         if (destination->bOwnsTESRegionGrassObjectMemory) {
-            TESRegionGrassObject* copy = grassObject->Copy(nullptr);
-            if (copy && !destination->FindNode(copy)) {
-                destination->AddTailSimple(copy);
+            TESRegionGrassObject* pobjCopy = grassObject->Copy(nullptr);
+            if (pobjCopy && !destination->FindNode(pobjCopy)) {
+                destination->AddTailSimple(pobjCopy);
             } else {
-                delete copy;
+                delete pobjCopy;
             }
         } else if (!destination->FindNode(grassObject)) {
             destination->AddTailSimple(grassObject);

@@ -1474,23 +1474,23 @@ int BGSAttachTechniques_lambda_588fdbb5_operator_call(TraversalVisitor* visitor,
 int BSVisit_TraverseScenegraphAVObjects_lambda_588fdbb5(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BGSAttachTechniques_lambda_588fdbb5_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BGSAttachTechniques_lambda_588fdbb5_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_588fdbb5(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_588fdbb5(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_588fdbb5
 
@@ -1504,23 +1504,23 @@ int BGSParticleArrayAttach_AttachNodeVisitor_operator_call(TraversalVisitor* vis
 int BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BGSParticleArrayAttach_AttachNodeVisitor_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BGSParticleArrayAttach_AttachNodeVisitor_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor
 
@@ -1533,23 +1533,23 @@ int BGSParticleArrayAttach_EmitterVisitor_operator_call(TraversalVisitor* visito
 int BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(TraversalNode* node, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (node) {
-        result = BGSParticleArrayAttach_EmitterVisitor_operator_call(visitor, node);
-        if (result == 2) {
-            result = 0;
+        econtrol = BGSParticleArrayAttach_EmitterVisitor_operator_call(visitor, node);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = node->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x140173470  bscore/BSTArray.inl:43
@@ -3076,9 +3076,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_N
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

@@ -331,15 +331,15 @@ unsigned int BGSStoryManagerQuestNode::ResetRunStateForAllChildren(unsigned int 
     const unsigned int uiCount = QChildren().QSize();
     for (unsigned int i = 0; i < uiCount; ++i)
     {
-        const float fLastRun = QChildrenLastRun()[i];
-        if (fLastRun > 0.0f && !QChildren()[i]->QRunOnce())
+        const float flastrun = QChildrenLastRun()[i];
+        if (flastrun > 0.0f && !QChildren()[i]->QRunOnce())
         {
             if (GetQuestHoursUntilReset(QChildren()[i]) != 0.0f)
             {
                 TESQuest* pQuest = QChildren()[i];
                 Calendar* pCalendar = BSTSingletonSDMBase_pinstanceS_Calendar;
                 const float fResetDays = GetQuestHoursUntilReset(pQuest) * (1.0f / 24.0f);
-                if (!(pCalendar->GetDaysPassedExact() - fLastRun >= fResetDays))
+                if (!(pCalendar->GetDaysPassedExact() - flastrun >= fResetDays))
                     continue;
             }
             ++uiReset;

@@ -5299,16 +5299,16 @@ private:
 // src: PC_PDB_2019 0x1406582b0
 float TESWeather::GetFogColorScale(ColorType aeColorType, ColorTime aeColorTime)
 {
-    unsigned int row = 0;
+    unsigned int uiindex = 0;
     switch (aeColorType) {
     case FOG_NEAR: break;
-    case FOG_FAR: row = 1; break;
-    case FOG_HIGH_NEAR: row = 2; break;
-    case FOG_HIGH_FAR: row = 3; break;
-    default: row = FogScaleRowCount; break;
+    case FOG_FAR: uiindex = 1; break;
+    case FOG_HIGH_NEAR: uiindex = 2; break;
+    case FOG_HIGH_FAR: uiindex = 3; break;
+    default: uiindex = FogScaleRowCount; break;
     }
 
-    return row < FogScaleRowCount ? FogColorScales[row][aeColorTime] : 1.0f;
+    return uiindex < FogScaleRowCount ? FogColorScales[uiindex][aeColorTime] : 1.0f;
 }
 }   // namespace ns_TESWeather_GetFogColorScale
 

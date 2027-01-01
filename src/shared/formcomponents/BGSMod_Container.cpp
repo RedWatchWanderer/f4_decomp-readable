@@ -182,30 +182,30 @@ namespace BGSMod
         // src: PC_PDB_2019 0x14004a320
         bool Data::Compare(const Data& arData) const
         {
-            bool bDiffers = false;
+            bool bdifferent = false;
             if (uiAttachmentCount != arData.uiAttachmentCount)
-                bDiffers = true;
+                bdifferent = true;
             else if (uiPropertyModCount != arData.uiPropertyModCount)
-                bDiffers = true;
+                bdifferent = true;
             else
             {
                 unsigned int i = 0;
-                while (!bDiffers && i < uiAttachmentCount)
+                while (!bdifferent && i < uiAttachmentCount)
                 {
                     if (AttachmentA[i] == arData.AttachmentA[i])
-                        bDiffers = false;
+                        bdifferent = false;
                     else
-                        bDiffers = true;
+                        bdifferent = true;
                     ++i;
                 }
                 i = 0;
-                while (!bDiffers && i < uiPropertyModCount)
+                while (!bdifferent && i < uiPropertyModCount)
                 {
-                    bDiffers = PropertyModA[i].Compare(arData.PropertyModA[i]);
+                    bdifferent = PropertyModA[i].Compare(arData.PropertyModA[i]);
                     ++i;
                 }
             }
-            return bDiffers;
+            return bdifferent;
         }
     }
 }

@@ -269,14 +269,14 @@ public:
 TESForm* BGSCameraPath::CreateDuplicateForm(bool abCreateEditorID, CopyMap* apCopyMap)
 {
     BGSCameraPath* pduppath = dynamic_cast<BGSCameraPath*>(TESForm_CreateDuplicateForm(this, abCreateEditorID, apCopyMap));
-    TESForm* mapped = 0;
-    if (!apCopyMap->GetAt(pParentPath, mapped) || !mapped)
-        mapped = pParentPath;
-    pduppath->pParentPath = static_cast<BGSCameraPath*>(mapped);
-    mapped = 0;
-    if (!apCopyMap->GetAt(pPrevPath, mapped) || !mapped)
-        mapped = pPrevPath;
-    pduppath->pPrevPath = static_cast<BGSCameraPath*>(mapped);
+    TESForm* pform = 0;
+    if (!apCopyMap->GetAt(pParentPath, pform) || !pform)
+        pform = pParentPath;
+    pduppath->pParentPath = static_cast<BGSCameraPath*>(pform);
+    pform = 0;
+    if (!apCopyMap->GetAt(pPrevPath, pform) || !pform)
+        pform = pPrevPath;
+    pduppath->pPrevPath = static_cast<BGSCameraPath*>(pform);
     if (pChildPaths) {
         NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(pChildPaths);
         unsigned icount = pChildPaths->m_uiSize;

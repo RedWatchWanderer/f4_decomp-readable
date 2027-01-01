@@ -790,7 +790,7 @@ private:
 void BGSMusicType::InitItemImpl() {
     if (!IsInitialized()) {
         uint32_t tmpID = 0;
-        uint32_t retained = 0;
+        uint32_t uitrackIndex = 0;
         uint32_t uibadTracks = 0;
         MusicTrackEntry* entry = nullptr;
         MusicTrackEntry* end;
@@ -806,14 +806,14 @@ void BGSMusicType::InitItemImpl() {
             tmpID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(track));
             if ((!tmpID || (track = ResolveTrack(tmpID))) &&
                 track->GetFormType() == MUST_ID) {
-                tracks[retained].track = track;
-                ++retained;
+                tracks[uitrackIndex].track = track;
+                ++uitrackIndex;
             } else {
                 ++uibadTracks;
             }
         }
         if (uibadTracks)
-            tracks.Remove(retained, uibadTracks);
+            tracks.Remove(uitrackIndex, uibadTracks);
         TESForm_SetInitialized(reinterpret_cast<uint32_t*>(static_cast<TESForm*>(this)), true);
     }
 }

@@ -45,9 +45,9 @@ extern "C" void TESFile_GetChunkData_uint(void* a, uint32_t* out, uint32_t n);
 void BGSPreviewTransform_Load(BGSPreviewTransform* self, TESFile* apFile)
 {
     if (apFile) {
-        uint32_t out = 0;
-        TESFile_GetChunkData_uint(apFile, &out, 4);
-        self->pTransform = reinterpret_cast<BGSTransform*>(out);
+        uint32_t uitempint = 0;
+        TESFile_GetChunkData_uint(apFile, &uitempint, 4);
+        self->pTransform = reinterpret_cast<BGSTransform*>(uitempint);
     }
 }
 }   // namespace ns_BGSPreviewTransform_Load

@@ -238,10 +238,10 @@ void EntryCollection::BGSPerkRankArray_ForEachPerk(EntryVisitor& arVisitor)
 {
     if (entries)
     {
-        int status = 1;
-        for (uint32_t i = 0; i < uiPerkCount && status == 1; ++i)
+        int eresult = 1;
+        for (uint32_t i = 0; i < uiPerkCount && eresult == 1; ++i)
         {
-            status = arVisitor.Visit(entries[i]);
+            eresult = arVisitor.Visit(entries[i]);
         }
     }
 }

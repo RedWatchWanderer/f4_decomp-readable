@@ -349,9 +349,9 @@ float TESRegionPoint::GetDistanceSquared(const TESRegionPoint* apOther) const
 {
     if (!apOther)
         return -1.0f;
-    float dx = Point_x - apOther->Point_x;
+    float fxDiff = Point_x - apOther->Point_x;
     float fyDiff = Point_y - apOther->Point_y;
-    return fyDiff * fyDiff + dx * dx;
+    return fyDiff * fyDiff + fxDiff * fxDiff;
 }
 
 // @f4 0x140296c10  shared/regions/TESRegionPoint.cpp:260

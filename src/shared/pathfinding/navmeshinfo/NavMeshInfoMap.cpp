@@ -568,7 +568,7 @@ bool NavMeshInfoMap::CheckAllNavmeshBoundingBoxes()
         uint32_t uiCount = parray->size;
         if (uiCount > 1)
         {
-            uint32_t uiWithBounds = 0;
+            uint32_t icount = 0;
             bool bSkip = false;
             for (uint32_t i = 0; !bSkip && i < uiCount; ++i)
             {
@@ -576,10 +576,10 @@ bool NavMeshInfoMap::CheckAllNavmeshBoundingBoxes()
                 bSkip = bSkip || pInfo->SkipsBoundsCheck();
                 if (pInfo->pBounds != 0)
                 {
-                    ++uiWithBounds;
+                    ++icount;
                 }
             }
-            if (!bSkip && uiWithBounds < uiCount - 1)
+            if (!bSkip && icount < uiCount - 1)
             {
                 bAllValid = false;
             }
@@ -2413,9 +2413,9 @@ BSTScatterTableEntry_unsigned_int_NavMeshInfo_ptr* BSTScatterTableKernel_GetNewE
     BSTScatterTableEntry_unsigned_int_NavMeshInfo_ptr* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_unsigned_int_NavMeshInfo_ptr* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -2451,9 +2451,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSTArray_BSNavmeshInfo(B
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

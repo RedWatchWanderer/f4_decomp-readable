@@ -623,19 +623,19 @@ struct BGSDestructibleObjectForm
 void BGSDestructibleObjectForm::BGSDestructibleObjectForm_AddStage(DestructibleObjectStage* apNewStage)
 {
     uint8_t cnewStagesCount = pData->cNumStages + 1;
-    DestructibleObjectStage** newItems = BGSDestructibleObjectForm_AllocateStages(cnewStagesCount);
+    DestructibleObjectStage** pnewStages = BGSDestructibleObjectForm_AllocateStages(cnewStagesCount);
 
-    uint32_t written = 0;
-    bool inserted = false;
+    uint32_t uinewStageCounter = 0;
+    bool binserted = false;
     for (uint32_t index = 0; index < pData->cNumStages; ++index) {
-        if (apNewStage->cHealthPercentage > pData->pStagesArray[index]->cHealthPercentage && !inserted) {
-            newItems[written++] = apNewStage;
-            inserted = true;
+        if (apNewStage->cHealthPercentage > pData->pStagesArray[index]->cHealthPercentage && !binserted) {
+            pnewStages[uinewStageCounter++] = apNewStage;
+            binserted = true;
         }
-        newItems[written++] = pData->pStagesArray[index];
+        pnewStages[uinewStageCounter++] = pData->pStagesArray[index];
     }
-    if (!inserted) {
-        newItems[written] = apNewStage;
+    if (!binserted) {
+        pnewStages[uinewStageCounter] = apNewStage;
     }
 
     DestructibleObjectStage** oldItems = pData->pStagesArray;
@@ -644,7 +644,7 @@ void BGSDestructibleObjectForm::BGSDestructibleObjectForm_AddStage(DestructibleO
     }
     MemoryManager_Instance_cbuffer.Deallocate(oldItems, false);
     pData->cNumStages = cnewStagesCount;
-    pData->pStagesArray = newItems;
+    pData->pStagesArray = pnewStages;
 }
 }   // namespace ns_BGSDestructibleObjectForm_AddStage
 

@@ -2139,11 +2139,11 @@ extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(void* self
 
 extern "C" uint8_t HasKeyframedDoorLayer(NiAVObject* apAV)
 {
-    uint8_t result = 0;
+    uint8_t bretval = 0;
     if (apAV != nullptr) {
-        void* ptr = &result;
+        void* ptr = &bretval;
         BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(apAV, &ptr);
-        return result;
+        return bretval;
     }
     return 0;
 }
@@ -2617,7 +2617,7 @@ void MoveRefToLinkedCell(const NiMatrix3& arDeltaRot, TESObjectREFR& arHereDoor,
     rot.ToEulerAnglesXYZ(newrot.x, newrot.y, newrot.z);
 
     NiAVObject* p3D = Methods(&arMoveRef).Get3D(&arMoveRef);
-    bool b3D = p3D != 0;
+    bool bupdate3D = p3D != 0;
     Actor* pact = arMoveRef.cFormType == 0x41 ? static_cast<Actor*>(&arMoveRef) : 0; // 0x41: FORM_TYPE_ACHR
     bool bUpdate3D = true;
     if (pact)
@@ -2632,7 +2632,7 @@ void MoveRefToLinkedCell(const NiMatrix3& arDeltaRot, TESObjectREFR& arHereDoor,
         TESObjectREFR_SetLocationOnReference(&arMoveRef, newpos);
         TESObjectREFR_SetAngleOnReference(&arMoveRef, newrot);
     }
-    if (bUpdate3D && b3D)
+    if (bUpdate3D && bupdate3D)
     {
         p3D->m_kLocal.m_Translate = newpos;
         const NiMatrix3& orientation = TESObjectREFR_GetOrientation(&arMoveRef, rot);

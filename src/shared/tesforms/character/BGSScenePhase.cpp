@@ -1687,23 +1687,23 @@ struct ScatterState {
 
 // description (ours): masked probe of scatter-table slots beside BSTScatterTable::Grow at 0x1405a0900.
 ScatterSlot* BSTScatterTableKernel_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA_GetNewEntry(ScatterState* state, ScatterSlot* apTable) {
-    ScatterSlot* result = nullptr;
+    ScatterSlot* presult = nullptr;
     if (state->uiFree == 0) {
-        return result;
+        return presult;
     }
-    uint32_t mask = state->uiSize - 1;
+    uint32_t uimask = state->uiSize - 1;
     size_t hint = state->uiLastFree;
     do {
-        uint32_t index = uint32_t(hint - 1) & mask;
+        uint32_t index = uint32_t(hint - 1) & uimask;
         hint = index;
         ScatterSlot* pentry = &apTable[index];
         state->uiLastFree = uint32_t(hint);
         if (pentry->pNext == nullptr) {
-            result = pentry;
+            presult = pentry;
         }
-    } while (result == nullptr);
+    } while (presult == nullptr);
     --state->uiFree;
-    return result;
+    return presult;
 }
 
 // @f4 0x1405a0730  shared/tesforms/world/TESObjectREFR_Events.h:108

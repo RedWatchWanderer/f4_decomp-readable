@@ -784,7 +784,7 @@ class TESFile;
 struct TESWorldSpace_OFFSET_DATA{unsigned*pCellFileOffsets;void*pCellFileSizes;float OffsetMinCoords_x,OffsetMinCoords_y,OffsetMaxCoords_x,OffsetMaxCoords_y;unsigned iFileOffset;};
 inline int Coordinate(float value){float integer=(float)(int)value;return(int)(value-integer>=0.f?integer:integer-1.f)>>12;}
 class TESWorldSpace{public:TESWorldSpace_OFFSET_DATA*TESWorldSpace_GetOffsetData(TESFile*);int GetIndexForCellCoord(TESFile*,int,int);void AdjustCellOffsets(TESFile*,int);};
-void TESWorldSpace::AdjustCellOffsets(TESFile*apFile,int aiDelta){TESWorldSpace_OFFSET_DATA*pdata=TESWorldSpace_GetOffsetData(apFile);if(pdata&&pdata->pCellFileOffsets&&aiDelta){int iminX=Coordinate(pdata->OffsetMinCoords_x),iminY=Coordinate(pdata->OffsetMinCoords_y),imaxX=Coordinate(pdata->OffsetMaxCoords_x),imaxY=Coordinate(pdata->OffsetMaxCoords_y);for(int x=iminX;x<=imaxX;++x){for(int iy=iminY;iy<=imaxY;++iy){int index=GetIndexForCellCoord(apFile,x,iy);if(index<0)continue;unsigned offset=pdata->pCellFileOffsets[index];if(offset)pdata->pCellFileOffsets[index]=offset+aiDelta;}}}}
+void TESWorldSpace::AdjustCellOffsets(TESFile*apFile,int aiDelta){TESWorldSpace_OFFSET_DATA*pdata=TESWorldSpace_GetOffsetData(apFile);if(pdata&&pdata->pCellFileOffsets&&aiDelta){int iminX=Coordinate(pdata->OffsetMinCoords_x),iminY=Coordinate(pdata->OffsetMinCoords_y),imaxX=Coordinate(pdata->OffsetMaxCoords_x),imaxY=Coordinate(pdata->OffsetMaxCoords_y);for(int ix=iminX;ix<=imaxX;++ix){for(int iy=iminY;iy<=imaxY;++iy){int iindex=GetIndexForCellCoord(apFile,ix,iy);if(iindex<0)continue;unsigned offset=pdata->pCellFileOffsets[iindex];if(offset)pdata->pCellFileOffsets[iindex]=offset+aiDelta;}}}}
 }   // namespace ns_TESWorldSpace_AdjustCellOffsets
 
 // @f4 0x1404924d0  shared/tesforms/world/TESWorldSpace.cpp:1841
@@ -9411,9 +9411,9 @@ BSTScatterTableEntry_int_TESObjectCELL_ptr* BSTScatterTableKernel::BSTScatterTab
 {
     BSTScatterTableEntry_int_TESObjectCELL_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -9449,9 +9449,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_B
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -9487,9 +9487,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_B
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -9525,9 +9525,9 @@ BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* BSTScatterTableKernel::BSTSca
 {
     BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

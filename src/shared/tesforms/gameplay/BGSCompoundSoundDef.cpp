@@ -1037,9 +1037,9 @@ void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 // Scales the value the source points at and returns the result.
 uint32_t BSCRC32_CRC_BGSSoundDescriptorForm_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *aData, aInitialValue);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 
 // @f4 0x1402cedc0  bscore/BSTArray.inl:166
@@ -3282,10 +3282,10 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptorForm_B
     BSTScatterTableEntry* presult = 0;
     if (table->freeCount)
     {
-        const uint32_t mask = table->capacity - 1;
+        const uint32_t uimask = table->capacity - 1;
         do
         {
-            table->freeHint = (table->freeHint - 1) & mask;
+            table->freeHint = (table->freeHint - 1) & uimask;
             BSTScatterTableEntry* pentry = apTable + table->freeHint;
             if (!pentry->pNext)
             {

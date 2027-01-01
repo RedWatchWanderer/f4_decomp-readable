@@ -361,11 +361,11 @@ void BGSQuestObjective::BGSQuestObjective_RemoveTarget(TESQuestTarget* apTarget)
 {
     if (uiNumTargets == 0)
         return;
-    bool notFound = true;
+    bool bcontinue = true;
     uint32_t uistartHere = 0;
-    for (uistartHere = 0; uistartHere < uiNumTargets && notFound; ++uistartHere)
-        notFound = apTarget != pTargetsA[uistartHere];
-    if (!notFound) {
+    for (uistartHere = 0; uistartHere < uiNumTargets && bcontinue; ++uistartHere)
+        bcontinue = apTarget != pTargetsA[uistartHere];
+    if (!bcontinue) {
         for (; uistartHere < uiNumTargets; ++uistartHere)
             pTargetsA[uistartHere - 1] = pTargetsA[uistartHere];
         if (apTarget) {

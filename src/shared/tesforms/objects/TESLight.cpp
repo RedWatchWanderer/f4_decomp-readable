@@ -1152,30 +1152,30 @@ uint32_t TESLight_lambda_94a5d1d5_operator_call(Visitor* visitor, NiNode* node);
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(NiAVObject* ap3D, Visitor* visitor)
 {
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (ap3D)
     {
         NiNode* node = ap3D->IsNode();
         if (node)
         {
-            result = TESLight_lambda_94a5d1d5_operator_call(visitor, node);
-            if (result == 2)
+            econtrol = TESLight_lambda_94a5d1d5_operator_call(visitor, node);
+            if (econtrol == 2)
             {
-                result = 0;
+                econtrol = 0;
             }
             else
             {
                 uint32_t icount = node->m_kChildren.m_usSize;
-                for (uint32_t i = 0; i < icount && result != 1; ++i)
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i)
                 {
                     NiAVObject* pthing = node->m_kChildren.m_pBase[i];
                     if (pthing)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(pthing, visitor);
+                        econtrol = BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(pthing, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5
 

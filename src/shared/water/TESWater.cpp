@@ -1912,7 +1912,7 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* apWaterObject, const
         pworldSpace = tes->GetWorldSpace();
     }
 
-    bool visible;
+    bool bvisible;
     if (pfadenode && (tes->pInteriorCell || (pworldSpace && (pworldSpace->cFlags & TESWorldSpace::kNoSky)))) {
         if (pfadenode->m_pkParent) {
             BSPortalGraphEntry* pgentry = appMain->GetCameraPortalGraphEntry();
@@ -1940,7 +1940,7 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* apWaterObject, const
                 int puisaveActive[256];
                 if (apWaterObject->MultiBoundShapeA.size > 0) {
                     uint32_t index = 0;
-                    visible = false;
+                    bvisible = false;
                     do {
                         pcf->GetActivePlaneState(puisaveActive, 256);
                         BSMultiBoundShape* shape = apWaterObject->MultiBoundShapeA[index];
@@ -1950,43 +1950,43 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* apWaterObject, const
                             bmbvis = pcf->ProcessMultiBound(reinterpret_cast<TreeContext*>(shape));
                         }
                         shape->kCullResult = bmbvis ? BSMultiBoundShape::kVisible : BSMultiBoundShape::kCulled;
-                        visible |= bmbvis;
+                        bvisible |= bmbvis;
                         pcf->SetActivePlaneState(puisaveActive, 256);
                         apCullingProcess->activePlaneState = uicullingplanes;
-                    } while (++index < apWaterObject->MultiBoundShapeA.size && !visible);
+                    } while (++index < apWaterObject->MultiBoundShapeA.size && !bvisible);
                 } else {
                     pcf->GetActivePlaneState(puisaveActive, 256);
                     const uint32_t uicullingplanes = apCullingProcess->activePlaneState;
                     if (!pcf->includesBaseFrustum && !apCullingProcess->TestBaseVisibility(pavobj->m_kWorldBound)) {
                         goto culled;
                     }
-                    visible = true;
+                    bvisible = true;
                     if (!pcf->Process(pavobj)) {
                     culled:
-                        visible = false;
+                        bvisible = false;
                     }
                     pcf->SetActivePlaneState(puisaveActive, 256);
                     apCullingProcess->activePlaneState = uicullingplanes;
                 }
             } else {
-                visible = false;
+                bvisible = false;
             }
         } else {
-            visible = false;
-            for (uint32_t index = 0; index < apWaterObject->MultiBoundShapeA.size && !visible; ++index) {
+            bvisible = false;
+            for (uint32_t index = 0; index < apWaterObject->MultiBoundShapeA.size && !bvisible; ++index) {
                 BSMultiBoundShape* shape = apWaterObject->MultiBoundShapeA[index];
-                visible = apCullingProcess->TestBaseVisibility(*shape);
-                shape->kCullResult = visible ? BSMultiBoundShape::kVisible : BSMultiBoundShape::kCulled;
+                bvisible = apCullingProcess->TestBaseVisibility(*shape);
+                shape->kCullResult = bvisible ? BSMultiBoundShape::kVisible : BSMultiBoundShape::kCulled;
             }
         }
         if (pmbnode) {
-            pmbnode->multiBound->spShape->kCullResult = visible ? BSMultiBoundShape::kVisible : BSMultiBoundShape::kCulled;
+            pmbnode->multiBound->spShape->kCullResult = bvisible ? BSMultiBoundShape::kVisible : BSMultiBoundShape::kCulled;
         }
     } else {
         ShadowSceneNode* pssn = BSShaderManager_St;
         if (!(pavobj->m_uFlags & NiAVObject::kAppCulled) && passesFade && pavobj->m_pkParent &&
             pavobj->m_pkParent->GetRTTI() == &BSMultiBoundNode_ms_RTTI) {
-            visible = true;
+            bvisible = true;
             if (apWaterObject->MultiBoundShapeA.size > 0) {
                 if (pmbnode) {
                     pmbnode->multiBound->spShape->kCullResult = BSMultiBoundShape::kCulled;
@@ -1996,30 +1996,30 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* apWaterObject, const
                     shape->kCullResult = BSMultiBoundShape::kUntested;
                     pssn->UpdateMultiboundVisibility(shape, arViewPoint, *apCullingProcess);
                     if (shape->kCullResult == BSMultiBoundShape::kVisible) {
-                        visible = BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(arViewPoint, *apCullingProcess, shape);
-                        if (visible) {
+                        bvisible = BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(arViewPoint, *apCullingProcess, shape);
+                        if (bvisible) {
                             if (pmbnode) {
                                 pmbnode->multiBound->spShape->kCullResult = BSMultiBoundShape::kVisible;
                             }
                             break;
                         }
                     } else {
-                        visible = false;
+                        bvisible = false;
                     }
                 }
             } else if (pmbnode) {
                 pmbnode->multiBound->spShape->kCullResult = BSMultiBoundShape::kUntested;
                 pssn->UpdateMultiboundVisibility(pmbnode, arViewPoint, *apCullingProcess);
-                visible = IsWaterObjectVisible(apWaterObject->spWaterObject);
-                if (visible) {
-                    visible = BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(arViewPoint, *apCullingProcess, pmbnode->multiBound);
+                bvisible = IsWaterObjectVisible(apWaterObject->spWaterObject);
+                if (bvisible) {
+                    bvisible = BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(arViewPoint, *apCullingProcess, pmbnode->multiBound);
                 }
             }
         } else {
-            visible = false;
+            bvisible = false;
         }
     }
-    return visible;
+    return bvisible;
 }
 }   // namespace ns_TESWaterSystem_ComputeWaterVisibility
 
@@ -4362,10 +4362,10 @@ struct ReflectionFace
 int SortCubeMapSides(const void* left, const void* right)
 {
     const float fp1 = static_cast<const ReflectionFace*>(left)->priority;
-    const float rightPriority = static_cast<const ReflectionFace*>(right)->priority;
-    if (!(fp1 >= rightPriority))
+    const float fp2 = static_cast<const ReflectionFace*>(right)->priority;
+    if (!(fp1 >= fp2))
         return -1;
-    return fp1 > rightPriority;
+    return fp1 > fp2;
 }
 
 // @f4 0x1407e2dd0  bsmain/BSQueuedResourceCollection.h:216
@@ -4505,23 +4505,23 @@ int DoAddWater_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 int BSVisit_TraverseScenegraphAVObjects_DoAddWater(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = DoAddWater_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = DoAddWater_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_DoAddWater(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_DoAddWater(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_DoAddWater
 
@@ -4535,23 +4535,23 @@ int DoRemoveWater_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 int BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = DoRemoveWater_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = DoRemoveWater_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_DoRemoveWater
 

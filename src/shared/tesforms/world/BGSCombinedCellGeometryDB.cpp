@@ -11682,7 +11682,7 @@ typedef BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::
 template <>
 bool CDXTree::CursorInsertAt(Cursor& arCursor, const BGSCombinedCellGeometryDB::CDXInfoKey& arEntry, BGSCombinedCellGeometryDB::CDXInfoKey& arPrevious, bool abKeyFound)
 {
-    bool bResult = false;
+    bool bresult = false;
     if (arCursor.uiDepth == uiDepth) {
         uint32_t uicurr = arCursor.uiDepth - 1;
         PagePtr pleaf = arCursor.PageA[uicurr].pPage;
@@ -11690,12 +11690,12 @@ bool CDXTree::CursorInsertAt(Cursor& arCursor, const BGSCombinedCellGeometryDB::
         if (abKeyFound) {
             arPrevious = pleaf.pLN->EntryA[uipos];
             pleaf.pLN->EntryA[uipos] = arEntry;
-            bResult = true;
+            bresult = true;
         } else {
-            bResult = TryInsertAt(pleaf.pLN, arEntry, uipos);
-            if (!bResult) {
+            bresult = TryInsertAt(pleaf.pLN, arEntry, uipos);
+            if (!bresult) {
                 if (uicurr) {
-                    bResult = CursorBalancedInsert(arCursor, pleaf.pLN, arEntry, uipos, uicurr - 1, BSIntToType<1>());
+                    bresult = CursorBalancedInsert(arCursor, pleaf.pLN, arEntry, uipos, uicurr - 1, BSIntToType<1>());
                 } else {
                     BGSCombinedCellGeometryDB::CDXInfoKey keysplit;
                     uint64_t uinewPage = 0;
@@ -11703,15 +11703,15 @@ bool CDXTree::CursorInsertAt(Cursor& arCursor, const BGSCombinedCellGeometryDB::
                     if (pFPol->AllocatePage(pNewPage, uinewPage)) {
                         InsertSplit(static_cast<LeafNode*>(pNewPage), pleaf.pLN, arEntry, uipos, keysplit);
                         NewRoot(keysplit, uinewPage);
-                        bResult = true;
+                        bresult = true;
                     }
                 }
             }
-            if (bResult)
+            if (bresult)
                 ++uiActive;
         }
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorInsertAt_BGSCombinedCellGeometryDB
 
@@ -12001,28 +12001,28 @@ template<> bool Tree::CursorNext(Cursor& arCursor, Key& arEntry) const
     if (bresult) {
         ++arCursor.uiPosA[arCursor.uiDepth - 1];
     } else if (uiDepth > 1) {
-        unsigned level = arCursor.uiDepth - 2;
+        unsigned uidepth = arCursor.uiDepth - 2;
         for (;;) {
-            unsigned uipos = arCursor.uiPosA[level] + 1;
-            PagePtr page = arCursor.PageA[level].pPage;
-            if (uipos <= *QFlagsAddr(arCursor.PageA[level].pPage.pIN)) {
+            unsigned uipos = arCursor.uiPosA[uidepth] + 1;
+            PagePtr page = arCursor.PageA[uidepth].pPage;
+            if (uipos <= *QFlagsAddr(arCursor.PageA[uidepth].pPage.pIN)) {
                 const Policy::InteriorNode* pinterior = QInteriorNode(page.pV);
                 do {
-                    arCursor.uiPosA[level++] = uipos;
+                    arCursor.uiPosA[uidepth++] = uipos;
                     page.pV = reinterpret_cast<void*>(pinterior->uiPageIndexA[uipos]);
-                    arCursor.PageA[level].pPage = page;
-                    arCursor.PageA[level].uiPageIndex = pinterior->uiPageIndexA[uipos];
+                    arCursor.PageA[uidepth].pPage = page;
+                    arCursor.PageA[uidepth].uiPageIndex = pinterior->uiPageIndexA[uipos];
                     pinterior = QInteriorNode(page.pV);
                     uipos = 0;
                 } while (pinterior);
 
-                arCursor.uiPosA[level] = 0;
+                arCursor.uiPosA[uidepth] = 0;
                 bresult = CursorGetAt(arCursor, arEntry);
-                ++arCursor.uiPosA[level];
+                ++arCursor.uiPosA[uidepth];
                 if (bresult)
                     break;
-            } else if (level) {
-                --level;
+            } else if (uidepth) {
+                --uidepth;
                 continue;
             } else {
                 break;
@@ -13778,13 +13778,13 @@ struct PrecombinedCell
 // Requests every precombined mesh of the cell and its physics mesh.
 void PrecombinedCell::BGSCombinedCellGeometryDB_LoadTask_DoRequestHandles()
 {
-    uint32_t objectID = formID;
+    uint32_t queueID = formID;
     char ppath[0x104];
     BSsprintf_char_uint64(ppath, sizeof(ppath), "PreCombined");
     if (formID & 0xff000000)
     {
         TESDataHandler* dataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-        objectID &= 0xffffff;
+        queueID &= 0xffffff;
         TESFile* file = dataHandler->GetFile(formID);
         if (file)
         {
@@ -13806,12 +13806,12 @@ void PrecombinedCell::BGSCombinedCellGeometryDB_LoadTask_DoRequestHandles()
     args.priority = 2;
 
     char pname[0x104];
-    combinedIds.ForEachFrom(combinedIds.begin(), [&, objectID](uint32_t id)
+    combinedIds.ForEachFrom(combinedIds.begin(), [&, queueID](uint32_t id)
     {
-        BSsprintf_char_uint64(pname, sizeof(pname), "%s\\%08X_%08X_OC.NIF", ppath, objectID, id);
+        BSsprintf_char_uint64(pname, sizeof(pname), "%s\\%08X_%08X_OC.NIF", ppath, queueID, id);
         BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_AddRequest(pname, &args);
     });
-    BSsprintf_char_uint64(pname, sizeof(pname), "%s\\%08X_Physics.NIF", ppath, objectID);
+    BSsprintf_char_uint64(pname, sizeof(pname), "%s\\%08X_Physics.NIF", ppath, queueID);
     BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_AddRequest(pname, &args);
 
     pendingMeshes = unkC0 - 1;
@@ -14281,9 +14281,9 @@ UintNiPointerNiNodeEntry* UintNiPointerNiNodeEntryKernel::BSTScatterTableKernel_
 {
     UintNiPointerNiNodeEntry* presult = nullptr;
     if (freeCount) {
-        uint32_t mask = capacity - 1;
+        uint32_t uimask = capacity - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
+            freeIndex = (freeIndex - 1) & uimask;
             if (!apTable[freeIndex].next) {
                 presult = &apTable[freeIndex];
             }
@@ -14319,9 +14319,9 @@ BSGeometryNiPointerBSFadeNodeEntry* BSGeometryNiPointerBSFadeNodeEntryKernel::BS
 {
     BSGeometryNiPointerBSFadeNodeEntry* presult = nullptr;
     if (freeCount) {
-        uint32_t mask = capacity - 1;
+        uint32_t uimask = capacity - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
+            freeIndex = (freeIndex - 1) & uimask;
             if (!apTable[freeIndex].next) {
                 presult = &apTable[freeIndex];
             }
@@ -14952,9 +14952,9 @@ void BSBTreeFile_PageBasics_MoveRight(char* apNode, uint32_t auiStart, uint32_t 
         return;
 
     uint32_t count16 = auiCount * 16;
-    uint32_t count8 = auiCount * 8;
+    uint32_t uipageIndexMoveSize = auiCount * 8;
     memmove_s(apNode + (size_t)auiDest * 16, count16, apNode + (size_t)auiStart * 16, count16);
-    memmove_s(apNode + (size_t)auiDest * 8 + 0xaa8, count8, apNode + (size_t)auiStart * 8 + 0xaa8, count8);
+    memmove_s(apNode + (size_t)auiDest * 8 + 0xaa8, uipageIndexMoveSize, apNode + (size_t)auiStart * 8 + 0xaa8, uipageIndexMoveSize);
 }
 }   // namespace ns_BSBTreeFile_PageBasics_MoveRight
 
@@ -16902,22 +16902,22 @@ struct KeyPage
 
 uint32_t BSBTreeFile_PageBasics_QPosForKey(const KeyPage* apNode, const Key& arKey)
 {
-    uint32_t lower = 0;
+    uint32_t uileft = 0;
     uint32_t uiright = apNode->count;
-    if (lower < uiright)
+    if (uileft < uiright)
     {
         do
         {
-            uint32_t uiindex = (uiright + lower) >> 1;
+            uint32_t uiindex = (uiright + uileft) >> 1;
             const Key& entry = apNode->keys[uiindex];
             if (arKey == entry)
                 return uiindex;
             if (arKey < entry)
                 uiright = uiindex;
             else
-                lower = uiindex + 1;
+                uileft = uiindex + 1;
         }
-        while (lower < uiright);
+        while (uileft < uiright);
         return uiright;
     }
     return uiright;
@@ -18351,18 +18351,18 @@ struct EntryTexture
 // src: PC_PDB_2019 0x14036f1c0
 EntryTexture* EntryTexture::BSResource_Entry_ReplicateIfAvailable_BGSCombinedCellGeometryDB()
 {
-    EntryTexture* pResult = 0;
+    EntryTexture* presult = 0;
     unsigned int oldCtrl = uiCtrl.value;
     unsigned int state = oldCtrl & STATE_MASK;
-    while (!pResult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
+    while (!presult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
     {
         unsigned int uiPrev = uiCtrl.CompareExchange(oldCtrl, oldCtrl + 1);
         if (uiPrev == oldCtrl)
-            pResult = this;
+            presult = this;
         oldCtrl = uiPrev;
         state = oldCtrl & STATE_MASK;
     }
-    return pResult;
+    return presult;
 }
 }   // namespace ns_BSResource_Entry_ReplicateIfAvailable_BGSCombinedCellGeometryDB
 
@@ -19732,26 +19732,26 @@ BSResource::CellGeometryEntry** CellGeometryCache::Search(const BSResource::ID& 
     uint32_t toexamine = capacity;
     const uint32_t hash = arID.id;
     const uint32_t mask = toexamine - 1;
-    BSResource::CellGeometryEntry** result = 0;
+    BSResource::CellGeometryEntry** ppresult = 0;
     uint32_t index = hash & mask;
     do
     {
         BSResource::CellGeometryEntry* entry = buckets[index];
         if (!entry)
         {
-            if (!result)
-                result = &buckets[index];
+            if (!ppresult)
+                ppresult = &buckets[index];
             toexamine = 1;
         }
         else if (entry == apTombstone)
         {
-            if (!result)
-                result = &buckets[index];
+            if (!ppresult)
+                ppresult = &buckets[index];
             index = (index * 5 + 1) & mask;
         }
         else if (*entry == arID)
         {
-            result = &buckets[index];
+            ppresult = &buckets[index];
             toexamine = 1;
         }
         else
@@ -19759,7 +19759,7 @@ BSResource::CellGeometryEntry** CellGeometryCache::Search(const BSResource::ID& 
             index = (index * 5 + 1) & mask;
         }
     } while (--toexamine);
-    return result;
+    return ppresult;
 }
 }   // namespace ns_BSResource_REntryCache_Search_Data
 

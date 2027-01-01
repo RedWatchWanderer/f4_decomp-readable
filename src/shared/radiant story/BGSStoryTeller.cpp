@@ -868,9 +868,9 @@ struct BSTArray_BSTTuple_unsigned_int_unsigned_int
 
 unsigned char BGSStoryTeller::IsQuestWaitingOnStage(const TESQuest& aQuest)
 {
-	unsigned int u142 = aQuest.iFormID;
+	unsigned int uiquestID = aQuest.iFormID;
 	BSTArray_BSTTuple_unsigned_int_unsigned_int* pitemarray;
-	bool r0 = Get(QuestStageWaitMap, u142, pitemarray);
+	bool r0 = Get(QuestStageWaitMap, uiquestID, pitemarray);
 	if (r0)
 	{
 	if (pitemarray)

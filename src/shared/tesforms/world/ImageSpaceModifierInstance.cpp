@@ -1864,16 +1864,16 @@ void BSSimpleList<T>::Remove(const T& item, void (*apDeallocateFn)(BSSimpleList<
 		return;
 
 	BSSimpleList<T>* pPrev = this;
-	BSSimpleList<T>* pNode = this;
-	for (; pNode; pPrev = pNode, pNode = pNode->m_pkNext)
+	BSSimpleList<T>* pkFirst = this;
+	for (; pkFirst; pPrev = pkFirst, pkFirst = pkFirst->m_pkNext)
 	{
-		if (pNode->m_item == item)
+		if (pkFirst->m_item == item)
 			break;
 	}
-	if (!pNode)
+	if (!pkFirst)
 		return;
 
-	if (pNode == this)
+	if (pkFirst == this)
 	{
 		BSSimpleList<T>* pNext = this->m_pkNext;
 		if (pNext)
@@ -1893,12 +1893,12 @@ void BSSimpleList<T>::Remove(const T& item, void (*apDeallocateFn)(BSSimpleList<
 	}
 	else
 	{
-		pPrev->m_pkNext = pNode->m_pkNext;
-		pNode->m_pkNext = 0;
+		pPrev->m_pkNext = pkFirst->m_pkNext;
+		pkFirst->m_pkNext = 0;
 		if (apDeallocateFn)
-			apDeallocateFn(pNode, apArg);
+			apDeallocateFn(pkFirst, apArg);
 		else
-			delete pNode;
+			delete pkFirst;
 	}
 }
 

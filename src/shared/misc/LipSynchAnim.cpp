@@ -411,7 +411,7 @@ bool LipSynchAnim::Compress(char* pBuffer, unsigned int& nBufferSize) const
     char* pTemp = static_cast<char*>(scrap.pPtr);
     const char* pEnd = pBuffer + nBufferSize;
     char* const pStart = pBuffer;
-    const char* zeroStart = nullptr;
+    const char* pBlockStart = nullptr;
     memset(pTemp, 0, nBufferSize);
 
     unsigned int nCompressedBufferSize = 0;
@@ -419,28 +419,28 @@ bool LipSynchAnim::Compress(char* pBuffer, unsigned int& nBufferSize) const
     {
         if (*pBuffer == 0)
         {
-            if (!zeroStart)
-                zeroStart = pBuffer;
+            if (!pBlockStart)
+                pBlockStart = pBuffer;
         }
         else
         {
-            if (zeroStart)
+            if (pBlockStart)
             {
                 pTemp[nCompressedBufferSize++] = 0;
-                const unsigned short length = static_cast<unsigned short>(pBuffer - zeroStart);
+                const unsigned short length = static_cast<unsigned short>(pBuffer - pBlockStart);
                 char* lengthSlot = pTemp + nCompressedBufferSize;
                 nCompressedBufferSize += sizeof(length); // Q14: Advance the count before writing the run length.
-                zeroStart = nullptr; // Q14: Clear the run pointer before writing its saved length.
+                pBlockStart = nullptr; // Q14: Clear the run pointer before writing its saved length.
                 memcpy(lengthSlot, &length, sizeof(length));
             }
             pTemp[nCompressedBufferSize++] = *pBuffer;
         }
     }
 
-    if (zeroStart)
+    if (pBlockStart)
     {
         pTemp[nCompressedBufferSize++] = 0;
-        const unsigned short length = static_cast<unsigned short>(pBuffer - zeroStart);
+        const unsigned short length = static_cast<unsigned short>(pBuffer - pBlockStart);
         char* const& lengthSlot = pTemp + nCompressedBufferSize; // Q14: Preserve the separate address calculation for the final run.
         memcpy(lengthSlot, &length, sizeof(length));
         nCompressedBufferSize += sizeof(length);
@@ -830,9 +830,9 @@ void LipSynchUtility::TranslateFrameFromOldLipToNewMorphs(
     for (unsigned int phoneme = 0; phoneme < 43; ++phoneme) {
         float weight = apSourcePhonemes[phoneme];
         if (weight > 0.0f) {
-            const float* apMorphs = pOldPhonemeTranslationTable[aeSex][phoneme];
+            const float* pworking = pOldPhonemeTranslationTable[aeSex][phoneme];
             for (unsigned int j = 0; j < auiTargetCount; ++j)
-                apDestMorphs[j] += weight * apMorphs[j];
+                apDestMorphs[j] += weight * pworking[j];
         }
     }
 }
@@ -864,10 +864,10 @@ void LipSynchUtility::TranslateFrameFromOldLipModifierToNewMorphs(
 		float modifier = apSourceModifiers[i];
 		if (modifier > 0.0f)
 		{
-			float const* weights = pOldModifierTranslationTable[aeSex][i];
+			float const* pworking = pOldModifierTranslationTable[aeSex][i];
 			for (unsigned int j = 0; j < auiTargetCount; ++j)
 			{
-				apDestMorphs[j] += modifier * weights[j];
+				apDestMorphs[j] += modifier * pworking[j];
 			}
 		}
 	}

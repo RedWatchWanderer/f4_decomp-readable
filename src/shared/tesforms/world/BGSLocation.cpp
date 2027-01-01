@@ -400,9 +400,9 @@ public:
 uint64_t BGSLocation_LoadPartial(uint64_t self)
 {
     const uint32_t uiflags = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(self)->Load();
+    const uint64_t bretval = reinterpret_cast<DispatchInterface_13*>(self)->Load();
     *reinterpret_cast<uint32_t*>(self + 0x10) = uiflags;
-    return callResult1;
+    return bretval;
 }
 
 // @f4 0x14037eff0  shared/tesforms/world/BGSLocation.cpp:212
@@ -10368,9 +10368,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_B
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -10391,11 +10391,11 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_EnableParentData(HashTable* table, 
     const uint32_t freeCount = table->freeCount;
     if (freeCount != 0)
     {
-        const uint32_t mask = table->capacity - 1;
+        const uint32_t uimask = table->capacity - 1;
         size_t cursor = table->freeCursor;
         do
         {
-            const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
+            const uint32_t index = static_cast<uint32_t>(cursor - 1) & uimask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
             HashEntry* pentry = &apTable[index];
@@ -10428,9 +10428,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }
@@ -10462,9 +10462,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_BS
 {
     BSTScatterTableEntry* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;

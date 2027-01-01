@@ -5018,12 +5018,12 @@ struct ItemListOwner
 
 uint32_t ItemListOwner::NiNode_ForEachChild_lambda_64e5c9ff(AnyItemFunctor& aFunctor)
 {
-	uint32_t result = 1;
-	for (uint32_t uicurChild = 0; result == 1 && uicurChild < m_kChildren_m_usSize; ++uicurChild) {
+	uint32_t econtinue = 1;
+	for (uint32_t uicurChild = 0; econtinue == 1 && uicurChild < m_kChildren_m_usSize; ++uicurChild) {
 		if (m_kChildren_m_pBase[uicurChild])
-			result = aFunctor(m_kChildren_m_pBase[uicurChild]);
+			econtinue = aFunctor(m_kChildren_m_pBase[uicurChild]);
 	}
-	return result;
+	return econtinue;
 }
 
 // @f4 0x14075f590  gamebryo/corelibs/nimain/NiNode.inl:64
@@ -9946,9 +9946,9 @@ BSTScatterTableEntry_unsigned_int_ObstacleTaskData_ptr* BSTScatterTableKernel_Ge
     BSTScatterTableEntry_unsigned_int_ObstacleTaskData_ptr* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_unsigned_int_ObstacleTaskData_ptr* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -9984,9 +9984,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSNavmeshReferenceObstac
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -10066,9 +10066,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObject_BSN
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

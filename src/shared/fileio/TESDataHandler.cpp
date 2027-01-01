@@ -3227,8 +3227,8 @@ unsigned __int64 TESDataHandler_GetModFileSize(PluginList *plugins, const char *
         BSSystemFile_dtor(&file);
     }
     totalSize += archiveSize;
-    TESFile *plugin = TESDataHandler_GetListFile(plugins, apPluginName);
-    return plugin ? totalSize + plugin->m_filesize : totalSize;
+    TESFile *pfile = TESDataHandler_GetListFile(plugins, apPluginName);
+    return pfile ? totalSize + pfile->m_filesize : totalSize;
 }
 }   // namespace ns_TESDataHandler_GetModFileSize
 

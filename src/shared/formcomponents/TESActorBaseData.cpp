@@ -820,10 +820,10 @@ void TESActorBaseData::TESActorBaseData_SetTemplateForm(TESForm* apTemplate, TEM
         return;
 
     ppTemplateFormA[aeFlag] = nullptr;
-    bool bAnyRemaining = false;
-    for (uint32_t i = 0; i < TEMPLATE_USE_FLAG_COUNT && !bAnyRemaining; ++i)
-        bAnyRemaining = (ppTemplateFormA[i] != nullptr);
-    if (bAnyRemaining)
+    bool bkeep = false;
+    for (uint32_t i = 0; i < TEMPLATE_USE_FLAG_COUNT && !bkeep; ++i)
+        bkeep = (ppTemplateFormA[i] != nullptr);
+    if (bkeep)
         return;
 
     TESForm** ppOldForms = ppTemplateFormA;
@@ -2044,14 +2044,14 @@ bool TESActorBaseData::IsInFaction(uint64_t apFaction)
         it = FactionsA_pBuffer;
         last = it + n;
     }
-    bool found = false;
+    bool bin = false;
     for (; it != last; ++it) {
         if (apFaction == it->pFaction) {
-            found = it->cRank > -1;
+            bin = it->cRank > -1;
             break;
         }
     }
-    return found;
+    return bin;
 }
 }   // namespace ns_TESActorBaseData_IsInFaction
 
@@ -4108,9 +4108,9 @@ BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* BSTScatterTableKernel::BST
 {
     BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

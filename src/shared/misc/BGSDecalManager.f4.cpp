@@ -2666,8 +2666,8 @@ void BSTempEffectScreenSpaceDecal::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer)
     BSTempEffect::LoadGame(apLoadGameBuffer);
     unsigned cellID = 0;
     apLoadGameBuffer->LoadFormID(cellID);
-    TESObjectCELL *cell = dynamic_cast<TESObjectCELL *>(TESForm_GetFormByNumericID(cellID));
-    pCell = cell;
+    TESObjectCELL *pcell = dynamic_cast<TESObjectCELL *>(TESForm_GetFormByNumericID(cellID));
+    pCell = pcell;
     apLoadGameBuffer->Read(bPermanent);
     BSResource::TextureHandle htextureHandles[10];
     for (unsigned i = 0; i < 10; ++i) {
@@ -2699,7 +2699,7 @@ void BSTempEffectScreenSpaceDecal::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer)
     bool isValidDecal;
     apLoadGameBuffer->Read(isValidDecal);
     if (isValidDecal) {
-        bool isValidDecalAtLoad = cell != 0;
+        bool isValidDecalAtLoad = pcell != 0;
         apLoadGameBuffer->LoadData(&projection,sizeof(projection));
         apLoadGameBuffer->LoadData(&origin,sizeof(origin));
         NiPointer<NiAVObject> spdynamicObject;

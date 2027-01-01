@@ -1947,11 +1947,11 @@ BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* HashTable::BSTScatt
     BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* presult = 0;
     if (available)
     {
-        const uint32_t mask = capacity - 1;
+        const uint32_t uimask = capacity - 1;
         size_t cursor = nextFree;
         do
         {
-            const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
+            const uint32_t index = static_cast<uint32_t>(cursor - 1) & uimask;
             cursor = index;
             nextFree = static_cast<uint32_t>(cursor);
             BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* pentry = apTable + index;

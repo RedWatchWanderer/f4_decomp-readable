@@ -162,8 +162,8 @@ extern void MemoryManager_UpdateInitState(unsigned char* a, unsigned int* b);
 // TESRegionObjectList::Clear  // src: PDB 1.10.155
 void TESRegionObjectList::Clear()
 {
-    TESRegionObject* item = m_item;
-    if (item != nullptr)
+    TESRegionObject* premove = m_item;
+    if (premove != nullptr)
     {
         do
         {
@@ -182,10 +182,10 @@ void TESRegionObjectList::Clear()
             {
                 m_item = nullptr;
             }
-            if (bOwnsTESRegionObjectMemory && item != nullptr)
-                delete item;
-            item = m_item;
-        } while (item != nullptr);
+            if (bOwnsTESRegionObjectMemory && premove != nullptr)
+                delete premove;
+            premove = m_item;
+        } while (premove != nullptr);
         iCount = 0;
     }
     else

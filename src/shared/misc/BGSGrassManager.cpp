@@ -655,16 +655,16 @@ public:
 bool BGSGrassManager::CheckCreateFromDensity(float fgrassSizeInv, const float* apfDensityA, float afX, float afY)
 {
     float fdensx = afX * 2.0f * fgrassSizeInv;
-    float fy = afY * 2.0f * fgrassSizeInv;
+    float fdensy = afY * 2.0f * fgrassSizeInv;
     int idensx = (int)fdensx;
-    int idensy = (int)fy;
+    int idensy = (int)fdensy;
     fdensx -= (float)idensx;
-    fy -= (float)idensy;
+    fdensy -= (float)idensy;
     float d00 = apfDensityA[idensy * 3 + idensx];
     float d01 = apfDensityA[idensy * 3 + idensx + 1];
     float d10 = apfDensityA[(idensy + 1) * 3 + idensx];
     float d11 = apfDensityA[(idensy + 1) * 3 + idensx + 1];
-    float fdens = ((1.0f - fdensx) * d00 + fdensx * d01) * (1.0f - fy) + ((1.0f - fdensx) * d10 + fdensx * d11) * fy;
+    float fdens = ((1.0f - fdensx) * d00 + fdensx * d01) * (1.0f - fdensy) + ((1.0f - fdensx) * d10 + fdensx * d11) * fdensy;
     int threshold = (int)(__int64)(fdens * 32768.0f);
     return threshold != 0 && BSRandom::Int(0, 0x7fff) < threshold;
 }
@@ -4506,9 +4506,9 @@ BSTScatterTableEntry_unsigned___int64_GrassType_ptr* BSTScatterTableKernel::BSTS
 {
     BSTScatterTableEntry_unsigned___int64_GrassType_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

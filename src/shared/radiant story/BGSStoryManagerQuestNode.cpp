@@ -2787,9 +2787,9 @@ BSTScatterTableEntry_TESQuest_ptr_unsigned_int* BSTScatterTableKernel_GetNewEntr
     BSTScatterTableEntry_TESQuest_ptr_unsigned_int* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_TESQuest_ptr_unsigned_int* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -2825,9 +2825,9 @@ BSTScatterTableEntry_TESQuest_ptr_float* BSTScatterTableKernel_GetNewEntry_TESQu
     BSTScatterTableEntry_TESQuest_ptr_float* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_TESQuest_ptr_float* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

@@ -3141,10 +3141,10 @@ void MagicTarget_EvaluateSpellConditions(unsigned __int64);
 
 unsigned char Script_EvaluateSpellConditionsFunction(void*, void*, TESObjectREFR* apRefObject)
 {
-	unsigned __int64 r0 = apRefObject->GetMagicTarget();
-	if (r0)
+	unsigned __int64 ptarget = apRefObject->GetMagicTarget();
+	if (ptarget)
 	{
-	MagicTarget_EvaluateSpellConditions(r0);
+	MagicTarget_EvaluateSpellConditions(ptarget);
 	}
 	return 1;
 }

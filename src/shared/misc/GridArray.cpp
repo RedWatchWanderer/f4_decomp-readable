@@ -163,9 +163,9 @@ void GridArray::GridArray_Shift(int aiCols, int aiRows)
 
 {
 
-    unsigned int j = 0;
+    unsigned int icol = 0;
 
-    unsigned int i = 0;
+    unsigned int irow = 0;
 
     iCenterX += aiCols;
 
@@ -189,19 +189,19 @@ void GridArray::GridArray_Shift(int aiCols, int aiRows)
 
         {
 
-            for (i = 0; i < iDimension; ++i)
+            for (irow = 0; irow < iDimension; ++irow)
 
             {
 
-                j = iDimension - 1;
+                icol = iDimension - 1;
 
-                Detach(j, i);
+                Detach(icol, irow);
 
-                for (; j > 0; --j)
+                for (; icol > 0; --icol)
 
-                    MoveItem(j - 1, i, j, i);
+                    MoveItem(icol - 1, irow, icol, irow);
 
-                ClearTileExtraPair(j, i);
+                ClearTileExtraPair(icol, irow);
 
             }
 
@@ -213,19 +213,19 @@ void GridArray::GridArray_Shift(int aiCols, int aiRows)
 
         {
 
-            for (i = 0; i < iDimension; ++i)
+            for (irow = 0; irow < iDimension; ++irow)
 
             {
 
-                j = 0;
+                icol = 0;
 
-                Detach(j, i);
+                Detach(icol, irow);
 
-                for (; j < iDimension - 1; ++j)
+                for (; icol < iDimension - 1; ++icol)
 
-                    MoveItem(j + 1, i, j, i);
+                    MoveItem(icol + 1, irow, icol, irow);
 
-                ClearTileExtraPair(j, i);
+                ClearTileExtraPair(icol, irow);
 
             }
 
@@ -243,19 +243,19 @@ void GridArray::GridArray_Shift(int aiCols, int aiRows)
 
         {
 
-            for (j = 0; j < iDimension; ++j)
+            for (icol = 0; icol < iDimension; ++icol)
 
             {
 
-                i = iDimension - 1;
+                irow = iDimension - 1;
 
-                Detach(j, i);
+                Detach(icol, irow);
 
-                for (; i > 0; --i)
+                for (; irow > 0; --irow)
 
-                    MoveItem(j, i - 1, j, i);
+                    MoveItem(icol, irow - 1, icol, irow);
 
-                ClearTileExtraPair(j, i);
+                ClearTileExtraPair(icol, irow);
 
             }
 
@@ -267,19 +267,19 @@ void GridArray::GridArray_Shift(int aiCols, int aiRows)
 
         {
 
-            for (j = 0; j < iDimension; ++j)
+            for (icol = 0; icol < iDimension; ++icol)
 
             {
 
-                i = 0;
+                irow = 0;
 
-                Detach(j, i);
+                Detach(icol, irow);
 
-                for (; i < iDimension - 1; ++i)
+                for (; irow < iDimension - 1; ++irow)
 
-                    MoveItem(j, i + 1, j, i);
+                    MoveItem(icol, irow + 1, icol, irow);
 
-                ClearTileExtraPair(j, i);
+                ClearTileExtraPair(icol, irow);
 
             }
 

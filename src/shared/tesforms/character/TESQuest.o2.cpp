@@ -5853,9 +5853,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSDialogueBranch(BSTSca
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -5891,9 +5891,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_BSTArray(BS
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -5929,9 +5929,9 @@ BSTScatterTableEntry_TESQuest_ptr_TESFile_ptr* BSTScatterTableKernel_GetNewEntry
     BSTScatterTableEntry_TESQuest_ptr_TESFile_ptr* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_TESQuest_ptr_TESFile_ptr* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

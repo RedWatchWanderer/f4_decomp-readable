@@ -1299,18 +1299,18 @@ struct BSTScatterTableKernel {
 // Walks the probe array backwards until it finds a vacant slot, then returns
 // that slot and consumes one from the remaining-free count.
 BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSTempEffectWeaponBlood(BSTScatterTableKernel* cursor, BSTScatterTableEntry* apTable) {
-    BSTScatterTableEntry* found = nullptr;
+    BSTScatterTableEntry* presult = nullptr;
     if (cursor->uiFree != 0) {
-        uint32_t mask = cursor->uiSize - 1;
-        while (found == nullptr) {
-            cursor->uiLastFree = (cursor->uiLastFree - 1) & mask;
+        uint32_t uimask = cursor->uiSize - 1;
+        while (presult == nullptr) {
+            cursor->uiLastFree = (cursor->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[cursor->uiLastFree];
             if (pentry->pNext == nullptr)
-                found = pentry;
+                presult = pentry;
         }
         --cursor->uiFree;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTempEffectWeaponBlood
 

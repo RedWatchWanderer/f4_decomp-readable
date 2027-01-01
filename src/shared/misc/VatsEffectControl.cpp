@@ -1662,14 +1662,14 @@ uint32_t GetMaxSubSegmentCount_NiAVObject(void* apObject, uint32_t auiSegmentInd
         uint32_t* unk08;
     };
 
-    uint32_t result = 0;
+    uint32_t uimaxSubSegmentCount = 0;
     if (apObject)
     {
         Request request;
         request.unk00 = &auiSegmentIndex;
-        request.unk08 = &result;
+        request.unk08 = &uimaxSubSegmentCount;
         BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0((Object*)apObject, &request);
-        return result;
+        return uimaxSubSegmentCount;
     }
     return 0;
 }
@@ -2020,10 +2020,10 @@ unsigned int VatsEffectControl_lambda_5eba1d33_operator_call(Object* apThis, BSG
 {
 	if (apGeometry)
 	{
-	unsigned __int64 r0 = apGeometry->GetSegmentData();
-	if (r0)
+	unsigned __int64 psegData = apGeometry->GetSegmentData();
+	if (psegData)
 	{
-	BSTArray_Add_BSGeometrySegmentData(apThis->targetSegmentData, r0);
+	BSTArray_Add_BSGeometrySegmentData(apThis->targetSegmentData, psegData);
 	}
 	}
 	return BSVisit::Continue;

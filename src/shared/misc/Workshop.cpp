@@ -13876,9 +13876,9 @@ bool BSTBTreePolicy_RemoveEntry_TESObjectREFR_BSTScrapSet_BSTObjectArenaScrapAll
 bool BSTBTreePolicy_RemoveEntry_TESObjectREFR(BSTBTreePolicy* self, Node** arpNode, void* arKey, void* arFunctor)
 {
     Node* pnode = *arpNode;
-    int removed = 0;
-    bool bresult = BSTBTreePolicy_RemoveEntry_TESObjectREFR_BSTScrapSet_BSTObjectArenaScrapAlloc_uint(self, pnode, &removed, arKey, arFunctor);
-    if (removed != 0) {
+    int uiheightModified = 0;
+    bool bresult = BSTBTreePolicy_RemoveEntry_TESObjectREFR_BSTScrapSet_BSTObjectArenaScrapAlloc_uint(self, pnode, &uiheightModified, arKey, arFunctor);
+    if (uiheightModified != 0) {
         if (pnode->uiUsedEntries == 0) {
             Node* nx = pnode->next;
             if (nx) {
@@ -15089,30 +15089,30 @@ uint32_t Workshop_lambda_c4c3ab25_operator_call(Visitor* visitor, NiNode* node);
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_c4c3ab25(NiAVObject* ap3D, Visitor* visitor)
 {
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (ap3D)
     {
         NiNode* pnode = ap3D->IsNode();
         if (pnode)
         {
-            result = Workshop_lambda_c4c3ab25_operator_call(visitor, pnode);
-            if (result == 2)
+            econtrol = Workshop_lambda_c4c3ab25_operator_call(visitor, pnode);
+            if (econtrol == 2)
             {
-                result = 0;
+                econtrol = 0;
             }
             else
             {
                 uint32_t icount = pnode->m_kChildren.m_usSize;
-                for (uint32_t i = 0; i < icount && result != 1; ++i)
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i)
                 {
                     NiAVObject* pthing = pnode->m_kChildren.m_pBase[i];
                     if (pthing)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_c4c3ab25(pthing, visitor);
+                        econtrol = BSVisit_TraverseScenegraphNodes_lambda_c4c3ab25(pthing, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_c4c3ab25
 
@@ -15132,19 +15132,19 @@ extern "C" {
 // src: reasoned name; allocates a block of 32-byte records from the engine global allocator.
 void* AllocateRecordBlock(size_t _Count)
 {
-    void* block = nullptr;
+    void* _Ptr = nullptr;
     if (_Count != 0) {
         if (_Count <= 0x7ffffffffffffffull) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            block = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * 32, 0, 0);
+            _Ptr = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * 32, 0, 0);
         }
-        if (block == nullptr) {
+        if (_Ptr == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    return block;
+    return _Ptr;
 }
 }   // namespace ns_std_Allocate_lambda_054c0f92
 
@@ -15176,13 +15176,13 @@ inline void* HeapAllocate(size_t a_size)
 
 Item* std_Allocate_lambda_0fbe6c20(size_t _Count)
 {
-    void* block = 0;
+    void* _Ptr = 0;
     if (_Count == 0) {
     } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
-               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
+               (_Ptr = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<Item*>(_Ptr);
 }
 }   // namespace ns_std_Allocate_lambda_0fbe6c20
 
@@ -15255,13 +15255,13 @@ static void* GameAllocate(unsigned __int64 size)
 
 GridAdjacencyFunctionImpl* std_Allocate_lambda_8ecb0e8b(unsigned __int64 _Count, GridAdjacencyFunctionImpl*)
 {
-    void* block = 0;
+    void* _Ptr = 0;
     if (_Count != 0) {
         if (_Count > (unsigned __int64)-1 / sizeof(GridAdjacencyFunctionImpl)
-            || (block = GameAllocate(_Count * sizeof(GridAdjacencyFunctionImpl))) == 0)
+            || (_Ptr = GameAllocate(_Count * sizeof(GridAdjacencyFunctionImpl))) == 0)
             std::_Xbad_alloc();
     }
-    return (GridAdjacencyFunctionImpl*)block;
+    return (GridAdjacencyFunctionImpl*)_Ptr;
 }
 }   // namespace ns_std_Allocate_lambda_8ecb0e8b
 
@@ -15368,13 +15368,13 @@ inline void* AllocateEntries(size_t count)
 
 void* std_Allocate_lambda_99b9e662(size_t _Count)
 {
-    void* entries = 0;
+    void* _Ptr = 0;
     if (_Count)
     {
-        if (_Count > static_cast<size_t>(-1) / entrySize || !(entries = AllocateEntries(_Count)))
+        if (_Count > static_cast<size_t>(-1) / entrySize || !(_Ptr = AllocateEntries(_Count)))
             std::_Xbad_alloc();
     }
-    return entries;
+    return _Ptr;
 }
 }   // namespace ns_std_Allocate_lambda_99b9e662
 
@@ -15446,13 +15446,13 @@ inline void* HeapAllocate(size_t a_size)
 
 Item* std_Allocate_lambda_c29ad068(size_t _Count)
 {
-    void* block = 0;
+    void* _Ptr = 0;
     if (_Count == 0) {
     } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
-               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
+               (_Ptr = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<Item*>(_Ptr);
 }
 }   // namespace ns_std_Allocate_lambda_c29ad068
 
@@ -15476,19 +15476,19 @@ struct Element
 
 Element* std_Allocate_lambda_e0e04721(size_t _Count)
 {
-    Element* result = 0;
+    Element* _Ptr = 0;
     if (_Count != 0)
     {
         if (_Count <= 0xfffffffffffffffULL)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            result = (Element*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * sizeof(Element), 0, false);
+            _Ptr = (Element*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * sizeof(Element), 0, false);
         }
-        if (!result)
+        if (!_Ptr)
             std::_Xbad_alloc();
     }
-    return result;
+    return _Ptr;
 }
 }   // namespace ns_std_Allocate_lambda_e0e04721
 

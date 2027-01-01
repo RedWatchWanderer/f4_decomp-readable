@@ -1481,10 +1481,10 @@ BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* BSTScatterTableK
     BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* presult = nullptr;
     if (freeCount != 0)
     {
-        unsigned int mask = uiSize - 1;
+        unsigned int uimask = uiSize - 1;
         do
         {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (apTable[uiLastFree].pNext == nullptr)
                 presult = &apTable[uiLastFree];
         } while (presult == nullptr);
@@ -1515,9 +1515,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TESQuest_BSTSetKeyValueP
 {
     BSTScatterTableEntry* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;

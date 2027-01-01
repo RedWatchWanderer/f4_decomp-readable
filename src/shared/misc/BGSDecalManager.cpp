@@ -638,21 +638,21 @@ public:
 
 BGSDecalNode* BGSDecalManager::FindBGSDecalNode(NiNode* apRoot, bool abSkinnedNode)
 {
-    BGSDecalNode* result = 0;
+    BGSDecalNode* presult = 0;
     if (apRoot)
     {
-        for (unsigned int i = 0; i < apRoot->m_kChildren.m_usESize && !result; ++i)
+        for (unsigned int i = 0; i < apRoot->m_kChildren.m_usESize && !presult; ++i)
         {
             BGSDecalNode* pchild = (BGSDecalNode*)apRoot->m_kChildren.m_pBase[i].getPtr();
             if (pchild && pchild->GetRTTI() == &BGSDecalNode_ms_RTTI)
             {
-                result = pchild;
+                presult = pchild;
                 if ((abSkinnedNode && !pchild->bSkinnedNode) || (!abSkinnedNode && pchild->bSkinnedNode))
-                    result = 0;
+                    presult = 0;
             }
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BGSDecalManager_FindBGSDecalNode
 
@@ -1681,33 +1681,33 @@ private:
 // src: PC_PDB_2019 0x140182880
 void BGSDecalManager::UpdateDecalNodeA()
 {
-    uint32_t uiCount = DecalNodeA.size;
-    if (uiCount)
+    uint32_t uisize = DecalNodeA.size;
+    if (uisize)
     {
-        uint32_t uiIndex = uiDecalNodeARemoveIter;
-        uint32_t uiLimit = (uiCount > 16) ? 16 : uiCount;
-        uint32_t uiLastIndex = uiCount - 1;
+        uint32_t uiitr = uiDecalNodeARemoveIter;
+        uint32_t uiLimit = (uisize > 16) ? 16 : uisize;
+        uint32_t uiLastIndex = uisize - 1;
         uint32_t uisteps = 0;
         do
         {
-            if (uiIndex > uiLastIndex)
-                uiIndex = 0;
+            if (uiitr > uiLastIndex)
+                uiitr = 0;
 
-            if (!DecalNodeA[uiIndex]->pParent)
+            if (!DecalNodeA[uiitr]->pParent)
             {
-                DecalNodeA.EraseFast(uiIndex, 1);
-                --uiCount;
+                DecalNodeA.EraseFast(uiitr, 1);
+                --uisize;
                 --uiLastIndex;
-                if (uiCount < uiLimit)
-                    uiLimit = uiCount;
+                if (uisize < uiLimit)
+                    uiLimit = uisize;
             }
             else
             {
-                ++uiIndex;
+                ++uiitr;
             }
             ++uisteps;
         } while (uisteps < uiLimit);
-        uiDecalNodeARemoveIter = uiIndex;
+        uiDecalNodeARemoveIter = uiitr;
     }
 }
 }   // namespace ns_BGSDecalManager_UpdateDecalNodeA
@@ -3114,23 +3114,23 @@ int DoAddDecal_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 int BSVisit_TraverseScenegraphAVObjects_DoAddDecal(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = DoAddDecal_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = DoAddDecal_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_DoAddDecal(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_DoAddDecal(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_DoAddDecal
 
@@ -8179,10 +8179,10 @@ void DirectX_XMScalarSinCos(float* sine, float* cosine, float angle);
 RotationMatrix* DirectX_XMMatrixRotationZ(RotationMatrix* matrix, float Angle)
 {
     float SinAngle;
-    float cosine;
-    DirectX_XMScalarSinCos(&SinAngle, &cosine, Angle);
+    float CosAngle;
+    DirectX_XMScalarSinCos(&SinAngle, &CosAngle, Angle);
 
-    const __m128 xAxis = _mm_unpacklo_ps(_mm_set_ss(cosine), _mm_set_ss(SinAngle));
+    const __m128 xAxis = _mm_unpacklo_ps(_mm_set_ss(CosAngle), _mm_set_ss(SinAngle));
     const __m128 yAxis = _mm_mul_ps(_mm_shuffle_ps(xAxis, xAxis, _MM_SHUFFLE(3, 2, 0, 1)),
                                   _mm_setr_ps(-1.0f, 1.0f, 1.0f, 1.0f));
     matrix->xAxis = xAxis;

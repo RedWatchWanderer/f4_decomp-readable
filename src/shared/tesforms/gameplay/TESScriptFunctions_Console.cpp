@@ -432,14 +432,14 @@ bool Script_ToggleCharControllerShapeFunction(void* apParameters, void* apCompil
     if (apRefObject) {
         Actor* pactor = dynamic_cast<Actor*>(apRefObject);
         if (pactor) {
-            ActorMode* target = Actor_GetCharController(pactor);
-            if (target) {
-                uint32_t etype = target->eShapeType;
+            ActorMode* pcon = Actor_GetCharController(pactor);
+            if (pcon) {
+                uint32_t etype = pcon->eShapeType;
                 if (etype == 0)
                     etype = ST_CONVEX;
                 else if (etype == ST_CONVEX)
                     etype = 0;
-                bhkCharacterController_SetShapeType(target, etype);
+                bhkCharacterController_SetShapeType(pcon, etype);
             }
         }
     }

@@ -1700,23 +1700,23 @@ int BSMagicShaderParticles_lambda_dd558914_operator_call(TraversalVisitor* visit
 int BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BSMagicShaderParticles_lambda_dd558914_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BSMagicShaderParticles_lambda_dd558914_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_dd558914
 

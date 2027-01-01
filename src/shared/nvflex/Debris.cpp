@@ -684,23 +684,23 @@ int NVFlex_CollectMeshes_operator_call(TraversalVisitor* visitor, TraversalNode*
 int BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = NVFlex_CollectMeshes_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = NVFlex_CollectMeshes_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes
 
@@ -742,10 +742,10 @@ char* std_Allocate_char_Debris(size_t _Count)
 // @f4 0x140260650  VC/fstream:37
 bool std_Fgetc_char(uint8_t* out, FILE* stream)
 {
-    int c = fgetc(stream);
-    if (c == -1)
+    int _Meta = fgetc(stream);
+    if (_Meta == -1)
         return false;
-    *out = (uint8_t)c;
+    *out = (uint8_t)_Meta;
     return true;
 }
 
@@ -1851,10 +1851,10 @@ template unsigned int BSTArray<NiPoint3, BSTArrayHeapAllocator>::AddUninitialize
 // src: tests corresponding flags in two groups whose starting bits are 44 and 54.
 int BSGeometry_CalculateVertexAttributeStreamExt(uint64_t auiVertexDesc, unsigned int aiAttrib)
 {
-    uint64_t mask = (uint64_t(1) << (44 + aiAttrib)) |
+    uint64_t uimask = (uint64_t(1) << (44 + aiAttrib)) |
                     (uint64_t(1) << (54 + aiAttrib));
-    uint64_t uimaskeddesc = auiVertexDesc & mask;
-    return uimaskeddesc == mask || uimaskeddesc == 0;
+    uint64_t uimaskeddesc = auiVertexDesc & uimask;
+    return uimaskeddesc == uimask || uimaskeddesc == 0;
 }
 
 // @f4 0x140261a80  bscore/BSTArray.inl:1188
@@ -2430,20 +2430,20 @@ String& String::Append(size_t _Count, char _Ch)
     if ((size_t)-1 - length <= _Count)
         std::_Xlength_error("string too long");
     if (0 < _Count) {
-        size_t newLength = length + _Count;
-        if ((size_t)-2 < newLength)
+        size_t _Num = length + _Count;
+        if ((size_t)-2 < _Num)
             std::_Xlength_error("string too long");
-        if (reserved < newLength)
-            std_basic_string_char_std_char_traits_char_std_allocator_char_Copy(newLength, length);
-        else if (newLength == 0)
+        if (reserved < _Num)
+            std_basic_string_char_std_char_traits_char_std_allocator_char_Copy(_Num, length);
+        else if (_Num == 0)
             SetEnd(0);
-        if (0 < newLength) {
+        if (0 < _Num) {
             size_t end = length;
             if (_Count == 1)
                 Data()[end] = _Ch;
             else
                 memset(Data() + end, _Ch, _Count);
-            SetEnd(newLength);
+            SetEnd(_Num);
         }
     }
     return *this;
@@ -2569,14 +2569,14 @@ public:
 
 std_basic_filebuf_char* std_basic_filebuf_char::std_basic_filebuf_char_std_char_traits_char_close()
 {
-    std_basic_filebuf_char* result = this;
+    std_basic_filebuf_char* _Ans = this;
     if (_Myfile == 0)
-        result = 0;
+        _Ans = 0;
     else {
         if (!std_basic_filebuf_char_std_char_traits_char_Endwrite())
-            result = 0;
+            _Ans = 0;
         if (fclose(_Myfile) != 0)
-            result = 0;
+            _Ans = 0;
     }
     _Closef = false;
     _Wrotesome = false;
@@ -2584,7 +2584,7 @@ std_basic_filebuf_char* std_basic_filebuf_char::std_basic_filebuf_char_std_char_
     _Myfile = 0;
     _State = std_basic_filebuf_char_std_char_traits_char_Init_Stinit;
     _Pcvt = 0;
-    return result;
+    return _Ans;
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_close
 
@@ -2694,14 +2694,14 @@ struct _Generic_error_category {
 
 std_basic_string_char* _Generic_error_category::message(std_basic_string_char* out, int _Errcode)
 {
-    const char* s = std::_Syserror_map(_Errcode);
-    if (!s) s = "unknown error";
+    const char* _Name = std::_Syserror_map(_Errcode);
+    if (!_Name) _Name = "unknown error";
     out->_Myres = 15;
     out->_Mysize = 0;
     out->buf[0] = 0;
     uint64_t n;
-    if (!*s) n = 0; else n = strlen(s);
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(out, s, n);
+    if (!*_Name) n = 0; else n = strlen(_Name);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(out, _Name, n);
     return out;
 }
 }   // namespace ns_std_Generic_error_category_message
@@ -2849,10 +2849,10 @@ void std_basic_filebuf_char_std_char_traits_char_Reset_back(std_basic_filebuf_ch
 std_fpos_int std_basic_filebuf_char::SeekPos(std_fpos_int _Pos)
 {
     fpos_t _Fileposition = _Pos._Fpos;
-    long long offset = _Pos._Myoff;
+    long long _Off = _Pos._Myoff;
     if (this->_Myfile == 0 || !std_basic_filebuf_char_std_char_traits_char_Endwrite(this)
         || fsetpos(this->_Myfile, &_Fileposition) != 0
-        || (offset != 0 && _fseeki64(this->_Myfile, offset, SEEK_CUR) != 0)
+        || (_Off != 0 && _fseeki64(this->_Myfile, _Off, SEEK_CUR) != 0)
         || fgetpos(this->_Myfile, &_Fileposition) != 0) {
         return std_fpos_int(std::_BADOFF, 0, 0);
     }
@@ -2994,11 +2994,11 @@ int std_basic_filebuf_char_std_char_traits_char_underflow(StreamBuffer* streamBu
         if (imp_gptr_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ(streamBuf) < end)
             return (unsigned char)*imp_gptr_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ(streamBuf);
     }
-    int result = streamBuf->uflow();
-    if (result == -1)
-        return result;
-    streamBuf->pbackfail(result);
-    return result;
+    int _Meta = streamBuf->uflow();
+    if (_Meta == -1)
+        return _Meta;
+    streamBuf->pbackfail(_Meta);
+    return _Meta;
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_underflow
 

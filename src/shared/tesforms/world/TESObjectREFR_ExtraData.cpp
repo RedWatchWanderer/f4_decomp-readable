@@ -1877,8 +1877,8 @@ void ExtraDataList_GetOwnerFaction(unsigned __int64);
 
 void TESObjectREFR::GetOwner()
 {
-	unsigned __int64 u1002 = ExtraDataList_GetOwnerAsNPC(spExtraList);
-	if (!u1002)
+	unsigned __int64 powner = ExtraDataList_GetOwnerAsNPC(spExtraList);
+	if (!powner)
 	{
 	ExtraDataList_GetOwnerFaction(spExtraList);
 	return;
@@ -8780,9 +8780,9 @@ BSTScatterTableEntry_unsigned_int_bool* BSTScatterTableKernel_GetNewEntry_uint_b
 {
     BSTScatterTableEntry_unsigned_int_bool* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_unsigned_int_bool* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;
@@ -8819,9 +8819,9 @@ BSTScatterTableEntry_TESObjectREFR_ptr_bool* BSTScatterTableKernel::BSTScatterTa
 {
     BSTScatterTableEntry_TESObjectREFR_ptr_bool* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

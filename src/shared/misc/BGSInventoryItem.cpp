@@ -3514,9 +3514,9 @@ void BGSInventoryItem::BGSInventoryItem_MergeStacks() throw() {
   Stack *current = hold(stackData.pPtr);
   while (current) {
     Stack *other = hold(current->nextStack.pPtr);
-    bool restart = false;
+    bool brestart = false;
     if (!current->uiCount) {
-      restart = RemoveStack(current);
+      brestart = RemoveStack(current);
     } else {
       if (current->usFlags & 7)
         equipped.reset(current);
@@ -3530,14 +3530,14 @@ void BGSInventoryItem::BGSInventoryItem_MergeStacks() throw() {
           if (cQKIndex != 0xfe)
             current->extra->SetFavorite(cQKIndex);
           if (RemoveStack(other)) {
-            restart = true;
+            brestart = true;
             break;
           }
         }
         assign(other, other->nextStack.pPtr);
       }
     }
-    assign(current, (restart ? stackData : current->nextStack).pPtr);
+    assign(current, (brestart ? stackData : current->nextStack).pPtr);
     drop(other);
   }
   if (equipped.pPtr && stackData.pPtr != equipped.pPtr) {

@@ -218,9 +218,9 @@ bool BGSSceneAction::Load(TESFile* apFile)
         case CHUNK_NAM0:
             break;
         case CHUNK_ALID: {
-            uint32_t actorID;
-            result = apFile->GetChunkData(&actorID, 4);
-            iActorID = actorID;
+            uint32_t iid;
+            result = apFile->GetChunkData(&iid, 4);
+            iActorID = iid;
             break;
         }
         case CHUNK_FNAM:
@@ -352,11 +352,11 @@ extern void BGSLoadGameBuffer_LoadDataEndian(void* a3, uint8_t* out, uint32_t a,
 
 // src: reasoned from disassembly
 void BGSSceneAction_LoadGame(Obj* obj, int unused, void* apLoadGameBuffer) {
-    uint8_t v;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &v, 1, 1);
-    obj->bit0 = v;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &v, 1, 1);
-    obj->bit1 = v;
+    uint8_t btemp;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &btemp, 1, 1);
+    obj->bit0 = btemp;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &btemp, 1, 1);
+    obj->bit1 = btemp;
 }
 
 // @f4 0x140597830  shared/tesforms/character/BGSSceneAction.cpp:212

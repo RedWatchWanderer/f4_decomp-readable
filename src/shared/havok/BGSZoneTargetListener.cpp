@@ -507,22 +507,22 @@ public:
 void BGSZoneTargetListener::RemoveTarget(BSPointerHandle<TESObjectREFR> ahTarget)
 {
     if (ahTarget) {
-        ZoneEntry* pEntry = pZones;
-        while (pEntry) {
-            ZoneEntry* pnext = pEntry->pNext;
+        ZoneEntry* pt = pZones;
+        while (pt) {
+            ZoneEntry* pnext = pt->pNext;
             if (ahTarget) {
-                if (pEntry->pTargets) {
-                    pEntry->RemoveTarget(ahTarget);
+                if (pt->pTargets) {
+                    pt->RemoveTarget(ahTarget);
                 }
-                if (!pEntry->pTargets) {
+                if (!pt->pTargets) {
                     ZoneEntry* pHead = pZones;
-                    if (pEntry == pHead) {
-                        pHead = pEntry->pNext;
+                    if (pt == pHead) {
+                        pHead = pt->pNext;
                     } else {
                         ZoneEntry* pPrev = pHead;
                         while (pPrev) {
                             ZoneEntry* pCur = pPrev->pNext;
-                            if (pEntry == pCur) {
+                            if (pt == pCur) {
                                 pPrev->pNext = pCur->pNext;
                                 break;
                             }
@@ -530,10 +530,10 @@ void BGSZoneTargetListener::RemoveTarget(BSPointerHandle<TESObjectREFR> ahTarget
                         }
                     }
                     pZones = pHead;
-                    delete pEntry;
+                    delete pt;
                 }
             }
-            pEntry = pnext;
+            pt = pnext;
         }
     }
 }

@@ -2080,9 +2080,9 @@ struct BSTScatterTableKernel {
 BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* BSTScatterTableKernel_GetNewEntry_BGSMaterialSwap(BSTScatterTableKernel* t, BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* apTable) {
     BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* presult = 0;
     if (t->uiFree) {
-        uint32_t mask = t->uiSize - 1;
+        uint32_t uimask = t->uiSize - 1;
         do {
-            t->uiLastFree = (t->uiLastFree - 1) & mask;
+            t->uiLastFree = (t->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* pentry = &apTable[t->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

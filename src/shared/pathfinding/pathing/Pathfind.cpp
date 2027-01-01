@@ -4811,9 +4811,9 @@ bool ForEachLoadedNavmesh_BSTObjectArena(FetchNavmeshPtr& arFunctor)
         uint32_t icellCount = tes->TES_GetExteriorBufferSize();
         for (uint32_t i = 0; i < icellCount; i++)
         {
-            TESObjectCELL* c = tes->pExteriorBuffer[i];
-            if (c)
-                CellVisitor::Visit(c, arFunctor);
+            TESObjectCELL* pcell = tes->pExteriorBuffer[i];
+            if (pcell)
+                CellVisitor::Visit(pcell, arFunctor);
         }
     }
     return true;
@@ -7681,9 +7681,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSNavmesh(BSTScatterTabl
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -7719,9 +7719,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_PathingCellInfo(BSTScatt
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

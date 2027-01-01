@@ -5195,10 +5195,10 @@ SlotEntry* BSTScatterTableKernel_TESResponse_ptr_unsigned_int_GetNewEntry(SlotPo
     SlotEntry* presult = nullptr;
     uint32_t count = pool->count;
     if (count != 0) {
-        uint32_t mask = pool->uiSize - 1;
+        uint32_t uimask = pool->uiSize - 1;
         uintptr_t index = pool->uiLastFree;
         do {
-            uint32_t slot = (uint32_t)(index - 1) & mask;
+            uint32_t slot = (uint32_t)(index - 1) & uimask;
             index = slot;
             pool->uiLastFree = (uint32_t)index;
             SlotEntry* pentry = &apTable[slot];
@@ -5233,9 +5233,9 @@ BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* BSTScatterTableKernel_Ge
     BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -5271,9 +5271,9 @@ BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* BSTScatterTable
     BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -5309,9 +5309,9 @@ BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* BSTScatterTableKernel_GetN
     BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -5347,9 +5347,9 @@ BSTScatterTableEntry_TESResponse_ptr_bool* BSTScatterTableKernel_GetNewEntry_TES
     BSTScatterTableEntry_TESResponse_ptr_bool* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_TESResponse_ptr_bool* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

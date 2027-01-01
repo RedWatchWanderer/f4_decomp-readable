@@ -9129,10 +9129,10 @@ ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSScene_float_BSTScatterTableHe
     ScatterEntry* presult = 0;
     if (table->uiFree)
     {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do
         {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             ScatterEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->next)
                 presult = pentry;
@@ -9167,9 +9167,9 @@ BSTScatterTableEntry_BGSScene_ptr_BGSKeywordForm_ptr* BSTScatterTableKernel_GetN
     BSTScatterTableEntry_BGSScene_ptr_BGSKeywordForm_ptr* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_BGSScene_ptr_BGSKeywordForm_ptr* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -9205,9 +9205,9 @@ BSTScatterTableEntry_BGSScene_ptr_SCENE_QUESTSTAGEDATA* BSTScatterTableKernel_Ge
     BSTScatterTableEntry_BGSScene_ptr_SCENE_QUESTSTAGEDATA* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_BGSScene_ptr_SCENE_QUESTSTAGEDATA* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

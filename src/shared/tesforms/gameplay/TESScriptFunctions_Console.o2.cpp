@@ -3604,9 +3604,9 @@ public:
 // Walks the element when there is one; always asks for the next element.
 uint32_t ElementRefVisitor::TESScriptFunctions_Console_lambda_309542c3_operator_call(Element*& arItem)
 {
-    Element* item = arItem;
-    if (item) {
-        ElementRefContext context = {&item, first, second, third};
+    Element* pbaseObject = arItem;
+    if (pbaseObject) {
+        ElementRefContext context = {&pbaseObject, first, second, third};
         BGSInventoryItem_ForEachStack_lambda_700a3085(arItem, context);
     }
     return BSContainer::Continue;
@@ -9019,11 +9019,11 @@ basic_istream<_Elem, _Traits>& basic_istream<_Elem, _Traits>::get(_Elem& _Ch)
 
     if (_Ipfx(false))
     {
-        int meta = Ios(this)->rdbuf()->sbumpc();
-        if (meta == -1)
+        int _Meta = Ios(this)->rdbuf()->sbumpc();
+        if (_Meta == -1)
             state |= eofbit | failbit;
         else
-            _Ch = static_cast<_Elem>(meta);
+            _Ch = static_cast<_Elem>(_Meta);
     }
 
     Ios(this)->setstate(state);
@@ -15269,23 +15269,23 @@ int TESScriptFunctions_Console_lambda_3b1c5883_operator_call(TraversalVisitor* v
 int BSVisit_TraverseScenegraphAVObjects_lambda_3b1c5883(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = TESScriptFunctions_Console_lambda_3b1c5883_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = TESScriptFunctions_Console_lambda_3b1c5883_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_3b1c5883(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_3b1c5883(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_3b1c5883
 
@@ -15299,23 +15299,23 @@ int TESScriptFunctions_Console_lambda_509520d7_operator_call(TraversalVisitor* v
 int BSVisit_TraverseScenegraphAVObjects_lambda_509520d7(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = TESScriptFunctions_Console_lambda_509520d7_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = TESScriptFunctions_Console_lambda_509520d7_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_509520d7(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_509520d7(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_509520d7
 
@@ -15329,23 +15329,23 @@ int TESScriptFunctions_Console_lambda_8a26fdde_operator_call(TraversalVisitor* v
 int BSVisit_TraverseScenegraphAVObjects_lambda_8a26fdde(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = TESScriptFunctions_Console_lambda_8a26fdde_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = TESScriptFunctions_Console_lambda_8a26fdde_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_8a26fdde(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_8a26fdde(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_8a26fdde
 
@@ -15628,13 +15628,13 @@ struct HeapAllocator16 {
 // memory.
 Element16* HeapAllocator16::std_Allocate_Interface3D(size_t _Count)
 {
-    void* block = 0;
+    void* _Ptr = 0;
     if (_Count == 0) {
     } else if (static_cast<size_t>(-1) / sizeof(Element16) < _Count ||
-               (block = HeapAllocate(_Count * sizeof(Element16))) == 0) {
+               (_Ptr = HeapAllocate(_Count * sizeof(Element16))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Element16*>(block);
+    return static_cast<Element16*>(_Ptr);
 }
 }   // namespace ns_std_Allocate_Interface3D
 
@@ -15950,8 +15950,8 @@ struct ConsoleFunction {
 void std_Func_class_Do_alloc_lambda_4ebcbf81(ConsoleFunction* function, const ConsoleLambda& _Val)
 {
     ThreadScrapSTLAllocator_546af0 allocator;
-    void* block = allocator.allocate(sizeof(ConsoleFunctionImpl));
-    function->impl = block ? new (block) ConsoleFunctionImpl(_Val) : 0;
+    void* _Vptr = allocator.allocate(sizeof(ConsoleFunctionImpl));
+    function->impl = _Vptr ? new (_Vptr) ConsoleFunctionImpl(_Val) : 0;
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_4ebcbf81
 
@@ -16002,8 +16002,8 @@ struct ScriptArrayCallbackImpl_8698aa50 {
 void ThreadScrapFunction_8698aa50_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda3* _Val)
 {
     ThreadScrapSTLAllocator allocator;
-    void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_8698aa50));
-    function->impl = new (block) ScriptArrayCallbackImpl_8698aa50(*_Val);
+    void* _Vptr = allocator.allocate(sizeof(ScriptArrayCallbackImpl_8698aa50));
+    function->impl = new (_Vptr) ScriptArrayCallbackImpl_8698aa50(*_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_8698aa50
 

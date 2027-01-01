@@ -5877,9 +5877,9 @@ BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* BSTS
 {
     BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* presult = 0;
     if (table->uiFree) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;
@@ -8442,8 +8442,8 @@ public:
 
 void NiStream::SaveLinkID(const NiObject* pkObject)
 {
-    uint32_t linkID = GetLinkIDFromObject(pkObject);
-    m_pkOstr->Write(&linkID, sizeof(linkID));
+    uint32_t uiLinkID = GetLinkIDFromObject(pkObject);
+    m_pkOstr->Write(&uiLinkID, sizeof(uiLinkID));
 }
 
 // @f4 0x140550b70  bssystem/BSSystemFile.h:133

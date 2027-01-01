@@ -2469,14 +2469,14 @@ bool UpdateAnimationBIPObjectVisitor_operator_call(void* dest, uint32_t* index, 
 
 bool BipedAnim::ForEachBipedObject(void* visitor)
 {
-    bool ok = true;
+    bool bcontinue = true;
     for (uint32_t i = 0; i < 0x2c; ++i) {
-        if (!ok)
+        if (!bcontinue)
             break;
         uint32_t index = i;
-        ok = UpdateAnimationBIPObjectVisitor_operator_call(visitor, &index, &object[i]);
+        bcontinue = UpdateAnimationBIPObjectVisitor_operator_call(visitor, &index, &object[i]);
     }
-    return ok;
+    return bcontinue;
 }
 }   // namespace ns_BipedAnim_ForEachBipedObject_UpdateAnimationBIPObjectVisitor
 

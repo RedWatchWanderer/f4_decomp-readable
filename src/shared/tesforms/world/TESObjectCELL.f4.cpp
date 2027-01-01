@@ -6483,9 +6483,9 @@ void TESObjectCELL::LoadRenderFailureData(
   unsigned ilinenum = 0;
   unsigned ireadsize = 0;
   char *line = buffer;
-  char *end = strchr(line, '\n');
-  while (end) {
-    *end = 0;
+  char *plineend = strchr(line, '\n');
+  while (plineend) {
+    *plineend = 0;
     unsigned length = static_cast<unsigned>(strlen(line));
     if (ilinenum) {
       RENDER_FAILURE_DATA *pfaildata =
@@ -6517,8 +6517,8 @@ void TESObjectCELL::LoadRenderFailureData(
     ++ilinenum;
     if (ireadsize >= size)
       break;
-    line = end + 1;
-    end = strchr(line, '\n');
+    line = plineend + 1;
+    plineend = strchr(line, '\n');
   }
   operator_delete_array(buffer);
 }

@@ -1432,18 +1432,18 @@ struct TESNPC { char pad[0x58]; TemplateData* tmpl; };
 
 bool TESNPC_HasKeyword(const TESNPC* self, const BGSKeyword* apKeyword, const TBO_InstanceData* apData)
 {
-    bool result = BGSKeywordForm_HasKeyword(self, apKeyword, apData);
-    if (!result) {
+    bool bretval = BGSKeywordForm_HasKeyword(self, apKeyword, apData);
+    if (!bretval) {
         char* b = (char*)self;
         bool usesTemplate = (bool)((*(unsigned int*)(b - 0x150) >> 3) & 1);
         if (!(usesTemplate && self->tmpl && (bool)((self->tmpl->flags >> 9) & 1))) {
             if (FemaleKeyword_pForm && FemaleKeyword_pForm == apKeyword) {
                 bool female = (bool)((*(unsigned int*)(b - 0xf0) >> 19) & 1);
-                result = (TESActorBase_GetSex(b - 0x160) == SEX_FEMALE) == !female;
+                bretval = (TESActorBase_GetSex(b - 0x160) == SEX_FEMALE) == !female;
             }
         }
     }
-    return result;
+    return bretval;
 }
 }   // namespace ns_TESNPC_HasKeyword
 
@@ -2732,13 +2732,13 @@ public:
 
 uint64_t TESNPC_GetShortName(uint64_t self)
 {
-    const uint64_t callResult1 = BGSLocalizedString_QString((self + 0x298));
-    if (callResult1 == 0) {
+    const uint64_t pretval = BGSLocalizedString_QString((self + 0x298));
+    if (pretval == 0) {
         return reinterpret_cast<TESFullName*>(self + 0x120)->GetFullName();
     }
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(callResult1);
+    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(pretval);
     if (value2 != 0) {
-        return callResult1;
+        return pretval;
     }
     return reinterpret_cast<TESFullName*>(self + 0x120)->GetFullName();
 }
@@ -5569,8 +5569,8 @@ bool TESNPC::GetFaceGenGeomFileName(char* apFileName) const
 
     uint32_t flags = npc->iFormID;
     bool ok = TESFile_GetSmallFile(pownerFile);
-    uint32_t mask = (ok ? 0xFFFu : 0xFFFFFFu) & flags;
-    BSsprintf_char_uint64(apFileName, 0x104, "Meshes\\Actors\\Character\\FaceGenData\\FaceGeom\\%s\\%08X.NIF", (char*)pownerFile + 0x70, mask);
+    uint32_t formID = (ok ? 0xFFFu : 0xFFFFFFu) & flags;
+    BSsprintf_char_uint64(apFileName, 0x104, "Meshes\\Actors\\Character\\FaceGenData\\FaceGeom\\%s\\%08X.NIF", (char*)pownerFile + 0x70, formID);
     return true;
 }
 }   // namespace ns_TESNPC_GetFaceGenGeomFileName
@@ -11379,16 +11379,16 @@ struct BodyPartOwner {
 };
 
 bool TESNPC_lambda_9a560339_operator_call(BodyPartOwner* owner, HeadPartContext* apObject) {
-    bool result = true;
+    bool bcont = true;
     uint32_t* valueOut = owner->isegment;
     BGSBodyPartData* list = owner->prace[0]->GetBodyPartData();
     list->ForEachPart([&](BGSBodyPart* data) -> bool {
-        result = data->NodeName != apObject->m_kName;
-        if (!result)
+        bcont = data->NodeName != apObject->m_kName;
+        if (!bcont)
             *valueOut = data->Data_cGeometrySegmentIndex;
-        return result;
+        return bcont;
     });
-    return result;
+    return bcont;
 }
 }   // namespace ns_TESNPC_lambda_9a560339_operator_call
 
@@ -16628,7 +16628,7 @@ int BGSMod_Container_ForEachPropertyMod_lambda_fee5c5e4(RecordTable* table, void
     uint32_t count = 0;
     TableEntry* entries = 0;
     uint32_t i = 0;
-    int result;
+    int eres;
 
     uint8_t* payload = table->payload;
     if (payload != 0)
@@ -16659,16 +16659,16 @@ int BGSMod_Container_ForEachPropertyMod_lambda_fee5c5e4(RecordTable* table, void
     count = 0;
 
 scanLoop:
-    result = 1;
+    eres = 1;
     do
     {
         if (i >= count)
             break;
-        result = TESNPC_lambda_fee5c5e4_operator_call(arFunctor, &entries[i]);
+        eres = TESNPC_lambda_fee5c5e4_operator_call(arFunctor, &entries[i]);
         ++i;
-    } while (result == 1);
+    } while (eres == 1);
 
-    return result;
+    return eres;
 }
 }   // namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_fee5c5e4
 
@@ -18556,30 +18556,30 @@ uint32_t TESNPC_lambda_989850a1_operator_call(Visitor* visitor, NiNode* node);
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_989850a1(NiAVObject* ap3D, Visitor* visitor)
 {
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (ap3D)
     {
         NiNode* pnode = ap3D->IsNode();
         if (pnode)
         {
-            result = TESNPC_lambda_989850a1_operator_call(visitor, pnode);
-            if (result == 2)
+            econtrol = TESNPC_lambda_989850a1_operator_call(visitor, pnode);
+            if (econtrol == 2)
             {
-                result = 0;
+                econtrol = 0;
             }
             else
             {
                 uint32_t icount = pnode->m_kChildren.m_usSize;
-                for (uint32_t i = 0; i < icount && result != 1; ++i)
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i)
                 {
                     NiAVObject* pthing = pnode->m_kChildren.m_pBase[i];
                     if (pthing)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_989850a1(pthing, visitor);
+                        econtrol = BSVisit_TraverseScenegraphNodes_lambda_989850a1(pthing, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_989850a1
 
@@ -18627,30 +18627,30 @@ uint32_t TESNPC_lambda_7ea81543_operator_call(Visitor* visitor, NiNode* node);
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_7ea81543(NiAVObject* ap3D, Visitor* visitor)
 {
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (ap3D)
     {
         NiNode* pnode = ap3D->IsNode();
         if (pnode)
         {
-            result = TESNPC_lambda_7ea81543_operator_call(visitor, pnode);
-            if (result == 2)
+            econtrol = TESNPC_lambda_7ea81543_operator_call(visitor, pnode);
+            if (econtrol == 2)
             {
-                result = 0;
+                econtrol = 0;
             }
             else
             {
                 uint32_t icount = pnode->m_kChildren.m_usSize;
-                for (uint32_t i = 0; i < icount && result != 1; ++i)
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i)
                 {
                     NiAVObject* pthing = pnode->m_kChildren.m_pBase[i];
                     if (pthing)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_7ea81543(pthing, visitor);
+                        econtrol = BSVisit_TraverseScenegraphNodes_lambda_7ea81543(pthing, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_7ea81543
 
@@ -18698,30 +18698,30 @@ uint32_t TESNPC_lambda_e90c382f_operator_call(Visitor* visitor, NiNode* node);
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_e90c382f(NiAVObject* ap3D, Visitor* visitor)
 {
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (ap3D)
     {
         NiNode* pnode = ap3D->IsNode();
         if (pnode)
         {
-            result = TESNPC_lambda_e90c382f_operator_call(visitor, pnode);
-            if (result == 2)
+            econtrol = TESNPC_lambda_e90c382f_operator_call(visitor, pnode);
+            if (econtrol == 2)
             {
-                result = 0;
+                econtrol = 0;
             }
             else
             {
                 uint32_t icount = pnode->m_kChildren.m_usSize;
-                for (uint32_t i = 0; i < icount && result != 1; ++i)
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i)
                 {
                     NiAVObject* pthing = pnode->m_kChildren.m_pBase[i];
                     if (pthing)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_e90c382f(pthing, visitor);
+                        econtrol = BSVisit_TraverseScenegraphNodes_lambda_e90c382f(pthing, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_e90c382f
 

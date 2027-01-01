@@ -434,7 +434,7 @@ struct WeatherEntry;
 // src: PC_PDB_2019 0x14048fc90
 void BSSimpleList_WeatherEntry_BubbleSort(BSSimpleList<WeatherEntry*>* apThis, int (*apCompareFn)(WeatherEntry*, WeatherEntry*))
 {
-    BSSimpleList<WeatherEntry*>* pPrev = 0;
+    BSSimpleList<WeatherEntry*>* pSecond = 0;
     BSSimpleList<WeatherEntry*>* pFirst = apThis;
 
     if (!apThis)
@@ -452,18 +452,18 @@ void BSSimpleList_WeatherEntry_BubbleSort(BSSimpleList<WeatherEntry*>* apThis, i
             break;
         bSwappedItems = false;
         while (pFirst) {
-            if (pPrev) {
+            if (pSecond) {
                 WeatherEntry* pFirstItem = pFirst->m_item;
-                WeatherEntry* pSecondItem = pPrev->m_item;
+                WeatherEntry* pSecondItem = pSecond->m_item;
                 if (apCompareFn(pSecondItem, pFirstItem) > 0) {
                     if (pSecondItem)
                         pFirst->m_item = pSecondItem;
                     if (pFirstItem)
-                        pPrev->m_item = pFirstItem;
+                        pSecond->m_item = pFirstItem;
                     bSwappedItems = true;
                 }
             }
-            pPrev = pFirst;
+            pSecond = pFirst;
             pFirst = pFirst->m_pkNext;
         }
         --uiCount;
@@ -477,16 +477,16 @@ struct WeatherEntry;
 void BSSimpleList_WeatherEntry_ShellSort(void* self, WeatherEntry** apArray, int (*apCompareFn)(WeatherEntry*, WeatherEntry*), int aiCount)
 {
     int iright = aiCount - 1;
-    int h = 1;
-    while (h <= iright / 9)
-        h = 3 * h + 1;
-    for (; h > 0; h /= 3) {
-        for (int i = h; i <= iright; i++) {
+    int igap = 1;
+    while (igap <= iright / 9)
+        igap = 3 * igap + 1;
+    for (; igap > 0; igap /= 3) {
+        for (int i = igap; i <= iright; i++) {
             WeatherEntry* pswap = apArray[i];
             int j = i;
-            while (j >= h && apCompareFn(pswap, apArray[j - h]) < 0) {
-                apArray[j] = apArray[j - h];
-                j -= h;
+            while (j >= igap && apCompareFn(pswap, apArray[j - igap]) < 0) {
+                apArray[j] = apArray[j - igap];
+                j -= igap;
             }
             apArray[j] = pswap;
         }

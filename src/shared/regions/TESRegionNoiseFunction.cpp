@@ -178,16 +178,16 @@ float TESRegionNoiseFunction::GetValue(float afVal1, float afVal2, bool abInterp
 
     float ftotal = 0.0f;
     for (unsigned short i = 0; i < sOctaves; ++i) {
-        const float frequency = powf(2.0f, static_cast<float>(i));
-        const float amplitude = powf(static_cast<float>(sPersistence), static_cast<float>(i));
+        const float ffreq = powf(2.0f, static_cast<float>(i));
+        const float famp = powf(static_cast<float>(sPersistence), static_cast<float>(i));
         // Only the configured lattice variants contribute to the sum.
         switch (i) {
         case 4:
             if (abInterp) {
-                ftotal += InterpolatedNoise(afVal1 * frequency, afVal2 * frequency, TESRegionNoiseFunction_GetBasicNoise4) * amplitude;
+                ftotal += InterpolatedNoise(afVal1 * ffreq, afVal2 * ffreq, TESRegionNoiseFunction_GetBasicNoise4) * famp;
             } else {
-                const float scaledY = afVal2 * frequency;
-                const unsigned int gridX = static_cast<unsigned int>(static_cast<int>(afVal1 * frequency));
+                const float scaledY = afVal2 * ffreq;
+                const unsigned int gridX = static_cast<unsigned int>(static_cast<int>(afVal1 * ffreq));
                 if (abSmooth) {
                     const unsigned int gridY = static_cast<unsigned int>(static_cast<int>(scaledY));
                     const unsigned int rowStride = FourthOctave::rowStride;
@@ -217,19 +217,19 @@ float TESRegionNoiseFunction::GetValue(float afVal1, float afVal2, bool abInterp
                     const float corners =
                         (FourthOctave::ScaleHash(northwest, fourthScale) + FourthOctave::ScaleHash(northeast, fourthScale)
                          + FourthOctave::ScaleHash(southwest, fourthScale) + FourthOctave::ScaleHash(southeast, fourthScale)) / 16.0f;
-                    ftotal += (sides + corners + FourthOctave::ScaleHash(center, fourthScale) / 4.0f) * amplitude;
+                    ftotal += (sides + corners + FourthOctave::ScaleHash(center, fourthScale) / 4.0f) * famp;
                 } else {
                     ftotal += FourthOctave::Sample(gridX, static_cast<unsigned int>(static_cast<int>(scaledY)), fourthScale)
-                        * amplitude;
+                        * famp;
                 }
             }
             break;
         case 3:
             if (abInterp) {
-                ftotal += InterpolatedNoise(afVal1 * frequency, afVal2 * frequency, TESRegionNoiseFunction_GetBasicNoise3) * amplitude;
+                ftotal += InterpolatedNoise(afVal1 * ffreq, afVal2 * ffreq, TESRegionNoiseFunction_GetBasicNoise3) * famp;
             } else {
-                const float scaledY = afVal2 * frequency;
-                const unsigned int gridX = static_cast<unsigned int>(static_cast<int>(afVal1 * frequency));
+                const float scaledY = afVal2 * ffreq;
+                const unsigned int gridX = static_cast<unsigned int>(static_cast<int>(afVal1 * ffreq));
                 if (abSmooth) {
                     const unsigned int gridY = static_cast<unsigned int>(static_cast<int>(scaledY));
                     const unsigned int rowStride = ThirdOctave::rowStride;
@@ -259,19 +259,19 @@ float TESRegionNoiseFunction::GetValue(float afVal1, float afVal2, bool abInterp
                     const float corners =
                         (ThirdOctave::ScaleHash(northeast, thirdScale) + ThirdOctave::ScaleHash(northwest, thirdScale)
                          + ThirdOctave::ScaleHash(southwest, thirdScale) + ThirdOctave::ScaleHash(southeast, thirdScale)) / 16.0f;
-                    ftotal += (sides + corners + ThirdOctave::ScaleHash(center, thirdScale) / 4.0f) * amplitude;
+                    ftotal += (sides + corners + ThirdOctave::ScaleHash(center, thirdScale) / 4.0f) * famp;
                 } else {
                     ftotal += ThirdOctave::Sample(gridX, static_cast<unsigned int>(static_cast<int>(scaledY)), thirdScale)
-                        * amplitude;
+                        * famp;
                 }
             }
             break;
         case 2:
             if (abInterp) {
-                ftotal += InterpolatedNoise(afVal1 * frequency, afVal2 * frequency, TESRegionNoiseFunction_GetBasicNoise2) * amplitude;
+                ftotal += InterpolatedNoise(afVal1 * ffreq, afVal2 * ffreq, TESRegionNoiseFunction_GetBasicNoise2) * famp;
             } else {
-                const float scaledY = afVal2 * frequency;
-                const unsigned int gridX = static_cast<unsigned int>(static_cast<int>(afVal1 * frequency));
+                const float scaledY = afVal2 * ffreq;
+                const unsigned int gridX = static_cast<unsigned int>(static_cast<int>(afVal1 * ffreq));
                 if (abSmooth) {
                     const unsigned int gridY = static_cast<unsigned int>(static_cast<int>(scaledY));
                     const unsigned int rowStride = SecondOctave::rowStride;
@@ -303,19 +303,19 @@ float TESRegionNoiseFunction::GetValue(float afVal1, float afVal2, bool abInterp
                         (SecondOctave::ScaleHash(east, secondScale) + SecondOctave::ScaleHash(west, secondScale) +
                          SecondOctave::ScaleHash(north, secondScale) + SecondOctave::ScaleHash(south, secondScale)) /
                         8.0f;
-                    ftotal += (corners + sides + SecondOctave::ScaleHash(center, secondScale) / 4.0f) * amplitude;
+                    ftotal += (corners + sides + SecondOctave::ScaleHash(center, secondScale) / 4.0f) * famp;
                 } else {
                     ftotal += SecondOctave::Sample(gridX, static_cast<unsigned int>(static_cast<int>(scaledY)), secondScale)
-                        * amplitude;
+                        * famp;
                 }
             }
             break;
         case 1:
             if (abInterp) {
-                ftotal += InterpolatedNoise(afVal1 * frequency, afVal2 * frequency, TESRegionNoiseFunction_GetBasicNoise1) * amplitude;
+                ftotal += InterpolatedNoise(afVal1 * ffreq, afVal2 * ffreq, TESRegionNoiseFunction_GetBasicNoise1) * famp;
             } else {
-                const float scaledY = afVal2 * frequency;
-                const unsigned int gridX = static_cast<unsigned int>(static_cast<int>(afVal1 * frequency));
+                const float scaledY = afVal2 * ffreq;
+                const unsigned int gridX = static_cast<unsigned int>(static_cast<int>(afVal1 * ffreq));
                 if (abSmooth) {
                     const unsigned int gridY = static_cast<unsigned int>(static_cast<int>(scaledY));
                     const unsigned int rowStride = FirstOctave::rowStride;
@@ -347,10 +347,10 @@ float TESRegionNoiseFunction::GetValue(float afVal1, float afVal2, bool abInterp
                         (FirstOctave::ScaleHash(east, firstScale) + FirstOctave::ScaleHash(west, firstScale) +
                          FirstOctave::ScaleHash(north, firstScale) + FirstOctave::ScaleHash(south, firstScale)) /
                         8.0f;
-                    ftotal += (corners + sides + FirstOctave::ScaleHash(center, firstScale) / 4.0f) * amplitude;
+                    ftotal += (corners + sides + FirstOctave::ScaleHash(center, firstScale) / 4.0f) * famp;
                 } else {
                     ftotal += FirstOctave::Sample(gridX, static_cast<unsigned int>(static_cast<int>(scaledY)), firstScale)
-                        * amplitude;
+                        * famp;
                 }
             }
             break;

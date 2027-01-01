@@ -249,15 +249,15 @@ void BGSTypedKeywordValueArray_2_AddKeyword(BGSTypedKeywordValueArray_2* list, E
     if (!apKeyword || BGSTypedKeywordValueArray_2_HasKeyword(list, apKeyword)) {
         return;
     }
-    BGSTypedKeywordValue_2* indices = new BGSTypedKeywordValue_2[list->uiSize + 1];
+    BGSTypedKeywordValue_2* pnewarray = new BGSTypedKeywordValue_2[list->uiSize + 1];
     for (uint32_t i = 0; i < list->uiSize; ++i) {
-        indices[i] = list->pArray[i];
+        pnewarray[i] = list->pArray[i];
     }
-    BGSTypedKeywordValue_2* added = &indices[list->uiSize];
+    BGSTypedKeywordValue_2* added = &pnewarray[list->uiSize];
     added->KeywordIndex = BGSKeyword_GetIndexForTypedKeyword(apKeyword, BGSKeyword::AttachPoint);
     delete[] list->pArray;
     ++list->uiSize;
-    list->pArray = indices;
+    list->pArray = pnewarray;
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_AddKeyword
 
@@ -2234,9 +2234,9 @@ BSTScatterTableEntry_unsigned_int_float* BSTScatterTableKernel_GetNewEntry_uint_
 {
     BSTScatterTableEntry_unsigned_int_float* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_unsigned_int_float* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;
@@ -2337,10 +2337,10 @@ BSTScatterTableEntry_TESNPC_ptr_float* BSTScatterTableKernel::BSTScatterTableKer
     BSTScatterTableEntry_TESNPC_ptr_float* presult = NULL;
     if (uiFree != 0)
     {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do
         {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             BSTScatterTableEntry_TESNPC_ptr_float* pentry = &apTable[uiLastFree];
             if (pentry->pNext == NULL)
             {
@@ -2377,9 +2377,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TESNPC_BGSHeadPart(BSTSc
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -2415,9 +2415,9 @@ BSTScatterTableEntry_TESNPC_ptr_Actor_ptr* BSTScatterTableKernel_GetNewEntry_TES
     BSTScatterTableEntry_TESNPC_ptr_Actor_ptr* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_TESNPC_ptr_Actor_ptr* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -2453,9 +2453,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BODY_MORPH_REGION(BSTSca
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -4535,17 +4535,17 @@ void BGSTypedKeywordValueArray_2_RemoveKeyword(BGSTypedKeywordValueArray_2* list
     if (found == 0xFFFFFFFF) {
         return;
     }
-    BGSTypedKeywordValue_2* indices = new BGSTypedKeywordValue_2[list->uiSize - 1];
+    BGSTypedKeywordValue_2* pnewarray = new BGSTypedKeywordValue_2[list->uiSize - 1];
     uint32_t uiindex = 0;
     for (uint32_t i = 0; i < list->uiSize; ++i) {
         if (i != found) {
-            BGSTypedKeywordValue_2* slot = &indices[uiindex++];
+            BGSTypedKeywordValue_2* slot = &pnewarray[uiindex++];
             *slot = list->pArray[i];
         }
     }
     delete[] list->pArray;
     --list->uiSize;
-    list->pArray = indices;
+    list->pArray = pnewarray;
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_RemoveKeyword
 

@@ -1020,20 +1020,20 @@ TESWorldSpace* TESDataHandler::GetExtCellDataFromFileByEditorID(const char* apCe
     AutoMemContext kMemCtx(0x61);
 
     TESWorldSpace* pcellworld = 0;
-    bool bContinueSearch = true; // Q14: whether the file search runs, kept for the bytes (the PDB lists no such local)
+    bool brunslowcheck = true; // Q14: whether the file search runs, kept for the bytes (the PDB lists no such local)
     unsigned int uiStartFile = 0; // first compiled file to search; read at several uses
 
     if (CompiledFileCollection.FileA.size != 0 && CompiledFileCollection.GetFile(0)->GetOptimizedFile())
     {
-        bContinueSearch = !RunCOCInfoLookUp(apCellID, aiOutX, aiOutY, pcellworld);
+        brunslowcheck = !RunCOCInfoLookUp(apCellID, aiOutX, aiOutY, pcellworld);
         if (!pcellworld && CompiledFileCollection.FileA.size > 1)
         {
             uiStartFile = 1;
-            bContinueSearch = true;
+            brunslowcheck = true;
         }
     }
 
-    if (bContinueSearch)
+    if (brunslowcheck)
     {
         aiOutX = 0;
         aiOutY = 0;
@@ -1107,8 +1107,8 @@ TESWorldSpace* TESDataHandler::GetExtCellDataFromFileByEditorID(const char* apCe
                                 if (pFORM->form == formEnumString_74_iFormString)
                                 {
                                     unsigned int iformID = pFORM->iFormID;
-                                    unsigned int uiFileIndexByte = iformID >> 24;
-                                    TESFile* pformfile = pFile->GetIndexFile(uiFileIndexByte + 1);
+                                    unsigned int ifileindex = iformID >> 24;
+                                    TESFile* pformfile = pFile->GetIndexFile(ifileindex + 1);
                                     if (!pformfile)
                                         pformfile = pFile;
                                     pformfile->AdjustFormIDFileIndex(iformID);

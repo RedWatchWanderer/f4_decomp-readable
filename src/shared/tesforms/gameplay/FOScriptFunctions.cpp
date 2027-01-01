@@ -107,14 +107,14 @@ bool FOScriptFunctions_GetVATSValueConditionFunction(CellIterator* iterator, int
 bool FOScriptFunctions_GetVATSValueFunction(QueryOwner* apParameters, void* apCompiledParams, QueryArea* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, QueryResult* afReturnValue,
                    void* auiOffset)
 {
-    int column = 0;
+    int ival1 = 0;
     int ival2 = 0;
-    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &column, &ival2))
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ival1, &ival2))
         return false;
 
     CellIterator iterator;
     ConditionCheckParams_ctor_TESObjectREFR(&iterator, apRefObject);
-    return FOScriptFunctions_GetVATSValueConditionFunction(&iterator, column, ival2, afReturnValue);
+    return FOScriptFunctions_GetVATSValueConditionFunction(&iterator, ival1, ival2, afReturnValue);
 }
 
 // @f4 0x1404c6880  bsmain/BSQueuedResourceCollection.h:216

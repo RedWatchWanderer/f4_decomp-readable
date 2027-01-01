@@ -80,7 +80,7 @@ bool TESRegionPoint_LineSegmentsIntersect(const NiPoint2* apP1, const NiPoint2* 
     }
 
     float fyDistP1P2 = apP2->y - apP1->y;
-    float by = apR1->y - apR2->y;
+    float fyDistR1R2 = apR1->y - apR2->y;
     if (fyDistP1P2 < 0) {
         low = apP2->y;
         high = apP1->y;
@@ -88,7 +88,7 @@ bool TESRegionPoint_LineSegmentsIntersect(const NiPoint2* apP1, const NiPoint2* 
         high = apP2->y;
         low = apP1->y;
     }
-    if (by > 0) {
+    if (fyDistR1R2 > 0) {
         if (high < apR2->y || apR1->y < low) {
             return false;
         }
@@ -98,11 +98,11 @@ bool TESRegionPoint_LineSegmentsIntersect(const NiPoint2* apP1, const NiPoint2* 
         }
     }
 
-    float cx = apP1->x - apR1->x;
-    float cy = apP1->y - apR1->y;
-    float fP1P2xR1R2 = fyDistP1P2 * fxDistR1R2 - fxDistP1P2 * by;
-    float fP1P2xP1R1 = fxDistP1P2 * cy - fyDistP1P2 * cx;
-    float fP1R1xR1R2 = by * cx - fxDistR1R2 * cy;
+    float fxDistP1R1 = apP1->x - apR1->x;
+    float fyDistP1R1 = apP1->y - apR1->y;
+    float fP1P2xR1R2 = fyDistP1P2 * fxDistR1R2 - fxDistP1P2 * fyDistR1R2;
+    float fP1P2xP1R1 = fxDistP1P2 * fyDistP1R1 - fyDistP1P2 * fxDistP1R1;
+    float fP1R1xR1R2 = fyDistR1R2 * fxDistP1R1 - fxDistR1R2 * fyDistP1R1;
     if (fP1P2xR1R2 == 0) {
         return true;
     }

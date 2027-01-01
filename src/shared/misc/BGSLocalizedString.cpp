@@ -779,9 +779,9 @@ void GetStringsFilePath(char* apBuffer, uint32_t auiBufSize, const char* apTESFi
     const char* pfilename = apTESFilename;
     if (pext)
     {
-        size_t length = pext - apTESFilename;
-        strncpy_s(localNameCopy, length + 1, apTESFilename, length);
-        localNameCopy[length] = 0;
+        size_t uinameLen = pext - apTESFilename;
+        strncpy_s(localNameCopy, uinameLen + 1, apTESFilename, uinameLen);
+        localNameCopy[uinameLen] = 0;
         pfilename = localNameCopy;
     }
     if (abPrependData)
@@ -2806,19 +2806,19 @@ struct SortedArray {
 uint32_t SortedArray::StringFileInfo_GetIndexForID(uint32_t auiID) {
     int iindex = -1;
     if (uiNumEntries) {
-        uint32_t low = 0;
+        uint32_t uilow = 0;
         uint32_t uihigh = uiNumEntries;
         do {
-            uint32_t uimid = (uihigh + low) >> 1;
+            uint32_t uimid = (uihigh + uilow) >> 1;
             uint32_t current = pEntryArray[uimid].uiID;
             if (auiID < current) {
                 uihigh = uimid;
             } else if (auiID > current) {
-                low = uimid + 1;
+                uilow = uimid + 1;
             } else {
                 iindex = uimid;
             }
-        } while (low < uihigh && iindex == -1);
+        } while (uilow < uihigh && iindex == -1);
     }
     return iindex;
 }
@@ -2848,9 +2848,9 @@ BSTScatterTableEntry_unsigned_int_BSFixedStringCS* BSTScatterTableKernel::BSTSca
 {
     BSTScatterTableEntry_unsigned_int_BSFixedStringCS* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -2886,9 +2886,9 @@ BSFixedStringAnonymous_namespace_PersistentStringInfoEntry* BSFixedStringAnonymo
 {
     BSFixedStringAnonymous_namespace_PersistentStringInfoEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -2924,9 +2924,9 @@ BSFixedStringAnonymous_namespace_StringFileInfoEntry* BSFixedStringAnonymous_nam
 {
     BSFixedStringAnonymous_namespace_StringFileInfoEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

@@ -3250,7 +3250,7 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* apCompileData, SCRIPT_WORD* ap
                   unsigned& auiLineOffset, bool abAllowVariable, bool abAllowUnknownRef) {
     while (apExpLine[auiLineOffset] == ' ' || apExpLine[auiLineOffset] == '\t' || apExpLine[auiLineOffset] == ',')
         ++auiLineOffset;
-    int length = 0;
+    int offset = 0;
     if (apExpLine[auiLineOffset] == '"') {
         int quotes = 0;
         for (int i = static_cast<int>(auiLineOffset); apExpLine[i]; ++i)
@@ -3260,15 +3260,15 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* apCompileData, SCRIPT_WORD* ap
             ScriptCompiler_ScriptError(apCompileData, "Syntax Error.  Mismatched quotes.");
             return 0;
         }
-        char* open = strchr(apExpLine + auiLineOffset, '"');
-        *open = ' ';
-        char* close = strchr(apExpLine + auiLineOffset, '"');
-        *close = 0;
-        strcpy_s(apNextWord->pText, sizeof(apNextWord->pText), open + 1);
-        length = static_cast<int>(strlen(apNextWord->pText));
-        *open = '"';
-        *close = '"';
-        auiLineOffset += length + 2;
+        char* quote1 = strchr(apExpLine + auiLineOffset, '"');
+        *quote1 = ' ';
+        char* quote2 = strchr(apExpLine + auiLineOffset, '"');
+        *quote2 = 0;
+        strcpy_s(apNextWord->pText, sizeof(apNextWord->pText), quote1 + 1);
+        offset = static_cast<int>(strlen(apNextWord->pText));
+        *quote1 = '"';
+        *quote2 = '"';
+        auiLineOffset += offset + 2;
         // A dot after a quoted name starts a qualified reference.
         if (apExpLine[auiLineOffset] == '.') {
             if (!abAllowVariable) {
@@ -3288,14 +3288,14 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* apCompileData, SCRIPT_WORD* ap
             }
             return ScriptCompiler_GetNextWord(apCompileData, apNextWord, apExpLine, auiLineOffset, true, abAllowUnknownRef);
         }
-        apNextWord->pText[length] = 0;
+        apNextWord->pText[offset] = 0;
     }
 
-    if (length == 0) {
+    if (offset == 0) {
         while (isalnum(static_cast<unsigned char>(apExpLine[auiLineOffset])) ||
                apExpLine[auiLineOffset] == '-' || apExpLine[auiLineOffset] == '.' || apExpLine[auiLineOffset] == '_') {
-            apNextWord->pText[length++] = apExpLine[auiLineOffset++];
-            if (apNextWord->pText[length - 1] == '.') {
+            apNextWord->pText[offset++] = apExpLine[auiLineOffset++];
+            if (apNextWord->pText[offset - 1] == '.') {
                 if (isalpha(static_cast<unsigned char>(apNextWord->pText[0]))) {
                     if (!abAllowVariable) {
                         ScriptCompiler_ScriptError(apCompileData, "Syntax Error.  Reference not allowed in this context.");
@@ -3305,7 +3305,7 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* apCompileData, SCRIPT_WORD* ap
                         ScriptCompiler_ScriptError(apCompileData, "Syntax Error.  Invalid reference syntax.");
                         return 0;
                     }
-                    apNextWord->pText[length - 1] = 0;
+                    apNextWord->pText[offset - 1] = 0;
                     if (!ScriptCompileData_GetReferencedObject_SCRIPT_WORD(apCompileData, apNextWord, false, abAllowUnknownRef)) {
                         char cleanedLine[512];
                         apNextWord->diagnosticText(cleanedLine);
@@ -3316,13 +3316,13 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* apCompileData, SCRIPT_WORD* ap
                 }
                 if (isdigit(static_cast<unsigned char>(apNextWord->pText[0])) && abAllowVariable &&
                     apNextWord->uiRefObjectIndex == 0 && !isdigit(static_cast<unsigned char>(apExpLine[auiLineOffset]))) {
-                    apNextWord->pText[length - 1] = 0;
+                    apNextWord->pText[offset - 1] = 0;
                     if (ScriptCompileData_GetReferencedObject_SCRIPT_WORD(apCompileData, apNextWord, false, abAllowUnknownRef))
                         return ScriptCompiler_GetNextWord(apCompileData, apNextWord, apExpLine, auiLineOffset, true, abAllowUnknownRef);
-                    apNextWord->pText[length - 1] = '.';
+                    apNextWord->pText[offset - 1] = '.';
                 }
             }
-            apNextWord->pText[length] = 0;
+            apNextWord->pText[offset] = 0;
         }
     }
 
@@ -3350,7 +3350,7 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* apCompileData, SCRIPT_WORD* ap
         if (apNextWord->cVariableType == 0 && !ScriptCompileData_GetVariable(apCompileData, apNextWord))
             ScriptCompiler_GetFunction(apNextWord);
     }
-    return length;
+    return offset;
 }
 }   // namespace ns_ScriptCompiler_GetNextWord
 

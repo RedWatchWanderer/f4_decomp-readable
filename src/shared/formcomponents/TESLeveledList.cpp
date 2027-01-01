@@ -1254,11 +1254,11 @@ void TESLeveledList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         if (ucScriptListCount > 0)
             TESLeveledList_RemoveAllScriptAddedLeveledObjects(this);
 
-        uint8_t remaining = 0;
-        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &remaining, sizeof(remaining), sizeof(remaining));
-        while (remaining != 0)
+        uint8_t ucarraycount = 0;
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &ucarraycount, sizeof(ucarraycount), sizeof(ucarraycount));
+        while (ucarraycount != 0)
         {
-            --remaining;
+            --ucarraycount;
             uint16_t uscount = 0;
             uint16_t uslevel = 0;
             uint32_t formId = 0;
@@ -1568,9 +1568,9 @@ void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_TESLeveledList_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *aData, aInitialValue);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 
 // @f4 0x14015df70  bscore/bstarrayalg.inl:495
@@ -2835,9 +2835,9 @@ BSTScatterTableEntry_TESLeveledList_ptr_TESGlobal_ptr* BSTScatterTableKernel::BS
 {
     BSTScatterTableEntry_TESLeveledList_ptr_TESGlobal_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

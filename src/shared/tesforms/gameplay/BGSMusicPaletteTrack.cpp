@@ -1491,9 +1491,9 @@ BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* BSTScatterTabl
 {
     BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

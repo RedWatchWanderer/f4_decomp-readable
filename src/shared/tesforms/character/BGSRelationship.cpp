@@ -1865,9 +1865,9 @@ BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* BSTScatterTableKernel
     BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

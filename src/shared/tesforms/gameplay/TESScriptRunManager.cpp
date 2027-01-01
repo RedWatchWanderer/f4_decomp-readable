@@ -713,13 +713,13 @@ bool ScriptRunManager::Run(Script *apScript, TESObjectREFR *apOwnerObject,
                                     abScriptEffectStart, abScriptEffectFinish, afSecondsElapsed);
     pCurrentRunner = 0;
   } else {
-    ScriptRunner *next = new ScriptRunner;
+    ScriptRunner *pTempScriptRunner = new ScriptRunner;
     ScriptRunner *poldcurrent = pCurrentRunner;
-    pCurrentRunner = next;
-    bStopObjectScriptExecution = next->Run(apScript, apOwnerObject, apOwnerVars, apOwnerContainer, abIsPartialScript,
+    pCurrentRunner = pTempScriptRunner;
+    bStopObjectScriptExecution = pTempScriptRunner->Run(apScript, apOwnerObject, apOwnerVars, apOwnerContainer, abIsPartialScript,
                                  abScriptEffectStart, abScriptEffectFinish, afSecondsElapsed);
     pCurrentRunner = poldcurrent;
-    delete next;
+    delete pTempScriptRunner;
   }
   _InterlockedDecrement(&irunningscripts);
   return bStopObjectScriptExecution;
@@ -787,9 +787,9 @@ bool ScriptRunManager::InitActionList(Script *apScript,
   if (!m_pScriptRunner)
     m_pScriptRunner = new ScriptRunner;
   if (m_pScriptRunner->runningScript) {
-    ScriptRunner *runner = new ScriptRunner;
-    runner->InitActionList(apScript, apOwnerObject, apOwnerVars);
-    delete runner;
+    ScriptRunner *pTempScriptRunner = new ScriptRunner;
+    pTempScriptRunner->InitActionList(apScript, apOwnerObject, apOwnerVars);
+    delete pTempScriptRunner;
   } else {
     m_pScriptRunner->InitActionList(apScript, apOwnerObject, apOwnerVars);
   }
@@ -861,9 +861,9 @@ void ScriptRunManager_Endian(ScriptRunner** runnerPtr, Script* apScript) {
     }
     ScriptRunner* runner = *runnerPtr;
     if (runner->m_scriptRunning) {
-        ScriptRunner* tmp = new ScriptRunner();
-        tmp->Endian(apScript);
-        delete tmp;
+        ScriptRunner* pTempScriptRunner = new ScriptRunner();
+        pTempScriptRunner->Endian(apScript);
+        delete pTempScriptRunner;
     } else {
         runner->Endian(apScript);
     }

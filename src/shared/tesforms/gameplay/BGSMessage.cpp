@@ -688,7 +688,7 @@ bool BGSMessage_IsValidMessageText(const char* apText)
 {
     uint32_t uinumArgs = 0;
     const char* text = apText;
-    bool valid = true;
+    bool bvalid = true;
     uint32_t eState = 0;
     int8_t ccurChar;
 
@@ -734,12 +734,12 @@ loopTop:
         }
         if (ccurChar == '*')
         {
-            valid = false;
+            bvalid = false;
             goto increment;
         }
         eState = 5;
     }
-    if (!valid)
+    if (!bvalid)
         goto increment;
     if ((uint32_t)(eState - 3) <= 1)
     {
@@ -750,12 +750,12 @@ loopTop:
         }
         if (ccurChar == '*')
         {
-            valid = false;
+            bvalid = false;
             goto increment;
         }
         if (eState == 3)
         {
-            valid = false;
+            bvalid = false;
             goto increment;
         }
     }
@@ -764,18 +764,18 @@ loopTop:
         if (eState != 5)
             goto increment;
     }
-    valid = (ccurChar == 'f');
+    bvalid = (ccurChar == 'f');
     eState = 0;
     ++uinumArgs;
 
 increment:
     ++text;
-    if (valid)
+    if (bvalid)
         goto loopTop;
     return false;
 
 endCheck:
-    if (!valid)
+    if (!bvalid)
         return false;
     if (eState == 0)
     {

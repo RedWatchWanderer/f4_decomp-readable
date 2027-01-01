@@ -191,11 +191,11 @@ const char* TESTexture_GetAsNormalFile_2(BSStringT_char_1* aOutFilename, const c
     char porigFilename[0x104];
     strcpy_s(porigFilename, 0x104, apTextureName);
 
-    char* dot = strrchr(porigFilename, '.');
-    if (!dot)
+    char* pextension = strrchr(porigFilename, '.');
+    if (!pextension)
         return 0;
 
-    *dot = 0;
+    *pextension = 0;
 
     char pfinalFilename[0x104];
     FormatTextBuffer(pfinalFilename, 0x104, "%s_n.dds", porigFilename);
@@ -240,11 +240,11 @@ const char* TESTexture_NormalFileToRegularFile(BSStringT_char_1& aOutFilename, c
     char porigFilename[0x104];
     strcpy_s(porigFilename, 0x104, apTextureName);
 
-    char* dot = strrchr(porigFilename, '.');
-    if (!dot)
+    char* pextension = strrchr(porigFilename, '.');
+    if (!pextension)
         return 0;
 
-    *dot = 0;
+    *pextension = 0;
 
     size_t ilen = strlen(porigFilename);
     if (ilen >= 2) {

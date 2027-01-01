@@ -209,7 +209,7 @@ struct Checker
 };
 bool Checker::TES_IsCellLoaded(Item* item, bool flag)
 {
-    bool result = false;
+    bool bresult = false;
     if (item)
     {
         int type = item->cCellState;
@@ -218,16 +218,16 @@ bool Checker::TES_IsCellLoaded(Item* item, bool flag)
         case 3:
         case 4:
         case 5:
-            result = !flag;
+            bresult = !flag;
             break;
         case 6:
         case 7:
         case 8:
-            result = true;
+            bresult = true;
             break;
         }
     }
-    return result;
+    return bresult;
 }
 
 // @f4 0x1400f73d0  shared/fileio/TES.cpp:4134

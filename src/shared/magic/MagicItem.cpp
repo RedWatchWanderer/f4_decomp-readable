@@ -2216,10 +2216,10 @@ float MagicItem::GetCost(Actor* apActor) const
 
     if (apActor)
     {
-        BGSObjectInstance instanceData(const_cast<TESForm*>(static_cast<const TESForm*>(this)), 0);
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kEntryPoint_Cost, apActor, &instanceData, &resultcost);
+        BGSObjectInstance instance(const_cast<TESForm*>(static_cast<const TESForm*>(this)), 0);
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kEntryPoint_Cost, apActor, &instance, &resultcost);
 
-        TBO_InstanceData* pInstance = instanceData.spInstance;
+        TBO_InstanceData* pInstance = instance.spInstance;
         if (pInstance && _InterlockedDecrement(&pInstance->refCount) == 0)
             delete pInstance;
     }

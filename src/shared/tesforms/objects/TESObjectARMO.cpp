@@ -4426,7 +4426,7 @@ int BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(RecordTable* table, void
     uint32_t count = 0;
     TableEntry* entries = 0;
     uint32_t i = 0;
-    int result;
+    int eres;
 
     uint8_t* payload = table->payload;
     if (payload != 0)
@@ -4457,16 +4457,16 @@ int BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(RecordTable* table, void
     count = 0;
 
 scanLoop:
-    result = 1;
+    eres = 1;
     do
     {
         if (i >= count)
             break;
-        result = TESObjectARMO_lambda_f58185c5_operator_call(arFunctor, &entries[i]);
+        eres = TESObjectARMO_lambda_f58185c5_operator_call(arFunctor, &entries[i]);
         ++i;
-    } while (result == 1);
+    } while (eres == 1);
 
-    return result;
+    return eres;
 }
 }   // namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_f58185c5
 

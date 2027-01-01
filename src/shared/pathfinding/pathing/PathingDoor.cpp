@@ -65,9 +65,9 @@ void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* result, const char* name, 
 
 uint32_t PathingDoor::GetClassType()
 {
-    uint32_t hash;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "PathingDoor", BSCRC32::FORCE_CASE_NONE, 0);
-    return hash;
+    uint32_t icrc;
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc, "PathingDoor", BSCRC32::FORCE_CASE_NONE, 0);
+    return icrc;
 }
 
 
@@ -1665,9 +1665,9 @@ BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* BSTScatterTabl
     BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

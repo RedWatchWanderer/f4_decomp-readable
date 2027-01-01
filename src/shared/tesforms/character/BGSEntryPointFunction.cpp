@@ -608,7 +608,7 @@ void BGSEntryPointFunction::MultiplyOnePlusActorValueMultFunction(TESObjectREFR*
     Holder* holder = (Holder*)apData;
     if (holder && holder->GetType() != 8)
         return;
-    float* pValue = (float*)apFunctionArgument[0];
+    float* pvalue = (float*)apFunctionArgument[0];
     TESObjectREFR* actor = 0;
     if (apPerkOwner && apPerkOwner->cFormType == 0x41)
         actor = apPerkOwner;
@@ -617,7 +617,7 @@ void BGSEntryPointFunction::MultiplyOnePlusActorValueMultFunction(TESObjectREFR*
     if (actor && pinfo)
     {
         float value = actor->avOwner.GetValue(pinfo);
-        *pValue = (value * fmult + 1.0f) * *pValue;
+        *pvalue = (value * fmult + 1.0f) * *pvalue;
         holder->Run(0, (TargetObj*)apPerkOwner);
     }
 }

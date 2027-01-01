@@ -534,14 +534,14 @@ class TESTopic;
 
 extern "C" void TESTopic_SetTopicPriority(TESTopic* self, float afPriority)
 {
-    uint32_t eax = 0;
+    uint32_t uipriority = 0;
     if (afPriority > 100.0f) {
-        eax = 0xFF;
+        uipriority = 0xFF;
     } else if (afPriority >= 1.0f) {
-        eax = static_cast<uint32_t>(static_cast<int64_t>(afPriority));
+        uipriority = static_cast<uint32_t>(static_cast<int64_t>(afPriority));
     }
     uint32_t* field = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x34);
-    *field = (*field & 0xFFFFFF) | (eax << 24);
+    *field = (*field & 0xFFFFFF) | (uipriority << 24);
 }
 }   // namespace ns_TESTopic_SetTopicPriority
 
@@ -3222,9 +3222,9 @@ BSTScatterTableEntry_TESTopic_ptr_unsigned_int* BSTScatterTableKernel_GetNewEntr
     BSTScatterTableEntry_TESTopic_ptr_unsigned_int* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

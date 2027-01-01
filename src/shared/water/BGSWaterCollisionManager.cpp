@@ -610,21 +610,21 @@ public:
 // src: PC_PDB_2019 0x1407d7a70
 void BGSWaterCollisionManager::BGSWaterUpdateI::RemoveFromList()
 {
-    BGSWaterUpdateI* prev = nullptr;
+    BGSWaterUpdateI* pprev = nullptr;
     BGSWaterUpdateI* piter = (BGSWaterUpdateI*)BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
     while (piter)
     {
         if (piter == this)
         {
             BGSWaterUpdateI* next = pNext;
-            if (prev)
-                prev->pNext = next;
+            if (pprev)
+                pprev->pNext = next;
             else
                 BGSWaterCollisionManager_BGSWaterUpdateI_pHead = next;
             pNext = nullptr;
             return;
         }
-        prev = piter;
+        pprev = piter;
         piter = piter->pNext;
     }
 }

@@ -765,7 +765,7 @@ template <class T> inline T* QueryMovementInterface(IMovementControllerRegisterI
 // src: PC_PDB_2019 0x140284cb0
 bool MovementHandlerAgentPlayerControls::CheckIdleState()
 {
-    bool result = false;
+    bool bplayingIdle = false;
     if (pRegisterInterface)
     {
         IMovementSelectIdle* pselectIdleInterface = QueryMovementInterface<IMovementSelectIdle>(pRegisterInterface);
@@ -775,8 +775,8 @@ bool MovementHandlerAgentPlayerControls::CheckIdleState()
             {
                 WaitingForAnimation = false;
                 pselectIdleInterface->ResetIdleState();
-                result = pselectIdleInterface->TrySelectIdle();
-                if (!result)
+                bplayingIdle = pselectIdleInterface->TrySelectIdle();
+                if (!bplayingIdle)
                 {
                     NewIdleSelectionDelay = 0.01f;
                     LargeDeltaAnimFailed = true;
@@ -784,11 +784,11 @@ bool MovementHandlerAgentPlayerControls::CheckIdleState()
             }
             else
             {
-                result = pselectIdleInterface->TrySelectIdle();
+                bplayingIdle = pselectIdleInterface->TrySelectIdle();
             }
         }
     }
-    return result;
+    return bplayingIdle;
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_CheckIdleState
 

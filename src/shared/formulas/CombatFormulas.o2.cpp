@@ -1100,9 +1100,9 @@ extern float fKnockbackDamageBase_uValue_str;
 // src: reasoned — evaluates an integer-scaled value with shared affine factors.
 float EvaluateScaledIntegerValue(void *context, int32_t aiDamage) {
   (void)context;
-  float factor = 50.0f * fKnockbackAgilMult_uValue_str + fKnockbackAgilBase_uValue_str;
+  float fagility = 50.0f * fKnockbackAgilMult_uValue_str + fKnockbackAgilBase_uValue_str;
   float fdamage = static_cast<float>(aiDamage) * fKnockbackDamageMult_uValue_str + fKnockbackDamageBase_uValue_str;
-  return fdamage * factor;
+  return fdamage * fagility;
 }
 }   // namespace ns_CombatFormulas_GetKnockbackSpeed
 
@@ -2321,9 +2321,9 @@ extern "C" float TESObjectWEAP_GetShotsPerSecond();
 
 float CombatFormulas_GetWeaponDisplayRateOfFire(float arWeapon)
 {
-    float val = TESObjectWEAP_GetShotsPerSecond();
+    float fshotsPerSec = TESObjectWEAP_GetShotsPerSecond();
     float factor = fDispRoFMult_uValue_str;
-    return val * factor;
+    return fshotsPerSec * factor;
 }
 }   // namespace ns_CombatFormulas_GetWeaponDisplayRateOfFire
 

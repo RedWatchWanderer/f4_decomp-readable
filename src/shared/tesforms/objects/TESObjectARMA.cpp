@@ -1993,9 +1993,9 @@ struct BSTScatterTableKernel {
 BSTScatterTableEntry_BSFixedString_NiPoint3* BSTScatterTableKernel_GetNewEntry_BSFixedString_NiPoint3(BSTScatterTableKernel* t, BSTScatterTableEntry_BSFixedString_NiPoint3* apTable) {
     BSTScatterTableEntry_BSFixedString_NiPoint3* presult = 0;
     if (t->uiFree) {
-        uint32_t mask = t->uiSize - 1;
+        uint32_t uimask = t->uiSize - 1;
         do {
-            t->uiLastFree = (t->uiLastFree - 1) & mask;
+            t->uiLastFree = (t->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_BSFixedString_NiPoint3* pentry = &apTable[t->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

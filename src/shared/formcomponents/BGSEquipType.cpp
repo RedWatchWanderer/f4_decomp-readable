@@ -326,30 +326,30 @@ namespace TESFormUtils
 // src: PC_PDB_2019 0x14013f770
 short BGSEquipType::GetEquipTypeID(TESForm* apForm)
 {
-    short result = 0;
+    short iequipType = 0;
     BGSEquipType* pequipType = GetFormAsEquipType(apForm);
     if (apForm && pequipType)
     {
         switch (apForm->GetFormType())
         {
         case FORM_ID_WEAP:
-            result = ((TESObjectWEAP*)apForm)->eWeaponType;
+            iequipType = ((TESObjectWEAP*)apForm)->eWeaponType;
             break;
         case FORM_ID_ARMO:
-            result = 25;
+            iequipType = 25;
             break;
         case FORM_ID_LIGH:
-            result = 26;
+            iequipType = 26;
             break;
         default:
             if (TESFormUtils::IsSpellForm(apForm))
             {
-                result = 24;
+                iequipType = 24;
             }
             break;
         }
     }
-    return result;
+    return iequipType;
 }
 }   // namespace ns_BGSEquipType_GetEquipTypeID
 

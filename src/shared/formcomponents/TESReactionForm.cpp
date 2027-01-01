@@ -336,7 +336,7 @@ struct TESReactionForm
 // the object that has it. Returns 0 when nothing qualifies.
 int32_t TESReactionForm::TESReactionForm_GetLowestReaction(void** retForm, bool (*apfnFilter)(void* object, void* aiFilterData), void* aiFilterData)
 {
-    int32_t best = 0x7FFFFFFF;
+    int32_t retVal = 0x7FFFFFFF;
     for (BSSimpleList_GROUP_REACTION_ptr* pList = &m_reactionList; pList; pList = pList->m_pkNext)
     {
         GROUP_REACTION* fr = pList->m_item;
@@ -344,17 +344,17 @@ int32_t TESReactionForm::TESReactionForm_GetLowestReaction(void** retForm, bool 
             break;
         if (!apfnFilter || apfnFilter(fr->pForm, aiFilterData))
         {
-            if (fr->iReaction < best)
+            if (fr->iReaction < retVal)
             {
-                best = fr->iReaction;
+                retVal = fr->iReaction;
                 if (retForm)
                     *retForm = fr->pForm;
             }
         }
     }
-    if (best == 0x7FFFFFFF)
+    if (retVal == 0x7FFFFFFF)
         return 0;
-    return best;
+    return retVal;
 }
 }   // namespace ns_TESReactionForm_GetLowestReaction
 

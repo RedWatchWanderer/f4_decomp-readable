@@ -3591,17 +3591,17 @@ void std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_Init(std_b
         return;
     if ((_State & 6) == 6)
         return;
-    char* buffer = std_allocator_char_allocate_Debris(&object->unk74, _Count);
-    memcpy(buffer, _Ptr, _Count);
-    char* end = buffer + _Count;
+    char* _Pnew = std_allocator_char_allocate_Debris(&object->unk74, _Count);
+    memcpy(_Pnew, _Ptr, _Count);
+    char* end = _Pnew + _Count;
     object->_Seekhigh = end;
     if (!(object->_Mystate & 4))
-        imp_setg_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z(object, buffer, buffer, end);
+        imp_setg_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z(object, _Pnew, _Pnew, end);
     uint32_t flags = object->_Mystate;
     if (!(flags & 2)) {
-        imp_setp_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z(object, buffer, (flags & 0x10) ? end : buffer, end);
+        imp_setp_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z(object, _Pnew, (flags & 0x10) ? end : _Pnew, end);
         if (imp_gptr_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ(object) == 0)
-            imp_setg_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z(object, buffer, 0, buffer);
+            imp_setg_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z(object, _Pnew, 0, _Pnew);
     }
     object->_Mystate |= 1;
 }

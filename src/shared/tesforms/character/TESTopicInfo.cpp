@@ -11650,9 +11650,9 @@ BSTScatterTableEntry_TESTopicInfo_ptr_unsigned_int* BSTScatterTableKernel_GetNew
     BSTScatterTableEntry_TESTopicInfo_ptr_unsigned_int* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_TESTopicInfo_ptr_unsigned_int* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -11688,9 +11688,9 @@ BSTScatterTableEntry_TESTopicInfo_ptr_TESTopicInfo_ptr* BSTScatterTableKernel_Ge
     BSTScatterTableEntry_TESTopicInfo_ptr_TESTopicInfo_ptr* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_TESTopicInfo_ptr_TESTopicInfo_ptr* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -11726,9 +11726,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TESTopicInfo_BSTArray(BS
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -11764,9 +11764,9 @@ BSTScatterTableEntry_TESTopicInfo_ptr_BGSSoundOutput_ptr* BSTScatterTableKernel_
     BSTScatterTableEntry_TESTopicInfo_ptr_BGSSoundOutput_ptr* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_TESTopicInfo_ptr_BGSSoundOutput_ptr* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -11802,9 +11802,9 @@ BSTScatterTableEntry_TESTopicInfo_ptr_TESActorBase_ptr* BSTScatterTableKernel_Ge
     BSTScatterTableEntry_TESTopicInfo_ptr_TESActorBase_ptr* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_TESTopicInfo_ptr_TESActorBase_ptr* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -11840,9 +11840,9 @@ BSTScatterTableEntry_TESTopicInfo_ptr_TOPIC_INFO_QUESTSTAGEDATA* BSTScatterTable
     BSTScatterTableEntry_TESTopicInfo_ptr_TOPIC_INFO_QUESTSTAGEDATA* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_TESTopicInfo_ptr_TOPIC_INFO_QUESTSTAGEDATA* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -11869,9 +11869,9 @@ struct BSTScatterTableKernel {
 BSTScatterTableEntry_TESTopicInfo_ptr_TOPIC_INFO_SCENEDATA* BSTScatterTableKernel_GetNewEntry_TOPIC_INFO_SCENEDATA(BSTScatterTableKernel* t, BSTScatterTableEntry_TESTopicInfo_ptr_TOPIC_INFO_SCENEDATA* apTable) {
     BSTScatterTableEntry_TESTopicInfo_ptr_TOPIC_INFO_SCENEDATA* presult = 0;
     if (t->uiFree) {
-        uint32_t mask = t->uiSize - 1;
+        uint32_t uimask = t->uiSize - 1;
         do {
-            t->uiLastFree = (t->uiLastFree - 1) & mask;
+            t->uiLastFree = (t->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_TESTopicInfo_ptr_TOPIC_INFO_SCENEDATA* pentry = &apTable[t->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -11907,9 +11907,9 @@ BSTScatterTableEntry_TESTopicInfo_ptr_BGSLocalizedString* BSTScatterTableKernel_
     BSTScatterTableEntry_TESTopicInfo_ptr_BGSLocalizedString* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_TESTopicInfo_ptr_BGSLocalizedString* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -11946,11 +11946,11 @@ BSTScatterTableEntry_TESTopicInfo_ptr_BSFixedString* BSTScatterTableKernel_GetNe
     BSTScatterTableEntry_TESTopicInfo_ptr_BSFixedString* presult = nullptr;
     uint32_t count = table->uiFree;
     if (count != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         uint64_t index = table->uiLastFree;
         do {
             // Wrap backwards through the table until a slot with a NULL key is found.
-            uint32_t next = ((uint32_t)index - 1) & mask;
+            uint32_t next = ((uint32_t)index - 1) & uimask;
             index = next;
             table->uiLastFree = (uint32_t)index;
             BSTScatterTableEntry_TESTopicInfo_ptr_BSFixedString* pentry = &apTable[next];
@@ -11988,9 +11988,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_CHARISMA_CHALLENGE_DIFFI
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -12021,11 +12021,11 @@ ScatterEntry* ScatterTableState::BSTScatterTableKernel_GetNewEntry_CHARISMA_CHAL
     ScatterEntry* presult = 0;
     if (available != 0)
     {
-        const uint32_t mask = capacity - 1;
+        const uint32_t uimask = capacity - 1;
         size_t hint = freeSlotHint;
         do
         {
-            const uint32_t index = static_cast<uint32_t>(hint - 1) & mask;
+            const uint32_t index = static_cast<uint32_t>(hint - 1) & uimask;
             hint = index;
             ScatterEntry* pentry = &apTable[index];
             freeSlotHint = static_cast<uint32_t>(hint);

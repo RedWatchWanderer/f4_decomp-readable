@@ -889,7 +889,7 @@ void TESWaterSystem::UpdateWaterSystem(BSCullingProcess* apCullingProcess)
         }
 
         iAccumulationCount = 0;
-        unsigned int updatedReflections = 0;
+        unsigned int uinumUpdated = 0;
         if (WaterReflections.QSize() > 0)
         {
             for (int index = (int)WaterReflections.QSize() - 1; index >= 0; --index)
@@ -908,10 +908,10 @@ void TESWaterSystem::UpdateWaterSystem(BSCullingProcess* apCullingProcess)
                 }
                 else
                 {
-                    if (updatedReflections >= 7)
+                    if (uinumUpdated >= 7)
                         reflection->usFlags = flags | 0x800;
                     if (reflection->Update())
-                        ++updatedReflections;
+                        ++uinumUpdated;
                 }
             }
         }

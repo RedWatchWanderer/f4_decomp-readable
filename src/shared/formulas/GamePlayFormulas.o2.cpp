@@ -229,9 +229,9 @@ extern "C" float GamePlayFormulas_GetActorWalkSpeed();
 
 float GamePlayFormulas_GetActorFlyWalkSpeed(float scalar)
 {
-    float val = GamePlayFormulas_GetActorWalkSpeed();
+    float flySpeed = GamePlayFormulas_GetActorWalkSpeed();
     float factor = fMoveFlyWalkMult_uValue_str;
-    return val * factor;
+    return flySpeed * factor;
 }
 
 // @f4 0x140663dd0  shared/formulas/GamePlayFormulas.cpp:708
@@ -241,9 +241,9 @@ extern "C" float GamePlayFormulas_GetActorRunSpeed();
 
 float GamePlayFormulas_GetActorFlyRunSpeed(float scalar)
 {
-    float val = GamePlayFormulas_GetActorRunSpeed();
+    float flySpeed = GamePlayFormulas_GetActorRunSpeed();
     float factor = fMoveFlyRunMult_uValue_str;
-    return val * factor;
+    return flySpeed * factor;
 }
 
 // @f4 0x140663e00  shared/formulas/GamePlayFormulas.cpp:584

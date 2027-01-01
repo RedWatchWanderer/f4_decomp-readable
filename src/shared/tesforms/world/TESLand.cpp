@@ -2620,20 +2620,20 @@ bool TESObjectLAND::GetLandColor(const NiPoint3& aCoord, NiColorA& aColor)
 
     NiColorA c0, c1, c2;
     const float fpx = fmodf(aCoord.x, 128.0f) * (1.0f / 128.0f);
-    const float y = fmodf(aCoord.y, 128.0f) * (1.0f / 128.0f);
+    const float fpy = fmodf(aCoord.y, 128.0f) * (1.0f / 128.0f);
     const int quadrant = cdata.iBlock;
     GetColorA(quadrant, cdata.corner, c0);
     GetColorA(quadrant, cdata.edgeStart, c1);
     GetColorA(quadrant, cdata.edgeEnd, c2);
 
     if (!cdata.bTriright && !cdata.bTriupper)
-        aColor = (c1 * (1.0f - fpx) + c0 * fpx) * (1.0f - y) + c2 * y;
+        aColor = (c1 * (1.0f - fpx) + c0 * fpx) * (1.0f - fpy) + c2 * fpy;
     if (!cdata.bTriright && cdata.bTriupper)
-        aColor = (c0 * (1.0f - fpx) + c2 * fpx) * y + c1 * (1.0f - y);
+        aColor = (c0 * (1.0f - fpx) + c2 * fpx) * fpy + c1 * (1.0f - fpy);
     if (cdata.bTriright && !cdata.bTriupper)
-        aColor = (c0 * (1.0f - fpx) + c1 * fpx) * (1.0f - y) + c2 * y;
+        aColor = (c0 * (1.0f - fpx) + c1 * fpx) * (1.0f - fpy) + c2 * fpy;
     if (cdata.bTriright && cdata.bTriupper)
-        aColor = (c2 * (1.0f - fpx) + c0 * fpx) * y + c1 * (1.0f - y);
+        aColor = (c2 * (1.0f - fpx) + c0 * fpx) * fpy + c1 * (1.0f - fpy);
     return true;
 }
 }   // namespace ns_TESObjectLAND_GetLandColor_NiPoint3

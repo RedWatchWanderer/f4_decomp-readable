@@ -1012,10 +1012,10 @@ uint64_t NiAVObject_Update(uint64_t, NiUpdateData*);
 uint32_t TESObjectREFR_lambda_175eca6d_operator_call(lambda_175eca6d* self, uint64_t apRefr)
 {
     if (!(apRefr == reinterpret_cast<uint64_t>(self->__this))) {
-        const uint64_t callResult251 = reinterpret_cast<uint64_t>(reinterpret_cast<TESObjectREFR*>(apRefr)->Get3D());
-        if (!(callResult251 == 0)) {
-            bhkNPCollisionObject_ResetSim(callResult251, 1);
-            NiAVObject_Update(callResult251, self->childUpdateData);
+        const uint64_t pchild3d = reinterpret_cast<uint64_t>(reinterpret_cast<TESObjectREFR*>(apRefr)->Get3D());
+        if (!(pchild3d == 0)) {
+            bhkNPCollisionObject_ResetSim(pchild3d, 1);
+            NiAVObject_Update(pchild3d, self->childUpdateData);
         }
     }
     return BSVisit::Continue;
@@ -7285,9 +7285,9 @@ struct IdHolder {
 // Returns the lookup key for the holder's id.  src: reasoned name
 uint32_t BSCRC32_CRC_unsigned_short_BSIntToType(IdHolder* aData, uint32_t aInitialValue)
 {
-    uint32_t key;
-    BSCRC32_GenerateCRC_2(&key, aData->id, aInitialValue);
-    return key;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_2(&uiCRC, aData->id, aInitialValue);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_unsigned_short_BSIntToType
 
@@ -18861,23 +18861,23 @@ int TESObjectREFR_lambda_4ae5afbd_operator_call(TraversalVisitor* visitor, Trave
 int BSVisit_TraverseScenegraphAVObjects_lambda_4ae5afbd(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = TESObjectREFR_lambda_4ae5afbd_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = TESObjectREFR_lambda_4ae5afbd_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_4ae5afbd(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_4ae5afbd(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_4ae5afbd
 
@@ -19083,23 +19083,23 @@ int TESObjectREFR_lambda_6436565b_operator_call(TraversalVisitor* visitor, Trave
 int BSVisit_TraverseScenegraphAVObjects_lambda_6436565b(TraversalNode* node, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (node) {
-        result = TESObjectREFR_lambda_6436565b_operator_call(visitor, node);
-        if (result == 2) {
-            result = 0;
+        econtrol = TESObjectREFR_lambda_6436565b_operator_call(visitor, node);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = node->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_6436565b(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_6436565b(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x1404234b0  bsmain/bsnodevisitation.h:431
@@ -19349,23 +19349,23 @@ int TESObjectREFR_lambda_d7f8d49d_operator_call(TraversalVisitor* visitor, Trave
 int BSVisit_TraverseScenegraphAVObjects_lambda_d7f8d49d(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = TESObjectREFR_lambda_d7f8d49d_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = TESObjectREFR_lambda_d7f8d49d_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_d7f8d49d(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_d7f8d49d(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_d7f8d49d
 
@@ -19379,23 +19379,23 @@ int TESObjectREFR_lambda_d871e172_operator_call(TraversalVisitor* visitor, Trave
 int BSVisit_TraverseScenegraphAVObjects_lambda_d871e172(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = TESObjectREFR_lambda_d871e172_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = TESObjectREFR_lambda_d871e172_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_d871e172(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_d871e172(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_d871e172
 
@@ -19566,13 +19566,13 @@ uint32_t CurrentPlaneCollector_operator_call(SceneVisitor* visitor, NiAVObject* 
 // 1 to stop the whole traversal.
 uint32_t BSVisit_TraverseScenegraphAVObjects_CurrentPlaneCollector(NiAVObject* apAVObject, SceneVisitor* visitor)
 {
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (apAVObject)
     {
-        result = CurrentPlaneCollector_operator_call(visitor, apAVObject);
-        if (result == 2)
+        econtrol = CurrentPlaneCollector_operator_call(visitor, apAVObject);
+        if (econtrol == 2)
         {
-            result = 0;
+            econtrol = 0;
         }
         else
         {
@@ -19582,14 +19582,14 @@ uint32_t BSVisit_TraverseScenegraphAVObjects_CurrentPlaneCollector(NiAVObject* a
                 uint32_t icount = pnode->children.count;
                 for (uint32_t i = 0; i < icount; ++i)
                 {
-                    if (result == 1)
+                    if (econtrol == 1)
                         break;
-                    result = BSVisit_TraverseScenegraphAVObjects_CurrentPlaneCollector(pnode->children.GetAt(i), visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_CurrentPlaneCollector(pnode->children.GetAt(i), visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_CurrentPlaneCollector
 
@@ -20292,30 +20292,30 @@ uint32_t TESObjectREFR_lambda_6afb665b_operator_call(Visitor* visitor, NiNode* n
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_6afb665b(NiAVObject* ap3D, Visitor* visitor)
 {
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (ap3D)
     {
         NiNode* pnode = ap3D->IsNode();
         if (pnode)
         {
-            result = TESObjectREFR_lambda_6afb665b_operator_call(visitor, pnode);
-            if (result == 2)
+            econtrol = TESObjectREFR_lambda_6afb665b_operator_call(visitor, pnode);
+            if (econtrol == 2)
             {
-                result = 0;
+                econtrol = 0;
             }
             else
             {
                 uint32_t icount = pnode->m_kChildren.m_usSize;
-                for (uint32_t i = 0; i < icount && result != 1; ++i)
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i)
                 {
                     NiAVObject* pthing = pnode->m_kChildren.m_pBase[i];
                     if (pthing)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_6afb665b(pthing, visitor);
+                        econtrol = BSVisit_TraverseScenegraphNodes_lambda_6afb665b(pthing, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_6afb665b
 
@@ -20408,31 +20408,31 @@ struct CullAddonsFunctor
 // Visits a node and, unless the visitor skips or stops, every child below it.
 int BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(NiAVObject* ap3D, CullAddonsFunctor* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (ap3D)
     {
         Node* pnode = ap3D->IsNode();
         if (pnode)
         {
-            result = visitor->CullAddonsFunctor_operator_call(pnode);
-            if (result == 2)
-                result = 0;
+            econtrol = visitor->CullAddonsFunctor_operator_call(pnode);
+            if (econtrol == 2)
+                econtrol = 0;
             else
             {
                 ChildArray& children = pnode->GetChildren();
                 uint32_t icount = children.count;
                 for (uint32_t i = 0; i < icount; ++i)
                 {
-                    if (result == 1)
+                    if (econtrol == 1)
                         break;
                     NiAVObject* pthing = children.data[i];
                     if (pthing)
-                        result = BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(pthing, visitor);
+                        econtrol = BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(pthing, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_CullAddonsFunctor
 

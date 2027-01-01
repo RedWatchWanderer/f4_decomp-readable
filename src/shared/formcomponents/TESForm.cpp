@@ -1895,20 +1895,20 @@ extern Entry formEnumString_0_pFormString[];
 
 uint32_t TESForm_GetFormTypeFromString(const char* apFormTypeString)
 {
-    uint32_t result = 0;
+    uint32_t eresult = 0;
     if (apFormTypeString != 0)
     {
         uint32_t i = 0;
         Entry* entry = formEnumString_0_pFormString;
-        while (i < 0x9f && result == 0)
+        while (i < 0x9f && eresult == 0)
         {
             if (_stricmp(apFormTypeString, entry->name) == 0)
-                result = i;
+                eresult = i;
             ++i;
             ++entry;
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESForm_GetFormTypeFromString
 
@@ -6979,9 +6979,9 @@ BSTScatterTableEntry_unsigned_int_TESForm_ptr* BSTScatterTableKernel::BSTScatter
 {
     BSTScatterTableEntry_unsigned_int_TESForm_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -7017,9 +7017,9 @@ BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* BSTScatterTableKernel::BSTScatterT
 {
     BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

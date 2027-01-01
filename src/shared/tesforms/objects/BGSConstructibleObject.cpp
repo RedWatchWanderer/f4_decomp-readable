@@ -2348,10 +2348,10 @@ extern "C" bool TESFile_GetChunkData_uint(void* self, uint32_t* out, uint32_t si
 
 extern "C" bool TESFile_GetChunkFormID_BGSArtObject(void* self, uint64_t* arpFormPtr)
 {
-    uint32_t value = 0;
-    bool result = TESFile_GetChunkData_uint(self, &value, 4);
+    uint32_t uiformID = 0;
+    bool result = TESFile_GetChunkData_uint(self, &uiformID, 4);
     if (result) {
-        *arpFormPtr = value;
+        *arpFormPtr = uiformID;
     }
     return result;
 }
@@ -3226,9 +3226,9 @@ BSTScatterTableEntry_BGSConstructibleObject_ptr_BGSArtObject_ptr* BSTScatterTabl
 {
     BSTScatterTableEntry_BGSConstructibleObject_ptr_BGSArtObject_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

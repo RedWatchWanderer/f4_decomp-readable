@@ -37,17 +37,17 @@
 uint32_t WeatherUtils_AverageColors(uint32_t auiColor1, uint32_t auiColor2)
 {
     uint32_t result = 0;
-    uint32_t shift = 24;
+    uint32_t uishift = 24;
     uint32_t uimask;
 
     for (uimask = 0xff000000; uimask != 0; uimask >>= 8)
     {
-        uint32_t uisrc1 = (auiColor1 & uimask) >> shift;
-        uint32_t uisrc2 = (auiColor2 & uimask) >> shift;
+        uint32_t uisrc1 = (auiColor1 & uimask) >> uishift;
+        uint32_t uisrc2 = (auiColor2 & uimask) >> uishift;
         uint32_t averaged = (uisrc1 + uisrc2) >> 1;
 
         result = (result << 8) | averaged;
-        shift -= 8;
+        uishift -= 8;
     }
 
     return result;

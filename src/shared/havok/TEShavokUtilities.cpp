@@ -102,10 +102,10 @@ extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(void* a1, 
 // src: reasoned name
 float TESHavokUtilities_GetSceneGraphMass(void* apObject)
 {
-    float value = 0.0f;
-    void* record = &value;
+    float fmass = 0.0f;
+    void* record = &fmass;
     BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(apObject, &record);
-    return value;
+    return fmass;
 }
 
 // @f4 0x14063b8a0  shared/havok/TEShavokUtilities.cpp:111

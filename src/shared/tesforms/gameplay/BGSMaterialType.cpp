@@ -315,9 +315,9 @@ bool BGSMaterialType::Load(TESFile* apFile)
         case CHUNK_ANAM: {
             ScrapBuffer buffer;
             buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
-            char* name = buffer.m_data;
-            apFile->GetChunkData(name);
-            BreakableFXModel.SetModel(name);
+            char* pmodel = buffer.m_data;
+            apFile->GetChunkData(pmodel);
+            BreakableFXModel.SetModel(pmodel);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             break;
         }
@@ -1573,9 +1573,9 @@ BSTScatterTableEntry_unsigned_int_BGSMaterialType_ptr* BSTScatterTableKernel::BS
 {
     BSTScatterTableEntry_unsigned_int_BGSMaterialType_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

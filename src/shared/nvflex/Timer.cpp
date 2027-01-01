@@ -162,23 +162,23 @@ bool Timer_lambda_e6da2d7a_helper_func_cdecl(void** aHandle)
 namespace ns_std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar {
 void std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const char** _First, ptrdiff_t _Hole, ptrdiff_t _Bottom, const char* const& _Val)
 {
-    const ptrdiff_t top = _Hole;
-    ptrdiff_t rightChild = 2 * _Hole + 2;
-    for (; rightChild < _Bottom; rightChild = 2 * rightChild + 2)
+    const ptrdiff_t _Top = _Hole;
+    ptrdiff_t _Idx = 2 * _Hole + 2;
+    for (; _Idx < _Bottom; _Idx = 2 * _Idx + 2)
     {
-        if (strcmp(_First[rightChild], _First[rightChild - 1]) < 0)
-            --rightChild;
-        _First[_Hole] = _First[rightChild];
-        _Hole = rightChild;
+        if (strcmp(_First[_Idx], _First[_Idx - 1]) < 0)
+            --_Idx;
+        _First[_Hole] = _First[_Idx];
+        _Hole = _Idx;
     }
 
-    if (rightChild == _Bottom)
+    if (_Idx == _Bottom)
     {
         _First[_Hole] = _First[_Bottom - 1];
         _Hole = _Bottom - 1;
     }
 
-    for (ptrdiff_t parent = (_Hole - 1) / 2; top < _Hole; parent = (_Hole - 1) / 2)
+    for (ptrdiff_t parent = (_Hole - 1) / 2; _Top < _Hole; parent = (_Hole - 1) / 2)
     {
         if (strcmp(_First[parent], _Val) >= 0)
             break;
@@ -257,36 +257,36 @@ void std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const ch
     const char**)	// src: PDB 1.10.155
 {
 	(void)_Pred;
-	__int64 bottom = _Last - _First;
-	for (__int64 hole = bottom / 2; hole > 0; )
+	__int64 _Bottom = _Last - _First;
+	for (__int64 _Hole = _Bottom / 2; _Hole > 0; )
 	{
-		--hole;
-		const char* value = _First[hole];
+		--_Hole;
+		const char* _Val = _First[_Hole];
 
-		__int64 top = hole;
-		__int64 second = hole;
-		__int64 idx = 2 * hole + 2;
-		for (; idx < bottom; idx = 2 * idx + 2)
+		__int64 top = _Hole;
+		__int64 second = _Hole;
+		__int64 idx = 2 * _Hole + 2;
+		for (; idx < _Bottom; idx = 2 * idx + 2)
 		{
 			if (strcmp(_First[idx], _First[idx - 1]) < 0)
 				--idx;
 			_First[second] = _First[idx];
 			second = idx;
 		}
-		if (idx == bottom)
+		if (idx == _Bottom)
 		{
-			_First[second] = _First[bottom - 1];
-			second = bottom - 1;
+			_First[second] = _First[_Bottom - 1];
+			second = _Bottom - 1;
 		}
 
 		for (__int64 parent = (second - 1) / 2;
-			top < second && strcmp(_First[parent], value) < 0;
+			top < second && strcmp(_First[parent], _Val) < 0;
 			parent = (second - 1) / 2)
 		{
 			_First[second] = _First[parent];
 			second = parent;
 		}
-		_First[second] = value;
+		_First[second] = _Val;
 	}
 }
 }   // namespace ns_std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar
@@ -416,10 +416,10 @@ void std_Pop_heap_0_char_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t* _Fi
 // Max-heap upward sift helper matching std::_Push_heap with strcmp comparator.
 void std_Push_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const char** first, __int64 hole, __int64 top, const char*&& val)
 {
-    for (__int64 idx = (hole - 1) / 2; top < hole && strcmp(first[idx], val) < 0; idx = (hole - 1) / 2)
+    for (__int64 _Idx = (hole - 1) / 2; top < hole && strcmp(first[_Idx], val) < 0; _Idx = (hole - 1) / 2)
     {
-        first[hole] = first[idx];
-        hole = idx;
+        first[hole] = first[_Idx];
+        hole = _Idx;
     }
     first[hole] = val;
 }
@@ -492,9 +492,9 @@ namespace ns_std_Uninit_move_char_char_char_Timer {
 // src: moves eight-byte entries and returns the end of the copied range.
 uint64_t* CopyEntriesForward(const uint64_t* _First, const uint64_t* _Last, uint64_t* _Dest)
 {
-    size_t count = _Last - _First;
-    uint64_t* copied = static_cast<uint64_t*>(memmove(_Dest, _First, count * sizeof(*_First)));
-    return copied + count;
+    size_t _Count = _Last - _First;
+    uint64_t* copied = static_cast<uint64_t*>(memmove(_Dest, _First, _Count * sizeof(*_First)));
+    return copied + _Count;
 }
 }   // namespace ns_std_Uninit_move_char_char_char_Timer
 
@@ -1284,10 +1284,10 @@ inline void FreeTreeNode(std__Tree_node_std_pair_char_double_void_ptr* node)
 
 void std_Tree_Erase_char_double(OrderedTree* tree, std__Tree_node_std_pair_char_double_void_ptr* _Rootnode)
 {
-    for (std__Tree_node_std_pair_char_double_void_ptr* node = _Rootnode; !node->_Isnil; _Rootnode = node)
+    for (std__Tree_node_std_pair_char_double_void_ptr* _Pnode = _Rootnode; !_Pnode->_Isnil; _Rootnode = _Pnode)
     {
-        std_Tree_Erase_char_double(tree, node->_Right);
-        node = node->_Left;
+        std_Tree_Erase_char_double(tree, _Pnode->_Right);
+        _Pnode = _Pnode->_Left;
         FreeTreeNode(_Rootnode);
     }
 }
@@ -1318,10 +1318,10 @@ struct Tree
 // Frees the subtree rooted at root (right subtrees recursively, then walking left).
 void Tree::std_Tree_Erase_long(std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Rootnode)
 {
-    for (std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* node = _Rootnode; !node->_Isnil; _Rootnode = node)
+    for (std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Pnode = _Rootnode; !_Pnode->_Isnil; _Rootnode = _Pnode)
     {
-        std_Tree_Erase_long(node->_Right);
-        node = node->_Left;
+        std_Tree_Erase_long(_Pnode->_Right);
+        _Pnode = _Pnode->_Left;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Rootnode, false);
@@ -1440,7 +1440,7 @@ void std::vector<char const*, std::allocator<char const*> >::_Reallocate(unsigne
     memmove(fresh, _Myfirst, oldBytes & ~(size_t)7);
 
     char* oldFirst = _Myfirst;
-    ptrdiff_t oldCount = (_Mylast - _Myfirst) >> 3;
+    ptrdiff_t _Size = (_Mylast - _Myfirst) >> 3;
     if (oldFirst) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1450,7 +1450,7 @@ void std::vector<char const*, std::allocator<char const*> >::_Reallocate(unsigne
     _Orphan_all();
     _Myend = reinterpret_cast<char*>(fresh + _Count);
     _Myfirst = reinterpret_cast<char*>(fresh);
-    _Mylast = reinterpret_cast<char*>(fresh + oldCount);
+    _Mylast = reinterpret_cast<char*>(fresh + _Size);
 }
 }   // namespace ns_std_vector_char_std_allocator_char_Reallocate_Timer
 
@@ -2554,12 +2554,12 @@ void std_vector_char_std_allocator_char_Reserve_Timer(std_vector_char_ptr* vecto
 void std_vector_char_std_allocator_char_push_back_Timer(std_vector_char_ptr* vector, void** _Val)
 {
     if (_Val < vector->_Mylast && vector->_Myfirst <= _Val) {
-        size_t index = _Val - vector->_Myfirst;
+        size_t _Idx = _Val - vector->_Myfirst;
         if (vector->_Mylast == vector->_Myend)
             std_vector_char_std_allocator_char_Reserve_Timer(vector, 1);
         void** slot = vector->_Mylast;
         if (slot)
-            *slot = vector->_Myfirst[index];
+            *slot = vector->_Myfirst[_Idx];
     } else {
         if (vector->_Mylast == vector->_Myend)
             std_vector_char_std_allocator_char_Reserve_Timer(vector, 1);

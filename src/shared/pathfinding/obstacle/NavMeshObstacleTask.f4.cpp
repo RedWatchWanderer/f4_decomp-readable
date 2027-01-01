@@ -573,25 +573,25 @@ static_assert(sizeof(ObstacleTaskNavMeshOperation) == 24, "operation size");
 bool ObstacleTaskData::ReplaceNavMesh()
 {
     if (spSrcMesh && spNewNavMesh) {
-        BSNavmesh* pNewMesh = spNewNavMesh.get();
+        BSNavmesh* pnewMesh = spNewNavMesh.get();
         bool bResult = false;
         for (unsigned int i = 0; i < Operations.size && !bResult; ++i)
             bResult = static_cast<ObstacleTaskNavMeshOperation*>(Operations.data)[i].eResult == OBSTACLE_TASK_RESULT_SUCCESS;
 
-        BSNavmesh* pSrcMesh = spSrcMesh.get();
+        BSNavmesh* psrcMesh = spSrcMesh.get();
         if (bResult) {
             unsigned int uiFormID = pInfo->NavMeshID;
-            TESObjectCELL* pparentCell = static_cast<PathingCell*>(pSrcMesh->QParentCell().pPtr)->GetCell();
+            TESObjectCELL* pparentCell = static_cast<PathingCell*>(psrcMesh->QParentCell().pPtr)->GetCell();
             if (pparentCell) {
-                NavMesh* replacement = static_cast<NavMesh*>(pNewMesh);
-                NavMesh* original = static_cast<NavMesh*>(pSrcMesh);
+                NavMesh* replacement = static_cast<NavMesh*>(pnewMesh);
+                NavMesh* original = static_cast<NavMesh*>(psrcMesh);
                 pparentCell->ReplaceNavmesh(original, replacement);
             }
-            static_cast<NavMesh*>(pSrcMesh)->ForceSetFormID(0);
-            static_cast<NavMesh*>(pNewMesh)->ForceSetFormID(uiFormID);
-            TESForm_SetFile(static_cast<NavMesh*>(pNewMesh),
-                          TESForm_GetFile(static_cast<NavMesh*>(pSrcMesh), -1));
-            pInfo->SetNavMesh(pNewMesh);
+            static_cast<NavMesh*>(psrcMesh)->ForceSetFormID(0);
+            static_cast<NavMesh*>(pnewMesh)->ForceSetFormID(uiFormID);
+            TESForm_SetFile(static_cast<NavMesh*>(pnewMesh),
+                          TESForm_GetFile(static_cast<NavMesh*>(psrcMesh), -1));
+            pInfo->SetNavMesh(pnewMesh);
         }
         return bResult;
     }
