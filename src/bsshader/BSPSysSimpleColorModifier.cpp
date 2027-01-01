@@ -104,6 +104,12 @@ struct NiBinaryStream
     virtual void GetBufferInfo();
     virtual size_t DoRead(void* buffer, size_t bytes);
     size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -131,7 +137,7 @@ void NiColorA_LoadBinary(NiColorA* color, NiStream* stream);
 inline void StreamRead(NiStream* stream, float* value)
 {
     NiBinaryStream* s = stream->m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->DoRead(value, 4);
+    s->Read(value, 4);
 }
 
 void BSPSysSimpleColorModifier_LoadBinary(BSPSysSimpleColorModifier* self, NiStream& kStream)

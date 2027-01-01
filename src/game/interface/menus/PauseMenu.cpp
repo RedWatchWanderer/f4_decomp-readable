@@ -2074,7 +2074,7 @@ struct PlayerCharacter {
     virtual void UpdateFeedbackGraphSpeedAndDirection();
     virtual void UpdateActor3DPosition();
     virtual void PrecacheData();
-    virtual void Call(void* arg);   // +0x960
+    virtual void WornArmorChanged(void* arg);   // +0x960
 };
 
 // A refcounted engine object with a releasing virtual slot.  src: reasoned name
@@ -2129,7 +2129,7 @@ void ExitSurvivalModeCallback_operator_call(ExitSurvivalModeCallback* self, bool
 
         BGSObjectInstance local;
         BGSObjectInstance_ctor_TESForm(&local, 0, 0);
-        pPlayer->Call(&local);
+        pPlayer->WornArmorChanged(&local);
 
         TBO_InstanceData* ref = local.spInstanceData;
         if (ref != NULL) {

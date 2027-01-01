@@ -2960,7 +2960,7 @@ struct MemoryHeap
     virtual void Realloc();
     virtual void Free();
     virtual void vf13();
-    virtual Object3* vf14(void*, int, void*);
+    virtual Object3* AllocAutoHeap(void*, int, void*);
 };
 
 struct Object3
@@ -2981,7 +2981,7 @@ bool DocView::AddHighlight(void* pdesc)
     if (pHighlight == 0)
     {
         tmp = 0x4a;
-        Object3* result = (Object3*)(Scaleform_Memory_pGlobalHeap->vf14(this, 0 + 0x48, &tmp));
+        Object3* result = (Object3*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0 + 0x48, &tmp));
         Object3* value4;
         if (result != 0)
         {

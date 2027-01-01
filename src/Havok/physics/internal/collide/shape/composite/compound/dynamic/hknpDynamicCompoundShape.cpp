@@ -25409,11 +25409,11 @@ class hknpCollisionQueryCollector {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void reset();
     virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();  // 30
+    virtual void hasHit();
+    virtual void getNumHits();
+    virtual void getHits();  // 30
 };
 
 struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
@@ -25433,7 +25433,7 @@ struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
 
 void hknpCompoundShapeInternals_ScaleAndTransformCollector::hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpDynamicCompoundShapeInternals()
 {
-    m_childCollector->Unk06();
+    m_childCollector->getHits();
 }
 }   // namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpDynamicCompoundShapeInternals
 
@@ -25599,10 +25599,10 @@ class hknpCollisionQueryCollector {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void reset();
     virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();  // 28
+    virtual void hasHit();
+    virtual void getNumHits();  // 28
 };
 
 struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
@@ -25622,7 +25622,7 @@ struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
 
 void hknpCompoundShapeInternals_ScaleAndTransformCollector::hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hknpDynamicCompoundShapeInternals()
 {
-    m_childCollector->Unk05();
+    m_childCollector->getNumHits();
 }
 }   // namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hknpDynamicCompoundShapeInternals
 
@@ -25823,9 +25823,9 @@ class hknpCollisionQueryCollector {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void reset();
     virtual void Unk03();
-    virtual void Unk04();  // 20
+    virtual void hasHit();  // 20
 };
 
 struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
@@ -25845,7 +25845,7 @@ struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
 
 void hknpCompoundShapeInternals_ScaleAndTransformCollector::hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpDynamicCompoundShapeInternals()
 {
-    m_childCollector->Unk04();
+    m_childCollector->hasHit();
 }
 }   // namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpDynamicCompoundShapeInternals
 
@@ -27760,7 +27760,7 @@ class hknpCollisionQueryCollector {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();  // 10
+    virtual void reset();  // 10
 };
 
 struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
@@ -27780,7 +27780,7 @@ struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
 
 void hknpCompoundShapeInternals_ScaleAndTransformCollector::hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpDynamicCompoundShapeInternals()
 {
-    m_childCollector->Unk02();
+    m_childCollector->reset();
 }
 }   // namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpDynamicCompoundShapeInternals
 

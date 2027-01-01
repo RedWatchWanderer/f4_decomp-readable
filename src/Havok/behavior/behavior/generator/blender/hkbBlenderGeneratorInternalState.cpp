@@ -67,7 +67,7 @@ void hkbBlenderGenerator_getInternalState(int64_t self,int64_t internalStateOut)
   u7 = *(uint32_t *)(internalStateOut + 0x1c) & 0x3fffffff;
   if ((int)u7 < ((fields::hkbBlenderGenerator *)self)->m_childrenInternalStates_m_size) {
     if ((int)*(uint32_t *)(internalStateOut + 0x1c) >= 0) {
-      (**(code_t **)(PTR_PTR + 0x20)) (&PTR_PTR,*(uint64_t *)(internalStateOut + 0x10),u7 * 2);
+      reinterpret_cast<hkMemoryAllocator*>(&PTR_PTR)->bufFree(reinterpret_cast<void *>(*(uint64_t *)(internalStateOut + 0x10)), u7 * 2);
     }
     h8[0] = ((fields::hkbBlenderGenerator *)self)->m_childrenInternalStates_m_size * 2;
     u4 = (**(code_t **)(PTR_PTR + 0x18))(&PTR_PTR,h8);
@@ -90,7 +90,7 @@ void hkbBlenderGenerator_getInternalState(int64_t self,int64_t internalStateOut)
   u7 = *(uint32_t *)(internalStateOut + 0x2c) & 0x3fffffff;
   if ((int)u7 < ((fields::hkbBlenderGenerator *)self)->m_sortedChildren_m_size) {
     if ((int)*(uint32_t *)(internalStateOut + 0x2c) >= 0) {
-      (**(code_t **)(PTR_PTR + 0x20)) (&PTR_PTR,*(uint64_t *)(internalStateOut + 0x20),u7 * 2);
+      reinterpret_cast<hkMemoryAllocator*>(&PTR_PTR)->bufFree(reinterpret_cast<void *>(*(uint64_t *)(internalStateOut + 0x20)), u7 * 2);
     }
     h8[0] = ((fields::hkbBlenderGenerator *)self)->m_sortedChildren_m_size * 2;
     u4 = (**(code_t **)(PTR_PTR + 0x18))(&PTR_PTR,h8);

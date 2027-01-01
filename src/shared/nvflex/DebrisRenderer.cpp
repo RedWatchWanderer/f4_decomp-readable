@@ -115,7 +115,7 @@ DebrisRenderer* NVFlex_DebrisRenderer_ctor(DebrisRenderer* self, void* sim)
 namespace ns_NVFlex_DebrisRenderer_dtor {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 extern unsigned char NiRefObject_vftable_global[];
@@ -184,7 +184,7 @@ __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
                             t13 = (int)_InterlockedDecrement((long*)(t11));
                             if (t13 == (int)0) {
                                 (*(__int64*)((char*)(v1041)));
-                                ((NiRefObject*)(v1041))->s1();
+                                ((NiRefObject*)(v1041))->DeleteThis();
                             }
                         }
                     }

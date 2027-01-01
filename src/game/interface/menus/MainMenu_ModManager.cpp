@@ -293,7 +293,7 @@ public:
   virtual void IsConnected();
   virtual void Unk04();
   virtual void ClearInputState();
-  virtual void Open(BSVirtualKeyboardDevice_kbInfo &info);
+  virtual void Start(BSVirtualKeyboardDevice_kbInfo &info);
 };
 
 extern void MessageMenuManager_CreateOKMessage(MessageMenuManager *self, const char *apHeaderText,
@@ -426,7 +426,7 @@ void StartMenuBase::ModManager_Call(
       info.maxLen = 0x40;
       info.pfCbDone = ModManager_VirtualKeyboardDone;
       info.vOffset = 0x15e;
-      BSInputDeviceManager_QVkeyboard(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->Open(info);
+      BSInputDeviceManager_QVkeyboard(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->Start(info);
     }
     break;
   case 49:

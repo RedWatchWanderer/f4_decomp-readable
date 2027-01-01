@@ -11250,8 +11250,8 @@ struct Preprocessor
 struct CompilerParseAcceptor
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void onParseStart();
+    virtual void onParseEnd();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -11267,14 +11267,14 @@ struct CompilerParseAcceptor
     virtual void vf15();
     virtual void vf16();
     virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
+    virtual void onWhileBodyEnd();
+    virtual void onForStart();
+    virtual void onForEnd();
     virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
+    virtual void onForBodyStart();
+    virtual void onForBodyEnd();
     virtual void vf24();
-    virtual void vf25();
+    virtual void onForNumericEnd();
     virtual void vf26();
     virtual void vf27();
     virtual void vf28();
@@ -11290,7 +11290,7 @@ struct CompilerParseAcceptor
     virtual void vf38();
     virtual void vf39();
     virtual void vf40();
-    virtual void vf41();
+    virtual void onRepeatStart();
     virtual void vf42();
     virtual void vf43();
     virtual void vf44();
@@ -11306,14 +11306,14 @@ struct CompilerParseAcceptor
     virtual void vf54();
     virtual void vf55();
     virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
+    virtual void onFunctionBodyStart();
+    virtual void onFunctionBodyEnd();
     virtual void vf59();
     virtual void vf60();
     virtual void vf61();
-    virtual void vf62();
+    virtual void onLocalFunctionEnd();
     virtual void vf63();
-    virtual void vf64();
+    virtual void onLocalDefEnd();
     virtual void vf65();
     virtual void vf66();
     virtual void vf67();
@@ -11329,7 +11329,7 @@ struct CompilerParseAcceptor
     virtual void vf77();
     virtual void vf78();
     virtual void vf79();
-    virtual void vf80();
+    virtual void onFunctionArgumentsStart();
     virtual void vf81();
     virtual void vf82();
     virtual void vf83();
@@ -11345,11 +11345,11 @@ struct CompilerParseAcceptor
     virtual void vf93();
     virtual void vf94();
     virtual void vf95();
-    virtual void vf96();
+    virtual void onRecordFieldEnd();
     virtual void vf97();
     virtual void vf98();
     virtual void vf99();
-    virtual void vf100();
+    virtual void onExpressionEnd();
     virtual void vf101();
     virtual void vf102();
     virtual void vf103();
@@ -11368,7 +11368,7 @@ struct CompilerParseAcceptor
     virtual void vf116();
     virtual void vf117();
     virtual void vf118();
-    virtual void vf119();
+    virtual void onPrimaryExpressionStart();
     virtual void vf120();
     virtual void vf121();
     virtual void vf122();
@@ -11389,7 +11389,7 @@ struct CompilerParseAcceptor
     virtual void vf137();
     virtual void vf138();
     virtual void vf139();
-    virtual void vf140();
+    virtual void onDefstructBacktable();
     virtual void vf141();
     virtual void vf142();
     virtual void vf143();

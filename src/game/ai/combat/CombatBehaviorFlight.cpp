@@ -607,14 +607,14 @@ namespace ns_CombatBehaviorGroundAttack_LoadGame {
 class NiRefObject {
 public:
     virtual void Unk00() throw();
-    virtual void Destroy() throw();
+    virtual void DeleteThis() throw();
 
     void AddReference() throw() { _InterlockedIncrement(&m_uiRefCount); }
     void RemoveReference() throw()
     {
         long count = _InterlockedDecrement(&m_uiRefCount);
         if (IsZero(count)) {
-            Destroy();
+            DeleteThis();
         }
     }
 
@@ -4499,7 +4499,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -4522,7 +4522,7 @@ void CombatBehaviorStack::Deallocate()
         long count0 = _InterlockedDecrement((long*)&sub->m8->m8);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (sub->m0 != 0)
@@ -9624,7 +9624,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGroundAttack_Exit(void* self
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_Exit {
 struct NiRefObject {
     virtual void Unk00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -9687,13 +9687,13 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_Exit(void* unused, Com
     if (second) {
         uint32_t remaining = _InterlockedDecrement((long*)&second->m_uiRefCount);
         if (remaining == 0)
-            second->Destroy();
+            second->DeleteThis();
     }
     NiRefObject* first = e->first;
     if (first) {
         uint32_t remaining = _InterlockedDecrement((long*)&first->m_uiRefCount);
         if (remaining == 0)
-            first->Destroy();
+            first->DeleteThis();
     }
     --CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount;
     stack->Stack_uiSize -= 0x20;

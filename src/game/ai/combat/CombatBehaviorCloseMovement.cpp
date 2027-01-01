@@ -9351,7 +9351,7 @@ class NiRefObject
 {
 public:
     virtual void Slot0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long m_uiRefCount;         // 0x08
 };
 
@@ -9391,7 +9391,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallbackToRanged_LoadGame(vo
             _InterlockedIncrement(&object->m_uiRefCount);
         frame->target = object;
         if (old && AtomicDecrement(&old->m_uiRefCount) == 0)
-            old->Destroy();
+            old->DeleteThis();
     }
     AITimer_LoadGame(frame->next, apLoadGameBuffer);
 }

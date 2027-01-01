@@ -11316,7 +11316,7 @@ void NiCamera::BSTArray_Clear_BSPointerHandle_TESObjectREFR(bool abFreeMemory)
 namespace ns_BSTArray_Clear_BSPointerHandleSmartPointer {
 struct NiRefObject {
     virtual void Unknown00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -11347,7 +11347,7 @@ void BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_
                 if (object) {
                     NiRefObject* counter = &object->counter;
                     if ((_InterlockedDecrement((long*)&counter->m_uiRefCount) & 0x3ff) == 0) {
-                        counter->Destroy();
+                        counter->DeleteThis();
                     }
                 }
                 ++item;
@@ -12501,7 +12501,7 @@ void BSTArray_DestructItems_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle
 namespace ns_BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR {
 struct NiRefObject {
     virtual void Vfn0();
-    virtual void Vfn8();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 struct Elem {
@@ -12521,7 +12521,7 @@ void BSTArray::BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandl
         if (obj) {
             NiRefObject* r = &obj->ref;
             if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3FF) == 0) {
-                r->Vfn8();
+                r->DeleteThis();
             }
         }
     }

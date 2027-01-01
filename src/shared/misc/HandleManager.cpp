@@ -165,7 +165,7 @@ extern "C" void BSReadWriteLock_UnlockWrite(void*);
 
 struct NiRefObject {
     virtual void Unused();
-    virtual void Delete();
+    virtual void DeleteThis();
     volatile long m_refCount;
 };
 
@@ -201,7 +201,7 @@ void BSPointerHandleManager_BSUntypedPointerHandle_21_5_KillSDM()
                 entry.m_pObject = 0;
                 long now = _InterlockedDecrement(&pObject2->m_refCount);
                 if ((now & 0x3ff) == 0)
-                    pObject2->Delete();
+                    pObject2->DeleteThis();
             }
 
             unsigned int next = BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail;

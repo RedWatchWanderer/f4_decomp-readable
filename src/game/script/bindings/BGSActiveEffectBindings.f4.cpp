@@ -351,7 +351,7 @@ struct IVirtualMachine {
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
+    virtual bool GetScriptObjectType(uint32_t kind, ObjectTypeInfo** out);
 };
 
 
@@ -364,7 +364,7 @@ VarType* ResolveScriptVarType(VarType* out, IVirtualMachine* vm) {
     VarType tmp;
     VarType def;
     VarType* p;
-    if (vm->ResolveType(0x15, &tp.pPtr)) {
+    if (vm->GetScriptObjectType(0x15, &tp.pPtr)) {
         p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
     } else {
         *(uint64_t*)&def = 0;

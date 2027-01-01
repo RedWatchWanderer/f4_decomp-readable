@@ -34,6 +34,12 @@ struct NiBinaryStream
     virtual uint64_t DoWrite(BSBoneLODTuple* result, int count);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(BSBoneLODTuple* apBuffer, int auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -47,8 +53,7 @@ void NiStream_SaveFixedString(NiStream* source, uint8_t* data);
 void BSBoneLODTuple_SaveBinary(BSBoneLODTuple* result, NiStream& arStream)
 {
     NiBinaryStream* accumulator = arStream.m_pkOstr;
-    uint64_t added = accumulator->DoWrite(result, 4);
-    accumulator->m_uiAbsoluteCurrentPos += added;
+    accumulator->Write(result, 4);
     NiStream_SaveFixedString(&arStream, result->BoneName);
 }
 }   // namespace ns_BSBoneLODTuple_SaveBinary

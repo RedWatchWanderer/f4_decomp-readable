@@ -520,7 +520,7 @@ struct NiNode
     virtual void vf58();
     virtual void vf59();
     virtual void vf60();
-    virtual void vf61(void*);
+    virtual void DetachChild(void*);
 };
 
 struct NiAVObject
@@ -547,7 +547,7 @@ void* TESWaterDisplacement_dtor(TESWaterDisplacement* apArg1)
     apArg1->m0 = TESWaterDisplacement_vftable;
     if (BSTSingletonSDMBase_pinstanceS_TESWaterSystem != 0)
     {
-        BSTSingletonSDMBase_pinstanceS_TESWaterSystem->m88->vf61(apArg1->spDisplacementGeometry);
+        BSTSingletonSDMBase_pinstanceS_TESWaterSystem->m88->DetachChild(apArg1->spDisplacementGeometry);
     }
     if (apArg1->spDisplacementGeometry != 0)
     {
@@ -1393,7 +1393,7 @@ struct NiAVObject { // src: CommonLibF4 NiAVObject.h
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void unk50();
+    virtual void IsTriShape();
     virtual void unk58();
     virtual void unk60();
     virtual void unk68();
@@ -4130,7 +4130,7 @@ class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetRTTI() = 0;
 };
 
 extern unsigned char BSWaterShaderProperty_ms_RTTI[];
@@ -4140,7 +4140,7 @@ uint8_t MovePlane(layout::BSGeometry* apGeometry, uint64_t arPos)
     const uint64_t pprop = reinterpret_cast<uint64_t>(apGeometry->spProperties[1].m_pObject);
     if (!(pprop == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pprop);
-        const uint64_t callResult1 = reinterpret_cast<NiObject*>(pprop)->Invoke();
+        const uint64_t callResult1 = reinterpret_cast<NiObject*>(pprop)->GetRTTI();
         if (!(callResult1 != reinterpret_cast<uintptr_t>(BSWaterShaderProperty_ms_RTTI))) {
             const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
             *reinterpret_cast<uint32_t*>(pprop + 0x84) = value4;

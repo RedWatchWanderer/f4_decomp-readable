@@ -1163,7 +1163,7 @@ struct RenderBuffer
 {
     virtual void unk00();
     virtual void AddRef();
-    virtual void unk10();
+    virtual void Release();
 };
 
 struct FilterStackEntry
@@ -1208,7 +1208,7 @@ void Scaleform_ArrayDataBase_dtor_FilterStackEntry(Scaleform_ArrayDataBase* cont
     {
         RenderBuffer* ref = element->pRenderTarget;
         if (ref != 0)
-            ref->unk10();
+            ref->Release();
 
         void* ptr = element->pPrimitive;
         if (ptr != 0)
@@ -2880,7 +2880,7 @@ Scaleform_Ptr_ID3D11RenderTargetView* Scaleform_Ptr_ID3D11RenderTargetView_opera
 namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_D3D1x_HAL {
 struct RenderBuffer {
     virtual void unk00();
-    virtual void unk08();
+    virtual void AddRef();
     virtual void Release();
 };
 
@@ -3060,7 +3060,7 @@ void* Scaleform_Ptr_Scaleform_Render_RenderBufferManager_operator_assign(Object2
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL {
 struct RenderBuffer {
     virtual void unk00();
-    virtual void unk08();
+    virtual void AddRef();
     virtual void Release();
 };
 
@@ -3869,7 +3869,7 @@ struct RenderTarget
 struct RenderBuffer
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void AddRef();
     virtual void Release();
 };
 
@@ -4140,7 +4140,7 @@ struct FilterStackEntry
 struct RenderBuffer
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void AddRef();
     virtual void vf2(int);
 };
 
@@ -5246,7 +5246,7 @@ struct Interface;
 struct RenderBuffer
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void AddRef();
     virtual void Release();
 };
 
@@ -12201,7 +12201,7 @@ struct HAL
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void initMatrices();
     virtual bool shutdownHAL();
     virtual void vf4();
     virtual void vf5();

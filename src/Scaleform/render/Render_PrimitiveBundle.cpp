@@ -801,7 +801,7 @@ namespace ns_Scaleform_Render_SortKey_ctor_SortKeyMaskType {
 class SortKeyInterface {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(int64_t) = 0;
+    virtual uint64_t AddRef(int64_t) = 0;
 };
 
 extern unsigned char SortKeyMaskInterfaces[];
@@ -811,7 +811,7 @@ uint64_t Scaleform_Render_SortKey_ctor_SortKeyMaskType(uint64_t self, uint64_t m
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(SortKeyMaskInterfaces) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(maskType)))) * 8));
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(maskType))));
     *reinterpret_cast<uint64_t*>(self) = value1;
-    reinterpret_cast<SortKeyInterface*>(value1)->Invoke(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(maskType))));
+    reinterpret_cast<SortKeyInterface*>(value1)->AddRef(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(maskType))));
     return self;
 }
 }   // namespace ns_Scaleform_Render_SortKey_ctor_SortKeyMaskType

@@ -40,7 +40,7 @@ struct hkReferencedObject
     virtual void vf0();
     virtual void vf1();
     virtual void getClassType();
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
     uint16_t m_refCount;
     uint16_t m_memSize;
 };
@@ -78,7 +78,7 @@ hkbModifierList::~hkbModifierList()
             } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
             if ((uint16_t)newVal == 0)
             {
-                modifier->DeleteThisReferencedObject();
+                modifier->deleteThisReferencedObject();
             }
         }
     }

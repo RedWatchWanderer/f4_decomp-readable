@@ -488,11 +488,11 @@ namespace BSScript
     {
     public:
         virtual ~IObjectHandlePolicy();
-        virtual void GetFormComponentType();
-        virtual void InitializeDataComponent();
-        virtual void ClearDataComponent();
-        virtual void InitComponent();
-        virtual void Unk05();
+        virtual void HandleIsType();
+        virtual void GetHandleType();
+        virtual void IsHandleLoaded();
+        virtual void IsHandleObjectAvailable();
+        virtual void ShouldAttemptToCleanHandle();
         virtual uint64_t EmptyHandle() const;
         virtual uint64_t GetHandleForObject(uint32_t auiType, const void* apObject) const;
     };

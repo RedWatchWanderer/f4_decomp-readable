@@ -10,6 +10,7 @@
 #include "shared/ObjectSlot.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "layout/Render_Matrix2x4_float.h"
+#include "types/Scaleform_Render_MeshProvider.h"
 
 // @f4 0x1421d0580  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider {
@@ -3261,7 +3262,7 @@ struct ShapeDataInterface
     virtual void unk08() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
-    virtual void unk20(uint32_t arg, void* out) = 0;
+    virtual void GetFillStyle(uint32_t arg, void* out) = 0;
 };
 
 struct MorphShapeData
@@ -3309,14 +3310,14 @@ extern void Scaleform_RefCountImpl_Release(void* ptr);
 
 void Scaleform_Render_MorphInterpolator_GetFillStyle(MorphInterpolator* context, uint32_t idx, FillStyleType* f1)
 {
-    context->pShapeData->unk20(idx, f1);
+    context->pShapeData->GetFillStyle(idx, f1);
 
     if (context->pMorphData != 0 && context->MorphRatio != 0.0f)
     {
         WorkState state;
         state.unk10 = 0;
 
-        context->pMorphData->pMorphTo->unk20(idx, &state.unk08);
+        context->pMorphData->pMorphTo->GetFillStyle(idx, &state.unk08);
 
         if (f1->pFill == 0)
         {
@@ -3475,7 +3476,7 @@ extern uint8_t Scaleform_Render_Matrix2x4_float_Identity[];
 
 uint64_t Scaleform_Render_MeshProvider_GetIdentityBounds(int64_t *argument1,uint64_t argument2)
 {
-  ((Callback3V)(*(uint64_t *)(*argument1 + 0x30)))((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(Scaleform_Render_Matrix2x4_float_Identity));
+  reinterpret_cast<Scaleform::Render::MeshProvider*>(argument1)->GetBounds(reinterpret_cast<void *>(argument2), reinterpret_cast<void *>(Scaleform_Render_Matrix2x4_float_Identity));
   return argument2;
 }
 

@@ -17,7 +17,7 @@ struct IObjectHandlePolicy
     virtual bool GetHandleType(uint64_t auiHandle, unsigned int& aruiType) const = 0;
     virtual bool IsHandleLoaded(uint64_t auiHandle) const = 0;
     virtual bool IsHandleObjectAvailable(uint64_t auiHandle) const = 0;
-    virtual void Unk28() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
     virtual uint64_t EmptyHandle() const = 0;
     virtual uint64_t GetHandleForObject(unsigned int auiType, const void* apObject) const = 0;
 };

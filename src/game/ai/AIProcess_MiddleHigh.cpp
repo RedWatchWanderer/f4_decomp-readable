@@ -2053,7 +2053,7 @@ struct InterlockedWord4At8 {
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint32_t auiCount)
@@ -2074,7 +2074,7 @@ uint64_t AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint
         } else {
             const uint64_t value511 = spequippedWeaponData;
             const uint64_t value561 = *reinterpret_cast<const uint64_t*>(value511);
-            const uint64_t callResult591 = reinterpret_cast<NiRefObject*>(value511)->Invoke();
+            const uint64_t callResult591 = reinterpret_cast<NiRefObject*>(value511)->DeleteThis();
             return callResult591;
         }
     }
@@ -4557,7 +4557,7 @@ struct NiAVObject
     virtual void vf33();
     virtual void vf34();
     virtual void vf35();
-    virtual void vf36();
+    virtual void GetBlockAllocationSize();
     virtual void vf37();
     virtual void vf38();
     virtual void vf39();
@@ -11012,7 +11012,7 @@ struct InterlockedWord4At8 {
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 uint64_t EquippedWeaponData_SetupFireSounds(uint64_t, uint64_t, uint64_t);
 
@@ -11032,7 +11032,7 @@ uint64_t AIProcess_SetupFireSounds(uint64_t self, uint64_t arFiringActor, uint64
             } else {
                 const uint64_t value771 = spequippedWeaponData;
                 const uint64_t value821 = *reinterpret_cast<const uint64_t*>(value771);
-                const uint64_t callResult851 = reinterpret_cast<NiRefObject*>(value771)->Invoke();
+                const uint64_t callResult851 = reinterpret_cast<NiRefObject*>(value771)->DeleteThis();
                 return callResult851;
             }
         }
@@ -11047,7 +11047,7 @@ uint64_t AIProcess_SetupFireSounds(uint64_t self, uint64_t arFiringActor, uint64
             } else {
                 const uint64_t value771 = spequippedWeaponData;
                 const uint64_t value821 = *reinterpret_cast<const uint64_t*>(value771);
-                const uint64_t callResult851 = reinterpret_cast<NiRefObject*>(value771)->Invoke();
+                const uint64_t callResult851 = reinterpret_cast<NiRefObject*>(value771)->DeleteThis();
                 return callResult851;
             }
         }
@@ -13763,7 +13763,7 @@ struct ActorState
     virtual void vf25(); virtual void vf26(); virtual void vf27(); virtual void vf28(); virtual void vf29();
     virtual void vf30(); virtual void vf31(); virtual void vf32(); virtual void vf33(); virtual void vf34();
     virtual void vf35();
-    virtual unsigned int vf36();
+    virtual unsigned int DoGetSitSleepState();
 };
 
 struct Actor
@@ -13800,7 +13800,7 @@ void AIProcess::UpdateAnimGraphEventTimeout(Actor& arActor, float afDeltaTime)
             {
                 timeout = 0.0f;
                 Actor_HandleFailedInteractionPackage(actor);
-                int index = (int)(actor->animGraphEventInterface.vf36() - 1);
+                int index = (int)(actor->animGraphEventInterface.DoGetSitSleepState() - 1);
                 if ((unsigned int)index <= 7)
                 {
                     switch (index)

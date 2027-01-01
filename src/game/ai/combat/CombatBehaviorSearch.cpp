@@ -5261,7 +5261,7 @@ class NiRefObject
 {
 public:
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
 
     volatile long refCount;
 };
@@ -5272,7 +5272,7 @@ struct Ptr
     {
         NiRefObject* p = object;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
-            p->Destroy();
+            p->DeleteThis();
     }
     NiRefObject* object;
 };

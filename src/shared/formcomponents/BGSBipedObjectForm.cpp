@@ -526,7 +526,7 @@ namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEnt
 // A refcounted entry: dispatch table in front, the shared count behind it.
 struct NiRefObject {
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -548,7 +548,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
         NiRefObject* node = (--it)->node;
         if (node != 0) {
             if ((_InterlockedDecrement(&node->m_uiRefCount) & 0x3ff) == 0) {
-                node->Destroy();
+                node->DeleteThis();
             }
         }
     }

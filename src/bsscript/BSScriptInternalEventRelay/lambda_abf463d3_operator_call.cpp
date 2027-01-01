@@ -146,7 +146,7 @@ namespace BSScript {
     class IObjectHandlePolicy {
     public:
         virtual void v0();
-        virtual void v1();
+        virtual void HandleIsType();
         virtual bool GetHandleType(uint64_t handle, uint32_t& typeOut);
     };
 

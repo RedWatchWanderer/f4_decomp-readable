@@ -69,30 +69,30 @@ namespace BSScript {
     class IVirtualMachine {
     public:
         virtual ~IVirtualMachine();
-        virtual void VFunc01();
-        virtual void VFunc02();
-        virtual void VFunc03();
-        virtual void VFunc04();
-        virtual void VFunc05();
-        virtual void VFunc06();
-        virtual void VFunc07();
+        virtual void SetLoader();
+        virtual void SetLinkedCallback();
+        virtual void Update();
+        virtual void UpdateTasklets();
+        virtual void SetOverstressed();
+        virtual void IsCompletelyFrozen();
+        virtual void RegisterObjectType();
         virtual void VFunc08();
-        virtual bool GetObjectTypeInfoByFormType(uint32_t auiFormType, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>& arOut) const;
+        virtual bool GetScriptObjectType(uint32_t auiFormType, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>& arOut) const;
         virtual void VFunc0A();
         virtual void VFunc0B();
-        virtual void VFunc0C();
-        virtual void VFunc0D();
-        virtual void VFunc0E();
-        virtual void VFunc0F();
-        virtual void VFunc10();
-        virtual void VFunc11();
-        virtual void VFunc12();
-        virtual void VFunc13();
-        virtual void VFunc14();
-        virtual void VFunc15();
+        virtual void GetTypeIDForScriptObject();
+        virtual void GetScriptObjectsWithATypeID();
+        virtual void GetParentNativeType();
+        virtual void TypeIsValid();
+        virtual void ReloadType();
+        virtual void TasksToJobs();
+        virtual void CalculateFullReloadList();
+        virtual void GetScriptStructType();
+        virtual void GetScriptStructTypeNoLoad();
+        virtual void GetChildStructTypes();
         virtual void VFunc16();
         virtual void VFunc17();
-        virtual void VFunc18();
+        virtual void CreateStruct();
         virtual void VFunc19();
         virtual void VFunc1A();
         virtual void BindNativeMethod(IFunction* apFunc);
@@ -127,7 +127,7 @@ namespace BSScript {
 
     inline TypeInfo GetQuestTypeInfo(IVirtualMachine* apVM) {
         BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> spType;
-        return apVM->GetObjectTypeInfoByFormType(0x50, spType)
+        return apVM->GetScriptObjectType(0x50, spType)
             ? TypeInfo(spType, false)
             : TypeInfo(1);
     }

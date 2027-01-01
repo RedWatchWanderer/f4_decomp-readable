@@ -14,6 +14,7 @@
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 #include "layout/BSGraphics_RendererData.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141d35ac0  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:85
 namespace ns_BSGraphics_Renderer_SetTextureLoadLevel {
@@ -718,7 +719,7 @@ bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, BSResourceNiB
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     uint8_t* pbuffer = (uint8_t*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uifilesize, 0, false);
-    stream->m_uiAbsoluteCurrentPos += stream->DoRead(pbuffer, uifilesize);
+    reinterpret_cast<NiBinaryStream*>(stream)->Read(pbuffer, uifilesize);
 
     const DDSFile* file = (const DDSFile*)pbuffer;
     const bool isDX10 = (file->pixelFormat.flags & 4) && file->pixelFormat.fourCC == 0x30315844;

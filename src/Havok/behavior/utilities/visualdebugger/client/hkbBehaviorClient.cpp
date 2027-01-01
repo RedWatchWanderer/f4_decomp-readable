@@ -2988,7 +2988,7 @@ struct hkReferencedObject {
     virtual void v0();
     virtual void v1();
     virtual void getClassType();
-    virtual void destroy();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t refCount;
@@ -3016,7 +3016,7 @@ struct hkReferencedObject {
                 long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
                 if (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newVal, oldVal) == oldVal) {
                     if (static_cast<uint16_t>(newVal) == 0) {
-                        const_cast<hkReferencedObject*>(this)->destroy();
+                        const_cast<hkReferencedObject*>(this)->deleteThisReferencedObject();
                     }
                     break;
                 }
@@ -3055,7 +3055,7 @@ struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
     virtual void getClassType() = 0;
-    virtual void deleteThis() const = 0;
+    virtual void deleteThisReferencedObject() const = 0;
     union {
         long m_refCountAndSize;
         struct {
@@ -3091,7 +3091,7 @@ struct hkRefPtr {
                 nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
             } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
             if ((int16_t)nextVal == 0) {
-                p->deleteThis();
+                p->deleteThisReferencedObject();
             }
         }
         m_pntr = 0;
@@ -3116,7 +3116,7 @@ struct hkRefPtr {
                 nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
             } while (_InterlockedCompareExchange((long*)&old->m_refCountAndSize, nextVal, oldVal) != oldVal);
             if ((int16_t)nextVal == 0) {
-                old->deleteThis();
+                old->deleteThisReferencedObject();
             }
         }
         m_pntr = rp.m_pntr;

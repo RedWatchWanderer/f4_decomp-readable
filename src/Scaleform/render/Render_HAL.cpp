@@ -7300,7 +7300,7 @@ public:
 	virtual void Realloc();
 	virtual void Free();
 	virtual void V13();
-	virtual unsigned __int64 V14(HAL*, unsigned int, void*);
+	virtual unsigned __int64 AllocAutoHeap(HAL*, unsigned int, void*);
 };
 
 struct HAL
@@ -7318,7 +7318,7 @@ void Scaleform_Render_HAL_initMatrices(HAL* apThis)
 	Local8 kLocal8;
 	MemoryHeap* v0 = Scaleform_Memory_pGlobalHeap;
 	kLocal8.u0 = 0x41;
-	unsigned __int64 r0 = v0->V14(apThis, 0x2c0, &kLocal8);
+	unsigned __int64 r0 = v0->AllocAutoHeap(apThis, 0x2c0, &kLocal8);
 	unsigned __int64 v1;
 	if (r0)
 	{

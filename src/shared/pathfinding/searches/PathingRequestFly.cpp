@@ -235,7 +235,7 @@ public:
     virtual void Unk09();
     virtual void ReadBool(bool* value);       // 10
     virtual void Unk11();
-    virtual void ReadFormID(uint32_t* id);    // 12
+    virtual void DoReadNumericID(uint32_t* id);    // 12
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the invalid handle
@@ -261,7 +261,7 @@ void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead& str
     stream.ReadBool(&bhasRef);
     if (bhasRef) {
         uint32_t formID;
-        stream.ReadFormID(&formID);
+        stream.DoReadNumericID(&formID);
         TESForm* pform = TESForm_GetFormByNumericID(formID);
         TESObjectREFR* pRef = NULL;
         if (pform) {
@@ -281,7 +281,7 @@ void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead& str
     stream.ReadBool(&bhasIdle);
     if (bhasIdle) {
         uint32_t formID;
-        stream.ReadFormID(&formID);
+        stream.DoReadNumericID(&formID);
         TESForm* pform = TESForm_GetFormByNumericID(formID);
         TESForm* furniture = NULL;
         if (pform && reinterpret_cast<const uint8_t*>(pform)[0x1A] == 0x51) {

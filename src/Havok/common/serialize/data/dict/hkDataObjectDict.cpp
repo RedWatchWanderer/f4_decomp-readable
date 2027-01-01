@@ -10022,7 +10022,7 @@ struct InternedStringRefCounted
     virtual void m_vfunc00();
     virtual void m_vfunc08();
     virtual void m_vfunc10();
-    virtual void m_vfunc18();
+    virtual void deleteThisReferencedObject();
 
     RefWord m_uRef;  // 0x08
 };
@@ -10072,7 +10072,7 @@ void InternedStringHandle::clear()
     {
         long next = DecrementRef(&target->m_uRef.m_iWord);
         if ((unsigned short)next == 0)
-            target->m_vfunc18();
+            target->deleteThisReferencedObject();
     }
 
     m_pField0 = &InternedNullRefCounted;
@@ -10181,7 +10181,7 @@ struct hkDataArrayImpl
 {
     virtual void Reserved0();
     virtual void getType();
-    virtual void* Call();   // vtable +0x10
+    virtual void* clear();   // vtable +0x10
 };
 
 struct ArrayOfTuplesImplementation { unsigned char pad18[0x18]; hkDataArrayImpl* m_impl; };
@@ -10190,7 +10190,7 @@ struct View { unsigned char pad10[0x10]; ArrayOfTuplesImplementation* m_owner; }
 // Calls the target's virtual method through the two levels of indirection.
 extern "C" void* ArrayOfTuplesImplementation_View_clear(View* self)
 {
-    return self->m_owner->m_impl->Call();
+    return self->m_owner->m_impl->clear();
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_clear
 

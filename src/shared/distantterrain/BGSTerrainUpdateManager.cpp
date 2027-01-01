@@ -1096,9 +1096,9 @@ bool BGSTerrainUpdateManager_RequestExistence(void* a, void* b, int* c)
 struct Item
 {
     virtual void unk00(int flags) = 0;
-    virtual bool unk08() = 0;
-    virtual void unk10() = 0;
-    virtual bool unk18() = 0;
+    virtual bool GetFormComponentType() = 0;
+    virtual void InitializeDataComponent() = 0;
+    virtual bool ClearDataComponent() = 0;
     virtual void unk20() = 0;
 };
 
@@ -1121,13 +1121,13 @@ void BGSTerrainUpdateManager_ProcessUpdates(Container* container)
     while (uicurUpdate < container->base.size)
     {
         Item* pupdate = container->PendingUpdates_pBuffer[uicurUpdate];
-        if (!pupdate->unk18())
+        if (!pupdate->ClearDataComponent())
         {
             pupdate->unk20();
         }
-        else if (pupdate->unk08())
+        else if (pupdate->GetFormComponentType())
         {
-            pupdate->unk10();
+            pupdate->InitializeDataComponent();
             changed = true;
         }
         else

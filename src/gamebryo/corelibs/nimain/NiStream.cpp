@@ -659,6 +659,12 @@ public:
 	virtual void GetBufferInfo();
 	virtual unsigned __int64 DoRead(void*, unsigned int);
 	unsigned __int64 m_uiAbsoluteCurrentPos;
+    unsigned __int64 Read(void* apBuffer, unsigned auiBytes)
+    {
+        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct Local8
@@ -684,8 +690,7 @@ void NiStream::ReadLinkID()
 {
 	Local8 uiLinkID;
 	NiBinaryStream* p3982 = m_pkIstr;
-	unsigned __int64 r0 = p3982->DoRead(&uiLinkID, 4);
-	p3982->m_uiAbsoluteCurrentPos = p3982->m_uiAbsoluteCurrentPos + r0;
+	p3982->Read(&uiLinkID, 4);
 	Type* v1 = pLinkIDAS;
 	unsigned int capacity2 = v1->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&v1->k0);
@@ -2024,6 +2029,12 @@ public:
     virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
+    uint64_t Write(const void* apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // Object stream; only the fields used here.
@@ -2043,7 +2054,7 @@ uint64_t NiStream::PreSaveObjectSizeTable()
     uint32_t uiStandInValue = 0;
     for (uint32_t ui = 0; ui < m_kObjects_m_uiSize; ++ui) {
         NiBinaryStream* output = m_pkOstr;
-        output->m_uiAbsoluteCurrentPos += output->DoWrite(&uiStandInValue, 4);
+        output->Write(&uiStandInValue, 4);
     }
     return uiOffset;
 }
@@ -2092,6 +2103,12 @@ struct NiBinaryStream
     virtual void GetBufferInfo();
     virtual size_t DoRead(void* buffer, size_t bytes);
     size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct CountedArray
@@ -2142,7 +2159,7 @@ bool NiStream_LoadObjectSizeTable(BSStream* self)
     {
         NiBinaryStream* s = self->m_pkIstr;
         uint32_t v = 0;
-        s->m_uiAbsoluteCurrentPos += s->DoRead(&v, 4);
+        s->Read(&v, 4);
         values->SetAt(ui, v);
     }
     return true;
@@ -2579,7 +2596,7 @@ struct Stream
 
 void NiBinaryStreamSave_bool(Stream* os, const void* pValue, unsigned int uiNumEls)
 {
-	os->m_uiAbsoluteCurrentPos += os->DoWrite(pValue, uiNumEls);
+	reinterpret_cast<NiBinaryStream*>(os)->Write(pValue, uiNumEls);
 }
 
 // @f4 0x141bbcaa0  gamebryo/corelibs/nimain/NiStream.inl:48
@@ -5292,7 +5309,7 @@ void NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_RemoveAll(Contai
 namespace ns_NiTLargeArray_RemoveAll {
 struct NiRefObject {
     virtual void unk00();
-    virtual void release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -5312,7 +5329,7 @@ void NiTLargeArray_RemoveAll(NiTLargeArray* container)
             container->m_pBase[i] = 0;
             long count0 = _InterlockedDecrement(&object->m_uiRefCount);
             if (count0 == 0)
-                object->release();
+                object->DeleteThis();
         }
     }
     container->m_uiSize = 0;

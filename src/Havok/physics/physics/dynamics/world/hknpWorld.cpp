@@ -15682,7 +15682,7 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void Destroy();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -15718,7 +15718,7 @@ public:
                 desired = old ^ (((old - 1) ^ old) & 0xffff);
             } while (_InterlockedCompareExchange(&state, desired, old) != old);
             if ((uint16_t)desired == 0)
-                Destroy();
+                deleteThisReferencedObject();
         }
     }
 };

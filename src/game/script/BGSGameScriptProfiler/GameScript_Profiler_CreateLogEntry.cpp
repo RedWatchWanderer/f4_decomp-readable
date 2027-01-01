@@ -126,20 +126,20 @@ namespace BSScript {
 
     struct IObjectHandlePolicy {
         virtual ~IObjectHandlePolicy() {}
-        virtual void Slot1() = 0;
-        virtual void Slot2() = 0;
-        virtual void Slot3() = 0;
-        virtual void Slot4() = 0;
-        virtual void Slot5() = 0;
-        virtual void Slot6() = 0;
-        virtual void Slot7() = 0;
-        virtual void Slot8() = 0;
-        virtual void Slot9() = 0;
-        virtual void Slot10() = 0;
-        virtual void Slot11() = 0;
-        virtual void Slot12() = 0;
-        virtual void Slot13() = 0;
-        virtual void Slot14() = 0;
+        virtual void HandleIsType() = 0;
+        virtual void GetHandleType() = 0;
+        virtual void IsHandleLoaded() = 0;
+        virtual void IsHandleObjectAvailable() = 0;
+        virtual void ShouldAttemptToCleanHandle() = 0;
+        virtual void EmptyHandle() = 0;
+        virtual void GetHandleForObject() = 0;
+        virtual void HasParent() = 0;
+        virtual void GetParentHandle() = 0;
+        virtual void GetHandleScriptsMovedFrom() = 0;
+        virtual void GetSaveRemappedHandle() = 0;
+        virtual void GetObjectForHandle() = 0;
+        virtual void PersistHandle() = 0;
+        virtual void ReleaseHandle() = 0;
         virtual void ConvertHandleToString(uint64_t auiHandle, BSFixedString& arOutString) const = 0;
     };
 

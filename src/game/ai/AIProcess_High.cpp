@@ -12167,7 +12167,7 @@ struct MiddleHighProcessData {
 struct NiRefObject {
     long m_uiRefCount;
     virtual void first();
-    virtual void release();
+    virtual void DeleteThis();
 };
 
 class MiddleLowProcessData;
@@ -12212,7 +12212,7 @@ void AIProcess::StartNewPackage(Actor* apActor, TESPackage* apPack)
         NiRefObject* block = (NiRefObject*)((char*)refr + 0x20);
         long oldValue = _InterlockedExchangeAdd(&block->m_uiRefCount, -1) - 1;
         if ((oldValue & 0x3ff) == 0)
-            block->release();
+            block->DeleteThis();
     }
 
     bool bqueue = false;

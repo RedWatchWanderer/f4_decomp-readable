@@ -812,8 +812,8 @@ public:
     virtual void WriteUInt32(uint32_t value);
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
     virtual void v10(); virtual void DoWriteNumericID();
-    virtual void WriteHandle(const void* handle);
-    virtual void WriteFormHandle(const void* handle);
+    virtual void DoWritePathingRequest(const void* handle);
+    virtual void DoWritePathingSolution(const void* handle);
 };
 
 // src: RTTI (.?AVMovementAgentPathFollowerFlight@@); fields from this function
@@ -841,8 +841,8 @@ void MovementAgentPathFollowerFlight_SaveGame(MovementAgentPathFollowerFlight* a
     arStream->WriteUInt32(agent->State_ePathFollowerState);
     arStream->WriteFloat(agent->fApproximateSolutionDistance);
     arStream->WriteFloat(agent->fSolutionDistanceTraveled);
-    arStream->WriteHandle(agent->unk58);
-    arStream->WriteFormHandle(agent->unk60);
+    arStream->DoWritePathingRequest(agent->unk58);
+    arStream->DoWritePathingSolution(agent->unk60);
     arStream->WriteFloat(agent->State_fCurveDistanceTraveled);
     arStream->WriteUInt32(agent->uiCurPathNodeIndex);
     arStream->WriteUInt32(agent->uiLastPathNodeIndex);

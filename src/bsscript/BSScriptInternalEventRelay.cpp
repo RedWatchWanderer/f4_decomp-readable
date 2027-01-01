@@ -677,37 +677,37 @@ struct SmartPtr {
 
 struct IVirtualMachine {
     virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void s8();
     virtual void s9();
     virtual void s10();
     virtual void s11();
-    virtual void s12();
-    virtual void s13();
-    virtual void s14();
-    virtual void s15();
-    virtual void s16();
-    virtual void s17();
-    virtual void s18();
-    virtual void s19();
-    virtual void s20();
-    virtual void s21();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void s22();
-    virtual void s23();
-    virtual void s24();
+    virtual void CreateObject();
+    virtual void CreateStruct();
     virtual void s25();
     virtual void s26();
-    virtual void s27();
+    virtual void BindNativeMethod();
     virtual void s28();
     virtual void s29();
-    virtual void s30();
-    virtual unsigned char s31(__int64, __int64, int, __int64, unsigned char);
+    virtual void ForEachBoundObject();
+    virtual unsigned char FindBoundObject(__int64, __int64, int, __int64, unsigned char);
 };
 struct vc1 {
     virtual void s0();
@@ -799,7 +799,7 @@ struct vc3 {
 
 static __forceinline unsigned char DoPolicyCall(IVirtualMachine* policy, SmartPtr* typePtr, void* name, int zero, SmartPtr* args, unsigned char flag)
 {
-    return policy->s31((__int64)typePtr->object, (__int64)name, zero, (__int64)args->object, flag);
+    return policy->FindBoundObject((__int64)typePtr->object, (__int64)name, zero, (__int64)args->object, flag);
 }
 
 extern "C" void (*imp_Xbad_function_call_std_YAXXZ[])();
@@ -1141,56 +1141,56 @@ extern "C" const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_3a5
 
 struct IVirtualMachine {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
+    virtual void SetLoader() = 0;
+    virtual void SetLinkedCallback() = 0;
+    virtual void Update() = 0;
+    virtual void UpdateTasklets() = 0;
+    virtual void SetOverstressed() = 0;
+    virtual void IsCompletelyFrozen() = 0;
+    virtual void RegisterObjectType() = 0;
     virtual void unk40() = 0;
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual void unk68() = 0;
-    virtual void unk70() = 0;
-    virtual void unk78() = 0;
-    virtual void unk80() = 0;
-    virtual void unk88() = 0;
-    virtual void unk90() = 0;
-    virtual void unk98() = 0;
-    virtual void unkA0() = 0;
-    virtual void unkA8() = 0;
+    virtual void GetTypeIDForScriptObject() = 0;
+    virtual void GetScriptObjectsWithATypeID() = 0;
+    virtual void GetParentNativeType() = 0;
+    virtual void TypeIsValid() = 0;
+    virtual void ReloadType() = 0;
+    virtual void TasksToJobs() = 0;
+    virtual void CalculateFullReloadList() = 0;
+    virtual void GetScriptStructType() = 0;
+    virtual void GetScriptStructTypeNoLoad() = 0;
+    virtual void GetChildStructTypes() = 0;
     virtual void unkB0() = 0;
     virtual void unkB8() = 0;
-    virtual void unkC0() = 0;
+    virtual void CreateStruct() = 0;
     virtual void unkC8() = 0;
     virtual void unkD0() = 0;
-    virtual void unkD8() = 0;
+    virtual void BindNativeMethod() = 0;
     virtual void unkE0() = 0;
     virtual void unkE8() = 0;
-    virtual void unkF0() = 0;
-    virtual void unkF8() = 0;
-    virtual void unk100() = 0;
-    virtual void unk108() = 0;
-    virtual void unk110() = 0;
-    virtual void unk118() = 0;
-    virtual void unk120() = 0;
+    virtual void ForEachBoundObject() = 0;
+    virtual void FindBoundObject() = 0;
+    virtual void MoveBoundObjects() = 0;
+    virtual void ResetAllBoundObjects() = 0;
+    virtual void CastObject() = 0;
+    virtual void SetPropertyValue() = 0;
+    virtual void GetPropertyValue() = 0;
     virtual void unk128() = 0;
     virtual void unk130() = 0;
-    virtual void unk138() = 0;
-    virtual void unk140() = 0;
-    virtual void unk148() = 0;
-    virtual void unk150() = 0;
-    virtual void unk158() = 0;
-    virtual void unk160() = 0;
+    virtual void HandleImplementsEvent() = 0;
+    virtual void AddEventRelay() = 0;
+    virtual void RemoveEventRelay() = 0;
+    virtual void RemoveAllEventRelays() = 0;
+    virtual void SendEvent() = 0;
+    virtual void DispatchStaticCall() = 0;
     virtual void unk168() = 0;
     virtual void unk170() = 0;
-    virtual void unk178() = 0;
-    virtual void unk180() = 0;
-    virtual void unk188() = 0;
-    virtual void* unk190() = 0;
+    virtual void DispatchUnboundMethodCall() = 0;
+    virtual void IsWaitingOnLatent() = 0;
+    virtual void ReturnFromLatent() = 0;
+    virtual void* GetErrorLogger() = 0;
 };
 
 struct BSTSmartPointer_BSScript_Object {
@@ -1264,7 +1264,7 @@ int BSScriptInternalEventRelay_lambda_42d55911_operator_call(Worker* worker, BST
     void* v3 = worker->aEventName;
     frame.captured.unk18 = v3;
 
-    void* target = v4->unk190();
+    void* target = v4->GetErrorLogger();
     BSScript_ICachedErrorMessage_ctor(&frame.error);
     frame.error.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_vftable;
     frame.error.captured = &frame.captured;
@@ -2418,10 +2418,10 @@ struct IVMSaveLoadInterface
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual void CleanupSave();
     virtual void vf6();
     virtual void vf7();
-    virtual void* vf8(void*);
+    virtual void* GetSaveHandleForObject(void*);
 };
 
 struct BSStorage
@@ -2431,7 +2431,7 @@ struct BSStorage
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual uint32_t vf5(int, void*);
+    virtual uint32_t Write(int, void*);
     uint8_t pad8[0x8];
     StreamBuffer* upStreamBuffer; // +0x10
     unsigned char UseStreamBuffer; // +0x18
@@ -2458,7 +2458,7 @@ unsigned int Object::BSScript_Internal_SaveTargetFunctor_operator_call(BSTSmartP
     StreamBuffer* value2;
     void* value3;
     if (this->bSuccess != 0) {
-        tmp = this->kSaveLoadInterface->vf8(akObj->pPtr);
+        tmp = this->kSaveLoadInterface->GetSaveHandleForObject(akObj->pPtr);
         value = this->rkStorage;
         if (value->UseStreamBuffer != 0 && value->upStreamBuffer != 0)
         {
@@ -2473,7 +2473,7 @@ unsigned int Object::BSScript_Internal_SaveTargetFunctor_operator_call(BSTSmartP
             value5 = 1 + 0;
             goto L_84;
         }
-        if ((value->vf5(8, &tmp)) != 0)
+        if ((value->Write(8, &tmp)) != 0)
         {
             goto L_82;
         }

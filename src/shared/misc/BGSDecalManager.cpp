@@ -884,7 +884,7 @@ struct NiNode {
 };
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 extern "C" void BSTArray_ConditionalRemove_BGSDecalNode(__int64, __int64, unsigned char);
@@ -1003,7 +1003,7 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
                           t31 = (int)_InterlockedDecrement((long*)(t29));
                           if (t31 == (int)0) {
                               v1123 = (__int64)(*(__int64*)((char*)(v1122)));
-                              ((NiRefObject*)(v1122))->s1();
+                              ((NiRefObject*)(v1122))->DeleteThis();
                           }
                       }
                       v1119 = (__int64)(v1119 + (__int64)8);
@@ -7736,7 +7736,7 @@ struct Object3
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -7764,7 +7764,7 @@ void BGSDecalManager::RemoveAllPermanentDecals()
                     long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value6->vf1();
+                        value6->DeleteThis();
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x8);

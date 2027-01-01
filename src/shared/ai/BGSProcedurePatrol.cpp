@@ -47,6 +47,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "shared/IBSTCreator.h"
+class IProcedureTreeExecState;
 
 // @f4 0x1406ebe90  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1544,7 +1546,7 @@ void BGSProcedurePatrolExecState_RecycleChildren(int64_t self)
 
     if (iProcedureTreeExecState2 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback3*>((*iProcedureTreeExecState2 + 0x10)))((uint64_t)(iProcedureTreeExecState2), (uint64_t)(value2));
+      reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(iProcedureTreeExecState2)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(value2));
 
     }
 
@@ -1564,7 +1566,7 @@ void BGSProcedurePatrolExecState_RecycleChildren(int64_t self)
 
     if (iProcedureTreeExecState2 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback5*>((*iProcedureTreeExecState2 + 0x10)))((uint64_t)(iProcedureTreeExecState2), (uint64_t)(value2));
+      reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(iProcedureTreeExecState2)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(value2));
 
     }
 
@@ -2940,7 +2942,7 @@ namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedurePatrolParamTypes
 class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
@@ -2959,7 +2961,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedurePatrolParamTypes(uint32_t iparamIndex)
 {
-    kProcedurePatrolParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedurePatrolParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedurePatrolParamTypes
 

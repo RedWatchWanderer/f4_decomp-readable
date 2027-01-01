@@ -997,7 +997,7 @@ namespace ns_CleanupQueue_ProcessNextItem_TempEffectQueuePolicy {
 struct NiRefObject
 {
     virtual void unk00();
-    virtual void Release();
+    virtual void DeleteThis();
 
     long m_uiRefCount;
 };
@@ -1014,7 +1014,7 @@ static inline void DecRef(NiRefObject* object)
     {
         long remaining = _InterlockedDecrement(&object->m_uiRefCount);
         if (remaining == 0)
-            object->Release();
+            object->DeleteThis();
     }
 }
 

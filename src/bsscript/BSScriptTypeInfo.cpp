@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include "MemoryManager.h"
 #include "layout/BSTSmartPointer_StructTypeInfo.h"
+#include "types/BSScript_IComplexType.h"
 
 // @f4 0x1426fcb40  bsscript/BSScriptTypeInfo.cpp:22
 namespace ns_BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo {
@@ -300,7 +301,7 @@ int64_t * BSScript_TypeInfo_GetArrayStructTypeInfo(uint64_t * __restrict self)
       pl3 = (int64_t *)(*self & 0xfffffffffffffffe);
     }
     if ((int64_t *)0x0 != pl3) {
-      i2 = (unsigned int)((**(code_t **)(*pl3 + 8))(pl3));
+      i2 = (unsigned int)(reinterpret_cast<BSScript::IComplexType*>(pl3)->GetRawType());
       if (i2 == 7) {
         return pl3;
       }

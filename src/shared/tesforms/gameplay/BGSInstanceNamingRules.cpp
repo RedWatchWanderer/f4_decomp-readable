@@ -341,7 +341,7 @@ public:
     virtual void ClearDataComponent();
     virtual void InitComponent();
     virtual void Unk28();
-    virtual void Unk30(const BGSKeywordForm* source);
+    virtual void CopyComponent(const BGSKeywordForm* source);
 
     uint64_t unk08;
     uint64_t pKeywordsA;
@@ -353,7 +353,7 @@ struct BGSInstanceNamingRules_RuleData {
     BGSInstanceNamingRules_RuleData& operator=(const BGSInstanceNamingRules_RuleData& source)
     {
         BSFixedStringCS_operator_assign(&strText, &source.strText);
-        KeywordList.Unk30(&source.KeywordList);
+        KeywordList.CopyComponent(&source.KeywordList);
         fCompareVal = source.fCompareVal;
         ucPropertyBridgeArrayIndex = source.ucPropertyBridgeArrayIndex;
         ucOperator = source.ucOperator;

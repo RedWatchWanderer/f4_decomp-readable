@@ -10105,7 +10105,7 @@ class NiRefObject
 {
 public:
     virtual void Unused();
-    virtual void Destroy();         // vtable slot 1
+    virtual void DeleteThis();         // vtable slot 1
     long m_uiRefCount;                  // 0x08
 };
 
@@ -10118,7 +10118,7 @@ struct Element
     {
         NiRefObject* obj = object;
         if (obj && AtomicDecrement(&obj->m_uiRefCount) == 0)
-            obj->Destroy();
+            obj->DeleteThis();
     }
 };
 
@@ -12252,7 +12252,7 @@ class NiRefObject
 {
 public:
     virtual void Unused();
-    virtual void Destroy();         // vtable slot 1
+    virtual void DeleteThis();         // vtable slot 1
     long m_uiRefCount;                  // 0x08
 };
 
@@ -12282,7 +12282,7 @@ void BSTArray::BSTArray_Clear_BSDismember(bool abFreeMemory)
             for (uint64_t n = count; n; --n, ++it) {
                 NiRefObject* obj = it->spLimb;
                 if (obj && AtomicDecrement(&obj->m_uiRefCount) == 0)
-                    obj->Destroy();
+                    obj->DeleteThis();
             }
         }
         if (abFreeMemory)

@@ -11860,7 +11860,7 @@ void Scaleform_HashsetCachedNodeEntry_Clear_ShapeMeshProvider(layout::HashsetCac
 
   value1 = self->Value.Second.pObject;
   if (value1 != 0) {
-    ((Callback1V)(*(uint64_t *)(*(int64_t *)(reinterpret_cast<int64_t>(value1) + 0x10) + 0x10)))((uint64_t)(reinterpret_cast<int64_t>(value1) + 0x10));
+    reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<int64_t>(value1) + 0x10)->Release();
   }
   self->NextInChain = 0xfffffffffffffffe;
   return;
@@ -13192,7 +13192,7 @@ void Scaleform_HashsetCachedNodeEntry_Free_ShapeMeshProvider(layout::HashsetCach
 
   value1 = self->Value.Second.pObject;
   if (value1 != 0) {
-    ((Callback1V)(*(uint64_t *)(*(int64_t *)(reinterpret_cast<int64_t>(value1) + 0x10) + 0x10)))((uint64_t)(reinterpret_cast<int64_t>(value1) + 0x10));
+    reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<int64_t>(value1) + 0x10)->Release();
   }
   self->NextInChain = 0xfffffffffffffffe;
   return;
@@ -17784,7 +17784,7 @@ struct ASMovieRootBase
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
+    virtual void ForceEmergencyCollect();
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();

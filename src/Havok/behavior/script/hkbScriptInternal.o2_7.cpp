@@ -1704,7 +1704,7 @@ struct CompilerStateInterface
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10(const char* message, int* code) = 0;
+    virtual void signalError(const char* message, int* code) = 0;
 };
 
 struct CompilerToken
@@ -1800,7 +1800,7 @@ CompilerToken CompilerLexer::hkbInternal_hks_CompilerLexer_getToken()
                     return result;
                 }
                 errToken[0] = 0x400023;
-                this->m_compilerState->unk10("invalid long string delimiter", errToken);
+                this->m_compilerState->signalError("invalid long string delimiter", errToken);
                 continue;
             }
             this->m_reader.hkbInternal_hks_CompilerReader_skipNext();

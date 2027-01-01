@@ -4052,7 +4052,7 @@ typedef volatile long AtomicLong;
 // A node held by the array: its reference-count sub-object sits at +0x20.
 struct NiRefObject {
     virtual void unkVirtual();
-    virtual void Release();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;  // 0x08
 };
 
@@ -4081,7 +4081,7 @@ void BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_Clear(BSTArray_NiPointer_Act
             if (node != nullptr) {
                 NiRefObject* ref = &node->ref;
                 if ((_InterlockedDecrement((AtomicLong*)&ref->m_uiRefCount) & 0x3ff) == 0) {
-                    ref->Release();
+                    ref->DeleteThis();
                 }
             }
             ++elements;

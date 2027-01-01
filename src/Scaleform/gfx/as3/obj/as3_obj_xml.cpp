@@ -651,8 +651,8 @@ struct XMLSupport
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
-    virtual void* vf11();
+    virtual void GetClassTraitsXML();
+    virtual void* GetITraitsXML();
 };
 
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
@@ -676,7 +676,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_XML_PropertyIsEnumerableProto(void* ti,
 {
     if (_this->IsObject())
     {
-        void* r1 = vm->XMLSupport_->vf11();
+        void* r1 = vm->XMLSupport_->GetITraitsXML();
         void* all = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(r1);
         void* t10 = _this->m10;
         void* proto = Scaleform_GFx_AS3_Class_GetPrototype(all);
@@ -1602,7 +1602,7 @@ struct XMLSupport
     virtual void* unk50();
     virtual void* unk58();
     virtual void* unk60();
-    virtual void* unk68();
+    virtual void* GetITraitsXMLList();
 };
 
 struct StringManager
@@ -1661,7 +1661,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_toStringProto(void* ti, VM* vm,
 {
     if (_this->IsObject())
     {
-        void* p = vm->XMLSupport_->unk68();
+        void* p = vm->XMLSupport_->GetITraitsXMLList();
         void* q = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(p);
         void* held = _this->field10;
         void* r = Scaleform_GFx_AS3_Class_GetPrototype(q);

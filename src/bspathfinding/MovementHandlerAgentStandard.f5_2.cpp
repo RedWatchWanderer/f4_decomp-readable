@@ -363,7 +363,7 @@ public:
     virtual void Slot10();
     // Q14: the registered interface for a type descriptor; it returns the stand-in interface type,
     // so the other look-ups view the result as their interface with a reinterpret_cast
-    virtual RegisteredInterfaceStandIn* Slot18(const unsigned int& arType);   // +0x18
+    virtual RegisteredInterfaceStandIn* GetInterface(const unsigned int& arType);   // +0x18
 };
 
 namespace MovementLargeDelta
@@ -620,7 +620,7 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
     bool bDampenOrientation = true;
     bool bUpdateOrientation = true;
     bool bDampenMovement = true;
-    RegisteredInterfaceStandIn* pInterface = pRegisterInterface ? pRegisterInterface->Slot18(IMovementQueryState_TypeString) : 0;
+    RegisteredInterfaceStandIn* pInterface = pRegisterInterface ? pRegisterInterface->GetInterface(IMovementQueryState_TypeString) : 0;
     const bool bInterfaceControlled = pInterface && (!pInterface->Slot10() || !pController->DoCanRotate());
 
     // Q14: the branch without the interface is written first
@@ -818,7 +818,7 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
     desiredOrientation_WS.z = arUpdateData.rUpdateData.Angle.z;
     MovementUtils::WrapEulerAngleVector(desiredOrientation_WS);
 
-    IMovementQueryPathingState* pqueryPathingState = pRegisterInterface ? reinterpret_cast<IMovementQueryPathingState*>(pRegisterInterface->Slot18(IMovementQueryPathingState_TypeString)) : 0;
+    IMovementQueryPathingState* pqueryPathingState = pRegisterInterface ? reinterpret_cast<IMovementQueryPathingState*>(pRegisterInterface->GetInterface(IMovementQueryPathingState_TypeString)) : 0;
     BSTSmartPointer<BSPathingRequest> sprequest;
     if (pqueryPathingState)
         pqueryPathingState->GetPathingRequest(sprequest);
@@ -826,7 +826,7 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
     AlignedPoint3A lastFrameMovementAngle_BS(NiPoint3::ZERO);
     AlignedPoint3A lastFrameAngularVelocity(NiPoint3::ZERO);
     float flastFrameMovementSpeed;
-    IMovementQueryDeltas* pqueryDeltas = pRegisterInterface ? reinterpret_cast<IMovementQueryDeltas*>(pRegisterInterface->Slot18(IMovementQueryDeltas_TypeString)) : 0;
+    IMovementQueryDeltas* pqueryDeltas = pRegisterInterface ? reinterpret_cast<IMovementQueryDeltas*>(pRegisterInterface->GetInterface(IMovementQueryDeltas_TypeString)) : 0;
     if (pqueryDeltas && State.eState != MovementHandlerAgentStandard_STATE::PLAYING_ANIM && State.eState != MovementHandlerAgentStandard_STATE::PLAYING_OTHER_ANIM)
     {
         lastFrameMovementAngle_BS = pqueryDeltas->GetLastFrameMovement();
@@ -842,7 +842,7 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
 
     bool ballowRotation = false;
     bool bAllowIdles = true;
-    IMovementMotionDrivenControl* pIdleControl = pRegisterInterface ? reinterpret_cast<IMovementMotionDrivenControl*>(pRegisterInterface->Slot18(IMovementMotionDrivenControl_TypeString)) : 0;
+    IMovementMotionDrivenControl* pIdleControl = pRegisterInterface ? reinterpret_cast<IMovementMotionDrivenControl*>(pRegisterInterface->GetInterface(IMovementMotionDrivenControl_TypeString)) : 0;
     if (pIdleControl)
     {
         bAllowIdles = pIdleControl->GetAllowIdleTransitions();
@@ -882,7 +882,7 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
             AlignedPoint3A desiredMovementAngle_BS = arUpdateData.rUpdateData.Translation.EulerAngles - desiredOrientation_WS;
             MovementUtils::WrapEulerAngleVector(desiredMovementAngle_BS);
 
-            IMovementQueryPathFollowing* pPathFollowing = pRegisterInterface ? reinterpret_cast<IMovementQueryPathFollowing*>(pRegisterInterface->Slot18(IMovementQueryPathFollowing_TypeString)) : 0;
+            IMovementQueryPathFollowing* pPathFollowing = pRegisterInterface ? reinterpret_cast<IMovementQueryPathFollowing*>(pRegisterInterface->GetInterface(IMovementQueryPathFollowing_TypeString)) : 0;
             const unsigned int efollowerWantsC = pPathFollowing ? pPathFollowing->GetPathingMode() : 0;
 
             bool bpathIdleTried = false;
@@ -1020,7 +1020,7 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
 
         if (bcanStrafeSidewaysC && pRegisterInterface)
         {
-            IMovementMessageInterface* pMessageTarget = reinterpret_cast<IMovementMessageInterface*>(pRegisterInterface->Slot18(IMovementMessageInterface_TypeString));
+            IMovementMessageInterface* pMessageTarget = reinterpret_cast<IMovementMessageInterface*>(pRegisterInterface->GetInterface(IMovementMessageInterface_TypeString));
             if (pMessageTarget)
             {
                 const float flastFrameYaw = lastFrameMovementAngle_BS.z;

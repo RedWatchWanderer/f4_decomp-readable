@@ -2385,7 +2385,7 @@ struct MemoryHeap
     virtual void AddRef();
     virtual void Release();
     virtual void vf9();
-    virtual void* vf10(int, int);
+    virtual void* Alloc(int, int);
 };
 
 struct Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_XML
@@ -2398,7 +2398,7 @@ void* Scaleform_GFx_AS3_Instances_fl_XMLProcInstr_ctor(void*, void*, void*, void
 void* Scaleform_GFx_AS3_Instances_fl_XMLProcInstr_DeepCopy(Object* apArg1, Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_XML* apArg2, void* parent)
 {
     void* value = apArg1->pTraits;
-    void* result = apArg1->pTraits->pVM->MHeap->vf10(0 + 0x58, 0);
+    void* result = apArg1->pTraits->pVM->MHeap->Alloc(0 + 0x58, 0);
     if (result != 0)
     {
         void* result2 = Scaleform_GFx_AS3_Instances_fl_XMLProcInstr_ctor(result, value, &apArg1->m40, &apArg1->m50, parent);

@@ -4685,7 +4685,7 @@ struct XML
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
+    virtual void Finalize_GC();
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
@@ -13826,7 +13826,7 @@ class DisplayObjectBase {
 public:
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
+    virtual void GetMatrix();
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
@@ -15351,7 +15351,7 @@ struct DisplayObjectBase
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
+    virtual void GetMatrix();
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();

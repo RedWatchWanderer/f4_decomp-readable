@@ -4504,13 +4504,13 @@ extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
 
 struct NiRefObject {
     virtual void Unused() {}
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     long m_uiRefCount;
 
     uint32_t DecRef() {
         uint32_t r = _InterlockedDecrement(&m_uiRefCount);
         if (r == 0) {
-            ReleaseThis();
+            DeleteThis();
         }
         return r;
     }
@@ -5486,7 +5486,7 @@ extern "C" void ScrapHeap_Deallocate(void* alloc, void* page);
 
 struct NiRefObject {
     virtual void Unused() {}
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     long m_uiRefCount;
 };
 
@@ -5541,7 +5541,7 @@ void BSTObjectArena::Clear(bool freePages) {
         if (obj != NULL) {
             long left = _InterlockedDecrement(&obj->m_uiRefCount);
             if (left == 0) {
-                obj->ReleaseThis();
+                obj->DeleteThis();
             }
         }
         Page* cur = pHead;

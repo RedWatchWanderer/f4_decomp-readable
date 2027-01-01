@@ -1624,7 +1624,7 @@ struct ASSupport
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void CreateASIMEManager();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -2089,7 +2089,7 @@ struct ASSupport
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void CreateASIMEManager();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();

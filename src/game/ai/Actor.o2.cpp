@@ -8161,7 +8161,7 @@ struct PlayerCharacter
     virtual void ShouldPerformRevert();
     virtual void UpdateAnimation();
     virtual void CollectPickNodes();
-    virtual BSTSmartPointer_BipedAnim* vf161(unsigned char);
+    virtual BSTSmartPointer_BipedAnim* GetBiped(unsigned char);
 };
 
 struct BSTSmartPointer_BipedAnim
@@ -8226,7 +8226,7 @@ void Actor::DoReset3D(bool abReloadAll, unsigned int auiAdditionalFlags, unsigne
             {
                 if ((void*)this == TESObjectREFR_pPlayerRefr)
                 {
-                    result2 = pPlayer->vf161(0);
+                    result2 = pPlayer->GetBiped(0);
                     BipedAnim* spbipedAnim = result2->pPtr;
                     if (spbipedAnim != 0)
                     {
@@ -8236,7 +8236,7 @@ void Actor::DoReset3D(bool abReloadAll, unsigned int auiAdditionalFlags, unsigne
                             BipedAnim_RemoveAllParts(spbipedAnim);
                         }
                     }
-                    result4 = pPlayer->vf161(1);
+                    result4 = pPlayer->GetBiped(1);
                     BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(&spbipedAnim, result4);
                     if (spbipedAnim == 0)
                     {

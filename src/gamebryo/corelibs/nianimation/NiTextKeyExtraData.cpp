@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "types/NiTextKey.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c46af0  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:74
 void NiExtraData_LinkObject();
@@ -79,7 +80,7 @@ template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: modding community (Gamebryo NiTextKey: a time and a string, 0x10 bytes)
