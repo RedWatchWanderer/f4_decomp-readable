@@ -395,6 +395,10 @@ template <class T, unsigned int N>
 class BSTCommonStaticMessageQueue : public BSTMessageQueue<T>
 {
 public:
+	virtual bool Push(const T&);
+	virtual bool TryPush(const T&);
+	virtual bool Pop(T&);
+	virtual bool TryPop(T&);
 	char cStorage[0x2100 - 8];
 };
 

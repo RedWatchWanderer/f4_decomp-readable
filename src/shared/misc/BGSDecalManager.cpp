@@ -1842,6 +1842,10 @@ template <class T, unsigned int N>
 class BSTCommonStaticMessageQueue : public BSTMessageQueue<T>
 {
 public:
+    virtual bool Push(const T&);
+    virtual bool TryPush(const T&);
+    virtual bool Pop(T&);
+    virtual bool TryPop(T&);
     // Storage the lockless queue object is constructed into (placement new in the manager's constructor).
     __declspec(align(128)) char cQueueBuffer[0x2000];
     void* pQueue;

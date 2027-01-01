@@ -1832,6 +1832,10 @@ struct Unk1000 {
 // virtual functions of its base are used here
 class NodeMessageQueue : public BSTMessageQueue<NiPointer<NiAVObject> > {
 public:
+    virtual bool Push(const NiPointer<NiAVObject>&);
+    virtual bool TryPush(const NiPointer<NiAVObject>&);
+    virtual bool Pop(NiPointer<NiAVObject>&);
+    virtual bool TryPop(NiPointer<NiAVObject>&);
     void* unk0008;
     void* unk0010;
     void* unk0018;

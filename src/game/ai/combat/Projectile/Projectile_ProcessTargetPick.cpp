@@ -112,12 +112,6 @@ enum LIMB_ENUM : int32_t
 };
 } // namespace BGSBodyPartDefs
 
-enum COL_LAYER : uint32_t
-{
-    kTrigger = 8,
-    kWater = 11
-};
-
 class CFilter
 {
 public:
@@ -619,7 +613,7 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                 arPickData.GetAllCollectorRayHitAt(i, point);
                 CFilter hitFilter = {point.m_hitBodyInfo.m_shapeCollisionFilterInfo};
                 if (!processedBounds.policy.Find(point.m_hitBodyInfo.m_bodyId) &&
-                    arPickData.IsHitTriggerVolume(point) && (hitFilter.filter & 0x7F) == kTrigger)
+                    arPickData.IsHitTriggerVolume(point) && (hitFilter.filter & 0x7F) == L_BIPED)
                 {
                     hknpBodyId bodyId = point.m_hitBodyInfo.m_bodyId;
                     processedBounds.policy.SetAtImpl(bodyId, bodyId);
@@ -738,7 +732,7 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                 {
                     apProjectile->CheckTriggerBox(ref, (COL_LAYER)(pointFilter.filter & 0x7F));
                 }
-                if (apProjectile && (pointFilter.filter & 0x7F) == kWater)
+                if (apProjectile && (pointFilter.filter & 0x7F) == L_WATER)
                 {
                     apProjectile->uiFlags |= 0x10000000000ULL;
                     TaskQueueInterface_pInstance->QueueWaterSplashEffects(fProjectileDefaultWaterSplashSize.Float(), contact);
