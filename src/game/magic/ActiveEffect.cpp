@@ -1790,12 +1790,10 @@ extern char* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ActiveEffect_ClearTarget(ActiveEffect* self)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-    uint8_t value2 = *((value1 + 0x100D));
+    uint8_t value2 = *((BSTSingletonSDMBase_pinstanceS_TESDataHandler + 0x100D));
     if (value2 == 0) {
         ActiveEffect_StopHitEffects();
-        MagicTarget* value4 = self->pTarget;
-        if (value4 != 0) {
+        if (self->pTarget != 0) {
             self->ClearTargetImpl();
             self->pTarget = nullptr;
         }

@@ -1700,11 +1700,9 @@ uint64_t IsTargetRefAllowed(TESObjectREFR*, uint64_t, uint32_t);
 
 uint32_t BGSProcedureSandbox_lambda_b3b0934e_operator_call(lambda_b3b0934e* self, uint64_t pforEachForm)
 {
-    TESObjectREFR* value1 = self->apRef;
-    const uint64_t callResult1 = IsTargetRefAllowed(value1, pforEachForm, 0);
+    const uint64_t callResult1 = IsTargetRefAllowed(self->apRef, pforEachForm, 0);
     if (static_cast<uint8_t>(callResult1) != 0) {
-        const uint64_t value3 = reinterpret_cast<uint64_t>(self->bresult);
-        *reinterpret_cast<uint8_t*>(value3) = 1;
+        *reinterpret_cast<uint8_t*>(self->bresult) = 1;
         return BSContainer::Stop;
     }
     return BSContainer::Continue;

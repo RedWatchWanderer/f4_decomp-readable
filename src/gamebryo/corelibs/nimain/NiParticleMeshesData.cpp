@@ -268,8 +268,7 @@ void* NiParticleMeshesData_ctor(NiParticleMeshesData* apArg1)
     Object2* value5 = 0;
     if (memory != 0)
     {
-        Object2* result4 = NiNode_ctor(memory, 0);
-        value5 = result4;
+        value5 = NiNode_ctor(memory, 0);
     }
     if (apArg1->m_spParticleMeshes != (void*)value5)
     {

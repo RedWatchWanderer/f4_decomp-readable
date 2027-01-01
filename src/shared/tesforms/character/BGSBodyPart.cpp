@@ -789,50 +789,36 @@ int BSGeometrySegmentData_GetUserIndex(__int64, int, int);
 
 __int64 BGSBodyPart_lambda_85893f47_operator_call(lambda_85893f47* self, __int64 apGeometry)
 {
-    lambda_85893f47* v1007;
-    __int64 v1008;
     __int64 pseg;
-    __int64 v1022;
-    __int64 v1023;
     unsigned int uisegmentIndex;
     unsigned int numSegments;
-    __int64 v1038;
     unsigned int v1039;
-    __int64 v1040;
     unsigned int uisubSegmentCount;
     unsigned int v1054;
     unsigned int uisubSegmentIndex;
     unsigned int uiuserIndex;
-    __int64 v1089;
     unsigned int numSegments2;
-    v1007 = self;
-    v1008 = apGeometry;
-    pseg = (__int64)((BSGeometry *)v1008)->GetSegmentData();
-    v1022 = pseg;
+    pseg = (__int64)((BSGeometry *)apGeometry)->GetSegmentData();
     if (pseg != (__int64)0) {
-        v1023 = pseg;
         uisegmentIndex = (unsigned int)0;
-        numSegments = BSGeometrySegmentData_GetNumSegments(v1023);
+        numSegments = BSGeometrySegmentData_GetNumSegments(pseg);
         if (numSegments != (unsigned int)0) {
             do {
-                v1038 = (__int64)(v1007->auIndex);
-                if (*(int*)((char*)(v1038)) == (int)(uisegmentIndex)) {
+                if (*(int*)((char*)(self->auIndex)) == (int)(uisegmentIndex)) {
                     v1039 = uisegmentIndex;
-                    v1040 = v1022;
-                    uisubSegmentCount = BSGeometrySegmentData_GetSubSegmentCount(v1040, (int)(v1039));
+                    uisubSegmentCount = BSGeometrySegmentData_GetSubSegmentCount(pseg, (int)(v1039));
                     v1054 = uisubSegmentCount;
                     if (uisubSegmentCount != (unsigned int)0) {
                         for (uisubSegmentIndex = (unsigned int)0; uisubSegmentIndex < v1054; uisubSegmentIndex = uisubSegmentIndex + (unsigned int)1) {
-                            uiuserIndex = BSGeometrySegmentData_GetUserIndex(v1022, (int)(uisegmentIndex), (int)(uisubSegmentIndex));
+                            uiuserIndex = BSGeometrySegmentData_GetUserIndex(pseg, (int)(uisegmentIndex), (int)(uisubSegmentIndex));
                             if (uiuserIndex == (unsigned int)102) {
-                                BSGeometrySegmentData_DisableSegment(v1022, (int)(uisegmentIndex), (int)(uisubSegmentIndex), 0);
+                                BSGeometrySegmentData_DisableSegment(pseg, (int)(uisegmentIndex), (int)(uisubSegmentIndex), 0);
                             }
                         }
                     }
                 }
-                v1089 = v1022;
                 uisegmentIndex = uisegmentIndex + (unsigned int)1;
-                numSegments2 = BSGeometrySegmentData_GetNumSegments(v1089);
+                numSegments2 = BSGeometrySegmentData_GetNumSegments(pseg);
             } while (uisegmentIndex < numSegments2);
             return (__int64)((int)(unsigned int)0);
         }

@@ -269,7 +269,6 @@ bool ExtraAnimGraphManager_QAnimationGraphManager(uint64_t self, uint64_t arRetu
         if (oldReturnedAnimGraphMgr != 0) {
             const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldReturnedAnimGraphMgr)->value));
             if (atomicValue381 == 0) {
-                const uint64_t value441 = *reinterpret_cast<const uint64_t*>(oldReturnedAnimGraphMgr);
                 delete reinterpret_cast<BSAnimationGraphManager*>(oldReturnedAnimGraphMgr);
             }
         }
@@ -10161,57 +10160,33 @@ unsigned int BSFixedStringCS_QLength(__int64);
 struct U_lframe { __int64 q[34]; U_lframe() {} }; void ExtraTextDisplayData_SetCustomName_ExtraDataObjects(ExtraTextDisplayData* self, ExtraTextDisplayData* arDisplayData)
 {
     U_lframe lframe;
-    ExtraTextDisplayData* v1004;
-    ExtraTextDisplayData* v1005;
-    __int64 v1006;
-    __int64 v1007;
     unsigned short customNameLength;
-    __int64 v1022;
     unsigned int length;
     unsigned short v1036;
     unsigned __int64 v1037;
-    __int64 v1038;
     __int64 v1039;
     __int64 string;
-    __int64 v1053;
-    __int64 v1054;
-    __int64 v1055;
-    unsigned int v1056;
-    __int64 v1070;
-    __int64 v1071;
-    v1004 = arDisplayData;
-    v1005 = self;
     if ((__int64)arDisplayData->pDisplayNameText == (__int64)0) {
         if ((__int64)arDisplayData->pOwnerQuest == (__int64)0) {
             if ((int)arDisplayData->uiOwnerInstance == -2) {
-                v1006 = (__int64)(arDisplayData) + (__int64)24;
-                v1007 = (__int64)(self) + (__int64)24;
-                BSFixedStringCS_operator_assign(v1007, v1006);
-                customNameLength = (unsigned int)(v1004->usCustomNameLength);
-                v1005->usCustomNameLength = customNameLength;
-                if ((__int64)v1005->pDisplayNameText == (__int64)0) {
-                    if ((__int64)v1005->pOwnerQuest == (__int64)0) {
-                        if ((int)v1005->uiOwnerInstance == -2) {
-                            v1022 = reinterpret_cast<__int64>(v1005) + (__int64)24;
-                            length = (int)BSFixedStringCS_QLength(v1022);
+                BSFixedStringCS_operator_assign((__int64)(self) + (__int64)24, (__int64)(arDisplayData) + (__int64)24);
+                customNameLength = (unsigned int)(arDisplayData->usCustomNameLength);
+                self->usCustomNameLength = customNameLength;
+                if ((__int64)self->pDisplayNameText == (__int64)0) {
+                    if ((__int64)self->pOwnerQuest == (__int64)0) {
+                        if ((int)self->uiOwnerInstance == -2) {
+                            length = (int)BSFixedStringCS_QLength(reinterpret_cast<__int64>(self) + (__int64)24);
                             v1036 = (unsigned int)(customNameLength);
                             if (length > v1036) {
                                 v1037 = (unsigned int)(259);
                                 if (customNameLength < (unsigned short)(v1037)) {
                                     v1037 = (unsigned int)(customNameLength);
                                 }
-                                v1038 = reinterpret_cast<__int64>(v1005) + (__int64)24;
                                 v1039 = (unsigned int)(v1037);
-                                string = BSFixedStringCS_QString(v1038);
-                                v1053 = v1039 + (__int64)1;
-                                v1054 = (__int64)&lframe;
-                                v1055 = string;
-                                v1056 = (unsigned int)(v1039);
-                                imp_strncpy_s(v1054, v1053, v1055, (int)(v1056));
-                                v1070 = (__int64)&lframe;
-                                v1071 = reinterpret_cast<__int64>(v1005) + (__int64)24;
+                                string = BSFixedStringCS_QString(reinterpret_cast<__int64>(self) + (__int64)24);
+                                imp_strncpy_s((__int64)&lframe, v1039 + (__int64)1, string, (int)(v1039));
                                 *(unsigned char*)((char*)((__int64)&lframe) + v1039) = (unsigned char)0;
-                                BSFixedStringCS_operator_shl(v1071, v1070);
+                                BSFixedStringCS_operator_shl(reinterpret_cast<__int64>(self) + (__int64)24, (__int64)&lframe);
                             }
                         }
                     }
@@ -13315,7 +13290,6 @@ void ExtraRaceData_dtor(ExtraRaceData* self)
         self->spPreloadedRaceData.m_pObject = nullptr;
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value231)->value));
         if (atomicValue401 == 0) {
-            const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
             delete reinterpret_cast<IOTask*>(value231);
         }
     }
@@ -13323,7 +13297,6 @@ void ExtraRaceData_dtor(ExtraRaceData* self)
     if (value561 != 0) {
         const uint32_t atomicValue651 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value561)->value));
         if (atomicValue651 == 0) {
-            const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value561);
             delete reinterpret_cast<DispatchInterface_4f*>(value561);
         }
     }
@@ -14205,7 +14178,6 @@ void ExtraPowerArmorPreload_dtor(ExtraPowerArmorPreload* self)
         self->spPreloadedPowerArmorData.m_pObject = nullptr;
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value231)->value));
         if (atomicValue401 == 0) {
-            const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
             delete reinterpret_cast<IOTask*>(value231);
         }
     }
@@ -14213,7 +14185,6 @@ void ExtraPowerArmorPreload_dtor(ExtraPowerArmorPreload* self)
     if (value561 != 0) {
         const uint32_t atomicValue651 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value561)->value));
         if (atomicValue651 == 0) {
-            const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value561);
             delete reinterpret_cast<DispatchInterface_4f*>(value561);
         }
     }

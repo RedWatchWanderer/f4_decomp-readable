@@ -1049,8 +1049,7 @@ struct Object
 void BSTArrayInternal_SwapItems_unsigned_short_2_Swap(Object* apItem1, Arg1* apItem2)
 {
 	unsigned short ctemp = apItem1->u0;
-	unsigned short v1 = apItem2->u0;
-	apItem1->u0 = v1;
+	apItem1->u0 = apItem2->u0;
 	apItem2->u0 = ctemp;
 }
 

@@ -2704,8 +2704,7 @@ bool FormToSoundDescriptor_BGSSoundDescriptorForm(TESForm* apForm, uint64_t arpD
     if (apForm != 0) {
         const uint8_t formType = apForm->cFormType;
         if (static_cast<uint8_t>(static_cast<uint32_t>(formType)) == 0x12) {
-            const uint32_t value391 = apForm->iFormFlags;
-            if ((static_cast<uint8_t>((value391 >> 3)) & 1) == 0) {
+            if ((static_cast<uint8_t>((apForm->iFormFlags >> 3)) & 1) == 0) {
                 TESForm_InitItem();
             }
             const uint64_t value541 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(apForm) + 0x68);

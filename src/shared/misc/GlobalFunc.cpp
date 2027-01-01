@@ -2956,7 +2956,6 @@ void BSEffectShaderData_dtor(const BSEffectShaderData* typed1)
     if (oldBlockOutTexture != 0) {
         const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldBlockOutTexture)->value));
         if (atomicValue221 == 0) {
-            const uint64_t value281 = *reinterpret_cast<const uint64_t*>(oldBlockOutTexture);
             reinterpret_cast<DispatchInterface_1f*>(oldBlockOutTexture)->DeleteThis();
         }
     }
@@ -2964,7 +2963,6 @@ void BSEffectShaderData_dtor(const BSEffectShaderData* typed1)
     if (oldPaletteTexture != 0) {
         const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPaletteTexture)->value));
         if (atomicValue431 == 0) {
-            const uint64_t value491 = *reinterpret_cast<const uint64_t*>(oldPaletteTexture);
             reinterpret_cast<DispatchInterface_34*>(oldPaletteTexture)->DeleteThis();
         }
     }
@@ -2972,7 +2970,6 @@ void BSEffectShaderData_dtor(const BSEffectShaderData* typed1)
     if (oldBaseTexture != 0) {
         const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldBaseTexture)->value));
         if (atomicValue641 == 0) {
-            const uint64_t value701 = *reinterpret_cast<const uint64_t*>(oldBaseTexture);
             reinterpret_cast<DispatchInterface_49*>(oldBaseTexture)->DeleteThis();
         }
     }

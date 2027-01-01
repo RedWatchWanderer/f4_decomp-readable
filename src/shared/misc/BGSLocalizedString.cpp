@@ -2972,45 +2972,27 @@ void atexit_atonexit(__int64);
 
 void PersistentStringInfo_ResolveID(__int64 self, unsigned int auiID, __int64 arString)
 {
-    __int64 v1002;
     unsigned int v1003;
-    unsigned int v1004;
     __int64 v1005;
     __int64 v1006;
-    __int64 v1020;
-    __int64 v1034;
-    __int64 v1035;
-    __int64 v1037;
-    __int64 v1038;
     unsigned char bSFixedStringCS;
-    __int64 v1052;
-    __int64 v1053;
     unsigned char t2;
-    v1002 = arString;
     if (auiID == (unsigned int)0) {
         v1003 = (unsigned int)(*(int*)BSFixedStringCS_QEmptyString_local_static_guard);
         t2 = (unsigned char)((unsigned char)(v1003) & (unsigned char)1);
         if (t2 == (unsigned char)0) {
-            v1004 = v1003 | (unsigned int)1;
             v1005 = (__int64)"";
             v1006 = (__int64)BSFixedStringCS_QEmptyString_empty;
-            *(int*)BSFixedStringCS_QEmptyString_local_static_guard = (int)(v1004);
+            *(int*)BSFixedStringCS_QEmptyString_local_static_guard = (int)(v1003 | (unsigned int)1);
             BSFixedStringCS_ctor_char(v1006, v1005);
-            v1020 = (__int64)atexit_BSFixedStringCS_QEmptyString_empty;
-            atexit_atonexit(v1020);
+            atexit_atonexit((__int64)atexit_BSFixedStringCS_QEmptyString_empty);
         }
-        v1034 = (__int64)BSFixedStringCS_QEmptyString_empty;
-        v1035 = v1002;
-        BSFixedStringCS_operator_assign(v1035, v1034);
+        BSFixedStringCS_operator_assign(arString, (__int64)BSFixedStringCS_QEmptyString_empty);
         return;
     }
-    v1037 = (__int64)&auiID;
-    v1038 = self + (__int64)8;
-    bSFixedStringCS = BSTScatterTableBase_GetAtImpl_uint_BSFixedStringCS(v1038, (void*)(v1037));
+    bSFixedStringCS = BSTScatterTableBase_GetAtImpl_uint_BSFixedStringCS(self + (__int64)8, (void*)(&auiID));
     if (bSFixedStringCS == (unsigned char)0) {
-        v1052 = (__int64)ErrorStringC;
-        v1053 = v1002;
-        BSFixedStringCS_operator_assign(v1053, v1052);
+        BSFixedStringCS_operator_assign(arString, (__int64)ErrorStringC);
         return;
     }
     return;

@@ -161,21 +161,17 @@ void ScriptLocals_dtor(ScriptLocals*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ScriptEffect_Finish(ScriptEffect* self)
 {
-    Script* value1 = self->pScript;
-    if (value1 != 0) {
-        MagicTarget* value2 = self->pTarget;
-        if (value2 != 0) {
+    if (self->pScript != 0) {
+        if (self->pTarget != 0) {
             ScriptLocals* effectLocals = self->pEffectLocals;
-            char* targetStatsObject = reinterpret_cast<char*>(value2->GetTargetStatsObject());
-            Script* value6 = self->pScript;
-            Script_RunScriptEffectFinish(value6, targetStatsObject, effectLocals);
+            char* targetStatsObject = reinterpret_cast<char*>(self->pTarget->GetTargetStatsObject());
+            Script_RunScriptEffectFinish(self->pScript, targetStatsObject, effectLocals);
         }
     }
     ScriptLocals* oldEffectLocals = self->pEffectLocals;
     if (oldEffectLocals != 0) {
         ScriptLocals_dtor(oldEffectLocals);
-        int value10 = MemoryManager_Instance_uiinitFence;
-        if (value10 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(oldEffectLocals), false);

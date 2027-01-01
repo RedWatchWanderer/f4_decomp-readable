@@ -2855,7 +2855,6 @@ void EquippedWeapon_dtor(layout::EquippedWeapon* self)
     if (value131 != 0) {
         const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (atomicValue221 == 0) {
-            const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<DispatchInterface_1f*>(value131)->DeleteThis();
         }
     }
@@ -2863,7 +2862,6 @@ void EquippedWeapon_dtor(layout::EquippedWeapon* self)
     if (oldInstanceData != 0) {
         const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInstanceData)->value));
         if (atomicValue431 == 0) {
-            const uint64_t value491 = *reinterpret_cast<const uint64_t*>(oldInstanceData);
             delete reinterpret_cast<DispatchInterface_39*>(oldInstanceData);
         }
     }

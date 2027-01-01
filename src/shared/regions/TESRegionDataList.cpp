@@ -388,8 +388,6 @@ void* TESRegionDataList::Copy(void* apCopyIntoList)
     int ownsDataMemory;
     Object5* pdataCopy;
     unsigned char result4;
-    unsigned char result5;
-    unsigned char result6;
     Object3* value6 = (Object3*)apCopyIntoList;
     if (apCopyIntoList == 0)
     {
@@ -424,13 +422,11 @@ void* TESRegionDataList::Copy(void* apCopyIntoList)
             {
                 goto L_b3;
             }
-            result5 = pdataCopy->vf0(1);
-            value12 = result5;
+            value12 = pdataCopy->vf0(1);
         }
         else
         {
-            result6 = TESRegionDataList_Add(value6, pcurrent->m_item);
-            value12 = result6;
+            value12 = TESRegionDataList_Add(value6, pcurrent->m_item);
         }
         L_b3: ;
     }

@@ -281,12 +281,9 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_Pathing;
 
 uint64_t PathingCell_GetWorldSpace(PathingCell* self)
 {
-    const uint32_t value1 = self->Info.WorldSpaceID;
-    const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_Pathing;
-    TESForm* pform = Pathing_GetFormByNumericID(value2, value1);
+    TESForm* pform = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, self->Info.WorldSpaceID);
     if (pform != 0) {
-        const uint8_t value4 = pform->cFormType;
-        return (value4 == 0x4a) ? reinterpret_cast<uint64_t>(pform) : static_cast<uint64_t>(0);
+        return (pform->cFormType == 0x4a) ? reinterpret_cast<uint64_t>(pform) : static_cast<uint64_t>(0);
     }
     return reinterpret_cast<uint64_t>(pform);
 }

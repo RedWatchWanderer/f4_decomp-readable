@@ -362,39 +362,27 @@ void QueuedReference_dtor(__int64 self)
 {
     {
     struct { __int64 q[100]; } animloaderTask;
-    __int64 v1006;
-    __int64 v1007;
     __int64 v1008;
-    __int64 v1009;
     __int64 v1010;
     unsigned int v1011;
     __int64 v1012;
     int v_lh0;
     __int64 spref;
     __int64 v1026;
-    unsigned int v1027;
     __int64 v1028;
     unsigned char hasAnimationGraphManager;
     __int64 v1042;
     unsigned int v1043;
-    __int64 v1044;
     __int64 v1045;
     __int64 v1059;
     __int64 v1060;
-    unsigned int v1061;
     unsigned int interlockedDecrement;
-    __int64 v1064;
-    __int64 v1078;
     __int64 v1092;
-    unsigned int v1093;
     unsigned int interlockedDecrement2;
-    __int64 v1096;
     __int64 attachDistant3DTask;
     unsigned int v1111;
-    __int64 v1112;
     unsigned int v1113;
     __int64 oldCloned3D;
-    __int64 v1128;
     __int64 v1142;
     __int64 t13;
     unsigned int t15;
@@ -404,80 +392,68 @@ void QueuedReference_dtor(__int64 self)
     int t28;
     __int64 t33;
     int t35;
-    v1006 = (__int64)QueuedReference_vftable_QueuedFile;
-    v1007 = self;
     v1008 = (__int64)&spref;
-    *(__int64*)((char*)(self)) = v1006;
-    v1009 = (__int64)QueuedReference_vftable_BSResource;
+    *(__int64*)((char*)(self)) = (__int64)QueuedReference_vftable_QueuedFile;
     v1010 = (unsigned int)0;
-    *(__int64*)((char*)(self) + 96) = v1009;
+    *(__int64*)((char*)(self) + 96) = (__int64)QueuedReference_vftable_BSResource;
     v1011 = (unsigned int)(*(int*)((char*)(self) + 776));
     v1012 = (__int64)&v_lh0;
     v_lh0 = (int)(v1011);
     spref = v1010;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(v1012, v1008);
     v1026 = spref;
-    v1027 = (unsigned int)(-1);
     if (v1026 != (__int64)0) {
         if (*(__int64*)((char*)(v1026) + 240) == v1010) {
             v1028 = v1026 + (__int64)72;
             hasAnimationGraphManager = IAnimationGraphManagerHolder_HasAnimationGraphManager(v1028);
             if (hasAnimationGraphManager != (unsigned char)0) {
-                v1042 = v1007 + (__int64)216;
+                v1042 = self + (__int64)216;
                 v1043 = (unsigned int)(v1010) + (unsigned int)2;
-                v1044 = (__int64)&spref;
                 v1045 = (__int64)&animloaderTask;
-                AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint(v1045, v1044, v1042, (int)(v1043), 3);
+                AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint(v1045, (__int64)&spref, v1042, (int)(v1043), 3);
                 v1059 = *(__int64*)((char*)((__int64)&animloaderTask) + 792);
                 if (v1059 != (__int64)0) {
                     v1060 = v1059 + (__int64)32;
-                    v1061 = v1027;
                     t13 = (__int64)&*(int*)((char*)(v1060) + 8);
                     interlockedDecrement = (int)_InterlockedDecrement((long*)(t13));
                     t15 = interlockedDecrement & (unsigned int)1023;
                     if (t15 == (unsigned int)0) {
-                        v1064 = *(__int64*)((char*)(v1060));
                         ((NiRefObject*)(v1060))->DeleteThis();
                     }
                 }
-                v1078 = (__int64)&animloaderTask;
-                IAnimationGraphManagerLoadingTask_dtor(v1078);
+                IAnimationGraphManagerLoadingTask_dtor((__int64)&animloaderTask);
             }
             v1026 = spref;
         }
         if (v1026 != (__int64)0) {
             v1092 = v1026 + (__int64)32;
-            v1093 = v1027;
             t20 = (__int64)&*(int*)((char*)(v1092) + 8);
             interlockedDecrement2 = (int)_InterlockedDecrement((long*)(t20));
             t22 = interlockedDecrement2 & (unsigned int)1023;
             if (t22 == (unsigned int)0) {
-                v1096 = *(__int64*)((char*)(v1092));
                 ((vc1*)(v1092))->DeleteThis();
             }
         }
     }
-    attachDistant3DTask = *(__int64*)((char*)(v1007) + 792);
+    attachDistant3DTask = *(__int64*)((char*)(self) + 792);
     v1111 = (unsigned int)(1);
     if (attachDistant3DTask != (__int64)0) {
         t26 = (__int64)&*(int*)((char*)(attachDistant3DTask) + 48);
         t28 = (int)_InterlockedDecrement((long*)(t26));
         if (t28 == 0) {
-            v1112 = *(__int64*)((char*)(attachDistant3DTask));
             v1113 = v1111;
             ((IOTask*)(attachDistant3DTask))->s0((int)(v1113));
         }
     }
-    oldCloned3D = *(__int64*)((char*)(v1007) + 784);
+    oldCloned3D = *(__int64*)((char*)(self) + 784);
     if (oldCloned3D != (__int64)0) {
         t33 = (__int64)&*(int*)((char*)(oldCloned3D) + 8);
         t35 = (int)_InterlockedDecrement((long*)(t33));
         if (t35 == 0) {
-            v1128 = *(__int64*)((char*)(oldCloned3D));
             ((vc3*)(oldCloned3D))->DeleteThis();
         }
     }
-    v1142 = v1007 + (__int64)1040;
+    v1142 = self + (__int64)1040;
     do {
         v1142 = v1142 + (__int64)(-280);
         if (*(__int64*)((char*)(v1142)) != v1010) {
@@ -2304,8 +2280,7 @@ void ModelLoader_LoadAddonNodes(uint64_t self, TESObjectREFR* apRef, uint64_t ap
 {
     if (apNode != 0) {
         if (apRef != 0) {
-            const uint32_t value261 = apRef->iFormFlags;
-            if ((static_cast<uint8_t>((value261 >> 7)) & 1) == 0) {
+            if ((static_cast<uint8_t>((apRef->iFormFlags >> 7)) & 1) == 0) {
                 BSXFlags* pbsx = BSXFlags_Find(apNode);
                 if (pbsx != 0) {
                     const uint32_t value491 = pbsx->m_iValue;
@@ -2437,8 +2412,7 @@ extern unsigned char QueuedActor_vftable_BSResource[];
 
 uint64_t QueuedActor_ctor(uint64_t self, uint64_t ahRef)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahRef);
-    uint32_t outputValue1 = value1;
+    uint32_t outputValue1 = *reinterpret_cast<const uint32_t*>(ahRef);
     QueuedReference_ctor(self, reinterpret_cast<uintptr_t>(&outputValue1));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(QueuedActor_vftable_QueuedFile);
     *reinterpret_cast<uint64_t*>(self + 0x60) = reinterpret_cast<uintptr_t>(QueuedActor_vftable_BSResource);
@@ -6740,7 +6714,6 @@ void BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_dtor(uint64_t self
     if (value331 != 0) {
         const uint32_t atomicValue421 = reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1;
         if (atomicValue421 == 0) {
-            const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
             reinterpret_cast<IOTask*>(value331)->Invoke(1);
         }
     }
@@ -12717,19 +12690,14 @@ extern uint64_t tes;
 
 void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
 {
-    TESObjectREFR* value1 = self->pRef;
-    if (value1 != 0) {
-        const uint64_t callResult1 = TESObjectREFR_Get3D(value1);
+    if (self->pRef != 0) {
+        const uint64_t callResult1 = TESObjectREFR_Get3D(self->pRef);
         if (callResult1 == 0) {
             const uint64_t oldNode = reinterpret_cast<uint64_t>(self->spNode.m_pObject);
-            TESObjectREFR* value4 = self->pRef;
-            TESObjectREFR_Set3DSimple(value4, oldNode, 1);
+            TESObjectREFR_Set3DSimple(self->pRef, oldNode, 1);
             const uint64_t value6 = reinterpret_cast<uint64_t>(self->pRef);
-            const uint64_t value7 = tes;
-            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value6 + 0xb8);
-            TES_AttachModel(value7, value6, value8, 0, 0, 0);
-            TESObjectREFR* value10 = self->pRef;
-            TESObjectREFR_SetHasTemp3D(value10, 1);
+            TES_AttachModel(tes, value6, *reinterpret_cast<const uint64_t*>(value6 + 0xb8), 0, 0, 0);
+            TESObjectREFR_SetHasTemp3D(self->pRef, 1);
             return;
         }
         const uint64_t oldNode = reinterpret_cast<uint64_t>(self->spNode.m_pObject);
@@ -12737,7 +12705,6 @@ void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
             self->spNode.m_pObject = nullptr;
             const uint32_t atomicValue5 = reinterpret_cast<std::atomic<uint32_t>*>(oldNode + 0x8)->fetch_sub(1) - 1;
             if (atomicValue5 == 0) {
-                const uint64_t value6 = *reinterpret_cast<const uint64_t*>(oldNode);
                 reinterpret_cast<DispatchInterface_83*>(oldNode)->DeleteThis();
                 return;
             }
@@ -12750,7 +12717,6 @@ void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
         self->spNode.m_pObject = nullptr;
         const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(&value2->m_uiRefCount)->fetch_sub(1) - 1;
         if (atomicValue4 == 0) {
-            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value2);
             reinterpret_cast<DispatchInterface_83*>(value2)->DeleteThis();
             return;
         }

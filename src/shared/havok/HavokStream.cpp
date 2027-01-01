@@ -620,7 +620,6 @@ uint64_t HavokFileStreambufWriter_dtor(uint64_t self)
     if (owned != 0) {
         const uint64_t file = *reinterpret_cast<const uint64_t*>(self + 0x10);
         if (file != 0) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(file);
             delete reinterpret_cast<BSFile*>(file);
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
             return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
@@ -1566,11 +1565,10 @@ HavokFileStreambufWriter* HavokFileStreambufWriter_scalar_deleting_dtor(HavokFil
 	apThis->pVtable = hkBaseObject_vftable;
 	if ((unsigned char)(auiArg1) & 1)
 	{
-	unsigned short v1 = apThis->ua;
 	unsigned int v2 = 0x20;
-	if (v1 != 0xffff)
+	if (apThis->ua != 0xffff)
 	{
-	v2 = v1;
+	v2 = apThis->ua;
 	}
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r1->p58->blockFree(apThis, v2);

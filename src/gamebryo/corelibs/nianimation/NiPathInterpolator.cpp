@@ -615,75 +615,55 @@ void NiKeyBasedInterpolator_ctor(__int64);
 __int64 NiPathInterpolator_ctor(__int64 self, __int64 pkPathData, __int64 pkPctData)
 {
     unsigned short* vp9000;
-    __int64 v1004;
-    __int64 v1005;
-    __int64 v1006;
     __int64 v1020;
-    __int64 v1021;
     unsigned int v1022;
     unsigned int v1024;
     unsigned int v1025;
     unsigned int v1026;
-    unsigned int v1027;
-    float v1028;
-    float v1029;
-    float v1030;
-    unsigned int v1031;
-    __int64 v1032;
     __int64 t3;
     int t5;
     __int64 t7;
     int t9;
-    v1004 = pkPctData;
-    v1005 = pkPathData;
-    v1006 = self;
     NiKeyBasedInterpolator_ctor(self);
     v1020 = (unsigned int)0;
-    v1021 = (__int64)NiPathInterpolator_vftable;
-    *(__int64*)((char*)(v1006)) = v1021;
-    vp9000 = (unsigned short*)((char*)(v1006) + 24);
+    *(__int64*)((char*)(self)) = (__int64)NiPathInterpolator_vftable;
+    vp9000 = (unsigned short*)((char*)(self) + 24);
     *vp9000 = (unsigned short)(v1020);
-    *(__int64*)((char*)(v1006) + 40) = v1005;
-    if (v1005 != (__int64)0) {
-        t3 = (__int64)&*(int*)((char*)(v1005) + 8);
+    *(__int64*)((char*)(self) + 40) = pkPathData;
+    if (pkPathData != (__int64)0) {
+        t3 = (__int64)&*(int*)((char*)(pkPathData) + 8);
         t5 = (int)_InterlockedIncrement((long*)(t3));
     }
-    *(__int64*)((char*)(v1006) + 48) = v1004;
-    if (v1004 != (__int64)0) {
-        t7 = (__int64)&*(int*)((char*)(v1004) + 8);
+    *(__int64*)((char*)(self) + 48) = pkPctData;
+    if (pkPctData != (__int64)0) {
+        t7 = (__int64)&*(int*)((char*)(pkPctData) + 8);
         t9 = (int)_InterlockedIncrement((long*)(t7));
     }
     v1022 = (unsigned int)(*(int*)NiInterpolator_INVALID_QUATERNION);
-    *(int*)((char*)(v1006) + 88) = (int)(v1022);
+    *(int*)((char*)(self) + 88) = (int)(v1022);
     v1024 = (unsigned int)(*(int*)NiInterpolator_INVALID_QUATERNION_m_fX);
-    *(int*)((char*)(v1006) + 92) = (int)(v1024);
+    *(int*)((char*)(self) + 92) = (int)(v1024);
     v1025 = (unsigned int)(*(int*)NiInterpolator_INVALID_QUATERNION_m_fY);
-    *(int*)((char*)(v1006) + 96) = (int)(v1025);
+    *(int*)((char*)(self) + 96) = (int)(v1025);
     v1026 = (unsigned int)(*(int*)NiInterpolator_INVALID_QUATERNION_m_fZ);
-    *(int*)((char*)(v1006) + 100) = (int)(v1026);
-    v1027 = (unsigned int)(65483);
-    v1028 = *(float*)NiInterpolator_INVALID_POINT3;
-    *(float*)((char*)(v1006) + 104) = v1028;
-    v1029 = *(float*)NiInterpolator_INVALID_POINT3_y;
-    *(float*)((char*)(v1006) + 108) = v1029;
-    v1030 = *(float*)NiInterpolator_INVALID_POINT3_z;
-    *(float*)((char*)(v1006) + 112) = v1030;
+    *(int*)((char*)(self) + 100) = (int)(v1026);
+    *(float*)((char*)(self) + 104) = *(float*)NiInterpolator_INVALID_POINT3;
+    *(float*)((char*)(self) + 108) = *(float*)NiInterpolator_INVALID_POINT3_y;
+    *(float*)((char*)(self) + 112) = *(float*)NiInterpolator_INVALID_POINT3_z;
     *vp9000 = (unsigned short)(v1020);
-    *(__int64*)((char*)(v1006) + 28) = v1020;
-    *vp9000 &= (unsigned short)(v1027);
-    *(__int64*)((char*)(v1006) + 68) = v1020;
-    *(int*)((char*)(v1006) + 84) = 1;
-    *(unsigned short*)((char*)(v1006) + 76) = (unsigned short)(v1020);
-    v1031 = (unsigned int)(65471);
-    *vp9000 &= (unsigned short)(v1031);
+    *(__int64*)((char*)(self) + 28) = v1020;
+    *vp9000 &= (unsigned short)(65483);
+    *(__int64*)((char*)(self) + 68) = v1020;
+    *(int*)((char*)(self) + 84) = 1;
+    *(unsigned short*)((char*)(self) + 76) = (unsigned short)(v1020);
+    *vp9000 &= (unsigned short)(65471);
     *vp9000 |= (unsigned short)2;
-    *(int*)((char*)(v1006) + 80) = (int)((unsigned int)(v1020));
-    *(__int64*)((char*)(v1006) + 56) = v1020;
-    *(int*)((char*)(v1006) + 64) = -1082130432;
+    *(int*)((char*)(self) + 80) = (int)((unsigned int)(v1020));
+    *(__int64*)((char*)(self) + 56) = v1020;
+    *(int*)((char*)(self) + 64) = -1082130432;
     *vp9000 |= (unsigned short)1;
-    *(int*)((char*)(v1006) + 116) = -8388609;
-    v1032 = v1006;
-    return v1032;
+    *(int*)((char*)(self) + 116) = -8388609;
+    return self;
 }
 
 // @f4 0x141c21b00  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:54

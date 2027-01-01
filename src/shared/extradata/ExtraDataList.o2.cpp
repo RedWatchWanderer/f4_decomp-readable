@@ -3366,53 +3366,34 @@ __int64 TESObjectREFR_GetHandle(__int64, __int64);
 
 int ExtraDataList_lambda_fd7f5e64_operator_call(lambda_fd7f5e64* self, layout::ExtraLinkedRef_LinkedRef* arData)
 {
-    __int64 v1004;
-    lambda_fd7f5e64* v1005;
-    ExtraLinkedRef* v1006;
     unsigned int v1007;
-    layout::ExtraLinkedRef_LinkedRef* v1008;
     layout::TESObjectREFR* referenceFromData;
     const lambda_b8a9239f* v1022;
-    layout::TESObjectREFR* v1023;
     BGSKeyword* keyword;
     unsigned char transientLinkedRefKeyword;
     layout::TESObjectREFR* owner;
     ExtraDataList* extraList;
     __int64 v1040;
 
-    unsigned int v1054;
-    ExtraDataList* v1055;
 
-    layout::TESObjectREFR* v1070;
-    ExtraDataList* v1071;
-    unsigned int v1087;
     __int64 v_lh0;
-    v1004 = (__int64)(self->abWarn);
-    v1005 = self;
-    v1006 = self->__this;
-    v1007 = (unsigned int)(*(unsigned char*)((char*)(v1004)));
-    v1008 = arData;
-    referenceFromData = ExtraLinkedRef_GetReferenceFromData((__int64)(v1006), (__int64)(arData), (int)(v1007));
+    v1007 = (unsigned int)(*(unsigned char*)((char*)(self->abWarn)));
+    referenceFromData = ExtraLinkedRef_GetReferenceFromData((__int64)(self->__this), (__int64)(arData), (int)(v1007));
 
-    v1023 = referenceFromData; keyword = v1008->pKeyword; v1022 = v1005->arFunc;
+     keyword = arData->pKeyword; v1022 = self->arFunc;
     if (referenceFromData != (__int64)0) {
         transientLinkedRefKeyword = ExtraLinkedRef_IsTransientLinkedRefKeyword((__int64)(keyword));
         if (transientLinkedRefKeyword == (unsigned char)0) {
             owner = v1022->apOwner;
-            extraList = v1023->spExtraList.pPtr;
+            extraList = referenceFromData->spExtraList.pPtr;
             v1040 = (__int64)&v_lh0;
             ;
-            v1054 = (unsigned int)0;
-            v1055 = extraList;
             ;
-            ExtraDataList_RemoveLinkedRefChild((__int64)(v1055), TESObjectREFR_GetHandle((__int64)(owner), v1040), (int)(v1054));
+            ExtraDataList_RemoveLinkedRefChild((__int64)(extraList), TESObjectREFR_GetHandle((__int64)(owner), v1040), (int)(0));
         }
-        v1070 = v1022->apOwner;
-        v1071 = v1023->spExtraList.pPtr;
-        ExtraDataList_RemovePromotedRefOwner((__int64)(v1071), (__int64)(v1070));
+        ExtraDataList_RemovePromotedRefOwner((__int64)(referenceFromData->spExtraList.pPtr), (__int64)(v1022->apOwner));
     }
-    v1087 = (unsigned int)(1);
-    return (int)(v1087);
+    return (int)(1);
 }
 }   // namespace ns_ExtraDataList_lambda_fd7f5e64_operator_call
 

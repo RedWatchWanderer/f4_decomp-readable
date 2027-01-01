@@ -1576,7 +1576,6 @@ void BGSProcedurePatrolExecState_CleanUp(uint64_t self, uint64_t arCleanUpContex
                     *reinterpret_cast<uint64_t*>(self + 0x48) = 0;
                     const uint32_t atomicValue851 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPathRequest)->value));
                     if (atomicValue851 == 0) {
-                        const uint64_t value911 = *reinterpret_cast<const uint64_t*>(oldPathRequest);
                         delete reinterpret_cast<PathingRequest*>(oldPathRequest);
                     }
                 }

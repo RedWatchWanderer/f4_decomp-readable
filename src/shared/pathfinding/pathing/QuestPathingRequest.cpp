@@ -1271,7 +1271,6 @@ void BSPathingSolution_dtor(uint8_t *);
 
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t *self,int64_t *aspRequest, uint8_t *aspRetSolution)
 {
-    int *v1;
     uint64_t *v3;
     int v4;
     bool bret;
@@ -1293,8 +1292,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
             }
             bret = QuestPathingRequestBuilder_BuildPath(self + 8, (uint8_t *)&spreq,aspRetSolution);
             if (v3 != nullptr) {
-                v1 = (int *)(v3 + 1);
-                if (_InterlockedDecrement((long *)&*v1) == 0) {
+                if (_InterlockedDecrement((long *)&*(int *)(v3 + 1)) == 0) {
                     (**(vfunc_t **)*v3)(v3,1);
                 }
             }

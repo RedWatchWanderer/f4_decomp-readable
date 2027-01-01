@@ -1096,8 +1096,7 @@ void GameScript_mem_Actor_ClearArrested(uint64_t apVM, uint64_t auiStackID, Acto
     }
     AIProcess_SetArrested(process, 0);
     Actor_EvaluatePackage(apSelf, 0, 0);
-    const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-    ProcessLists_StopCombatandAlarmonActor(value5, apSelf, 1);
+    ProcessLists_StopCombatandAlarmonActor(BSTSingletonSDMBase_pinstanceS_ProcessLists, apSelf, 1);
 }
 }   // namespace ns_GameScript_mem_Actor_ClearArrested
 

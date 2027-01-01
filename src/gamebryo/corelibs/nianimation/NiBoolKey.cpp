@@ -112,8 +112,7 @@ void NiBoolKey_LoadBinary(NiBoolKey* self, NiStream* stream)
     uint8_t bBool;
     stream->m_pkIstr->Read(reinterpret_cast<void*>(reinterpret_cast<uint64_t>(self)), 4);
     stream->m_pkIstr->Read(&bBool, 1);
-    const uint8_t value9 = bBool;
-    self->m_bBool = static_cast<uint8_t>(value9 != 0);
+    self->m_bBool = static_cast<uint8_t>(bBool != 0);
 }
 
 // @f4 0x141c4d120  gamebryo/corelibs/nianimation/NiBoolKey.cpp:157

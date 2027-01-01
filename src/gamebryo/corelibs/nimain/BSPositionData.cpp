@@ -44,8 +44,7 @@ void BSPositionData_LoadBinary(uint64_t self, uint64_t arStream)
     uint32_t uisize = 0;
     const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<uintptr_t>(&uisize), 4);
     *reinterpret_cast<uint64_t*>(istr + 0x8) = (*reinterpret_cast<const uint64_t*>(istr + 0x8) + callResult2);
-    const uint32_t value7 = uisize;
-    BSPositionData_LoadData(self, arStream, value7);
+    BSPositionData_LoadData(self, arStream, uisize);
 }
 }   // namespace ns_BSPositionData_LoadBinary
 

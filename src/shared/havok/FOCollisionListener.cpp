@@ -1204,8 +1204,7 @@ uint32_t hknpContactSolverEvent_getShapeKeyA(uint64_t self)
     const uint64_t manifoldIndex = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(manifoldIndex);
     const uint64_t jm = hknpStreamContactJacobianUtil_getJacModMfoldData(callResult1);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(jm);
-    return value5;
+    return *reinterpret_cast<const uint32_t*>(jm);
 }
 }   // namespace ns_hknpContactSolverEvent_getShapeKeyA
 
@@ -1226,8 +1225,7 @@ uint32_t hknpContactSolverEvent_getShapeKeyB(uint64_t self)
     const uint64_t manifoldIndex = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(manifoldIndex);
     const uint64_t jm = hknpStreamContactJacobianUtil_getJacModMfoldData(callResult1);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(jm + 0x4);
-    return value5;
+    return *reinterpret_cast<const uint32_t*>(jm + 0x4);
 }
 }   // namespace ns_hknpContactSolverEvent_getShapeKeyB
 

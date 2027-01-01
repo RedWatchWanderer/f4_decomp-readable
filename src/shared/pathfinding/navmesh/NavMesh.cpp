@@ -177,25 +177,20 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_Pathing;
 
 uint64_t NavMesh_GetParentSpace(uint64_t self)
 {
-    const uint64_t value131 = BSTSingletonSDMBase_pinstanceS_Pathing;
-    const uint64_t callResult231 = Pathing_GetCell(value131, self + 0x208);
+    const uint64_t callResult231 = Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, self + 0x208);
     if (callResult231 != 0) {
-        const uint64_t value331 = BSTSingletonSDMBase_pinstanceS_Pathing;
-        const uint64_t callResult431 = Pathing_GetCell(value331, self + 0x208);
+        const uint64_t callResult431 = Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, self + 0x208);
         const uint8_t value481 = *reinterpret_cast<const uint8_t*>(callResult431 + 0x40);
         if (((value481 & 1) == 0) && ((*reinterpret_cast<const uint64_t*>(callResult431 + 0xc8)) != 0)) {
-            const uint64_t value641 = BSTSingletonSDMBase_pinstanceS_Pathing;
-            const uint64_t callResult741 = Pathing_GetCell(value641, self + 0x208);
+            const uint64_t callResult741 = Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, self + 0x208);
             const uint8_t value791 = *reinterpret_cast<const uint8_t*>(callResult741 + 0x40);
             if ((value791 & 1) == 0) {
-                const uint64_t value851 = *reinterpret_cast<const uint64_t*>(callResult741 + 0xc8);
-                return value851;
+                return *reinterpret_cast<const uint64_t*>(callResult741 + 0xc8);
             } else {
                 return static_cast<uint64_t>(0);
             }
         } else {
-            const uint64_t value981 = BSTSingletonSDMBase_pinstanceS_Pathing;
-            return Pathing_GetCell(value981, self + 0x208);
+            return Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, self + 0x208);
         }
     } else {
         return static_cast<uint64_t>(0);
@@ -4658,10 +4653,9 @@ unsigned int BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_Add(Object* 
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)iindex;
 	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->p0 = aValue->spDoor;
@@ -4673,7 +4667,7 @@ unsigned int BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_Add(Object* 
 	v2->u8 = (unsigned short)aValue->iTriangleIndex;
 	}
 	}
-	return v1;
+	return (unsigned int)iindex;
 }
 }   // namespace ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_Add
 

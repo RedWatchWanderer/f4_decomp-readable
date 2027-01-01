@@ -137,8 +137,7 @@ void ScreenShot_BufferScreenShot(NiPointer_NiTexture* apArg1, unsigned int auiSo
     ImageSpaceManager_Gamma(auiSourceRenderTarget, auiDestinationRenderTarget, 1);
     {
         unsigned char tmp[16];
-        void* result4 = BSFixedString_ctor_char(tmp, "BufferedScreenshot");
-        Object2* result5 = NiTexture_CreateEmpty(result4, 0, 0);
+        Object2* result5 = NiTexture_CreateEmpty(BSFixedString_ctor_char(tmp, "BufferedScreenshot"), 0, 0);
         if (apArg1->m_pObject != (void*)result5)
         {
             NiTexture* value7 = apArg1->m_pObject;

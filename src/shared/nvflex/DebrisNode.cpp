@@ -157,10 +157,8 @@ extern uint64_t TaskQueueInterface_pInstance;
 void NVFlex_DebrisNode_DetachRigidBody(uint64_t self, uint64_t node)
 {
     if (node != 0) {
-        const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self + 0x140);
-        NVFlex_DebrisInstanceManager_RemoveDebrisInstance(value101);
-        const uint64_t value251 = TaskQueueInterface_pInstance;
-        TaskQueueInterface_QueueNodeDetach(value251, node);
+        NVFlex_DebrisInstanceManager_RemoveDebrisInstance(*reinterpret_cast<const uint64_t*>(self + 0x140));
+        TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, node);
     }
 }
 

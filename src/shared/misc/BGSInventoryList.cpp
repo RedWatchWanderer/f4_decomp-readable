@@ -1839,14 +1839,12 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 uint32_t BGSInventoryList_lambda_90944fee_operator_call(uint64_t self, uint64_t arItem)
 {
     uint32_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arItem);
     if (value3 == value2) {
-        const uint32_t value4 = BSUntypedPointerHandle_21_5_hNull;
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        outputValue1 = value4;
+        outputValue1 = BSUntypedPointerHandle_21_5_hNull;
         BGSInventoryItem_FindAndWriteStackData(arItem, value6, value5, 0, reinterpret_cast<uintptr_t>(&outputValue1));
         return BSContainer::Stop;
     }

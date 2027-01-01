@@ -6380,10 +6380,9 @@ unsigned int BSTArray_Add_TimerEventHandler(Object* apThis, WaitingTimer* aValue
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->u0 = aValue->uiTargetTime;
@@ -6396,7 +6395,7 @@ unsigned int BSTArray_Add_TimerEventHandler(Object* apThis, WaitingTimer* aValue
 	}
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_Add_TimerEventHandler
 
@@ -7586,10 +7585,8 @@ uint8_t BSTBinaryHeap_PeekImpl_WaitingTimer(uint64_t self, uint64_t arElement)
         return 0;
     } else {
         const uint64_t heapArrayBuffer = *reinterpret_cast<const uint64_t*>(self);
-        const uint32_t value201 = *reinterpret_cast<const uint32_t*>(heapArrayBuffer);
-        *reinterpret_cast<uint32_t*>(arElement) = value201;
-        const uint32_t value241 = *reinterpret_cast<const uint32_t*>(heapArrayBuffer + 0x4);
-        *reinterpret_cast<uint32_t*>(arElement + 0x4) = value241;
+        *reinterpret_cast<uint32_t*>(arElement) = *reinterpret_cast<const uint32_t*>(heapArrayBuffer);
+        *reinterpret_cast<uint32_t*>(arElement + 0x4) = *reinterpret_cast<const uint32_t*>(heapArrayBuffer + 0x4);
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(heapArrayBuffer + 0x8);
         const uint64_t oldVm = *reinterpret_cast<const uint64_t*>(arElement + 0x8);
         if (value301 != oldVm) {
@@ -7600,7 +7597,6 @@ uint8_t BSTBinaryHeap_PeekImpl_WaitingTimer(uint64_t self, uint64_t arElement)
             if (oldVm != 0) {
                 const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedExchangeAdd(&reinterpret_cast<InterlockedWord4At8*>(oldVm)->value, static_cast<long>((static_cast<uint32_t>(value301) | 0xffffffffu))));
                 if ((atomicValue641 - 1) == 0) {
-                    const uint64_t value731 = *reinterpret_cast<const uint64_t*>(oldVm);
                     delete reinterpret_cast<DispatchInterface_51*>(oldVm);
                 }
             }

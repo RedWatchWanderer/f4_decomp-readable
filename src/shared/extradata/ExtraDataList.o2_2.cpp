@@ -5512,7 +5512,6 @@ void ExtraAttachedArrows3D_DataItem_Clear(layout::ExtraAttachedArrows3D_DataItem
         self->spArrow3D.m_pObject = nullptr;
         const uint32_t atomicValue261 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldArrow3D)->value));
         if (atomicValue261 == 0) {
-            const uint64_t value321 = *reinterpret_cast<const uint64_t*>(oldArrow3D);
             reinterpret_cast<NiRefObject*>(oldArrow3D)->DeleteThis();
         }
     }

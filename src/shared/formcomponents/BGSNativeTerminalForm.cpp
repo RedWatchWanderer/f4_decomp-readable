@@ -92,8 +92,7 @@ void BGSNativeTerminalForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
     if (pcopy == 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pcopy + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value2;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(pcopy + 0x8);
 }
 }   // namespace ns_BGSNativeTerminalForm_CopyComponent
 

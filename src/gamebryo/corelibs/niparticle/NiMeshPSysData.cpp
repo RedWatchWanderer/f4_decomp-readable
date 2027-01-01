@@ -183,7 +183,6 @@ void NiMeshPSysData_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kClonin
         if (oldParticleMeshes != 0) {
             const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldParticleMeshes)->value));
             if (atomicValue811 == 0) {
-                const uint64_t value871 = *reinterpret_cast<const uint64_t*>(oldParticleMeshes);
                 reinterpret_cast<NiRefObject*>(oldParticleMeshes)->DeleteThis();
             }
         }

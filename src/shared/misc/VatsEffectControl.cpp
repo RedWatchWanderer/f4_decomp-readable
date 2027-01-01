@@ -3667,8 +3667,7 @@ void BSTArray_dtor_GeometrySegmentState(BSTArray_VatsEffectTarget_GeometrySegmen
         VatsEffectTarget_GeometrySegmentState* value11 = apArg1->pBuffer;
         if (apArg1->iSize != 0)
         {
-            int value2 = apArg1->iSize;
-            unsigned __int64 cur = (unsigned int)value2;
+            unsigned __int64 cur = (unsigned int)apArg1->iSize;
             VatsEffectTarget_GeometrySegmentState* cur2 = apArg1->pBuffer;
             void* cur3 = (&apArg1->pBuffer->m10);
             do
@@ -4776,7 +4775,6 @@ void VatsEffectTarget::HighlightPart(unsigned int auiPart, unsigned int auiSubSe
 	BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&Parts, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
 	}
 	unsigned __int64 setSegmentBoneName = BSGeometrySegmentFlagData_SetSegmentBoneName(&Parts, (((unsigned char)(auiPart) << 8) | (unsigned char)(auiSubSegmentIndex)) << 8, BSGeometrySegmentFlagData_SegmentBoneDefaultC);
-	unsigned __int64 v0 = setSegmentBoneName;
 	bPartiallyLit = 1;
 }
 }   // namespace ns_VatsEffectTarget_HighlightPart_VatsEffectControl

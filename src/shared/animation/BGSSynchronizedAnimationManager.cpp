@@ -543,7 +543,6 @@ void BGSSynchronizedAnimationInstance_PrepareActorForSyncAnim(uint64_t self, uin
     if (value871 != 0) {
         const uint32_t atomicValue971 = reinterpret_cast<std::atomic<uint32_t>*>(value871 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue971 == 0) {
-            const uint64_t value1031 = *reinterpret_cast<const uint64_t*>(value871);
             reinterpret_cast<BSAnimationGraphManager*>(value871)->Invoke(1);
         }
     }

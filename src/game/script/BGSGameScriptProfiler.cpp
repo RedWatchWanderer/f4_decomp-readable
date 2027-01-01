@@ -771,8 +771,7 @@ void BGSGameScriptProfiler_lambda_4b4d6ab8_operator_call(char*, char*);
 uint32_t BGSGameScriptProfiler_lambda_9744c104_operator_call(char* self, char* arg1, char* apLog)
 {
     if (apLog != 0) {
-        char* value1 = *reinterpret_cast<char**>(self);
-        BGSGameScriptProfiler_lambda_4b4d6ab8_operator_call(value1, apLog);
+        BGSGameScriptProfiler_lambda_4b4d6ab8_operator_call(*reinterpret_cast<char**>(self), apLog);
     }
     return BSContainer::Continue;
 }
@@ -827,10 +826,8 @@ uint64_t BSFixedString_ctor_2();
 uint64_t BGSGameScriptProfiler_lambda_19d7f555_ctor(uint64_t self, uint64_t _ScriptName, uint64_t _EmptyHandle, uint64_t _SelfHandle, uint64_t _RetVal)
 {
     BSFixedString_ctor_2();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(_EmptyHandle);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(_SelfHandle);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value4;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(_EmptyHandle);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = *reinterpret_cast<const uint64_t*>(_SelfHandle);
     *reinterpret_cast<uint64_t*>(self + 0x18) = _RetVal;
     return self;
 }
@@ -2196,8 +2193,7 @@ uint64_t BSTimer_GetHighPrecisionTickCountMicroseconds(const BSTimer* self)
 {
     const uint64_t callResult91 = BSTimer_GetHighPrecisionTime();
     const uint64_t highPrecisionInitTime = self->iHighPrecisionInitTime;
-    const uint64_t value261 = BSTimer_uiFrequency;
-    return (((callResult91 - highPrecisionInitTime) * 0xf4240) / value261);
+    return (((callResult91 - highPrecisionInitTime) * 0xf4240) / BSTimer_uiFrequency);
 }
 }   // namespace ns_BSTimer_GetHighPrecisionTickCountMicroseconds
 

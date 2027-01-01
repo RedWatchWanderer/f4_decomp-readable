@@ -76,22 +76,15 @@ void BSLines_CopyMembers(BSLines* self, BSLines* pkDest)
     BSGeometry_CopyMembers();
     const uint64_t oldRendererData = reinterpret_cast<uint64_t>(pkDest->pRendererData);
     if (oldRendererData != 0) {
-        const uint64_t value331 = IRendererResourceManager_pInstance;
-        const uint64_t value401 = *reinterpret_cast<const uint64_t*>(value331);
-        reinterpret_cast<IRendererResourceManager*>(value331)->DecRefLines(oldRendererData);
+        reinterpret_cast<IRendererResourceManager*>(IRendererResourceManager_pInstance)->DecRefLines(oldRendererData);
     }
     const uint64_t rendererData = reinterpret_cast<uint64_t>(self->pRendererData);
     if (rendererData != 0) {
-        const uint64_t value611 = IRendererResourceManager_pInstance;
-        const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value611);
-        reinterpret_cast<DispatchInterface1429765f0_47*>(value611)->IncRefLines(rendererData);
+        reinterpret_cast<DispatchInterface1429765f0_47*>(IRendererResourceManager_pInstance)->IncRefLines(rendererData);
     }
-    const uint64_t value771 = reinterpret_cast<uint64_t>(self->pRendererData);
-    BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pkDest), value771);
-    const uint16_t value921 = self->usLineCount;
-    pkDest->usLineCount = static_cast<uint16_t>(static_cast<uint32_t>(value921));
-    const uint16_t value1061 = self->usVertexCount;
-    pkDest->usVertexCount = static_cast<uint16_t>(static_cast<uint32_t>(value1061));
+    BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pkDest), reinterpret_cast<uint64_t>(self->pRendererData));
+    pkDest->usLineCount = static_cast<uint16_t>(static_cast<uint32_t>(self->usLineCount));
+    pkDest->usVertexCount = static_cast<uint16_t>(static_cast<uint32_t>(self->usVertexCount));
 }
 }   // namespace ns_BSLines_CopyMembers
 

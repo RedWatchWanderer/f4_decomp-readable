@@ -1879,31 +1879,20 @@ void BSTScatterTableKernel_ConstructEntry_CombatMathUtilities(uint64_t apEntry, 
     if (apEntry == 0) {
         return;
     }
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aKey);
-    *reinterpret_cast<uint32_t*>(apEntry) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(aValue);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x10) = value3;
-    const __m128 value5 = _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x10));
-    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x20), value5);
-    const __m128 value7 = _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x20));
-    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x30), value7);
-    const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x30));
-    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x40), value9);
+    *reinterpret_cast<uint32_t*>(apEntry) = *reinterpret_cast<const uint32_t*>(aKey);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x10) = *reinterpret_cast<const uint32_t*>(aValue);
+    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x20), _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x10)));
+    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x30), _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x20)));
+    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x40), _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x30)));
     const uint32_t value11 = *reinterpret_cast<const uint32_t*>(aValue + 0x40);
     *reinterpret_cast<uint64_t*>(apEntry + 0x80) = apNext;
     *reinterpret_cast<uint32_t*>(apEntry + 0x50) = value11;
-    const uint32_t value14 = *reinterpret_cast<const uint32_t*>(aValue + 0x44);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x54) = value14;
-    const uint32_t value16 = *reinterpret_cast<const uint32_t*>(aValue + 0x48);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x58) = value16;
-    const uint32_t value18 = *reinterpret_cast<const uint32_t*>(aValue + 0x4c);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x5c) = value18;
-    const uint32_t value20 = *reinterpret_cast<const uint32_t*>(aValue + 0x50);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x60) = value20;
-    const uint32_t value22 = *reinterpret_cast<const uint32_t*>(aValue + 0x54);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x64) = value22;
-    const uint32_t value24 = *reinterpret_cast<const uint32_t*>(aValue + 0x60);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x70) = value24;
+    *reinterpret_cast<uint32_t*>(apEntry + 0x54) = *reinterpret_cast<const uint32_t*>(aValue + 0x44);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x58) = *reinterpret_cast<const uint32_t*>(aValue + 0x48);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x5c) = *reinterpret_cast<const uint32_t*>(aValue + 0x4c);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x60) = *reinterpret_cast<const uint32_t*>(aValue + 0x50);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x64) = *reinterpret_cast<const uint32_t*>(aValue + 0x54);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x70) = *reinterpret_cast<const uint32_t*>(aValue + 0x60);
 }
 
 // @f4 0x1401bae40  bscore/BSTScatterTable.h:1666

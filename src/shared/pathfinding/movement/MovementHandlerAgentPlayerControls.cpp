@@ -590,8 +590,7 @@ void MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arStrea
 {
     uint32_t outputValue2;
     reinterpret_cast<DispatchInterface_1b*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue2));
-    const uint32_t value301 = outputValue2;
-    *reinterpret_cast<uint32_t*>(self + 0x68) = value301;
+    *reinterpret_cast<uint32_t*>(self + 0x68) = outputValue2;
     reinterpret_cast<DispatchInterface_2f*>(arStream)->DoRead(self + 0x74);
     const uint64_t callResult561 = reinterpret_cast<DispatchInterface_38*>(arStream)->GetDynamicDataVersionNumber();
     if (!(static_cast<uint32_t>(callResult561) >= 9)) {
@@ -600,14 +599,12 @@ void MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arStrea
     bool bunused = false;
     const uint64_t callResult851 = reinterpret_cast<DispatchInterface_55*>(arStream)->GetDynamicDataVersionNumber();
     if (!(static_cast<uint32_t>(callResult851) >= 0x21)) {
-        const uint64_t value961 = *reinterpret_cast<const uint64_t*>(arStream);
         reinterpret_cast<DispatchInterface_6b*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&bunused));
     }
     const uint64_t callResult1161 = reinterpret_cast<DispatchInterface_74*>(arStream)->GetDynamicDataVersionNumber();
     if (static_cast<uint32_t>(callResult1161) >= 2) {
         return;
     } else {
-        const uint64_t value1271 = *reinterpret_cast<const uint64_t*>(arStream);
         reinterpret_cast<DispatchInterface_8a*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&bunused));
         return;
     }

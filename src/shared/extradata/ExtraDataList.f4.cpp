@@ -8256,7 +8256,6 @@ inline uint32_t decref_28(uint8_t * v1, uint8_t * v3)
 
 void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *apTask)
 {
-    uint8_t *v1;
     uint8_t *this_00;
 
     MemoryContextScope ctx0(0x20);
@@ -8281,8 +8280,7 @@ void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *apTask)
         }
         *(uint8_t **)(v4 + 0x30) = apTask;
         if (v3 != nullptr) {
-            v1 = v3 + 0x30;
-            decref_28(v1, v3);
+            decref_28(v3 + 0x30, v3);
         }
     }
 }

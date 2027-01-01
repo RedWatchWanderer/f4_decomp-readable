@@ -4370,8 +4370,7 @@ uint32_t ItemsPickpocketedToMiscStatHandler_ProcessEvent(uint64_t self, uint64_t
     if (victim != 0) {
         const uint64_t value111 = *reinterpret_cast<const uint64_t*>(arEvt);
         if (value111 != 0) {
-            const uint64_t value191 = TESObjectREFR_pPlayerRefr;
-            if (value111 == value191) {
+            if (value111 == TESObjectREFR_pPlayerRefr) {
                 const uint8_t value281 = *reinterpret_cast<const uint8_t*>(arEvt + 0x10);
                 if (value281 != 0) {
                     MiscStatManager_Increment(reinterpret_cast<uintptr_t>(TESTrackedEvents_strPocketsPicked), 1);

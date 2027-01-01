@@ -292,10 +292,9 @@ Result0* BGSMaterialType_GetMaterialFromID(unsigned int);
 float TESHavokUtilities_GetMaterialBuoyancy(unsigned int aeMaterial)
 {
 	Result0* pmat = BGSMaterialType_GetMaterialFromID(aeMaterial);
-	Result0* v0 = pmat;
-	if (v0)
+	if (pmat)
 	{
-	return v0->fBuoyancy;
+	return pmat->fBuoyancy;
 	}
 	return 0.0f;
 }

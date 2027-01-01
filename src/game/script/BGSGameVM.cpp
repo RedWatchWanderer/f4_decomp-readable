@@ -2035,18 +2035,16 @@ unsigned __int64 GameVM_SendEventToRelated(GameVM*, unsigned __int64, unsigned _
 
 unsigned __int64 GameVM::SendEventToObjectAndRelated(unsigned __int64 ahObject, unsigned __int64 asEventName, unsigned __int64 aArgs, unsigned __int64 aFilter, BSTSmartPointer_BSScript_IStackCallbackFunctor* apCallback)
 {
-	IStackCallbackFunctor* v0 = apCallback->pPtr;
-	if (v0)
+	if (apCallback->pPtr)
 	{
-	v0->StartMultiDispatch();
+	apCallback->pPtr->StartMultiDispatch();
 	}
 	pImpl->SendEvent(ahObject, asEventName, aArgs, aFilter, apCallback);
 	unsigned __int64 sendEventToRelated = GameVM_SendEventToRelated(this, ahObject, asEventName, aArgs, aFilter, apCallback);
-	IStackCallbackFunctor* v1 = apCallback->pPtr;
 	unsigned __int64 v2 = sendEventToRelated;
-	if (v1)
+	if (apCallback->pPtr)
 	{
-	unsigned __int64 r3 = v1->EndMultiDispatch();
+	unsigned __int64 r3 = apCallback->pPtr->EndMultiDispatch();
 	v2 = r3;
 	}
 	return v2;

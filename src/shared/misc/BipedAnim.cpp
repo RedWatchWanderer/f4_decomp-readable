@@ -2657,27 +2657,19 @@ uint32_t BipedAnim_lambda_bb9b499b_operator_call(lambda_bb9b499b* self, uint64_t
 {
     uint64_t outputValue1;
     if (apObj != 0) {
-        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(apObj);
         const uint64_t callResult251 = reinterpret_cast<NiObject*>(apObj)->IsLight();
         if (callResult251 != 0) {
-            const uint64_t value391 = reinterpret_cast<uint64_t>(self->pssn);
-            const uint64_t value451 = *reinterpret_cast<const uint64_t*>(value391);
-            ShadowSceneNode_RemoveLight_NiLight(value451, callResult251);
-            const uint64_t value531 = reinterpret_cast<uint64_t>(self->pactor);
-            const uint64_t value571 = TESObjectREFR_pPlayerRefr;
-            const uint64_t value641 = *reinterpret_cast<const uint64_t*>(value531);
-            if (value641 == value571) {
+            ShadowSceneNode_RemoveLight_NiLight(*reinterpret_cast<const uint64_t*>(self->pssn), callResult251);
+            const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self->pactor);
+            if (value641 == TESObjectREFR_pPlayerRefr) {
                 outputValue1 = callResult251;
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult251)->value);
-                const uint64_t value781 = reinterpret_cast<uint64_t>(self->bfirstPerson);
-                const uint64_t value821 = pPlayer;
-                const uint8_t value941 = *reinterpret_cast<const uint8_t*>(value781);
-                PlayerCharacter_RemovePlayerLight(value821, reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(value941));
+                const uint8_t value941 = *reinterpret_cast<const uint8_t*>(self->bfirstPerson);
+                PlayerCharacter_RemovePlayerLight(pPlayer, reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(value941));
                 const uint64_t value1031 = outputValue1;
                 if (value1031 != 0) {
                     const uint32_t atomicValue1131 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1031)->value));
                     if (atomicValue1131 == 0) {
-                        const uint64_t value1191 = *reinterpret_cast<const uint64_t*>(value1031);
                         reinterpret_cast<NiRefObject*>(value1031)->DeleteThis();
                     }
                 }
@@ -2755,10 +2747,9 @@ unsigned int BipedAnim_lambda_8a2b0c07_operator_call(Object* apThis, NiObject* a
 	if (apObject)
 	{
 	unsigned __int64 r0 = apObject->IsNode();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	if (r0)
 	{
-	unsigned __int64 r1 = BipedAnim_AttachSkinnedObject(apThis->__this, v0, 0, apThis->aeBipedObject->u0, apThis->abFirstPerson->u0);
+	unsigned __int64 r1 = BipedAnim_AttachSkinnedObject(apThis->__this, r0, 0, apThis->aeBipedObject->u0, apThis->abFirstPerson->u0);
 	apThis->pskinObj->u0 = r1;
 	}
 	}

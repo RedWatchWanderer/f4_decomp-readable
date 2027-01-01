@@ -74,7 +74,6 @@ void TESCamera_dtor(uint64_t self)
     if (oldCurrentState != 0) {
         const uint32_t atomicValue321 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At10*>(oldCurrentState)->value));
         if (atomicValue321 == 0) {
-            const uint64_t value381 = *reinterpret_cast<const uint64_t*>(oldCurrentState);
             delete reinterpret_cast<TESCameraState*>(oldCurrentState);
         }
     }
@@ -82,7 +81,6 @@ void TESCamera_dtor(uint64_t self)
     if (oldCameraRoot != 0) {
         const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldCameraRoot)->value));
         if (atomicValue571 == 0) {
-            const uint64_t value631 = *reinterpret_cast<const uint64_t*>(oldCameraRoot);
             reinterpret_cast<NiRefObject*>(oldCameraRoot)->DeleteThis();
         }
     }

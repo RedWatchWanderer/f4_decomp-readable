@@ -564,18 +564,13 @@ void BGSDistantTreeBlock_CompressInstance(StoredInstanceData* aSourceInstance, I
 {
 	unsigned short r0 = BSUtilities_ConvertFloatToHalf(aSourceInstance->Pos_x);
 	aDestInstance->x = r0;
-	unsigned __int64 v0 = r0;
 	unsigned short r1 = BSUtilities_ConvertFloatToHalf(aSourceInstance->Pos_y);
 	aDestInstance->y = r1;
-	unsigned __int64 v1 = r1;
 	unsigned short r2 = BSUtilities_ConvertFloatToHalf(aSourceInstance->Pos_z);
 	aDestInstance->z = r2;
-	unsigned __int64 v2 = r2;
 	unsigned short f102 = BSUtilities_ConvertFloatToHalf(aSourceInstance->fScale);
 	aDestInstance->fScale = f102;
-	unsigned __int64 v3 = f102;
-	float v4 = aSourceInstance->fRotZ;
-	unsigned short convertFloatToHalf = BSUtilities_ConvertFloatToHalf(v4);
+	unsigned short convertFloatToHalf = BSUtilities_ConvertFloatToHalf(aSourceInstance->fRotZ);
 	aDestInstance->fRotZ = convertFloatToHalf;
 	aDestInstance->id = aSourceInstance->id;
 	unsigned char u1c2 = aSourceInstance->bHidden;
@@ -604,8 +599,7 @@ void BGSDistantTreeBlock_ExpandInstance(uint64_t aSourceInstance, uint64_t aDest
     const uint16_t rotZ = *reinterpret_cast<const uint16_t*>(aSourceInstance + 0xa);
     const float callResult5 = BSUtilities_ConvertHalfToFloat(static_cast<uint32_t>(rotZ));
     *reinterpret_cast<float*>(aDestInstance + 0xc) = callResult5;
-    const uint32_t value16 = *reinterpret_cast<const uint32_t*>(aSourceInstance);
-    *reinterpret_cast<uint32_t*>(aDestInstance + 0x14) = value16;
+    *reinterpret_cast<uint32_t*>(aDestInstance + 0x14) = *reinterpret_cast<const uint32_t*>(aSourceInstance);
     const uint8_t hidden = *reinterpret_cast<const uint8_t*>(aSourceInstance + 0xe);
     *reinterpret_cast<uint8_t*>(aDestInstance + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(hidden));
 }
@@ -2938,10 +2932,8 @@ uint64_t BSFixedString_ctor_2(uint64_t);
 
 uint64_t BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_ArgsType(CArgs* self, uint64_t aNameText, layout::BGSBttDB_DBTraits_ArgsType* arUserArgs)
 {
-    BGSTerrainNode* value1 = arUserArgs->pNode;
-    self->UserArgs.pNode = value1;
-    const uint32_t value3 = arUserArgs->uiLevel;
-    self->UserArgs.uiLevel = value3;
+    self->UserArgs.pNode = arUserArgs->pNode;
+    self->UserArgs.uiLevel = arUserArgs->uiLevel;
     BSFixedString_ctor_2((reinterpret_cast<uint64_t>(&self->NameText)));
     return reinterpret_cast<uint64_t>(self);
 }
@@ -2955,10 +2947,8 @@ uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
 uint64_t BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_BGSDistantTreeBlock(CArgs* self, CArgs* arRhs)
 {
-    BGSTerrainNode* value1 = arRhs->UserArgs.pNode;
-    self->UserArgs.pNode = value1;
-    const uint32_t value3 = arRhs->UserArgs.uiLevel;
-    self->UserArgs.uiLevel = value3;
+    self->UserArgs.pNode = arRhs->UserArgs.pNode;
+    self->UserArgs.uiLevel = arRhs->UserArgs.uiLevel;
     BSFixedString_ctor_2((reinterpret_cast<uint64_t>(&self->NameText)), (reinterpret_cast<uint64_t>(&arRhs->NameText)));
     return reinterpret_cast<uint64_t>(self);
 }
@@ -4109,10 +4099,9 @@ unsigned int BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Add(Obj
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x28);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->u0 = aValue->uiNumber;
@@ -4131,7 +4120,7 @@ unsigned int BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Add(Obj
 	v2->p20 = p202;
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Add
 

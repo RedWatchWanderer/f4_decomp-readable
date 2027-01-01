@@ -392,12 +392,10 @@ void BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE(BSPathingGoal* self, float afR
             self->fGoalRadius = afRadius;
             return;
         }
-        const float value3 = real_7f7fffff;
-        self->fGoalRadius = value3;
+        self->fGoalRadius = real_7f7fffff;
         return;
     }
-    const float value3 = real_7f7fffff;
-    self->fGoalRadius = value3;
+    self->fGoalRadius = real_7f7fffff;
 }
 
 // @f4 0x142a665f0  shared/pathfinding/searches/PathingRequestStopMoving.cpp:18

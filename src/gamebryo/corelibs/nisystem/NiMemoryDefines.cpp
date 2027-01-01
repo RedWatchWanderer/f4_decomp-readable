@@ -320,8 +320,7 @@ uint64_t libpadDeviceLock_caller(uint64_t arg1)
     if (value2 == static_cast<uint8_t>(callResult1)) {
         return libpadDeviceUnlock();
     }
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    libpadDeleteDevice(value3);
+    libpadDeleteDevice(*reinterpret_cast<const uint32_t*>(arg1 + 0x8));
     StartAddress_helper_3(arg1);
     return libpadDeviceUnlock();
 }
@@ -1636,19 +1635,14 @@ void StartAddress_helper_16(Object* apThis, Arg1* apArg1)
 	unsigned __int64 u192 = apArg1->u19;
 	unsigned short k212 = get2BytesLe(&apArg1->k21);
 	apThis->u1d4 = k212;
-	unsigned __int64 v1 = k212;
 	unsigned short k232 = get2BytesLe(&apArg1->k23);
 	apThis->u1d6 = k232;
-	unsigned __int64 v2 = k232;
 	unsigned int k252 = get4BytesLe(&apArg1->k25);
 	apThis->u1d8 = k252;
-	unsigned __int64 v3 = k252;
 	unsigned short k292 = get2BytesLe(&apArg1->k29);
 	apThis->u1dc = k292;
-	unsigned __int64 v4 = k292;
 	unsigned short k2b2 = get2BytesLe(&apArg1->k2b);
 	apThis->u1de = k2b2;
-	unsigned __int64 v5 = k2b2;
 	unsigned int k2d2 = get4BytesLe(&apArg1->k2d);
 	unsigned __int64 v6 = k2d2;
 	apThis->u1e0 = (unsigned int)v6;
@@ -1711,23 +1705,19 @@ void StartAddress_helper_18(__int64 obj, unsigned char unused)
 {
     __int64 value;
     __int64 value2;
-    __int64 value3;
     __int64 ptr2;
-    __int64 ptr3;
     __int64 value4;
     __int64 cursor;
     __int64 ptr = StartAddress_helper_11(obj + 41, 6);
     if (ptr != 0) {
         value = *(__int64*)(ptr + 8);
         value2 = ((Callback)imp_CreateFileW)(value, (int)(unsigned int)-1073741824, (int)((unsigned int)0 + 3), 0, 3, 0, 0);
-        value3 = value2;
         if (value2 != -1) {
             ptr2 = StartAddress_helper_17(obj, value, value2);
-            ptr3 = ptr2;
             if (ptr2 == 0) return;
             if (StartAddress_data != 0) {
                 value4 = ((Callback2)imp_beginthread)((__int64)StartAddress_helper_9, 0, ptr2);
-                *(__int64*)(ptr3 + 0x18) = value4;
+                *(__int64*)(ptr2 + 0x18) = value4;
                 if (value4 != -1) {
                     cursor = (__int64)libpadDisconnect_data_2;
                     again:
@@ -1740,7 +1730,7 @@ void StartAddress_helper_18(__int64 obj, unsigned char unused)
                     return;
                 }
             }
-            ((Callback3)imp_CloseHandle)(value3);
+            ((Callback3)imp_CloseHandle)(value2);
             return;
         }
     }
@@ -2368,9 +2358,8 @@ extern uint64_t NiMemManager_ms_pkMemManager;
 uint64_t NiAlignedMalloc(uint64_t arg1, uint64_t arg2)
 {
     uint64_t outputValue1 = arg2;
-    const uint64_t value2 = NiMemManager_ms_pkMemManager;
     uint64_t outputValue2 = (arg1 == 0) ? static_cast<uint64_t>(1) : arg1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(NiMemManager_ms_pkMemManager);
     const uint64_t callResult1 = reinterpret_cast<NiAllocator*>(value4)->Allocate(reinterpret_cast<uintptr_t>(&outputValue2), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x7), static_cast<uint8_t>(0), static_cast<uint64_t>(0), 0xffffffffu, static_cast<uint64_t>(0));
     return callResult1;
 }
@@ -2560,9 +2549,8 @@ extern uint64_t NiMemManager_ms_pkMemManager;
 uint64_t NiExternalAlignedMalloc(uint64_t arg1, uint64_t arg2)
 {
     uint64_t outputValue1 = arg2;
-    const uint64_t value2 = NiMemManager_ms_pkMemManager;
     uint64_t outputValue2 = (arg1 == 0) ? static_cast<uint64_t>(1) : arg1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(NiMemManager_ms_pkMemManager);
     const uint64_t callResult1 = reinterpret_cast<NiAllocator*>(value4)->AllocateExternal(reinterpret_cast<uintptr_t>(&outputValue2), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0xd), static_cast<uint8_t>(0), static_cast<uint64_t>(0), 0xffffffffu, static_cast<uint64_t>(0));
     return callResult1;
 }

@@ -898,8 +898,7 @@ unsigned char ExtraAnimGraphPreload_ConstructAnimationGraph(ExtraAnimGraphPreloa
         if (memory != 0)
         {
             unsigned char result4 = Actor_DoesFly(value4);
-            Object3* result5 = BShkbAnimationGraph_ctor(memory, value4, (0 == result4));
-            value8 = result5;
+            value8 = BShkbAnimationGraph_ctor(memory, value4, (0 == result4));
         }
         Object5* value15 = (Object5*)value4;
         if (value8 != (void*)aspAnimGraph->pPtr)

@@ -181,8 +181,7 @@ void GameScript_BindBGSReferenceEffectToScript(uint8_t *apVM)
     }
     self = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x58, 0, false)));
     uint64_t v3 = 0;
-    uint64_t v2 = v3;
-    (*(BSScript::IVirtualMachine **)apVM)->BindNativeMethod((BSScript::IFunction *)(self != nullptr ? BSScript_NativeFunction3_ctor_BGSReferenceEffect (self,"Play","VisualEffect",(vfunc_t (__cdecl *))(GameScript_mem_VisualEffect_Play),apVM) : v2));
+    (*(BSScript::IVirtualMachine **)apVM)->BindNativeMethod((BSScript::IFunction *)(self != nullptr ? BSScript_NativeFunction3_ctor_BGSReferenceEffect (self,"Play","VisualEffect",(vfunc_t (__cdecl *))(GameScript_mem_VisualEffect_Play),apVM) : v3));
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }

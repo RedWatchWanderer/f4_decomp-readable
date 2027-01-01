@@ -794,7 +794,6 @@ void NiPick_Record_Initialize(NiPick_Record* typed1, uint64_t pObject)
         if (value131 != 0) {
             const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
             if (atomicValue381 == 0) {
-                const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value131);
                 reinterpret_cast<DispatchInterface_2f*>(value131)->DeleteThis();
             }
         }
@@ -804,7 +803,6 @@ void NiPick_Record_Initialize(NiPick_Record* typed1, uint64_t pObject)
         typed1->m_spProxyParent = 0;
         const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldProxyParent)->value));
         if (atomicValue671 == 0) {
-            const uint64_t value731 = *reinterpret_cast<const uint64_t*>(oldProxyParent);
             reinterpret_cast<DispatchInterface_4c*>(oldProxyParent)->DeleteThis();
         }
     }

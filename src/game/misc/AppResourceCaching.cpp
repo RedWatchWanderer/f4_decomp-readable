@@ -3563,16 +3563,12 @@ static __forceinline void Help_3(unsigned int& v1009, __int64& v1005)
 __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __int64 apSource)
 {
     __int64 ps;
-    __int64 v1006;
     __int64 pd;
     bool bcontinue;
 
 
     unsigned char v1015;
     unsigned char pathSeparator;
-    __int64 v1039;
-    unsigned int v1010;
-    v1006 = apDest;
     ps = apSource;
     pd = apDest;
 
@@ -3588,8 +3584,7 @@ __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __in
         if (c != (unsigned int)0) {
             if (c != (unsigned int)47) {
                 if (c != (unsigned int)92) {
-                    v1010 = c + -97;
-                    if (v1010 > (unsigned int)25) goto LocalL;
+                    if ((c + -97) > (unsigned int)25) goto LocalL;
                     Help_2(v1015, c);
                     *(unsigned char*)((char*)(pd)) = v1015;
                     goto LCopy;
@@ -3604,8 +3599,7 @@ __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __in
         LCopy:;
         pd = pd + (__int64)1;
     } while (bcontinue != (unsigned char)0);
-    v1039 = v1006;
-    return v1039;
+    return apDest;
 }
 
 // @f4 0x142a9e0b0  bsresource/bsresourcestreamer.h:162

@@ -183,8 +183,7 @@ extern unsigned char pFormFactoriesA[];
 
 void IFormFactory_VisitFormFactories(uint64_t arVisitor)
 {
-    const uint8_t value61 = bFormFactoriesInitialized;
-    if (value61 == 0) {
+    if (bFormFactoriesInitialized == 0) {
         return;
     } else {
         uint64_t loopValue1 = static_cast<uint64_t>(1);
@@ -196,8 +195,7 @@ void IFormFactory_VisitFormFactories(uint64_t arVisitor)
             } else {
                 const uint64_t value531 = *reinterpret_cast<const uint64_t*>(loopValue3);
                 if (value531 != 0) {
-                    const uint64_t value611 = *reinterpret_cast<const uint64_t*>(arVisitor);
-                    loopValue1 = value611;
+                    loopValue1 = *reinterpret_cast<const uint64_t*>(arVisitor);
                     const uint64_t callResult671 = reinterpret_cast<IFactoryVisitor*>(arVisitor)->VisitFactory(value531);
                     loopValue1 = callResult671;
                 }
@@ -361,15 +359,13 @@ extern unsigned char pFormFactoriesA[];
 
 uint64_t TESForm_GetFormTypeName(uint8_t acFormID)
 {
-    const uint8_t value101 = bFormFactoriesInitialized;
-    if (value101 == 0) {
+    if (bFormFactoriesInitialized == 0) {
         memset_2(reinterpret_cast<uintptr_t>(pFormFactoriesA), 0, 0x4f8);
         bFormFactoriesInitialized = 1;
     }
     if (!(static_cast<uint8_t>(static_cast<uint32_t>(acFormID)) >= 0x9f)) {
         const uint64_t value601 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pFormFactoriesA) + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(acFormID)))) * 8));
         if (value601 != 0) {
-            const uint64_t value691 = *reinterpret_cast<const uint64_t*>(value601);
             return reinterpret_cast<IFormFactory*>(value601)->GetFormName();
         } else {
             return reinterpret_cast<uintptr_t>("UNKNOWN");
@@ -3274,10 +3270,9 @@ void BGSSoundTagComponent_Load(unsigned __int64, unsigned __int64);
 void TESForm::LoadSoundTagComponent(unsigned __int64 apFile)
 {
 	unsigned __int64 r0 = GetSoundTagComponent();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	if (r0)
 	{
-	BGSSoundTagComponent_Load(v0, apFile);
+	BGSSoundTagComponent_Load(r0, apFile);
 	return;
 	}
 }
@@ -6114,8 +6109,7 @@ extern unsigned char pFormFactoriesA[];
 
 void InitializeFactories_TESForm()
 {
-    const uint8_t value1 = bFormFactoriesInitialized;
-    if (value1 != 0) {
+    if (bFormFactoriesInitialized != 0) {
         return;
     }
     memset_2(reinterpret_cast<uintptr_t>(pFormFactoriesA), 0, 0x4f8);
