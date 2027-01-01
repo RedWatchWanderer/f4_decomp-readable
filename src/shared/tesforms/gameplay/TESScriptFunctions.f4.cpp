@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -1652,7 +1653,7 @@ bool Script::EnableFunction(const SCRIPT_PARAMETER* apParameters, const char* ap
                             TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                             ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    unsigned int iFade = 1;
+    int iFade = 1;
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript,
                          apScriptLocals, &iFade))
         return false;
@@ -1749,18 +1750,6 @@ public:
 
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int uiRefCount;
-};
-
 template <int I, int J> class BSUntypedPointerHandle {
 public:
   BSUntypedPointerHandle() {}
@@ -1855,27 +1844,6 @@ public:
     virtual NiAVObject *Get3D() const;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetEnableStateParent() const;
 };
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *m_pObject;
-};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -1898,16 +1866,16 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     const unsigned int iIndex = iBits & 0x1fffff;
     const unsigned int iAge = iBits & 0x3e00000;
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = rEntry.spPointer.m_pObject;
+    spSmartPointerOut = rEntry.spPointer;
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+        (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
       aHandle.iBits = 0;
       spSmartPointerOut = 0;
     }
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.m_pObject != 0;
+  return spSmartPointerOut != 0;
 }
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) {
@@ -1916,15 +1884,15 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     const unsigned int iIndex = iBits & 0x1fffff;
     const unsigned int iAge = iBits & 0x3e00000;
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
+    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.getPtr());
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+        (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
       spSmartPointerOut = 0;
     }
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.m_pObject != 0;
+  return spSmartPointerOut != 0;
 }
 
 
@@ -1960,7 +1928,7 @@ bool Script::DisableFunction(const SCRIPT_PARAMETER *apParameters, const char *a
                 ConsoleLog::GetSingleton()->PrintLine("Disable is being called on reference '%s' (%08X) even though it has enable "
                                          "state parent '%s' (%08X).  This is not valid behavior and will be ignored.",
                                          apRefObject->GetFormEditorID(), apRefObject->GetFormID(),
-                                         spparentRef.m_pObject->GetFormEditorID(), spparentRef.m_pObject->GetFormID());
+                                         spparentRef->GetFormEditorID(), spparentRef->GetFormID());
             return true;
         }
         if (iFade > 0) {
@@ -2414,7 +2382,7 @@ bool Script_ModPCMiscStat(SCRIPT_PARAMETER const* apParameters, char const* apCo
                    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, void* afReturnValue,
                    unsigned int& auiOffset)
 {
-    unsigned int iamount = 0;
+    int iamount = 0;
     char pstat[0x200];
 
     if (!Script::ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pstat,
@@ -2425,7 +2393,7 @@ bool Script_ModPCMiscStat(SCRIPT_PARAMETER const* apParameters, char const* apCo
     if (valID == TESTrackedEvents_strGameDifficulty || valID == TESTrackedEvents_strSurvivalDenied)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Nice try.");
     else
-        MiscStatManager::ModVal(valID, (int)iamount, true);
+        MiscStatManager::ModVal(valID, iamount, true);
 
     return true;
 }
@@ -2580,29 +2548,6 @@ struct BSHandleRefObject {
   long uiRefCount;
 };
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
-
 template <int I, int J> class BSUntypedPointerHandle {
 public:
   BSUntypedPointerHandle() : iBits(0) {}
@@ -2634,12 +2579,12 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const HandleTy
     HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut->uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.m_pObject != 0;
+  return spSmartPointerOut != 0;
 }
 
 template <class Interface>
@@ -2734,7 +2679,7 @@ bool Script::StopWaitingFunction(const SCRIPT_PARAMETER *apParameters, const cha
         BSPointerHandleSmartPointer<RefManager> sptarget(pActor->pCurrentProcess->GetTarget());
         Actor *pTarget = 0;
         if (sptarget && sptarget->formType == 0x41)
-          pTarget = static_cast<Actor *>(sptarget.m_pObject);
+          pTarget = static_cast<Actor *>(sptarget.getPtr());
         if (pTarget == pPlayer && !pPlayer->IsPlayerFollower(pActor)) {
           int iMaxFollowers = iNumberActorsAllowedToFollowPlayer_uValue_str;
           if (pPlayer->GetNumberOfFollowers() > iMaxFollowers)
@@ -2979,7 +2924,7 @@ bool Script::ShowInventoryFunction(const SCRIPT_PARAMETER* apParameters, const c
                                    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals,
                                    float& afReturnValue, unsigned int& auiOffset)
 {
-    unsigned int iflags = 0;
+    int iflags = 0;
     if (apRefObject && ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iflags))
     {
         DisplayInventoryFunctor displayInventory(apRefObject, iflags);
@@ -3588,12 +3533,6 @@ bool Script::SendAnimEvent(const SCRIPT_PARAMETER* apParameters, const char* apC
 
 // @f4 0x14050a2c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:17843
 namespace ns_Script_SetAnimGraphVariable {
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    const char* pString;
-};
 
 class ConsoleLog {
 public:
@@ -3929,7 +3868,6 @@ bool Script::PlayReferenceEffect(const SCRIPT_PARAMETER *apParameters, const cha
 namespace ns_Script_GetGraphVariableIntFunction {
 class TESFile;
 class TESFileArray;
-class BSFixedString;
 struct BSTDefaultScatterTable;
 template<class K, class V, class Table> class BSTHashMap;
 
@@ -3951,13 +3889,6 @@ struct ConditionCheckParams {
 };
 
 class BSStringPool { public: class Entry; };
-class BSFixedString {
-public:
-    explicit BSFixedString(const char*);
-    ~BSFixedString();
-private:
-    BSStringPool::Entry* pData;
-};
 
 class ConsoleLog {
 public:
@@ -4009,16 +3940,6 @@ namespace ns_Script_GetGraphVariableFloatFunction {
 
 class TESFileArray;
 
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-
-private:
-    const char* pData;
-};
 
 class ConsoleLog
 {

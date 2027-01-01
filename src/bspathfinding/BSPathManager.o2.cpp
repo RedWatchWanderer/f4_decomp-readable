@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPathManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -22,6 +23,7 @@
 #include "shared/BSEventFlag.h"
 #include "types/PathManagerMessage.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "BSTArray.inl"
 
 // @f4 0x1424a6aa0  bspathfinding/BSPathManager.cpp:900
 namespace ns_PathManagerMessage_ctor {
@@ -543,14 +545,14 @@ struct BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0 {
 // src: reasoned name
 void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next() {
     for (;;) {
-        long i = uiQueueStart;
+        unsigned int i = uiQueueStart;
         if (i == uiQueueEnd) {
             return nullptr;
         }
         if (_InterlockedCompareExchange(&uiQueueStart, i + 1, i) == i) {
             void* pelement = QueueA[i & 0x1ff];
             QueueA[i & 0x1ff] = nullptr;
-            long j = uiQueueFetched;
+            unsigned int j = uiQueueFetched;
             if (!QueueA[uiQueueFetched & 0x1ff]) {
                 do {
                     if (uiQueueFetched == uiQueueStart) {
@@ -1046,7 +1048,7 @@ void BSTObjectArena_RemoveHeadPage_PathingTaskData(NodeQueue* queue, bool releas
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -1113,23 +1115,11 @@ void** BSTObjectArena_Reserve_PathingTaskData(BlockPool* pool)
 
 // @f4 0x1424abdf0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSPathingNode_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+struct BSPathingNode {
+    uint64_t f[9];   // size 0x48
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSPathingNode_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 72);
-}
 }   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_SetAllocSize::BSPathingNode, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1424abe40  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSPathManager_2 {
@@ -1252,11 +1242,11 @@ struct Task
     uint8_t bShutdown;
 };
 
-uint32_t PathManagerServer_Shutdown(Task* task)
+void PathManagerServer_Shutdown(Task* task)
 {
     task->bShutdown = 1;
     SetEvent(task->HaveWork);
-    return WaitForSingleObjectEx(task->WorkComplete, (uint32_t)-1, FALSE);
+    WaitForSingleObjectEx(task->WorkComplete, (uint32_t)-1, FALSE);
 }
 
 // @f4 0x1424ac420  bssystem/BSTMessageQueue.h:279

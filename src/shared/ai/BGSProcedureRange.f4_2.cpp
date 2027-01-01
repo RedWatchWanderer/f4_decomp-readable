@@ -1,4 +1,6 @@
 // Functions of shared/ai/BGSProcedureRange in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSHandleRefObject.h"
@@ -243,14 +245,6 @@ BGSProcedureRangeExecState::BGSProcedureRangeExecState()
 
 // @f4 0x1400189c0  shared/ai/BGSProcedureRange.cpp:1923
 namespace ns_BGSProcedureRangeExecState_UpdateInvalidWaypoints {
-// A 3-float point with member-wise copy.  src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // A point on a navmesh.  src: PC_PDB_2019 (BSNavmeshWaypoint)
 struct BSNavmeshWaypoint {

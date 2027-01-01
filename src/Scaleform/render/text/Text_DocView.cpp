@@ -4015,17 +4015,17 @@ template Rect<float>& Rect<float>::Contract(float l, float t, float r, float b);
 // @f4 0x142284a50  Scaleform/kernel/sf_allocator.h:377
 void* memmove_2(void* dest, const void* src, size_t count);
 
-void* Scaleform_ConstructorMov_CopyArrayBackward_Render(void* dest, const void* src, size_t count)
+void Scaleform_ConstructorMov_CopyArrayBackward_Render(void* dest, const void* src, size_t count)
 {
-    return memmove_2(dest, src, count * 0x38);
+    memmove_2(dest, src, count * 0x38);
 }
 
 // @f4 0x142284a60  Scaleform/kernel/sf_allocator.h:372
 void* memmove_2(void* dest, const void* src, size_t count);
 
-void* Scaleform_ConstructorMov_CopyArrayForward_Render(void* dest, const void* src, size_t count)
+void Scaleform_ConstructorMov_CopyArrayForward_Render(void* dest, const void* src, size_t count)
 {
-    return memmove_2(dest, src, count * 0x38);
+    memmove_2(dest, src, count * 0x38);
 }
 
 // @f4 0x142284a70  Scaleform/render/text/text_fontmanager.h:154
@@ -10435,12 +10435,10 @@ void Scaleform_ArrayData_Resize_DocView(Scaleform_ArrayData* collection, uint64_
     Scaleform_ArrayDataBase_ResizeNoConstruct_DocView(collection, collection, newSize);
     if (newSize > oldCount) {
         Element* element = collection->Data + oldCount;
-        uint64_t remaining = newSize - oldCount;
-        while (remaining != 0) {
+        for (uint64_t remaining = newSize - oldCount; remaining != 0; --remaining) {
             if (element)
                 element->unk28 = 0;
             ++element;
-            --remaining;
         }
     }
 }

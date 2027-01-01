@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSTextureSet in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -22,6 +23,7 @@
 #include "enums/BSResource.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "BSFixedString.h"
 
 // @f4 0x1404c2cc0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
@@ -607,11 +609,6 @@ void* GetOptionalEmbeddedMember(Record* record)
 
 // @f4 0x1404c3800  shared/tesforms/gameplay/BGSTextureSet.cpp:404
 namespace ns_BGSTextureSet_GetTextureFilenameFS {
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    void* pData;
-};
 
 struct BGSTextureSet {
     BSFixedString name;

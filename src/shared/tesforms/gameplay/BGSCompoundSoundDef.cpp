@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSCompoundSoundDef in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -29,6 +30,7 @@
 #include "types/BGSSoundCategory.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 // @f4 0x1402cdff0  shared/tesforms/gameplay/BGSCompoundSoundDef.cpp:189
 namespace ns_BGSCompoundSoundDef_ctor {
@@ -2208,16 +2210,12 @@ void BSTScatterTableBase_KillTable_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(E
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -2406,16 +2404,12 @@ void BSTScatterTableBase_dtor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(BSTSca
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2910,22 +2904,11 @@ uint32_t BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_Add_BGSCo
 
 // @f4 0x1402d0320  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSISoundDescriptor {
-struct BSISoundDescriptor_Resolution;  // BSISoundDescriptor::Resolution
-class ScrapHeap;
-
-// BSTArray<BSISoundDescriptor::Resolution, BSScrapArrayAllocator>
-struct BSISoundDescriptor_ResolutionArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Resolution {
+    uint64_t f[11];   // size 0x58
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSISoundDescriptor_ResolutionArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 88  /* sizeof(BSISoundDescriptor::Resolution) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BSISoundDescriptor
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSISoundDescriptor::Resolution, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1402d0360  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSAudioMonitor {
@@ -3694,7 +3677,7 @@ void BSTScatterTableBase_Rehash_BGSSoundDescriptor(Registry* registry);
 int atexit_atonexit(void* function);
 
 // Registers a creator with the factory manager during static initialisation.
-int init_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef() {
+void init_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef() {
     if (uiCompoundSoundDefKey == 0) {
         BSCRC32_GenerateCRC_char_ForceCaseMode(&uiCompoundSoundDefKey, "BGSCompoundSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
@@ -3712,7 +3695,7 @@ int init_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef() {
         }
     }
     registerBGSSoundDescriptorCompound = &AutoRegisterCreator_vftable_BGSCompoundSoundDef;
-    return atexit_atonexit(&atexit_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef);
+    atexit_atonexit(&atexit_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef);
 }
 }   // namespace ns_init_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef
 

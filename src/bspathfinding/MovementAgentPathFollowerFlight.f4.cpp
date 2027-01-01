@@ -1,4 +1,6 @@
 // Functions of bspathfinding/MovementAgentPathFollowerFlight in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "NiPoint3.h"
@@ -65,12 +67,6 @@ public:
 private:
     unsigned int uiWriterThread;
     volatile unsigned int uiLock;
-};
-
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-    float x, y, z;
 };
 
 extern "C" const NiPoint3 NiPoint3_INFINITY_POINT3;

@@ -1,4 +1,6 @@
 // Functions of bspathfinding/BSNavmeshObstacleCutter in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -29,6 +31,7 @@
 #include "types/BSNavmesh.h"
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 // @f4 0x14255b100  bspathfinding/BSNavmeshObstacleCutter.cpp:117
 namespace ns_BSNavmeshObstacleCutter_ctor {
@@ -212,24 +215,6 @@ bool BSNavmeshObstacleCutter::ResetNavmesh(BSNavmesh& arNavmesh, BSNavmeshObstac
 // @f4 0x14255ced0  bspathfinding/BSNavmeshObstacleCutter.cpp:173
 namespace ns_BSNavmeshObstacleCutter_Plane_GetIntersection {
 extern const __m128 xmm_7fffffff7fffffff7fffffff7fffffff;
-
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    float Dot(const NiPoint3& other) const {
-        return y * other.y + x * other.x + z * other.z;
-    }
-
-    NiPoint3 operator-(const NiPoint3& other) const {
-        NiPoint3 delta;
-        delta.x = x - other.x;
-        delta.y = y - other.y;
-        delta.z = z - other.z;
-        return delta;
-    }
-};
 
 struct Plane {
     NiPoint3 Normal;
@@ -1550,12 +1535,6 @@ public:
     volatile long m_refCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
 static inline void releaseObject(BSNavmeshObstacleData* p) throw()
 {
     if (p) {
@@ -1629,10 +1608,10 @@ bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(entry_type* apTable, uns
                             pPrev->pNext = pTerminator;
                         }
                         pentry->pNext = 0;
-                        releaseObject(pentry->value.m_pObject);
+                        releaseObject(pentry->value);
                     } else {
                         pentry->pNext = 0;
-                        releaseObject(pentry->value.m_pObject);
+                        releaseObject(pentry->value);
                         memcpy_s(pentry, sizeof(entry_type), pfree, sizeof(entry_type));
                         pfree->pNext = 0;
                     }
@@ -2600,7 +2579,7 @@ extern "C" bool BSTScatterTableBase_SetAtIfNotPresentImpl_BSNavmeshEdgeHandle_us
     } else {
         uihash = aKey->iEdgeIndex + aKey->usTriangle * 4;
     }
-    uint32_t iresult = BSTScatterTableKernel_SetAtIfNotPresent_BSNavmeshEdgeHandle(self, self->pTable, uihash, aKey, aValue, arPreviousValue);
+    int iresult = BSTScatterTableKernel_SetAtIfNotPresent_BSNavmeshEdgeHandle(self, self->pTable, uihash, aKey, aValue, arPreviousValue);
     while (iresult == 0) {
         BSTScatterTableBase_Rehash_BSNavmeshEdgeHandle(self);
         iresult = BSTScatterTableKernel_SetAtIfNotPresent_BSNavmeshEdgeHandle(self, self->pTable, uihash, aKey, aValue, arPreviousValue);
@@ -3212,50 +3191,19 @@ void* BSTScatterTableHeapAllocator_Allocate_BSNavmeshEdgeHandle(ArrayAllocator*,
 
 // @f4 0x1425615d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct ObstacleCoverEdgeSegment {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_Clear::ObstacleCoverEdgeSegment, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x142561600  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_PortalEdgeSwap_BSTArrayHeapAllocator_Clear {
-struct PortalEdgeSwap;  // PortalEdgeSwap
-
-// BSTArray<PortalEdgeSwap, BSTArrayHeapAllocator>
-struct PortalEdgeSwapArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct PortalEdgeSwap {
+    uint64_t f[6];   // size 0x30
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void PortalEdgeSwapArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_PortalEdgeSwap_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_PortalEdgeSwap_BSTArrayHeapAllocator_Clear::PortalEdgeSwap, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x142561660  bscore/BSTScatterTable.h:1666
 class MemoryManager;
@@ -3388,24 +3336,11 @@ BSTScatterTableEntry_BSNavmeshEdgeHandle_unsigned_short* BSTScatterTableKernel::
 
 // @f4 0x142561860  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_InitialReserve(uint32_t count);
+struct ObstacleCoverEdgeSegment {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
 }   // namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_InitialReserve::ObstacleCoverEdgeSegment, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1425618c0  bscore/BSTArray.inl:745
 namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_Insert {
@@ -3448,25 +3383,11 @@ bool BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_Insert(ScrapArray* 
 
 // @f4 0x142561950  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_ObstacleCoverEdgeSegment {
-uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_t, uint32_t);
-extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_InsertUninitialized_ObstacleCoverEdgeSegment(char* self, uint32_t aiIndex)
-{
-    struct Local30 {
-        char* f0;
-        char* f8;
-    };
-    Local30 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x10));
-    char* value2 = *reinterpret_cast<char**>((self + 0x8));
-    out1.f8 = self;
-    out1.f0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, value2, value1, aiIndex, 0x10);
-    return result3;
-}
+struct ObstacleCoverEdgeSegment {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_InsertUninitialized_ObstacleCoverEdgeSegment
+template bool BSTArray<ns_BSTArray_InsertUninitialized_ObstacleCoverEdgeSegment::ObstacleCoverEdgeSegment, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1425619c0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmeshEdgeHandle {

@@ -1,4 +1,7 @@
 // Functions of gamebryo/corelibs/nicollision/NiCollisionData in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -31,7 +34,7 @@ public:
 };
 uint64_t NiCollisionData_SetModelSpaceABV(uint64_t, uint64_t);
 
-uint64_t NiCollisionData_CopyMembers(NiCollisionData* self, NiCollisionData* pkDest)
+void NiCollisionData_CopyMembers(NiCollisionData* self, NiCollisionData* pkDest)
 {
     NiCollisionObject_CopyMembers();
     const uint32_t value2 = self->m_ePropagationMode;
@@ -40,11 +43,10 @@ uint64_t NiCollisionData_CopyMembers(NiCollisionData* self, NiCollisionData* pkD
     pkDest->m_eCollisionMode = value4;
     const uint64_t value6 = reinterpret_cast<uint64_t>(self->m_pkModelABV);
     if (value6 == 0) {
-        return static_cast<uint64_t>(value4);
+        return;
     }
     const uint64_t callResult2 = reinterpret_cast<NiBoundingVolume*>(value6)->Clone();
-    const uint64_t callResult3 = NiCollisionData_SetModelSpaceABV(reinterpret_cast<uint64_t>(pkDest), callResult2);
-    return callResult3;
+    NiCollisionData_SetModelSpaceABV(reinterpret_cast<uint64_t>(pkDest), callResult2);
 }
 }   // namespace ns_NiCollisionData_CopyMembers
 
@@ -90,7 +92,7 @@ void LoadBinary(NiCollisionData* data, NiStream& kStream)
     NiCollisionObject_LoadBinary(data, kStream);
     CollisionLoadBinary(kStream, data->m_ePropagationMode);
     CollisionLoadBinary(kStream, data->m_eCollisionMode);
-    bool bABV;
+    unsigned char bABV;
     CollisionLoadBinary(kStream, bABV);
     if (bABV) {
         data->m_pkModelABV = NiBoundingVolume_CreateFromStream(kStream);
@@ -241,21 +243,6 @@ bool CollisionData::NiCollisionData_IsEqual(CollisionData* pkObject) {
 
 // @f4 0x141be0310  gamebryo/corelibs/nicollision/NiCollisionData.cpp:33
 namespace ns_NiCollisionData_ctor_NiAVObject {
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 extern const void* NiCollisionData_vftable[];
@@ -565,15 +552,6 @@ void NiCollisionData::SetBoundingVolume(NiBoundingVolume* pkBV)
 
 // @f4 0x141be0720  gamebryo/corelibs/nicollision/NiCollisionData.cpp:338
 namespace ns_NiCollisionData_FindCollisionProcessing {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-    NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 
 struct Intersect;
 
@@ -712,7 +690,6 @@ int NiCollisionData::TestCollisionProcessing(unsigned int ePropagationMode1, uns
 // @f4 0x141be0950  gamebryo/corelibs/nicollision/NiCollisionData.cpp:126
 namespace ns_NiCollisionData_UpdateWorldData {
 extern bool NiCollisionData_ms_bComputeWorldVelocity;
-struct NiPoint3{float x,y,z;NiPoint3(){}NiPoint3(float a,float b,float c):x(a),y(b),z(c){}NiPoint3& operator=(const NiPoint3& p){x=p.x;y=p.y;z=p.z;return *this;} NiPoint3& operator+=(const NiPoint3& p){x+=p.x;y+=p.y;z+=p.z;return *this;}};
 struct Matrix{float m00,m01,m02,m03,m10,m11,m12,m13,m20,m21,m22,m23;NiPoint3 operator*(const NiPoint3& p)const{return NiPoint3(p.x*m00+p.y*m10+p.z*m20,p.x*m01+p.y*m11+p.z*m21,p.x*m02+p.y*m12+p.z*m22);}};
 struct NiCollisionData;
 struct Object{void* vtable;void* field08;void* m_kName;void* m_spControllers;void* pExtra;Object* m_pkParent;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;Matrix m_kWorld_m_Rotate;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;NiCollisionData* m_spCollisionObject;};

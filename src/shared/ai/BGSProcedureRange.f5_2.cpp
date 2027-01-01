@@ -19,13 +19,13 @@ int atexit_atonexit(void (*fn)());
 
 // Initializes and registers the fMinDistToJog:Pathing INI setting under TLS context 0x63.
 // src: reasoned name
-int init_fMinDistToJogC() {
+void init_fMinDistToJogC() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&fMinDistToJogC);
     etMemContextS = prev;
-    return atexit_atonexit(atexit_fMinDistToJogC);
+    atexit_atonexit(atexit_fMinDistToJogC);
 }
 }   // namespace ns_init_fMinDistToJogC
 
@@ -47,12 +47,12 @@ int atexit_atonexit(void (*fn)());
 
 // Initializes and registers an INI setting under TLS context 0x63.
 // src: reasoned name
-int init_fRangingRetainCurrentWaypointTimeoutSC() {
+void init_fRangingRetainCurrentWaypointTimeoutSC() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(&fRangingRetainCurrentWaypointTimeoutSC);
     etMemContextS = prev;
-    return atexit_atonexit(atexit_fRangingRetainCurrentWaypointTimeoutSC);
+    atexit_atonexit(atexit_fRangingRetainCurrentWaypointTimeoutSC);
 }
 }   // namespace ns_init_fRangingRetainCurrentWaypointTimeoutSC

@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPathingAvoidNode in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -119,20 +120,6 @@ float BSPathingAvoidNodeArray::GetCostForPoint(const NiPoint3& arPoint) const
 
 // @f4 0x142519b10  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_BSPathingAvoidNode {
-struct NiPoint3
-{
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 class BSPathingAvoidNode
 {

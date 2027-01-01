@@ -1,4 +1,5 @@
 // Functions of shared/facegen/BSFaceGenUtils in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFaceGenAnimationData.h"
 #include "BSFixedString.h"
@@ -10,6 +11,7 @@
 #include "types/BSFadeNode.h"
 #include "types/BSGeometry.h"
 #include "types/BSDynamicTriShape.h"
+#include "NiPoint3.h"
 
 // @f4 0x14068e210  shared/facegen/BSFaceGenUtils.cpp:3489
 namespace ns_BSFaceGenUtils_AttachHeadHelper {
@@ -20,19 +22,6 @@ class NiAVObject;
 class NiNode;
 class ScrapHeap;
 class TESObjectREFR;
-
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3& operator=(const NiPoint3& point)
-    {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-};
 
 class __declspec(align(16)) NiTransform {
 public:

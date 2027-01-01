@@ -1032,15 +1032,13 @@ void Scaleform_GFx_LoadStates_dtor(LoadStates* apArg1)
     unsigned __int64 value2 = (&apArg1->SubstituteFontMovieDefs_Data_Size)[0];
     void* value3 = (uint8_t*)apArg1->SubstituteFontMovieDefs_Data_Data + (value2 - 1) * 8;
     Object2* cur = (Object2*)value3;
-    unsigned __int64 cur2 = value2;
-    while ((cur2) != 0)
+    for (unsigned __int64 cur2 = value2; (cur2) != 0; --cur2)
     {
         if (cur->m0 != 0)
         {
             Scaleform_GFx_Resource_Release(cur->m0);
         }
         cur = (Object2*)((uint8_t*)cur - 0x8);
-        cur2 = cur2 - 1;
     }
     if (apArg1->SubstituteFontMovieDefs_Data_Data != 0)
     {

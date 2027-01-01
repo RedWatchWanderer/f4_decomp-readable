@@ -1,4 +1,5 @@
 // Functions of bsaudio/xaudio2/BSXAudio2DataSrc in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -30,6 +31,8 @@
 #include "shared/ResourceId.h"
 #include "enums/BSContainer.h"
 #include "enums/BSXAudio2LoopState.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct BSXAudio2StreamEvent;
@@ -187,7 +190,7 @@ struct BSXAudio2DataSrc
 extern "C" unsigned int BSXAudio2DataSrc_GetDecayMS(BSXAudio2DataSrc* self)
 {
     unsigned short t = self->type;
-    int uiloopEnd = 0;
+    unsigned int uiloopEnd = 0;
     switch (t)
     {
     case 1:
@@ -196,7 +199,7 @@ extern "C" unsigned int BSXAudio2DataSrc_GetDecayMS(BSXAudio2DataSrc* self)
         if ((low & 1) != 0)
             uiloopEnd = self->RiffData_uiPCMLoopEnd;
         else
-            uiloopEnd = (int)BSXAudio2DataSrc_GetTotalSamples(self);
+            uiloopEnd = BSXAudio2DataSrc_GetTotalSamples(self);
         break;
     }
     case 0x166:
@@ -225,10 +228,10 @@ extern "C" unsigned int BSXAudio2DataSrc_GetDecayMS(BSXAudio2DataSrc* self)
             result = (unsigned int)self->f38;
             break;
         }
-        if ((unsigned int)uiloopEnd != result)
+        if (uiloopEnd != result)
         {
             float f = (float)(unsigned __int64)(unsigned int)self->f24;
-            float t = (float)(unsigned __int64)(unsigned int)uiloopEnd;
+            float t = (float)(unsigned __int64)uiloopEnd;
             float k = 1000.0f / f;
             result = (unsigned int)(k * t) + 1;
         }
@@ -2229,7 +2232,7 @@ struct BSTScatterTableBase {
     BSTScatterTableEntry* pTable;
 };
 
-int BSTScatterTableBase_KillTable_lambda_7e3a8f9c(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_lambda_7e3a8f9c(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
 {
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
@@ -2273,7 +2276,6 @@ int BSTScatterTableBase_KillTable_lambda_7e3a8f9c(BSTScatterTableBase* self, voi
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_7e3a8f9c
 
@@ -2785,8 +2787,7 @@ void BSTScatterTableBase_dtor_BSXAudio2DataSrc(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSXAudio2DataSrc(entry, &entry->owner);
                 entry->data = 0;
@@ -3223,25 +3224,7 @@ uint32_t BSTArray_BSXAudio2DataSrc_StreamPacket_BSTSmallArrayHeapAllocator_32_Ad
 }   // namespace ns_BSTArray_BSXAudio2DataSrc_StreamPacket_BSTSmallArrayHeapAllocator_32_Add
 
 // @f4 0x141af94d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_BSXAudio2StreamEvent_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkBSXAudio2StreamEvent;  // BSTEventSink<BSXAudio2StreamEvent>
-
-// BSTArray<BSTEventSink<BSXAudio2StreamEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSXAudio2StreamEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkBSXAudio2StreamEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSXAudio2StreamEventPtrArray::Add(BSTEventSinkBSXAudio2StreamEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSXAudio2StreamEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSXAudio2StreamEvent**>(data)[iindex]) BSTEventSinkBSXAudio2StreamEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSXAudio2StreamEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<BSXAudio2StreamEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSXAudio2StreamEvent>* const&);
 
 // @f4 0x141af9530  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_Add {
@@ -3315,22 +3298,7 @@ uint32_t Array::BSTArray_AddUninitialized_BSXAudio2DataSrc()
 }   // namespace ns_BSTArray_AddUninitialized_BSXAudio2DataSrc
 
 // @f4 0x141af9600  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSXAudio2StreamEvent {
-struct BSTEventSinkBSXAudio2StreamEvent;  // BSTEventSink<BSXAudio2StreamEvent>
-
-// BSTArray<BSTEventSink<BSXAudio2StreamEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSXAudio2StreamEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSXAudio2StreamEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSXAudio2StreamEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSXAudio2StreamEvent
+template unsigned int BSTArray<BSTEventSink<BSXAudio2StreamEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141af9640  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_AddUninitialized {
@@ -3441,25 +3409,7 @@ void NiCamera::BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_Clea
 }
 
 // @f4 0x141af9760  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_BSXAudio2StreamEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkBSXAudio2StreamEvent;  // BSTEventSink<BSXAudio2StreamEvent>
-
-// BSTArray<BSTEventSink<BSXAudio2StreamEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSXAudio2StreamEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSXAudio2StreamEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSXAudio2StreamEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<BSXAudio2StreamEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141af9790  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_Clear {
@@ -3548,18 +3498,12 @@ void BSTArray_DestructItems_BSXAudio2DataSrc_StreamPacket_32()
 }
 
 // @f4 0x141af9880  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator
+namespace ns_BSTArray_DestructItems_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator { struct StreamPacket; }   // BSXAudio2DataSrc::StreamPacket
+template void BSTArray<ns_BSTArray_DestructItems_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator::StreamPacket*, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x141af9890  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BSXAudio2StreamEvent()
-{
-}
+template void BSTArray<BSTEventSink<BSXAudio2StreamEvent>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x141af98a0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_DestructItems {
@@ -3742,75 +3686,15 @@ uint32_t BSTScatterTableDefaultHashPolicy_BSXAudio2DataSrc_Hash(Context* context
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSXAudio2DataSrc_Hash
 
 // @f4 0x141af9af0  bscore/BSTArray.inl:745
-namespace ns_BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_Insert {
-class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void** data;
-    uint32_t capacity;
-};
-
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase {
-    bool InsertPointer(uint32_t index, void* const& value);
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator,
-                   void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-// src: RTTI BSScrapArrayAllocator; REASONED inserts a pointer into the scrap-allocated array.
-bool ScrapPointerArray::InsertPointer(uint32_t aiIndex, void* const& aValue) {
-    const uint32_t currentCapacity = capacity;
-    void** entries = data;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    const bool bres = BSTArrayBase_InsertUninitialized(this, allocator, entries, currentCapacity, aiIndex, sizeof(void*));
-    if (bres) {
-        void** destination = data + aiIndex;
-        if (destination) {
-            *destination = aValue;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_Insert
+namespace ns_BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_Insert { struct StreamPacket; }   // BSXAudio2DataSrc::StreamPacket
+template bool BSTArray<ns_BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_Insert::StreamPacket*, BSScrapArrayAllocator>::Insert(unsigned int, ns_BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_Insert::StreamPacket* const&);
 
 // @f4 0x141af9b70  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_InsertUninitialized_BSXAudio2DataSrc {
-uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
-
-extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-uint64_t BSTArray_InsertUninitialized_BSXAudio2DataSrc(uint64_t self, uint64_t aiIndex)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    localState1.value2 = self;
-    localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 8);
-    return callResult1;
-}
-}   // namespace ns_BSTArray_InsertUninitialized_BSXAudio2DataSrc
+namespace ns_BSTArray_InsertUninitialized_BSXAudio2DataSrc { struct StreamPacket; }   // BSXAudio2DataSrc::StreamPacket
+template bool BSTArray<ns_BSTArray_InsertUninitialized_BSXAudio2DataSrc::StreamPacket*, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x141af9bb0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSXAudio2StreamEvent {
-struct BSTEventSinkBSXAudio2StreamEvent;  // BSTEventSink<BSXAudio2StreamEvent>
-
-// BSTArray<BSTEventSink<BSXAudio2StreamEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSXAudio2StreamEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSXAudio2StreamEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSXAudio2StreamEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSXAudio2StreamEvent
+template void BSTArray<BSTEventSink<BSXAudio2StreamEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141af9be0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSXAudio2DataSrc {
@@ -3963,74 +3847,7 @@ void BSTEventSource_BSXAudio2StreamEvent::BSTEventSource_BSXAudio2StreamEvent_No
 }   // namespace ns_BSTEventSource_BSXAudio2StreamEvent_Notify
 
 // @f4 0x141afa1f0  bscore/bstevent.h:131
-namespace ns_BSTEventSource_BSXAudio2StreamEvent_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_BSXAudio2StreamEvent
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSXAudio2StreamEvent_RegisterSink(BSTEventSource_BSXAudio2StreamEvent* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	lists->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BSXAudio2StreamEvent_RegisterSink
+template void BSTEventSource<BSXAudio2StreamEvent>::RegisterSink(BSTEventSink<BSXAudio2StreamEvent>*);
 
 // @f4 0x141afa3a0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSXAudio2DataSrc {
@@ -4148,21 +3965,7 @@ uintptr_t BSTScatterTableKernel_Remove_BSXAudio2DataSrc(void* self, void* apTabl
 }   // namespace ns_BSTScatterTableKernel_Remove_BSXAudio2DataSrc
 
 // @f4 0x141afa520  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSXAudio2StreamEvent {
-void BSTArray_RemoveFast_BSXAudio2StreamEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSXAudio2StreamEvent
+template void BSTArray<BSTEventSink<BSXAudio2StreamEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141afa580  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BSXAudio2DataSrc {
@@ -4179,24 +3982,8 @@ bool BSTScatterTableBase_RemoveImpl_BSXAudio2DataSrc(HashMap* a_map, void** aKey
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BSXAudio2DataSrc
 
 // @f4 0x141afa5e0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_BSXAudio2DataSrc {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_BSXAudio2DataSrc(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSXAudio2DataSrc(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_SetAllocSize_BSXAudio2DataSrc
+namespace ns_BSTArray_SetAllocSize_BSXAudio2DataSrc { struct StreamPacket; }   // BSXAudio2DataSrc::StreamPacket
+template bool BSTArray<ns_BSTArray_SetAllocSize_BSXAudio2DataSrc::StreamPacket*, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x141afa650  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc_2 {
@@ -4266,78 +4053,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSXAudio2DataSrc_BSReso
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc_2
 
 // @f4 0x141afa8d0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_BSXAudio2StreamEvent_UnregisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_BSXAudio2StreamEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pPendingRegistersA;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSTArray_RemoveFast_BSXAudio2StreamEvent(SinkArray* list, uint32_t index, uint32_t count);
-
-// Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSXAudio2StreamEvent_UnregisterSink(BSTEventSource_BSXAudio2StreamEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pPendingUnregistersA;
-        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(pSink);
-        if (found != 0xFFFFFFFF)
-            BSTArray_RemoveFast_BSXAudio2StreamEvent(list, found, 1);
-    }
-    uint32_t index = source->pPendingRegistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingRegistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BSXAudio2StreamEvent_UnregisterSink
+template void BSTEventSource<BSXAudio2StreamEvent>::UnregisterSink(BSTEventSink<BSXAudio2StreamEvent>*);
 
 // @f4 0x142aebf40  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:72
 namespace ns_init_BSXAudio2DataSrc_FuzExt {
@@ -4426,10 +4142,10 @@ void atexit_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA()
+void init_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA()
 {
     BSTArrayBase_ctor(&BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA_iSize);
-    return atexit_atonexit(atexit_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA);
+    atexit_atonexit(atexit_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA);
 }
 }   // namespace ns_init_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA
 
@@ -4503,10 +4219,10 @@ void atexit_PacketPool();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_PacketPool()
+void init_PacketPool()
 {
     BSTArrayBase_ctor(&PacketPool_iSize);
-    return atexit_atonexit(atexit_PacketPool);
+    atexit_atonexit(atexit_PacketPool);
 }
 }   // namespace ns_init_PacketPool
 

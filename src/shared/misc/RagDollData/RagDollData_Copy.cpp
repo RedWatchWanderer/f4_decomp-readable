@@ -1,5 +1,7 @@
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
+#include "NiPoint3.h"
 
 extern char MemoryManager_Instance_cbuffer[];       // MemoryManager cbuffer
 extern uint32_t MemoryManager_Instance_uiinitFence;     // MemoryManager uiinitFence
@@ -19,12 +21,6 @@ protected:
 
 inline void* operator new[](size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
 inline void operator delete[](void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
-
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& arPoint) { x = arPoint.x; y = arPoint.y; z = arPoint.z; return *this; }
-    float x, y, z;
-};
 
 struct RagDollBone {
     uint32_t unk00;

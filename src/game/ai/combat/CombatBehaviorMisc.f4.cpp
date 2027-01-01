@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorMisc in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include <float.h>
@@ -1309,11 +1311,6 @@ public:
   char formState[0x18];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class Actor : public TESObjectREFR {
-public:
-  bool FightsInWater() const throw();
-  unsigned char GetTraversalFlags() const throw();
-};
 class NiRefObject {
 public:
   virtual ~NiRefObject();
@@ -1324,27 +1321,6 @@ public:
     if (!_InterlockedDecrement(&refCount))
       DeleteThis();
   }
-};
-template <class T> class NiPointer {
-public:
-  NiPointer() throw() : m_pObject(0) {}
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) throw() {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  T *operator->() const throw() { return m_pObject; }
-  T *m_pObject;
 };
 
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
@@ -1375,7 +1351,7 @@ struct CombatHandlePtr_Actor {
   explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
       BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(source.handle, spObject);
-      pObject = spObject.m_pObject;
+      pObject = spObject;
     } else {
       pObject = source.direct;
     }
@@ -1402,11 +1378,6 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread *CombatBehaviorController_pCurrentThread;
 
-class NiPoint3 {
-public:
-  NiPoint3(const NiPoint3 &aRhs) : x(aRhs.x), y(aRhs.y), z(aRhs.z) {}
-  float x, y, z;
-};
 extern const NiPoint3 NiPoint3_ZERO;
 
 template <class T> class CombatFlagsT {
@@ -1552,21 +1523,6 @@ public:
     }
 };
 
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
-
 extern const NiPoint3 NiPoint3_ZERO;  // the all-zero point
 
 class Actor;
@@ -1636,17 +1592,6 @@ class BSTArray : public Allocator, public BSTArrayBase {};
 // Actor bases from the 2019 symbols; only the members this function needs are named.
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
 template <class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
@@ -4157,15 +4102,6 @@ inline MemoryManager& GetMemoryManager()
 }
 
 int BSsprintf(char* apBuffer, uint64_t auiSize, const char* apFormat, ...);
-
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    BSFixedString& operator=(BSFixedString&& arString);
-
-    void* pData;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

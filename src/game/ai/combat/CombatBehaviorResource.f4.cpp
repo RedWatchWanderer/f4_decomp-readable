@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorResource in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -14,6 +15,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorResource.h"
 #include "types/CombatBehaviorBranch.h"
+#include "BSFixedString.h"
 
 // @f4 0x1410c5810  game/ai/combat/CombatBehaviorResource.cpp:23
 namespace ns_CombatBehaviorResource_ctor {
@@ -50,14 +52,6 @@ public:
 
 // src: PC_PDB_2019 0x1410c5810
 // Game/AI/Combat/CombatBehaviorResource.cpp
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& kOther);
-
-    void* pData;  // BSStringPool::Entry*
-};
 
 template <class T1, class T2>
 struct BSTTuple
@@ -103,14 +97,6 @@ class CombatBehaviorResource;
 class CombatBehaviorThread;
 class CombatBehaviorController;
 class CombatBehaviorTreeNode;
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 extern void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer* buffer, BSFixedString* out);
 
@@ -191,14 +177,6 @@ void CombatBehaviorAcquireResource::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
 
 // @f4 0x1410c6990  game/ai/combat/CombatBehaviorResource.cpp:410
 namespace ns_CombatBehaviorResetResource_LoadGame {
-// The engine's pooled string handle.  src: f4decomp_symbols.json
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 class BGSLoadGameBuffer {

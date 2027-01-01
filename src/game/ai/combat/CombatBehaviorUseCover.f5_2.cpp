@@ -24,6 +24,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatSuppressiveFireRequest.h"
 #include "types/CombatActorHitEvent.h"
+#include "NiPointer.h"
 
 // @f4 0x1411c0b20  game/ai/combat/CombatBehaviorUseCover.cpp:1823
 namespace ns_CombatBehaviorAttackFromCover_Enter {
@@ -40,42 +41,6 @@ namespace ns_CombatBehaviorAttackFromCover_Enter {
 
 
 
-// src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) { }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOldObject = m_pObject;
-        if (pOldObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-
-            m_pObject = apObject;
-
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-
-private:
-    NiPointer(NiPointer&);
-};
 
 // src: PC_PDB_2019 AITimer  (game/ai/aitimer.h)
 // AITimer::fTimer, the AI clock the timers are stamped from, is a static member of AITimer; its
@@ -373,7 +338,7 @@ public:
     static Actor* GetCachedAttacker()
     {
         return CombatBehaviorThread::GetCurrentThread()->pController->pCombatController
-            ->spCachedAttacker.m_pObject;
+            ->spCachedAttacker;
     }
 
     static Actor* GetAttacker(CombatHandlePtr_Actor& arAttacker)
@@ -388,7 +353,7 @@ public:
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
                 kRef.hActor, arAttacker.spObject);
-            pAttacker = arAttacker.spObject.m_pObject;
+            pAttacker = arAttacker.spObject;
         }
         arAttacker.pObject = pAttacker;
         return pAttacker;
@@ -474,13 +439,13 @@ void CombatBehaviorAttackFromCover::Enter()
     CombatController* const pCombatController = pController->pCombatController;
     const ActorHandle hContext = pCombatController->hAttacker;
     CombatActorRef kRef;
-    kRef.pActor = pCombatController->spCachedAttacker.m_pObject;
+    kRef.pActor = pCombatController->spCachedAttacker;
     kRef.hActor = kRef.pActor ? BSUntypedPointerHandle_21_5_hNull : hContext;
     Actor* pAttacker = kRef.pActor;
     if (kRef.hActor.iBits)
     {
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, spattacker.spObject);
-        pAttacker = spattacker.spObject.m_pObject;
+        pAttacker = spattacker.spObject;
     }
     spattacker.pObject = pAttacker;
 

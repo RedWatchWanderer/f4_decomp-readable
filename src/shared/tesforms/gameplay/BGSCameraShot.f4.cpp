@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/gameplay/BGSCameraShot in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
@@ -211,15 +213,6 @@ void BGSCameraShot::InitCamera(TESObjectREFR *apAttackerRef,
 
 // @f4 0x1404a3530  shared/tesforms/gameplay/BGSCameraShot.cpp:484
 namespace ns_BGSCameraShot_SetCameraLocation {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 struct NiBound {
   NiPoint3 m_kCenter;
   union {
@@ -234,13 +227,6 @@ struct NiBound {
   }
 };
 extern const NiPoint3 NiPoint3_ZERO, NiPoint3_INFINITY_POINT3;
-class BSFixedString {
-public:
-  BSFixedString(const char *);
-  ~BSFixedString();
-  const char *entry;
-  const char *QString() const;
-};
 struct CameraTransform {
   char transformState[0xd0];
   NiPoint3 direction;
@@ -383,13 +369,6 @@ struct NiBound {
     radius = b.radius;
     return *this;
   }
-};
-
-class BSFixedString {
-public:
-  BSFixedString(const char *);
-  ~BSFixedString();
-  const char *pEntry;
 };
 
 class NiAVObject {
@@ -633,12 +612,6 @@ public:
 }
 
 typedef BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs> ModelEntry;
-
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 

@@ -9,6 +9,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSNavmesh.h"
 #include "enums/OBSTACLE_TASK_TYPE.h"
+#include "NiPointer.h"
 
 // @f4 0x14075a7f0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:688
 namespace ns_NavMeshObstacleManager_UpdateObstacle {
@@ -54,11 +55,6 @@ public:
   float SourceScale;
   bool bActive, bExterior, bExternallyControlled;
   EntryArray<BSNavmeshInfo *> Navmeshes;
-};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  T *operator->() const { return m_pObject; }
 };
 template <class T> class BSTSmartPointer {
 public:
@@ -166,7 +162,7 @@ void NavMeshObstacleManager::UpdateObstacle(
                     OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE_FOR_UPDATE);
     spObstacle->Navmeshes.clearAndFree();
   }
-  NavMeshObstacleManager_UpdateObstacleData(spObstacle.m_pObject);
+  NavMeshObstacleManager_UpdateObstacleData(spObstacle);
   float minHeight = fObstacleManagerMinHeightS_uValue_str, minWidth = fObstacleManagerMinWidthS_uValue_str;
   __m128 extent = _mm_sub_ps(spObstacle->aabbMax, spObstacle->aabbMin);
   float height = extent.m128_f32[2];

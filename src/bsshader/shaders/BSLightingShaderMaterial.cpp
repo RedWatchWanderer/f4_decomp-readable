@@ -1,4 +1,5 @@
 // Functions of bsshader/shaders/BSLightingShaderMaterial in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -671,9 +672,9 @@ extern char BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures[];
 void* BSTextureSet_AttemptPrefetch(void* a, void* b, void* table, uint32_t count, uint32_t flags);
 
 // Calls BSTextureSet_AttemptPrefetch for the third argument with the 5-entry table at 0x1430967d8.
-void* BSLightingShaderMaterialBase_OnPrefetchTextures(void* unused1, void* apOutHandles, void* apTextureSet)
+void BSLightingShaderMaterialBase_OnPrefetchTextures(void* unused1, void* apOutHandles, void* apTextureSet)
 {
-    return BSTextureSet_AttemptPrefetch(apTextureSet, apOutHandles, BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures, 5, 0);
+    BSTextureSet_AttemptPrefetch(apTextureSet, apOutHandles, BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures, 5, 0);
 }
 }   // namespace ns_BSLightingShaderMaterialBase_OnPrefetchTextures
 
@@ -2010,22 +2011,6 @@ public:
     T* m_pObject;
 };
 
-// The point's own copy members, member-wise (src: PDB 1.10.155).
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& point)
-    {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: RTTI (BSLightingShaderMaterialBase); spTextureSet as F4SE 0.6.23 NiMaterials.h names it
 class BSLightingShaderMaterialBase
@@ -7099,9 +7084,9 @@ extern char ctextures_BSLightingShaderMaterial_6[];
 void* BSTextureSet_AttemptPrefetch(void* a, void* b, void* table, uint32_t count, uint32_t flags);
 
 // Calls BSTextureSet_AttemptPrefetch for the third argument with the 6-entry table at 0x143096828.
-void* BSLightingShaderMaterialFace_OnPrefetchTextures(void* unused1, void* apOutHandles, void* apTextureSet)
+void BSLightingShaderMaterialFace_OnPrefetchTextures(void* unused1, void* apOutHandles, void* apTextureSet)
 {
-    return BSTextureSet_AttemptPrefetch(apTextureSet, apOutHandles, ctextures_BSLightingShaderMaterial_6, 6, 0);
+    BSTextureSet_AttemptPrefetch(apTextureSet, apOutHandles, ctextures_BSLightingShaderMaterial_6, 6, 0);
 }
 
 // @f4 0x1428295f0  bsshader/shaders/BSLightingShaderMaterial.cpp:2668
@@ -8156,7 +8141,7 @@ extern float fDefaultLandscape_WetnessControl_FresnelPower_uValue_str;
 extern float fDefaultLandscape_WetnessControl_Metalness_uValue_str;
 extern uint8_t BSLightingShaderMaterialLandscape_bCachedDefaultLandscape_WetnessControl_UseScreenSpaceReflections;
 
-uint32_t BSLightingShaderMaterialLandscape_InitINISettings()
+void BSLightingShaderMaterialLandscape_InitINISettings()
 {
     BSLightingShaderMaterialLandscape_bCachedDefaultLandscape_WetnessControl_UseScreenSpaceReflections = bDefaultLandscape_WetnessControl_UseScreenSpaceReflections_uValue_str;
     BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_SpecScale = fDefaultLandscape_WetnessControl_SpecScale_uValue_str;
@@ -8165,7 +8150,6 @@ uint32_t BSLightingShaderMaterialLandscape_InitINISettings()
     BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_EnvMapScale = fDefaultLandscape_WetnessControl_EnvMapScale_uValue_str;
     BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_FresnelPower = fDefaultLandscape_WetnessControl_FresnelPower_uValue_str;
     BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_Metalness = fDefaultLandscape_WetnessControl_Metalness_uValue_str;
-    return bDefaultLandscape_WetnessControl_UseScreenSpaceReflections_uValue_str;
 }
 }   // namespace ns_BSLightingShaderMaterialLandscape_InitINISettings
 
@@ -9556,7 +9540,7 @@ public:
     virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSLightingShaderMaterialMultiLayerParallax_LoadBinary(uint64_t self, NiStream* kStream)
+void BSLightingShaderMaterialMultiLayerParallax_LoadBinary(uint64_t self, NiStream* kStream)
 {
     BSLightingShaderMaterialBase_LoadBinary();
     const uint64_t value2 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
@@ -9577,10 +9561,9 @@ uint64_t BSLightingShaderMaterialMultiLayerParallax_LoadBinary(uint64_t self, Ni
         const uint64_t value20 = *reinterpret_cast<const uint64_t*>(value19);
         const uint64_t callResult6 = reinterpret_cast<DispatchInterface_be*>(value19)->DoRead(self + 0xe8, 4);
         *reinterpret_cast<uint64_t*>(value19 + 0x8) = (*reinterpret_cast<const uint64_t*>(value19 + 0x8) + callResult6);
-        return callResult6;
+        return;
     }
     *reinterpret_cast<uint32_t*>(self + 0xe8) = 0;
-    return callResult5;
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_LoadBinary
 
@@ -10860,9 +10843,9 @@ extern char BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures[];
 void* BSTextureSet_AttemptPrefetch(void* a, void* b, void* table, uint32_t count, uint32_t flags);
 
 // Calls BSTextureSet_AttemptPrefetch for the third argument with the 5-entry table at 0x1430967d8.
-void* BSLightingShaderMaterialBase_PrefetchBaseTextures(void* unused1, void* apOutHandles, void* apTextureSet)
+void BSLightingShaderMaterialBase_PrefetchBaseTextures(void* unused1, void* apOutHandles, void* apTextureSet)
 {
-    return BSTextureSet_AttemptPrefetch(apTextureSet, apOutHandles, BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures, 5, 0);
+    BSTextureSet_AttemptPrefetch(apTextureSet, apOutHandles, BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures, 5, 0);
 }
 
 // @f4 0x142b4b880  bsresource/bsresourcestreamer.h:162

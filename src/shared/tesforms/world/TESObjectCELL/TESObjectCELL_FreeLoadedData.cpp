@@ -18,6 +18,8 @@
 #include <new>
 #include "shared/BSIntToType.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -36,76 +38,7 @@ class QueuedFile;
 class IOTask;
 class HandleManager;
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and operator->)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
 
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-    bool operator!=(T* pObject) const { return m_pObject != pObject; }
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount and DecRefCount): the low
-// ten bits of the count are the references
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (base, the copy constructor); the shared BSUntypedPointerHandle_21_5.h
 // and BSPointerHandle.h are flag-only and omit the PDB copy constructor

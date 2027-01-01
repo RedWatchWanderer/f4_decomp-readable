@@ -1,4 +1,9 @@
 // Functions of shared/misc/BGSDecalManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "BSTArray.h"
@@ -52,6 +57,7 @@
 #include "enums/TEMP_EFFECT_TYPE.h"
 #include "layout/BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR.h"
 #include "layout/TESObjectREFR.h"
+#include "BSTArray.inl"
 
 // @f4 0x140180530  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDecalManager_lambda_3917b636_operator_call {
@@ -609,12 +615,6 @@ public:
 };
 
 template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
-template <class T>
 class NiTObjectArray {
 public:
     void* _vptr;
@@ -643,7 +643,7 @@ BGSDecalNode* BGSDecalManager::FindBGSDecalNode(NiNode* apRoot, bool abSkinnedNo
     {
         for (unsigned int i = 0; i < apRoot->m_kChildren.m_usESize && !result; ++i)
         {
-            BGSDecalNode* pchild = (BGSDecalNode*)apRoot->m_kChildren.m_pBase[i].m_pObject;
+            BGSDecalNode* pchild = (BGSDecalNode*)apRoot->m_kChildren.m_pBase[i].getPtr();
             if (pchild && pchild->GetRTTI() == &BGSDecalNode_ms_RTTI)
             {
                 result = pchild;
@@ -3324,46 +3324,14 @@ int BSVisit_TraverseScenegraphGeometries_lambda_25264f67(NiAVObject* apAVObject,
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_25264f67
 
 // @f4 0x1401851f0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_ctor
+class BGSDecalEmitter;
+template BSTArray<BGSDecalEmitter*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140185210  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_ctor
+template BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140185230  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_ctor
+template BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140185310  bssystem/BSTMessageQueue.h:237
 namespace ns_BSTCommonStaticMessageQueue_BGSDecalManager_PendingSkinnedDecal_128_ctor {
@@ -4031,29 +3999,8 @@ XMMATRIX* DirectX_XMMATRIX_ctor_m128(XMMATRIX* result, const __m128& R0, const _
 void* DirectX_XMMATRIX_ctor_BGSDecalManager(void* self) { return self; }
 
 // @f4 0x140185d10  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_dtor {
-struct BGSDecalEmitter;  // BGSDecalEmitter
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSDecalEmitter*, BSTArrayHeapAllocator>
-struct BGSDecalEmitterPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSDecalEmitterPtrArray::BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_dtor
+class BGSDecalEmitter;
+template BSTArray<BGSDecalEmitter*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140185d50  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_dtor {
@@ -5280,76 +5227,11 @@ void* BGSDecalManager_PendingSkinnedDecal_scalar_deleting_dtor(PendingSkinnedDec
 }   // namespace ns_BGSDecalManager_PendingSkinnedDecal_scalar_deleting_dtor
 
 // @f4 0x140186eb0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Add
+class BGSDecalEmitter;
+template unsigned int BSTArray<BGSDecalEmitter*, BSTArrayHeapAllocator>::Add(BGSDecalEmitter* const&);
 
 // @f4 0x140186f10  bscore/BSTArray.inl:602
-namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Add {
-// The allocator functor passed to BSTArrayBase::AddUninitialized. // src: PDB 1.10.155
-struct DecalArrayAllocatorFunctor {
-    const void* vftable;
-    void* owner;
-};
-
-struct BGSDecalNode { // src: PDB 1.10.155
-    char pad[8];
-    volatile long m_uiRefCount; // +8 m_uiRefCount
-};
-
-// NiPointer<BGSDecalNode> keeps its object pointer in the first field. // src: PDB 1.10.155
-struct NiPointer_BGSDecalNode {
-    BGSDecalNode* m_pObject;
-};
-
-// BSTArray<NiPointer<BGSDecalNode>,BSTArrayHeapAllocator> // src: PDB 1.10.155
-struct BSTArray_NiPointer_BGSDecalNode {
-    NiPointer_BGSDecalNode* pBuffer; // +0x00 pBuffer
-    unsigned int iAllocSize;     // +0x08 iAllocSize
-    unsigned int pad;           // +0x0c
-    char base;                  // +0x10 BSTArrayBase
-};
-
-extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[]; // allocator functor vftable
-
-unsigned int BSTArrayBase_AddUninitialized(void* base, void* functor, unsigned int allocSize, unsigned int elemSize); // src: PDB 1.10.155
-
-unsigned int BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Add(BSTArray_NiPointer_BGSDecalNode* array, NiPointer_BGSDecalNode* amValue) // src: PDB 1.10.155
-{
-    DecalArrayAllocatorFunctor functor;
-    functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    functor.owner = array;
-    unsigned int iindex = BSTArrayBase_AddUninitialized(&array->base, &functor, array->iAllocSize, 8u);
-    goto checkSlot;
-checkSlot:
-    if (NiPointer_BGSDecalNode* ploc = &array->pBuffer[iindex]) {
-        ploc->m_pObject = amValue->m_pObject;
-        BGSDecalNode* object = amValue->m_pObject;
-        if (object)
-            _InterlockedIncrement(&object->m_uiRefCount);
-        ploc->m_pObject = object;
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::Add(NiPointer<BGSDecalNode>&&);
 
 // @f4 0x140186f80  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSDecalManager {
@@ -5369,7 +5251,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // src: reasoned name (reserves a slot, stores the item, then advances the publish cursor over filled slots)
 void PushPointer(BSTLocklessQueue_PtrMultiProdCons* ring, void* apElement)
 {
-    long i = ring->uiQueueAlloced;
+    unsigned int i = ring->uiQueueAlloced;
     for (;;) {
         if (((ring->uiQueueFetched ^ (i + 1)) & 0xff) == 0) {
             Sleep(0);
@@ -5382,7 +5264,7 @@ void PushPointer(BSTLocklessQueue_PtrMultiProdCons* ring, void* apElement)
         i = ring->uiQueueAlloced;
     }
     ring->QueueA[i & 0xff] = apElement;
-    long j = ring->uiQueueEnd;
+    unsigned int j = ring->uiQueueEnd;
     while (ring->QueueA[j & 0xff]) {
         if (ring->uiQueueEnd == ring->uiQueueAlloced) {
             break;
@@ -5433,58 +5315,14 @@ extern "C" void BGSDecalGroup_AddDecalID(BGSDecalGroup* self, uint32_t auiDecalI
 }   // namespace ns_BGSDecalGroup_AddDecalID
 
 // @f4 0x140187090  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSDecalEmitter;  // BGSDecalEmitter
-
-// BSTArray<BGSDecalEmitter*, BSTArrayHeapAllocator>
-struct BGSDecalEmitterPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSDecalEmitterPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSDecalEmitter*));
-}
-}   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_AddUninitialized
+class BGSDecalEmitter;
+template unsigned int BSTArray<BGSDecalEmitter*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1401870d0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_AddUninitialized {
-struct NiPointerBGSDecalNode;  // NiPointer<BGSDecalNode>
-
-// BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>
-struct NiPointerBGSDecalNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerBGSDecalNodeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<BGSDecalNode>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140187110  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_AddUninitialized {
-struct NiPointerBSTempEffect;  // NiPointer<BSTempEffect>
-
-// BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>
-struct NiPointerBSTempEffectArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerBSTempEffectArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<BSTempEffect>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140187160  shared/tempeffects/BSTempEffect.h:130
 // Does nothing (an empty override or callback).
@@ -5493,107 +5331,14 @@ void BSTempEffect_Attach()
 }
 
 // @f4 0x140187170  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Clear {
-struct BGSDecalEmitter;  // BGSDecalEmitter
-
-// BSTArray<BGSDecalEmitter*, BSTArrayHeapAllocator>
-struct BGSDecalEmitterPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSDecalEmitterPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Clear
+class BGSDecalEmitter;
+template void BSTArray<BGSDecalEmitter*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1401871a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Clear {
-struct NiPointer_BGSDecalNode {
-    RefBase* m_pObject;
-};
-struct Elem16 {
-    RefBase* obj;
-    uint64_t unk08;
-};
-
-struct BSTArray_NiPointer_BGSDecalNode {
-    NiPointer_BGSDecalNode* pBuffer;
-    uint64_t cap;
-    uint32_t iSize;
-
-    void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Clear(bool freeMem);
-};
-
-// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void BSTArray_NiPointer_BGSDecalNode::BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    NiPointer_BGSDecalNode* p = pBuffer;
-    if (p) {
-        if (iSize) {
-            size_t i = iSize;
-            do {
-                if (p->m_pObject) {
-                    p->m_pObject->DecRefCount();
-                }
-                ++p;
-                --i;
-            } while (i);
-        }
-        if (abFreeMemory) {
-            BSTArrayHeapAllocator_Deallocate();
-        }
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140187220  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Clear {
-struct NiPointer_BSTempEffect {
-    RefBase* m_pObject;
-};
-struct Elem16 {
-    RefBase* obj;
-    uint64_t unk08;
-};
-
-struct BSTArray_NiPointer_BSTempEffect {
-    NiPointer_BSTempEffect* pBuffer;
-    uint64_t cap;
-    uint32_t iSize;
-
-    void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Clear(bool freeMem);
-};
-
-// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void BSTArray_NiPointer_BSTempEffect::BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    NiPointer_BSTempEffect* p = pBuffer;
-    if (p) {
-        if (iSize) {
-            size_t i = iSize;
-            do {
-                if (p->m_pObject) {
-                    p->m_pObject->DecRefCount();
-                }
-                ++p;
-                --i;
-            } while (i);
-        }
-        if (abFreeMemory) {
-            BSTArrayHeapAllocator_Deallocate();
-        }
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1401872a0  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BGSDecalManager {
@@ -5661,46 +5406,10 @@ ScreenSpaceDecal* CreateScreenSpaceDecal()
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffectScreenSpaceDecal_2_Create
 
 // @f4 0x140187390  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_DestructItems {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
-
-void BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_DestructItems(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
-{
-	NiRefObject** ppEntry = *apThis + aiStartIndex;
-	for (unsigned int i = 0; i < aiCount; ++i)
-	{
-		NiRefObject* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
-			pObject->DeleteThis();
-	}
-}
-}   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1401873e0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_DestructItems {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
-
-void BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_DestructItems(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
-{
-	NiRefObject** ppEntry = *apThis + aiStartIndex;
-	for (unsigned int i = 0; i < aiCount; ++i)
-	{
-		NiRefObject* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
-			pObject->DeleteThis();
-	}
-}
-}   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140187430  shared/tempeffects/BSTempEffect.h:131
 class BSTempEffect;
@@ -5855,36 +5564,10 @@ uint32_t MaskDwordAt108By1(const uint32_t* fields) {
 }   // namespace ns_NiAVObject_GetAppCulled
 
 // @f4 0x1401874d0  bscore/BSTArray.inl:481
-namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_GetAt {
-struct BSTArray_unsigned_int
-{
-    uint32_t* BSTArray_unsigned_int_BSTArrayHeapAllocator_GetAt(uint32_t index) const;
-
-    uint32_t* pBuffer; // 0x00
-};
-
-// The address of the item at the index.
-uint32_t* BSTArray_unsigned_int::BSTArray_unsigned_int_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex) const
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_GetAt
+template const unsigned int& BSTArray<unsigned int, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 
 // @f4 0x1401874e0  bscore/BSTArray.inl:481
-namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_GetAt {
-// BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_GetAt: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct BSTArray_NiPointer_BSTempEffect {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
-};
-
-uint64_t* BSTArray_NiPointer_BSTempEffect::BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex)
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_GetAt
+template const NiPointer<BSTempEffect>& BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 
 // @f4 0x1401874f0  gamebryo/corelibs/nimain/niflags.h:48
 bool NiTFlags_unsigned_short_NiProperty_GetBit(const unsigned short* flags, unsigned short aMask)
@@ -6830,52 +6513,14 @@ void NiMatrix3::MakeZRotation(float fAngle)
 }   // namespace ns_NiMatrix3_MakeZRotation
 
 // @f4 0x140187fe0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_MoveItems {
-struct BGSDecalEmitter;  // BGSDecalEmitter
-
-// BSTArray<BGSDecalEmitter*, BSTArrayHeapAllocator>
-struct BGSDecalEmitterPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSDecalEmitterPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSDecalEmitter*));
-}
-}   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_MoveItems
+class BGSDecalEmitter;
+template void BSTArray<BGSDecalEmitter*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140188010  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_MoveItems {
-struct NiPointerBGSDecalNode;  // NiPointer<BGSDecalNode>
-
-// BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>
-struct NiPointerBGSDecalNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void NiPointerBGSDecalNodeArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<BGSDecalNode>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140188040  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_MoveItems {
-struct NiPointerBSTempEffect;  // NiPointer<BSTempEffect>
-
-// BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>
-struct NiPointerBSTempEffectArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void NiPointerBSTempEffectArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<BSTempEffect>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140188070  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BGSDecalManager {
@@ -6892,7 +6537,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(BSTLocklessQueue_PtrMultiProdCons* ring)
 {
-    long i = ring->uiQueueStart;
+    unsigned int i = ring->uiQueueStart;
     for (;;) {
         if (i == ring->uiQueueEnd)
             return 0;
@@ -6902,7 +6547,7 @@ void* PopPointer(BSTLocklessQueue_PtrMultiProdCons* ring)
     }
     void* pelement = ring->QueueA[i & 0xff];
     ring->QueueA[i & 0xff] = 0;
-    long j = ring->uiQueueFetched;
+    unsigned int j = ring->uiQueueFetched;
     while (!ring->QueueA[ring->uiQueueFetched & 0xff]) {
         if (ring->uiQueueFetched == ring->uiQueueStart)
             break;
@@ -7572,104 +7217,14 @@ void Object::NiPointer_BSTriShape_Release(BSTriShape* apObject)
 }   // namespace ns_NiPointer_BSTriShape_Release
 
 // @f4 0x140188410  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Remove {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSTArray_BGSDecalEmitter_ptr {
-public:
-    void* pBuffer;             // +0x00
-    uint32_t iAllocSize;         // Q4 debt
-    uint32_t unk0c;         // Q4 debt
-    BSTArrayBase f10;       // +0x10 (size at +0x10)
-
-    void BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Remove(uint32_t p2, uint32_t p3);
-};
-
-void BSTArray_BGSDecalEmitter_ptr::BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    if (aiHowMany == f10.size) {
-        if (pBuffer != 0) {
-            f10.size = 0;
-        }
-    } else {
-        f10.MoveItems(pBuffer, aiIndex, aiIndex + aiHowMany, f10.size - aiIndex - aiHowMany, 8);
-        f10.size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Remove
+class BGSDecalEmitter;
+template void BSTArray<BGSDecalEmitter*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140188470  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Remove {
-
-// src: RTTI (class key)
-class BGSDecalNode : public NiRefObject {
-};
-
-
-// BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>
-struct NiPointerBGSDecalNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Remove(uint32_t index, uint32_t count);  // BSTArray::Remove  // src: modding community (Buffout 4 PDB)
-};
-
-// src: PC_PDB_2019 0x140188470
-// Removes count items from index: releases them and closes the gap (removing them all just empties the array).
-void NiPointerBGSDecalNodeArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    if (aiHowMany == size) {
-        if (data) {
-            NiPointer<BGSDecalNode>* items = (NiPointer<BGSDecalNode>*)data;
-            uint32_t total = size;
-            for (uint32_t i = 0; i < total; i++) {
-                items[i].~NiPointer<BGSDecalNode>();
-            }
-            size = 0;
-        }
-    } else {
-        NiPointer<BGSDecalNode>* items = (NiPointer<BGSDecalNode>*)data + aiIndex;
-        for (uint32_t i = 0; i < aiHowMany; i++) {
-            items[i].~NiPointer<BGSDecalNode>();
-        }
-        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(NiPointer<BGSDecalNode>));
-        size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Remove
+template void BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140188550  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Remove {
-
-// src: RTTI (class key)
-class BSTempEffect : public NiRefObject {
-};
-
-
-// BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>
-struct NiPointerBSTempEffectArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Remove(uint32_t index, uint32_t count);  // BSTArray::Remove  // src: modding community (Buffout 4 PDB)
-};
-
-// src: PC_PDB_2019 0x140188550
-// Removes count items from index: releases them and closes the gap (removing them all just empties the array).
-void NiPointerBSTempEffectArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    if (aiHowMany == size) {
-        if (data) {
-            NiPointer<BSTempEffect>* items = (NiPointer<BSTempEffect>*)data;
-            uint32_t total = size;
-            for (uint32_t i = 0; i < total; i++) {
-                items[i].~NiPointer<BSTempEffect>();
-            }
-            size = 0;
-        }
-    } else {
-        NiPointer<BSTempEffect>* items = (NiPointer<BSTempEffect>*)data + aiIndex;
-        for (uint32_t i = 0; i < aiHowMany; i++) {
-            items[i].~NiPointer<BSTempEffect>();
-        }
-        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(NiPointer<BSTempEffect>));
-        size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Remove
+template void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140188630  shared/misc/BGSDecalManager.h:364
 namespace ns_BGSDecalManager_RemoveAllDecals {
@@ -7955,23 +7510,8 @@ BSTArrayIterator_BGSDecalEmitter_ptr PointerArray::BSTArray_BGSDecalEmitter_BSTA
 }   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x140188920  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveFast_uint {
-struct BGSDecalEmitter;  // BGSDecalEmitter
-
-// BSTArray<BGSDecalEmitter*, BSTArrayHeapAllocator>
-struct BGSDecalEmitterPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BGSDecalEmitterPtrArray::BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BGSDecalEmitter*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveFast_uint
+class BGSDecalEmitter;
+template void BSTArray<BGSDecalEmitter*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140188980  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
@@ -8273,23 +7813,7 @@ void BSTempEffectScreenSpaceDecal::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer)
 }   // namespace ns_BSTempEffectScreenSpaceDecal_SaveGame
 
 // @f4 0x140189170  bscore/BSTArray.inl:451
-namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140189240  shared/tempeffects/BSTempEffect.h:176
 // Does nothing (an empty override or callback).
@@ -8957,153 +8481,30 @@ struct hknpCollisionResult;
 void* hknpCollisionResult_asRayCast(void* self) { return self; }
 
 // @f4 0x14018a450  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_begin {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_BGSDecalEmitter_ptr {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
-};
-
-void* BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_begin(BSTArray_BGSDecalEmitter_ptr* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
-}   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_begin
+class BGSDecalEmitter;
+template BSTArrayIterator<BGSDecalEmitter*> BSTArray<BGSDecalEmitter*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x14018a470  bscore/BSTArray.inl:286
-namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_begin {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_NiPointer_BGSDecalNode {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
-};
-
-void* BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_begin(BSTArray_NiPointer_BGSDecalNode* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
-}   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_begin
+template BSTArrayIterator<NiPointer<BGSDecalNode>> BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x14018a490  bscore/BSTArray.inl:286
-namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_begin_BGSDecalManager {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_NiPointer_BSTempEffect {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
-};
-
-void* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_begin_BGSDecalManager(BSTArray_NiPointer_BSTempEffect* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
-}   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_begin_BGSDecalManager
+template BSTArrayIterator<NiPointer<BSTempEffect>> BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x14018a4b0  bscore/BSTArray.inl:276
-namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_begin_BGSDecalManager_2 {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_NiPointer_BSTempEffect {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
-};
-
-void* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_begin_BGSDecalManager_2(BSTArray_NiPointer_BSTempEffect* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
-}   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_begin_BGSDecalManager_2
+template BSTArrayConstIterator<NiPointer<BSTempEffect>> BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x14018a4d0  bscore/BSTArray.inl:308
-namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_end {
-// Private stand-ins (Q5 debt): the table root pointer lives at +0x00 and its
-// element index at +0x10; the addressed cell (not its value) is written out.
-struct BSTArray_BGSDecalEmitter_ptr {
-    unsigned long long pBuffer;       // 0x00 — qword array pointer
-    unsigned long long f08;        // 0x08
-    unsigned int iSize;            // 0x10
-};
-
-unsigned long long* BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_end(BSTArray_BGSDecalEmitter_ptr* src, unsigned long long* dst)
-{
-    if (src->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    unsigned long long* cells = reinterpret_cast<unsigned long long*>(src->pBuffer);
-    *dst = reinterpret_cast<unsigned long long>(cells + src->iSize);
-    return dst;
-}
-}   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_end
+class BGSDecalEmitter;
+template BSTArrayIterator<BGSDecalEmitter*> BSTArray<BGSDecalEmitter*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x14018a500  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+template BSTArrayIterator<NiPointer<BGSDecalNode>> BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::end();
 
 // @f4 0x14018a530  bscore/BSTArray.inl:308
-namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_BGSDecalManager {
-extern "C" uint64_t* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_BGSDecalManager(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
-}   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_BGSDecalManager
+template BSTArrayIterator<NiPointer<BSTempEffect>> BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::end();
 
 // @f4 0x14018a560  bscore/BSTArray.inl:297
-extern "C" uint64_t* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_BGSDecalManager_2(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+template BSTArrayConstIterator<NiPointer<BSTempEffect>> BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::end() const;
 
 // @f4 0x14018a590  Havok/physics/physics/collide/query/hknpCollisionResult.inl:105
 namespace ns_hknpRayCastQueryResult_getBodyId {
@@ -9174,7 +8575,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDecalManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDecalManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -9183,7 +8584,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDec
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDecalManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDecalManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDecalManager
 
@@ -9191,8 +8592,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDec
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDecalManager(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDecalManager(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429ad890  bscore/bstsingleton.h:138
@@ -9216,8 +8617,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDe
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDecalManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDecalManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDecalManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDecalManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDecalManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDecalManager
 
@@ -9226,8 +8627,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDecalManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDecalManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDecalManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDecalManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDecalManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDecalManager
 
@@ -9236,8 +8637,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDec
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManager
 
@@ -9246,8 +8647,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecal
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager
 
@@ -9256,8 +8657,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManage
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager
 
@@ -9451,14 +8852,14 @@ struct AllocationContext
     }
 };
 
-int32_t init_BGSDecalManager_iMaxDecals()
+void init_BGSDecalManager_iMaxDecals()
 {
     AllocationContext context;
     context.Enter(0x63);
     SettingT_INIPrefSettingCollection_InitCollection();
     SettingT_INIPrefSettingCollection_pCollection->Add(BGSDecalManager_iMaxDecals);
     context.Leave();
-    return atexit_atonexit(atexit_BGSDecalManager_iMaxDecals);
+    atexit_atonexit(atexit_BGSDecalManager_iMaxDecals);
 }
 }   // namespace ns_init_BGSDecalManager_iMaxDecals
 
@@ -9537,14 +8938,14 @@ struct AllocationContextScope
     void Leave() { etMemContextS = previous; }
 };
 
-int init_BGSDecalManager_iMaxSkinDecals()
+void init_BGSDecalManager_iMaxSkinDecals()
 {
     AllocationContextScope context;
     context.Enter(0x63);
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&BGSDecalManager_iMaxSkinDecals);
     context.Leave();
-    return atexit_atonexit(atexit_BGSDecalManager_iMaxSkinDecals);
+    atexit_atonexit(atexit_BGSDecalManager_iMaxSkinDecals);
 }
 }   // namespace ns_init_BGSDecalManager_iMaxSkinDecals
 
@@ -9579,14 +8980,14 @@ struct AllocationContextScope
     }
 };
 
-int init_BGSDecalManager_iMaxSkinDecalsPerFrame()
+void init_BGSDecalManager_iMaxSkinDecalsPerFrame()
 {
     AllocationContextScope allocation;
     allocation.Enter(0x63);
     SettingT_INIPrefSettingCollection_InitCollection();
     SettingT_INIPrefSettingCollection_pCollection->Add(&BGSDecalManager_iMaxSkinDecalsPerFrame);
     allocation.Leave();
-    return atexit_atonexit(atexit_BGSDecalManager_iMaxSkinDecalsPerFrame);
+    atexit_atonexit(atexit_BGSDecalManager_iMaxSkinDecalsPerFrame);
 }
 }   // namespace ns_init_BGSDecalManager_iMaxSkinDecalsPerFrame
 
@@ -10394,11 +9795,10 @@ extern unsigned char ConcreteTempEffectFactory_BSTempEffectScreenSpaceDecal_2_vf
 extern void* sDecalTempEffectFactory;
 void ITempEffectFactory_UnregisterFactory(unsigned char);
 
-void* atexit_sDecalTempEffectFactory()
+void atexit_sDecalTempEffectFactory()
 {
     sDecalTempEffectFactory = ConcreteTempEffectFactory_BSTempEffectScreenSpaceDecal_2_vftable;
     ITempEffectFactory_UnregisterFactory(2);
     sDecalTempEffectFactory = ITempEffectFactory_vftable;
-    return ITempEffectFactory_vftable;
 }
 }   // namespace ns_atexit_sDecalTempEffectFactory

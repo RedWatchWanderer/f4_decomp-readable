@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nimain/BSFlattenedBoneTree in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "BSReadWriteLock.h"
@@ -185,7 +186,7 @@ unsigned char BSFlattenedBoneTree_RemoveAVObjectFromScenegraph(unsigned __int64 
 	unsigned __int64 pboneTree = BSFlattenedBoneTree_Find_2(apRoot, 1);
 	if (pboneTree)
 	{
-	unsigned int boneIndex = BSFlattenedBoneTree_GetBoneIndex(pboneTree, &apObject->m_kName);
+	int boneIndex = BSFlattenedBoneTree_GetBoneIndex(pboneTree, &apObject->m_kName);
 	if ((int)((unsigned int)boneIndex) < 0)
 	{
 	return 0;
@@ -399,12 +400,6 @@ inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecreme
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-    const char* text;
-};
 
 struct NiRefObject {
     virtual ~NiRefObject() throw();
@@ -737,9 +732,9 @@ NiAVObject* BSFlattenedBoneTree::GetObjectByName(const BSFixedString& arName)
     int index = GetBoneIndex(arName);
     if (index >= 0)
         result = GetOrCreateBoneNode(index, bdefer);
-    NiNode* pboneObj = result;
+    NiAVObject* pboneObj = result;
     if (result == nullptr)
-        pboneObj = (NiNode*)NiNode::GetObjectByName(arName);
+        pboneObj = NiNode::GetObjectByName(arName);
     return pboneObj;
 }
 }   // namespace ns_BSFlattenedBoneTree_GetObjectByName
@@ -1517,12 +1512,6 @@ bool ScatterTable_Remove(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFi
 namespace ns_BSTHashMapBase_CopyTo_int {
 // BSTHashMapBase<BSTHashMapTraits<BSFixedString,int,BSTDefaultScatterTable<BSFixedString,int> > >::CopyTo<...>
 // src: PC_PDB_2019 0x141ba2af0
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    void* pData;
-};
 
 struct Entry
 {
@@ -1867,14 +1856,6 @@ class NiNode : public NiRefObject
 };
 
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& src);
-
-    const char* pData;
-};
-
 class NiPoint4
 {
 public:
@@ -2072,11 +2053,6 @@ namespace ns_CanBeCollapsed {
 class NiNode;
 
 // src: RTTI for the object classes. Field names are reasoned from their roles.
-template <class T>
-class NiPointer {
-public:
-    T* object;
-};
 
 
 // src: PC_PDB_2019, NiExtraDataContainer member symbols.
@@ -2126,7 +2102,7 @@ namespace {
 // src: PC_PDB_2019 0x141ba33b0
 bool CanBeCollapsed(const NiNode& arNode)
 {
-    return !arNode.controllers.object && !arNode.collisionObject.object &&
+    return !arNode.controllers && !arNode.collisionObject &&
            arNode.GetExtraDataSize() == 0;
 }
 

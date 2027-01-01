@@ -1148,8 +1148,7 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
             ploadlocation = spfastTravel->GetCurrentLocation();
             float fBestPathLength = FLT_MAX;
             TESObjectREFR* pCandidate = spfastTravel->GetLinkedRef(0);
-            TESObjectREFR* pDest = spfastTravel->GetLinkedRef(0);
-            while (pDest)
+            for (TESObjectREFR* pDest = spfastTravel->GetLinkedRef(0); pDest; pDest = pDest->GetLinkedRef(0))
             {
                 float fPathLength = 0.0f;
                 {
@@ -1161,7 +1160,6 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
                         fBestPathLength = fPathLength;
                     }
                 }
-                pDest = pDest->GetLinkedRef(0);
             }
             if (pCandidate)
             {
@@ -2921,27 +2919,6 @@ struct bhkWorldReadLock {
     }
 };
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3 &operator=(const NiPoint3 &p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-    NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
-    NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
-    NiPoint3 &operator+=(const NiPoint3 &p) {
-        x += p.x;
-        y += p.y;
-        z += p.z;
-        return *this;
-    }
-};
 struct NiPoint4 {
     __m128 v;
 };
@@ -2969,22 +2946,6 @@ public:
 };
 class NiNode : public NiAVObject {};
 
-
-template <class T> class NiPointer {
-public:
-    T *m_pObject;
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T *p) : m_pObject(p) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T *() const { return m_pObject; }
-    T *operator->() const { return m_pObject; }
-};
 
 class CFilter {
 public:

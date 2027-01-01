@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorMisc in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <stdint.h>
@@ -2549,10 +2550,10 @@ extern "C" void CombatPathingGoalPolicyFindValidLocation_SaveGame(const CombatPa
 namespace ns_CombatPathingGoalPolicyFindValidLocation_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 
-uint64_t CombatPathingGoalPolicyFindValidLocation_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatPathingGoalPolicyFindValidLocation_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x8, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
-    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x14, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x14, 1, 1);
 }
 }   // namespace ns_CombatPathingGoalPolicyFindValidLocation_LoadGame
 
@@ -3443,12 +3444,6 @@ struct CombatController
 {
 	uint8_t pad00[0x40];
 	CombatGroup* pCombatGroup; // 0x40
-};
-
-struct Actor
-{
-	uint8_t pad00[0x328];
-	CombatController* pCombatController; // 0x328
 };
 
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyReturnToCombatArea flags);
@@ -9448,13 +9443,6 @@ extern float NiPoint3_ZERO_z;
 
 // CombatPathingRequest::CombatPathingRequest  // src: PDB 1.10.155
 extern "C" void CombatPathingRequest_ctor(void* apThis);
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 // CombatPathingGoalPolicyFindValidLocation  // src: PDB 1.10.155
 class CombatNavmeshSearch;

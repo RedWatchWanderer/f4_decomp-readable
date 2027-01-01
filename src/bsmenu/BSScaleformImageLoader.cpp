@@ -723,20 +723,16 @@ void BSTScatterTableBase_KillTable_BSScaleformImageLoader(BSTScatterTableBase* s
     unsigned int zero = 0;
     unsigned char doFree = abFreeMemory;
     if (pentry) {
-        unsigned int uisize = self->uiSize;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry->Key, pentry->Value_spScaleformTexture);
-                    void** pl = &pentry->pNext;
-                    void** pv = &pentry->Value_spScaleformTexture;
-                    *pl = 0;
-                    if (*pv)
-                        Scaleform_RefCountImpl_Release(*pv);
-                }
-                pentry = (BSTScatterTableEntry*)((char*)pentry + 0x28);
-            } while (uisize);
+        for (unsigned int uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry->Key, pentry->Value_spScaleformTexture);
+                void** pl = &pentry->pNext;
+                void** pv = &pentry->Value_spScaleformTexture;
+                *pl = 0;
+                if (*pv)
+                    Scaleform_RefCountImpl_Release(*pv);
+            }
+            pentry = (BSTScatterTableEntry*)((char*)pentry + 0x28);
         }
         if (doFree) {
             BSTScatterTableEntry* table = self->pTable;

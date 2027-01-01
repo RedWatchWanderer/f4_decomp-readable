@@ -569,9 +569,9 @@ namespace ns_AttachReference_RegisterSink {
 extern unsigned char AttachReference_BGSAttachReferenceEventSource[];
 void* BSTEventSource_AttachReference_Event_RegisterSink(void*, void*);
 
-void* AttachReference_RegisterSink(char* apSink)
+void AttachReference_RegisterSink(char* apSink)
 {
-    return BSTEventSource_AttachReference_Event_RegisterSink(AttachReference_BGSAttachReferenceEventSource, apSink);
+    BSTEventSource_AttachReference_Event_RegisterSink(AttachReference_BGSAttachReferenceEventSource, apSink);
 }
 }   // namespace ns_AttachReference_RegisterSink
 
@@ -591,9 +591,9 @@ namespace ns_AttachReference_SendEvent {
 extern unsigned char AttachReference_BGSAttachReferenceEventSource[];
 void* BSTEventSource_AttachReference_Event_Notify(void*, void*);
 
-void* AttachReference_SendEvent(char* arEvt)
+void AttachReference_SendEvent(char* arEvt)
 {
-    return BSTEventSource_AttachReference_Event_Notify(AttachReference_BGSAttachReferenceEventSource, arEvt);
+    BSTEventSource_AttachReference_Event_Notify(AttachReference_BGSAttachReferenceEventSource, arEvt);
 }
 }   // namespace ns_AttachReference_SendEvent
 
@@ -1081,7 +1081,7 @@ extern "C" void AIProcess_ForEachEquippedItem_lambda_bc7914cb(void* aObject, uns
 // src: reasoned name
 void ActorSounds_StopAllLoopingFireSounds(const Actor& self)
 {
-    void* pproc = self.pCurrentProcess;
+    AIProcess* pproc = self.pCurrentProcess;
     if (pproc == NULL)
         return;
 
@@ -3006,7 +3006,7 @@ BGSBodyPartData* Actor::GetBodyPartData() const
     void* g = BGSBodyPartData_pPlayerBodyPartData;
     void* pretVal = nullptr;
     if (g && (const void*)this == TESObjectREFR_pPlayerRefr) pretVal = g;
-    void* prace = ((Actor *)this)->GetVisualsRace();
+    TESRace* prace = ((Actor *)this)->GetVisualsRace();
     if (pretVal == nullptr) {
         pretVal = nullptr;
         if (prace != nullptr) pretVal = TESRace_GetBodyPartData(prace);
@@ -3870,7 +3870,7 @@ void NiMatrix3_FromEulerAnglesZXY(char*, float, float, float);
 float TESObjectREFR_GetScale(char*);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-float Actor_GetActorTransform(char* self, NiTransform* arOutTransform)
+void Actor_GetActorTransform(char* self, NiTransform* arOutTransform)
 {
     struct Local20 {
         float f0;
@@ -3891,7 +3891,6 @@ float Actor_GetActorTransform(char* self, NiTransform* arOutTransform)
     *reinterpret_cast<uint32_t*>(&arOutTransform->m_Translate.z) = value8;
     float result9 = TESObjectREFR_GetScale(self);
     arOutTransform->m_fScale = result9;
-    return result9;
 }
 
 // @f4 0x140d70650  game/ai/Actor.cpp:20112
@@ -7347,7 +7346,7 @@ extern "C" void Actor_SetIntimidatedbyPlayer(Actor* self, bool abIntimidate)
     self->uiFlags &= 0xFFFFFBFFU;
     if (abIntimidate != 0) {
         int32_t edx = AIProcess_iCurrentGameYear;
-        int32_t iday = AIProcess_cCurrentGameDay;
+        unsigned int iday = AIProcess_cCurrentGameDay;
         iday += iAINumberDaysToStayIntimidated_uValue_str;
         edx <<= 4;
         edx |= AIProcess_eCurrentGameMonth;
@@ -7396,7 +7395,7 @@ extern "C" void Actor_SetBribedbyPlayer(Actor* self, bool abBribe)
     if (abBribe) {
         self->uiFlags |= 0x400;
         int edx = AIProcess_iCurrentGameYear;
-        int iday = AIProcess_cCurrentGameDay;
+        unsigned int iday = AIProcess_cCurrentGameDay;
         iday += iAINumberDaysToStayBribed_uValue_str;
         edx <<= 4;
         edx |= AIProcess_eCurrentGameMonth;
@@ -8329,7 +8328,7 @@ void Actor::UpdateCombatData()
         {
             return;
         }
-        void* pcombatController = pCombatController;
+        CombatController* pcombatController = pCombatController;
         hCurrentCombatTarget = pCombatController->hTarget;
         if (CombatController_IsSearching(pcombatController) != 0)
         {
@@ -9557,208 +9556,6 @@ void Actor_DoMoveToHigh(void* apArg1)
 
 // @f4 0x140d74ce0  game/ai/Actor.cpp:2563
 namespace ns_Actor_SaveGameTest {
-struct Actor;
-
-struct Actor
-{
-    virtual void vf0();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual void GetFormEditorID();
-    virtual void SetFormEditorID();
-    virtual void IsParentForm();
-    virtual void IsParentFormTree();
-    virtual void IsFormTypeChild();
-    virtual void LoopingActivate();
-    virtual void Activate();
-    virtual void SetFormID();
-    virtual void GetObjectTypeName();
-    virtual void QAvailableInGame();
-    virtual void GetObjectTemplate();
-    virtual void GetPreviewTransform();
-    virtual void GetSoundTagComponent();
-    virtual void GetFilledSlots();
-    virtual void GetFilledSlotsImpl();
-    virtual void GetDesirability();
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual void vf76();
-    virtual void vf77();
-    virtual void IsTalking();
-    virtual void ForceEditorLocation();
-    virtual void Update3DPosition();
-    virtual void UpdateSoundCallBack();
-    virtual void SetDialoguewithPlayer();
-    virtual void AddDynamicIdleCRC();
-    virtual void GetPreviousDynamicIdleCRCS();
-    virtual void GetFullLODRef();
-    virtual void SetFullLODRef();
-    virtual void GetSequencer();
-    virtual void QCanUpdateSync();
-    virtual void GetAllowPromoteToPersistent();
-    virtual void DoesFloat();
-    virtual void CheckForCurrentAliasPackage();
-    virtual void GetCurrentScene();
-    virtual void SetCurrentScene();
-    virtual void UpdateInDialogue();
-    virtual void GetExclusiveBranch();
-    virtual void SetExclusiveBranch();
-    virtual void StopCurrentDialogue();
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause();
-    virtual void GetActorCause();
-    virtual void GetActorWidthOrRefDiameter();
-    virtual void GetActorHeightOrRefBound();
-    virtual void GetStartingAngle();
-    virtual void GetStartingLocation();
-    virtual void SetStartingPosition();
-    virtual void UpdateRefLight();
-    virtual void RemoveItem();
-    virtual void AddWornOutfitImpl();
-    virtual void AddWornItem();
-    virtual void vf112();
-    virtual void vf113();
-    virtual void SetEquipStateLocked();
-    virtual void SendContainerChangedEvent();
-    virtual void UnequipArmorFromSlot();
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject();
-    virtual void Set3DUpdateFlag();
-    virtual void ClearAll3DUpdateFlags();
-    virtual void AdjustItemWeight();
-    virtual void AddObjecttoContainer();
-    virtual void GetLookingAtLocation();
-    virtual void GetMagicCaster();
-    virtual void GetMagicTarget();
-    virtual void IsChild();
-    virtual void GetTemplateActorBase();
-    virtual void SetTemplateActorBase();
-    virtual void GetFaceNodeSkinned();
-    virtual void GetFaceNode();
-    virtual void ClampToGround();
-    virtual void DetachHavok();
-    virtual void InitHavok();
-    virtual void Load3D();
-    virtual void Release3DRelatedData();
-    virtual void Set3D();
-    virtual void ShouldBackgroundClone();
-    virtual void IsReadyForAttach();
-    virtual void vf139();
-    virtual void vf140();
-    virtual void GetFullyLoaded3D();
-    virtual void Is3rdPersonVisible();
-    virtual void PopulateGraphProjectsToLoad();
-    virtual void GetTESModel();
-    virtual void GetVisualsRace();
-    virtual void GetPhysicsTransform();
-    virtual void GetBoundMin();
-    virtual void GetBoundMax();
-    virtual void GetBehaviorRootNameOverrides();
-    virtual void GetBehaviorRootNameReplacement();
-    virtual void GetBehaviorRootData();
-    virtual void OnHeadInitialized();
-    virtual void InitNonNPCAnimation();
-    virtual void CheckAndFixSkinAndBoneOrder();
-    virtual void ModifyAnimationUpdateData();
-    virtual void ShouldSaveAnimationOnUnloading();
-    virtual void ShouldSaveAnimationOnSaving();
-    virtual void ShouldPerformRevert();
-    virtual void UpdateAnimation();
-    virtual void CollectPickNodes();
-    virtual void vf161();
-    virtual void vf162();
-    virtual void GetCurrentBiped();
-    virtual void SetBiped();
-    virtual void AttachWeapon();
-    virtual void RemoveWeapon();
-    virtual void CreateInventoryList();
-    virtual void DestroyInventoryList();
-    virtual void SetRunsInLow();
-    virtual void SetObjectReference();
-    virtual void MoveHavok();
-    virtual void GetLinearVelocity();
-    virtual void ApplyMovementDelta();
-    virtual void SetActionComplete();
-    virtual void SetMovementComplete();
-    virtual void Disable();
-    virtual void ResetInventory();
-    virtual void GetCurrent3D();
-    virtual void vf179();
-    virtual void vf180();
-    virtual void vf181();
-    virtual void vf182();
-    virtual void OnAddCellPerformQueueReference();
-    virtual void DoMoveToHigh();
-    virtual void TryMoveToMiddleLow();
-    virtual void TryChangeSkyCellActorsProcessLevel();
-    virtual void SetDisplayGeometry();
-    virtual void TryUpdateActorLastSeenTime();
-    virtual void SaveGameTest();
-    virtual void GetSaveParentCell();
-    virtual void SetParentCell();
-    virtual unsigned char IsDead(int);
-    uint8_t pad8[0x8];
-    unsigned int iFormFlags; // +0x10
-    uint8_t pad14[0x428];
-    unsigned int uiFlags; // +0x43c
-};
 
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
@@ -10347,7 +10144,7 @@ void* TESWorldSpace_GetLocationForWorldCoord(void* p, void* slot);
 
 // Stores the argument, then, when it is non-null, resolves it through one of two
 // helpers chosen by the tag byte at offset 0x1a, and keeps the result at offset 0x2f8.
-void* Actor_SetEditorLocationForm(Actor* self, TESForm* apSpace)
+void Actor_SetEditorLocationForm(Actor* self, TESForm* apSpace)
 {
     uint8_t* obj = (uint8_t*)self;
     *(void**)(obj + 0x2f0) = apSpace;
@@ -10361,7 +10158,6 @@ void* Actor_SetEditorLocationForm(Actor* self, TESForm* apSpace)
         }
         *(void**)(obj + 0x2f8) = result;
     }
-    return result;
 }
 }   // namespace ns_Actor_SetEditorLocationForm
 
@@ -11008,7 +10804,7 @@ extern "C" bool TESWorldSpace_PlayerFollowersCantWarpHere(void* self);
 extern "C" bool Actor_IsInPlayerFollowerWarpRestrictedArea(Actor* self)
 {
     bool retValue = false;
-    void* pCurrentCell = self->pParentCell;
+    TESObjectCELL* pCurrentCell = self->pParentCell;
     if (pCurrentCell != nullptr) {
         retValue = TESObjectCELL_PlayerFollowersCantWarpHere(pCurrentCell);
     }
@@ -13684,11 +13480,11 @@ struct Actor {
 extern "C" bool Actor_IsGraphSetGraphDriven(Actor* self)
 {
     bool bhasGraphManager = IAnimationGraphManagerHolder_HasAnimationGraphManager(&self->unk48);
-    uint8_t bgraphDriven;
+    bool bgraphDriven;
     if (!bhasGraphManager && self->eModelState == MODEL_STATE_LOADED) {
-        bgraphDriven = 0;
+        bgraphDriven = false;
     } else {
-        bgraphDriven = 1;
+        bgraphDriven = true;
     }
     BGSSaveLoadGame* g = pSaveLoadGame;
     if (g != nullptr) {
@@ -13697,17 +13493,17 @@ extern "C" bool Actor_IsGraphSetGraphDriven(Actor* self)
         if (bit != 0) {
             void* p = self->pCurrentProcess;
             if (p != nullptr) {
-                uint8_t bunused = 0;
+                bool bunused = false;
                 AIProcess_GetLastGraphMotionVariables(p, &bunused, &bgraphDriven);
             }
         }
     }
-    uint8_t bwantAnimationSynced = 0;
+    bool bwantAnimationSynced = false;
     if (bhasGraphManager) {
         reinterpret_cast<IAnimationGraphManagerHolder*>(self->unk48)->GetGraphVariableImpl(5, *reinterpret_cast<bool*>(&bgraphDriven));
         reinterpret_cast<IAnimationGraphManagerHolder*>(self->unk48)->GetGraphVariableImpl(7, *reinterpret_cast<bool*>(&bwantAnimationSynced));
     }
-    if (bgraphDriven != 0 || bwantAnimationSynced != 0) {
+    if (bgraphDriven || bwantAnimationSynced) {
         return true;
     }
     return false;
@@ -14417,14 +14213,14 @@ unsigned char Actor::CheckRelationshipValueforCrime(unsigned int aiCrimegold, TE
 	{
 	if (((unsigned char)(pe02->u70 >> 5) & 1))
 	{
-	unsigned int icrimegold;
-	icrimegold = (unsigned int)aiCrimegold;
+	int icrimegold;
+	icrimegold = aiCrimegold;
 	if (apTarget)
 	{
 	float u1002 = ExtraDataList_GetFavorCost(apTarget->spExtraList);
 	icrimegold = (unsigned int)aiCrimegold + (int)(u1002);
 	}
-	unsigned char calculateRelationshipShouldIgnoreCrime = PlayerCharacter_CalculateRelationshipShouldIgnoreCrime(pPlayer, this, (int)icrimegold < 1 ? 1 : icrimegold);
+	unsigned char calculateRelationshipShouldIgnoreCrime = PlayerCharacter_CalculateRelationshipShouldIgnoreCrime(pPlayer, this, icrimegold < 1 ? 1 : icrimegold);
 	return !(unsigned char)calculateRelationshipShouldIgnoreCrime;
 	}
 	}
@@ -18376,7 +18172,7 @@ void BipedAnim_Revert(ControlState* state);
 void DeferredDeleter_Add_BipedAnim(BSTSmartPointer_BipedAnim* state);
 BSTSmartPointer_BipedAnim* BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(BSTSmartPointer_BipedAnim* target, const BSTSmartPointer_BipedAnim* source);
 
-BSTSmartPointer_BipedAnim* Actor_SetBiped(Actor* controller, const BSTSmartPointer_BipedAnim* aspBiped)
+void Actor_SetBiped(Actor* controller, const BSTSmartPointer_BipedAnim* aspBiped)
 {
     BSTSmartPointer_BipedAnim& active = controller->spBiped;
     ControlState* previous = active.pPtr;
@@ -18385,7 +18181,7 @@ BSTSmartPointer_BipedAnim* Actor_SetBiped(Actor* controller, const BSTSmartPoint
         BipedAnim_Revert(previous);
         DeferredDeleter_Add_BipedAnim(&active);
     }
-    return BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(&active, aspBiped);
+    BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(&active, aspBiped);
 }
 }   // namespace ns_Actor_SetBiped
 
@@ -20621,7 +20417,7 @@ static inline bool IsRagdollState(unsigned int state)
 
 unsigned char Actor_ShouldBeRagdolled(__int64 actor)
 {
-    unsigned char bgraphWantsRagdoll = 0;
+    bool bgraphWantsRagdoll = false;
     unsigned int actorFlags = ((fields::Actor *)actor)->m_uFlags_Flags;
     __int64 self = actor;
     unsigned int lethalValue = actorFlags >> 0x1f;
@@ -20642,7 +20438,7 @@ unsigned char Actor_ShouldBeRagdolled(__int64 actor)
         __int64 outParam = (__int64)&bgraphWantsRagdoll;
         unsigned int request = 10;
         unsigned char graphResult = ((IAnimationGraphManagerHolder *)graphThis)->GetGraphVariableImpl((int)request, *(bool *)outParam);
-        if (graphResult != 0 && bgraphWantsRagdoll != 0) return 1;
+        if (graphResult != 0 && bgraphWantsRagdoll) return 1;
         return 0;
     }
     return 1;
@@ -22085,7 +21881,7 @@ struct Actor {
     uint32_t iLastSeenTime;
     float fArmorRating;
     float fArmorBaseFactorSum;
-    void* ResetArmorRating();
+    void ResetArmorRating();
 };
 
 struct ItemModel {
@@ -22116,12 +21912,12 @@ struct ItemModel {
 ItemModel* BSTSingletonImplicit_ActorValue_QInstance(Actor* object);
 void* ActorValueStorage_RemoveBaseActorValue(void* target, void* value);
 
-void* Actor::ResetArmorRating()
+void Actor::ResetArmorRating()
 {
     fArmorRating = -1.0f;
     fArmorBaseFactorSum = -1.0f;
     ItemModel* model = BSTSingletonImplicit_ActorValue_QInstance(this);
-    return ActorValueStorage_RemoveBaseActorValue(&AVStorage_BaseValuesA_pBuffer, model->field_00a8);
+    ActorValueStorage_RemoveBaseActorValue(&AVStorage_BaseValuesA_pBuffer, model->field_00a8);
 }
 }   // namespace ns_Actor_ResetArmorRating
 
@@ -22816,7 +22612,7 @@ extern "C" void BGSScene_EvaluateOutsideActorAction(void* self, void* obj, uint3
 extern "C" void Actor_CombatStateActiveChange(void* self, uint8_t flag)
 {
     if (flag) {
-        void* pscene = reinterpret_cast<Actor*>(self)->GetCurrentScene();
+        BGSScene* pscene = reinterpret_cast<Actor*>(self)->GetCurrentScene();
         if (pscene != nullptr) {
             BGSScene_EvaluateOutsideActorAction(pscene, self, ACTOR_ACTION_COMBAT, 0);
         }
@@ -29877,15 +29673,13 @@ void Actor_ClearCachedFactionFightReaction_bool(void* arg, bool flag);
 
 void Actor::RemoveEnemyFlagFromAllFactions()
 {
-    BSSimpleList_Crime_ptr* pcrimelist = ExtraDataList_GetPlayerCrimeList(spExtraList);
-    while (pcrimelist != 0) {
+    for (BSSimpleList_Crime_ptr* pcrimelist = ExtraDataList_GetPlayerCrimeList(spExtraList); pcrimelist != 0; pcrimelist = pcrimelist->m_pkNext) {
         Crime* pcrime = pcrimelist->m_item;
         if (pcrime == 0)
             break;
         void* p = pcrime->pCrimeFaction;
         if (p != 0)
             TESFaction_SetPCAnEnemy(p, 0, 0);
-        pcrimelist = pcrimelist->m_pkNext;
     }
     uint32_t flags = uiFlags;
     if (((uint8_t)(flags >> 11) & 1) != 0)

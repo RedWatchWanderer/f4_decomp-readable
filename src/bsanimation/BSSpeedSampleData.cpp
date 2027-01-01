@@ -1,4 +1,8 @@
 // Functions of bsanimation/BSSpeedSampleData in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include <windows.h>
@@ -6,6 +10,7 @@
 #include <cstddef>
 #include <new>
 #include "BSTArray.h"
+#include "BSTArray.inl"
 
 // @f4 0x141897ad0  bsanimation/BSSpeedSampleData.cpp:14
 namespace ns_BSSpeedSampleStateData_ctor {
@@ -106,46 +111,14 @@ void BSSpeedSampleStateData::LoadBinary(NiBinaryStream& arStream) {
 
 // @f4 0x141897d10  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSSpeedSampleStateData {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
+struct DirectionSampleData {
+    uint64_t f[4];   // size 0x20
 };
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor_BSSpeedSampleStateData(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
 }   // namespace ns_BSTArray_ctor_BSSpeedSampleStateData
+template BSTArray<ns_BSTArray_ctor_BSSpeedSampleStateData::DirectionSampleData, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141897d30  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_BSSpeedSampleData {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-
-void* BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_BSSpeedSampleData(Object* apArg1)
-{
-    BSTArrayHeapAllocator_ctor(apArg1);
-    BSTArrayBase_ctor(&apArg1->m10);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_BSSpeedSampleData
+template BSTArray<NiPoint2, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141897d50
 namespace ns_BSSpeedSampleStateData_DirectionSampleData_ctor {
@@ -288,51 +261,4 @@ bool BSTArray_DirectionSampleData::BSTArray_SetSize_BSSpeedSampleStateData(uint3
 }   // namespace ns_BSTArray_SetSize_BSSpeedSampleStateData
 
 // @f4 0x141897ef0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_SetSize {
-
-extern "C" bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-extern "C" bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount,
-                               uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t aiNewSize);
-
-private:
-    bool CommitSize(uint32_t count, bool succeeded)
-    {
-        if (succeeded)
-            size = count;
-        return succeeded;
-    }
-};
-
-// src: PC_PDB_2019 0x141897ef0
-template <>
-bool BSTArray<NiPoint2, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0)
-    {
-        if (data)
-            size = 0;
-    }
-    else
-    {
-        const uint32_t oldSize = size;
-        if (aiNewSize == oldSize)
-            bres = true;
-        else if (aiNewSize > capacity)
-        {
-            if (capacity == 0)
-                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(NiPoint2));
-            else
-                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, oldSize, 0, 0, sizeof(NiPoint2));
-        }
-    }
-
-    return CommitSize(aiNewSize, bres);
-}
-}   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<NiPoint2, BSTArrayHeapAllocator>::SetSize(unsigned int);

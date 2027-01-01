@@ -104,15 +104,14 @@ uint64_t NiAVObject_LoadBinary();
 uint64_t NiBound_LoadBinary(uint64_t, NiStream*);
 uint64_t NiStream_ReadLinkID(NiStream*);
 
-uint64_t BSGeometry_LoadBinary(uint64_t self, NiStream* kStream)
+void BSGeometry_LoadBinary(uint64_t self, NiStream* kStream)
 {
     NiAVObject_LoadBinary();
     NiBound_LoadBinary(self + 0x120, kStream);
     NiStream_ReadLinkID(kStream);
     NiStream_ReadLinkID(kStream);
     NiStream_ReadLinkID(kStream);
-    const uint64_t callResult6 = kStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x150), 8);
-    return callResult6;
+    kStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x150), 8);
 }
 
 // @f4 0x141bb09f0  gamebryo/corelibs/nimain/BSGeometry.cpp:364
@@ -416,7 +415,7 @@ public:
     virtual void SaveLinkID(uint64_t) = 0;
 };
 
-uint64_t BSGeometry_SaveBinary(layout::BSGeometry* self, NiStream* kStream)
+void BSGeometry_SaveBinary(layout::BSGeometry* self, NiStream* kStream)
 {
     NiAVObject_SaveBinary();
     NiBound_SaveBinary(reinterpret_cast<uint64_t>(&self->kModelBound), kStream);
@@ -426,8 +425,7 @@ uint64_t BSGeometry_SaveBinary(layout::BSGeometry* self, NiStream* kStream)
     reinterpret_cast<DispatchInterface141bb0b20_41*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value7));
     NiProperty* value10 = self->spProperties[0].m_pObject;
     reinterpret_cast<DispatchInterface141bb0b20_51*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value10));
-    const uint64_t callResult6 = kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x150, 8);
-    return callResult6;
+    kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x150, 8);
 }
 
 // @f4 0x141bb0bb0  gamebryo/corelibs/nimain/BSGeometry.cpp:430
@@ -687,14 +685,6 @@ public:
     T Flags;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
-
-
 class NiAVObject : public NiObjectNET {
 public:
     virtual void UpdateControllers(NiUpdateData&);
@@ -744,7 +734,7 @@ void BSGeometry::UpdateSelectedDownwardPass(NiUpdateData& UpdateData, unsigned i
     if (m_uFlags.GetBit(8))
         UpdatePropertyControllers(UpdateData);
 
-    BSShaderProperty* shader = static_cast<BSShaderProperty*>(spProperties[1].m_pObject);
+    BSShaderProperty* shader = static_cast<BSShaderProperty*>(spProperties[1].getPtr());
     if (shader && (shader->ulFlags & (uint64_t(1) << BSShaderProperty::BSSP_FLAG_EFFECT_LIGHTING)) > 0)
         UpdateData.Flags |= 0x200000;
 }
@@ -769,14 +759,6 @@ public:
     bool GetBit(T mask) const { return (Flags & mask) != 0; }
     T Flags;
 };
-
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
-
 
 class NiAVObject : public NiObjectNET {
 public:
@@ -827,7 +809,7 @@ void BSGeometry::UpdateRigidDownwardPass(NiUpdateData& UpdateData, unsigned int 
     if (m_uFlags.GetBit(8))
         UpdatePropertyControllers(UpdateData);
 
-    BSShaderProperty* shader = static_cast<BSShaderProperty*>(spProperties[1].m_pObject);
+    BSShaderProperty* shader = static_cast<BSShaderProperty*>(spProperties[1].getPtr());
     if (shader && (shader->ulFlags & (uint64_t(1) << BSShaderProperty::BSSP_FLAG_EFFECT_LIGHTING)) > 0)
         UpdateData.Flags |= 0x200000;
 }
@@ -1092,39 +1074,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    NiPointer& operator=(const NiPointer& kPtr)
-    {
-        if (m_pObject != kPtr.m_pObject) {
-            if (kPtr.m_pObject) {
-                kPtr.m_pObject->IncRefCount();
-            }
-            T* pOld = m_pObject;
-            m_pObject = kPtr.m_pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 namespace BSSkin {
     class Instance : public NiObject {
@@ -1160,19 +1109,19 @@ void BSGeometry::ProcessClone(NiCloningProcess& kCloning)
     kCloning.m_kCloneMap.GetAt(this, pkClone);
     BSGeometry* pkDest = static_cast<BSGeometry*>(pkClone);
 
-    BSSkin::Instance* pkSkin = spSkinInstance.m_pObject;
+    BSSkin::Instance* pkSkin = spSkinInstance;
     if (pkSkin) {
         NiObject* pkSkinClone = nullptr;
         if (kCloning.m_kCloneMap.GetAt(pkSkin, pkSkinClone)) {
             pkDest->SetSkinInstance(static_cast<BSSkin::Instance*>(pkSkinClone));
         } else {
-            pkDest->SetSkinInstance(static_cast<BSSkin::Instance*>(spSkinInstance.m_pObject->CreateClone(kCloning)));
-            spSkinInstance.m_pObject->ProcessClone(kCloning);
+            pkDest->SetSkinInstance(static_cast<BSSkin::Instance*>(spSkinInstance->CreateClone(kCloning)));
+            spSkinInstance->ProcessClone(kCloning);
         }
     }
 
-    if (pkDest->spProperties[1].m_pObject) {
-        pkDest->spProperties[1].m_pObject->PostLinkObject(this);
+    if (pkDest->spProperties[1]) {
+        pkDest->spProperties[1]->PostLinkObject(this);
     }
 }
 }   // namespace ns_BSGeometry_ProcessClone
@@ -1464,7 +1413,7 @@ struct BSGeometry
     uint64_t pRendererData; // +0x148
     uint64_t uiVertexDesc; // +0x150
     char pad158[0x1];
-    uint8_t Registered; // +0x159
+    bool Registered; // +0x159
 };
 
 
@@ -1908,14 +1857,13 @@ void SetFlagBit64(BSShaderProperty* object, uint32_t aiFlag, bool abSetFlag)
 }
 
 // @f4 0x141bb1960  gamebryo/corelibs/nimain/NiAVObject.inl:199
-uint64_t NiAVObject_SetHasPropController(layout::NiAVObject* self, uint64_t abCtrlr)
+void NiAVObject_SetHasPropController(layout::NiAVObject* self, uint64_t abCtrlr)
 {
     if (!(static_cast<uint8_t>(abCtrlr) == 0)) {
         self->m_uFlags.Flags = (self->m_uFlags.Flags | 0x400000000000ULL);
-        return 0x400000000000ULL;
+        return;
     }
     self->m_uFlags.Flags = (self->m_uFlags.Flags & 0xffffbfffffffffffULL);
-    return 0xffffbfffffffffffULL;
 }
 
 // @f4 0x141bb1990  gamebryo/corelibs/nimain/BSGeometry.h:97

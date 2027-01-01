@@ -63,9 +63,9 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t NiPSysColliderManager_CopyMembers(layout::NiPSysColliderManager* self, layout::NiPSysColliderManager* pkDest, uint64_t kCloning)
+void NiPSysColliderManager_CopyMembers(layout::NiPSysColliderManager* self, layout::NiPSysColliderManager* pkDest, uint64_t kCloning)
 {
-    const uint64_t callResult241 = NiPSysModifier_CopyMembers();
+    NiPSysModifier_CopyMembers();
     NiPSysCollider* value291 = self->m_spColliders.m_pObject;
     if (!(value291 == 0)) {
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value291);
@@ -80,19 +80,19 @@ uint64_t NiPSysColliderManager_CopyMembers(layout::NiPSysColliderManager* self, 
                 const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
                 if (!(atomicValue771 != 0)) {
                     const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value501);
-                    const uint64_t callResult861 = reinterpret_cast<DispatchInterface141c6d1d0_56*>(value501)->DeleteThis();
-                    return callResult861;
+                    reinterpret_cast<DispatchInterface141c6d1d0_56*>(value501)->DeleteThis();
+                    return;
                 } else {
-                    return callResult441;
+                    return;
                 }
             } else {
-                return callResult441;
+                return;
             }
         } else {
-            return callResult441;
+            return;
         }
     } else {
-        return callResult241;
+        return;
     }
 }
 
@@ -465,15 +465,14 @@ public:
     virtual uint64_t ProcessClone(uint64_t) = 0;
 };
 
-uint64_t NiPSysColliderManager_ProcessClone(layout::NiPSysColliderManager* self, uint64_t kCloning)
+void NiPSysColliderManager_ProcessClone(layout::NiPSysColliderManager* self, uint64_t kCloning)
 {
-    const uint64_t callResult1 = NiPSysModifier_ProcessClone();
+    NiPSysModifier_ProcessClone();
     NiPSysCollider* value2 = self->m_spColliders.m_pObject;
     if (value2 == 0) {
-        return callResult1;
+        return;
     }
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141c6d6c0_24*>(value2)->ProcessClone(kCloning);
-    return callResult2;
+    reinterpret_cast<DispatchInterface141c6d6c0_24*>(value2)->ProcessClone(kCloning);
 }
 
 // @f4 0x141c6d700  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:31

@@ -184,16 +184,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_hkbEventInfo_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_hkbEventInfo_hkContainerHeapAllocator_dtor
 
@@ -251,29 +251,7 @@ void hkbBehaviorGraphData_operator_delete(GameObject* object, uint64_t index)
 }
 
 // @f4 0x1419affe0  Havok/common/base/types/hkrefptr.inl:109
-namespace ns_hkRefPtr_hkbBehaviorGraphStringData_operator_assign {
-
-class Obj : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void operator=(T* e);
-};
-
-// src: PC_PDB_2019 0x1419affe0
-template <>
-void hkRefPtr<Obj>::operator=(Obj* e) {
-    if (e) {
-        e->addReference();
-    }
-    if (m_pntr) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace ns_hkRefPtr_hkbBehaviorGraphStringData_operator_assign
+template void hkRefPtr<hkbBehaviorGraphStringData>::operator=(hkbBehaviorGraphStringData*);
 
 // @f4 0x1419b0080
 namespace ns_hkbBehaviorGraphData_scalar_deleting_dtor {
@@ -320,45 +298,20 @@ public:
 
 void hkArrayBase_hkbVariableBounds_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_hkbVariableBounds_clearAndDeallocate
 
 // @f4 0x1419b0140  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hkbEventInfo_clearAndDeallocate {
-
-
-template <class T> class hkArrayBase
-{
-public:
-	enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-	int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-};
-
-// src: PC_PDB_2019 0x1419b0140
-template <>
-void hkArrayBase<hkbEventInfo>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	m_size = 0;
-	if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-		alloc.bufFree(m_data, getCapacity() * sizeof(hkbEventInfo));
-	m_data = 0;
-	m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-}   // namespace ns_hkArrayBase_hkbEventInfo_clearAndDeallocate
+template void hkArrayBase<hkbEventInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419b01b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkbVariableBounds_hkContainerHeapAllocator_clearAndDeallocate {
@@ -392,16 +345,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_hkbEventInfo_hkContainerHeapAllocator_clearAndDeallocate(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_hkbEventInfo_hkContainerHeapAllocator_clearAndDeallocate
 

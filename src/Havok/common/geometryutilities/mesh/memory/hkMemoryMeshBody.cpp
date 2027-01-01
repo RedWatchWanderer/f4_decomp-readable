@@ -472,63 +472,20 @@ public:
 
 void hkArrayBase_hkMeshVertexBuffer_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_hkMeshVertexBuffer_clearAndDeallocate
 
 // @f4 0x141ac2dd0  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_hkMeshVertexBuffer_pushBack {
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // src: PC_PDB_2019 0x141ac2dd0
-    void _pushBack(hkMemoryAllocator& alloc, const T& t)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-        m_size++;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template void hkArrayBase<hkMeshVertexBuffer*>::_pushBack(hkMemoryAllocator& alloc, hkMeshVertexBuffer* const& t);
-}   // namespace ns_hkArrayBase_hkMeshVertexBuffer_pushBack
+template void hkArrayBase<hkMeshVertexBuffer*>::_pushBack(hkMemoryAllocator&, hkMeshVertexBuffer* const&);
 
 // @f4 0x141ac2e20  Havok/common/base/container/array/hkarray.inl:76
 struct HashSlot;
@@ -566,70 +523,10 @@ LocalHashSlot* hkArrayBase_hkMeshVertexBuffer_reserve(LocalHashTable* table, Loc
 }
 
 // @f4 0x141ac2e70  Havok/common/base/container/array/hkarray.inl:310
-namespace ns_hkArrayBase_hkMeshVertexBuffer_setSize {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
-    uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141ac2e70
-template <>
-void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = n;
-}
-}   // namespace ns_hkArrayBase_hkMeshVertexBuffer_setSize
+template void hkArrayBase<hkMeshVertexBuffer*>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141ac2f00  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x140060630 (twin 0x141ac2f00)
-
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f;
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
-}   // namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<hkMeshVertexBuffer*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141ac2f60  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:73
 // Empty stub: returns immediately without touching any state.
@@ -642,21 +539,7 @@ void hkMemoryMeshBody_completeUpdate() {
 }
 
 // @f4 0x141ac2f80  Havok/common/base/container/array/hkarray.inl:47
-namespace ns_hkArrayBase_hkMeshVertexBuffer_getCapacity {
-struct hkArrayBase_hkMeshVertexBuffer_ptr;
-
-struct hkArrayBase_hkMeshVertexBuffer_ptr
-{
-    uint8_t pad0[0xc];
-    int m_capacityAndFlags; // +0xc
-};
-
-
-int hkArrayBase_hkMeshVertexBuffer_getCapacity(hkArrayBase_hkMeshVertexBuffer_ptr* apArg1)
-{
-    return apArg1->m_capacityAndFlags & 0x3fffffff;
-}
-}   // namespace ns_hkArrayBase_hkMeshVertexBuffer_getCapacity
+template int hkArrayBase<hkMeshVertexBuffer*>::getCapacity() const;
 
 // @f4 0x141ac2f90  Havok/common/geometryutilities/mesh/indexedtransformset/hkIndexedTransformSet.h:126
 // An object whose word at 0x50 is handed out by address.
@@ -930,20 +813,7 @@ int hkMemoryMeshBody_getNumIndexedTransforms(hkMemoryMeshBody* object)
 }   // namespace ns_hkMemoryMeshBody_getNumIndexedTransforms
 
 // @f4 0x141ac3080  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hkMeshVertexBuffer_getSize {
-// src: PC_PDB_2019 0x141ac3080  int hkArrayBase<hkMeshVertexBuffer*>::getSize() const
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    int getSize() const;
-};
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
-}   // namespace ns_hkArrayBase_hkMeshVertexBuffer_getSize
+template int hkArrayBase<hkMeshVertexBuffer*>::getSize() const;
 
 // @f4 0x141ac3090  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:42
 struct SourceData {
@@ -1007,100 +877,10 @@ hkMeshVertexBuffer* hkMemoryMeshBody::getVertexBuffer(int sectionIndex)
 }   // namespace ns_hkMemoryMeshBody_getVertexBuffer
 
 // @f4 0x141ac30c0  Havok/common/base/container/array/hkarray.inl:236
-namespace ns_hkArrayBase_hkMeshVertexBuffer_indexOf {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-class hkRemoteObjectServerSideListener;
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    T** m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    int indexOf(T* const& value, int startIdx, int endIdx) const;
-};
-
-int hkArrayBase_hkMeshVertexBuffer_indexOf(const hkArrayBase<hkRemoteObjectServerSideListener>* object, hkRemoteObjectServerSideListener* const& t, int startIdx, int endIdx)
-{
-    if (endIdx < 0)
-        endIdx = object->m_size;
-
-    int index = startIdx;
-    for (int i = startIdx; i < endIdx; ++i)
-    {
-        if (object->m_data[i] == t)
-            return i;
-    }
-    return -1;
-}
-}   // namespace ns_hkArrayBase_hkMeshVertexBuffer_indexOf
+template int hkArrayBase<hkMeshVertexBuffer*>::indexOf(hkMeshVertexBuffer* const&, int, int) const;
 
 // @f4 0x141ac3100  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_pushBack {
-// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
-// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
-// stand-ins until include/ has them.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void pushBack(const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
-
-template <class T>
-void hkArray<T>::pushBack(const T& e)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
-    m_size++;
-}
-
-template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_pushBack
+template void hkArray<hkMeshVertexBuffer*, hkContainerHeapAllocator>::pushBack(hkMeshVertexBuffer* const&);
 
 // @f4 0x141ac3160  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:56
 namespace ns_hkMemoryMeshBody_setIndexedTransforms {
@@ -1179,40 +959,7 @@ Object* hkMeshBody_setPickingData(void* apArg1, Object* apArg2)
 }   // namespace ns_hkMeshBody_setPickingData
 
 // @f4 0x141ac31b0  Havok/common/base/container/array/hkarray.h:348
-namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_setSize {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
-    uint8_t unk00[8];
-};
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x141ac31b0
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
-}   // namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_setSize
+template void hkArray<hkMeshVertexBuffer*, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x141ac3210  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:45
 // src: PDB 1.10.155 (names and layouts of this function and its classes)

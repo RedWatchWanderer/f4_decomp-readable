@@ -403,8 +403,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESDescription {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESDescription;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESDescription(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESDescription);
+void init_BSResource_StreamerTraits_MaxKeyValue_TESDescription(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESDescription);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESDescription
 

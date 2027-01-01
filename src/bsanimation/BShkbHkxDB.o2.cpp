@@ -21,6 +21,7 @@
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 #include "types/BSSafeSleep.h"
+#include "BSFixedString.h"
 
 // @f4 0x1414ab050
 namespace ns_LoadedBehavior_scalar_deleting_dtor {
@@ -503,7 +504,7 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
 
 void BSResource_REntryCache_AcquireReadCtrl_BSAnimationDBData(volatile long* lock, BSSafeSleep* arSleeper)
 {
-    long oldCount = *lock;
+    unsigned int oldCount = *lock;
     oldCount &= 0x7fffffff;
     for (;;)
     {
@@ -557,10 +558,6 @@ struct Unknown_Allocator {
 struct Unknown_Functor {
     const void* const* vtable;
     Unknown_Allocator* allocator;
-};
-
-struct BSFixedString {
-    void* pData;
 };
 
 void BSFixedString_ctor_3(BSFixedString* field, BSFixedString* other) throw();
@@ -676,7 +673,7 @@ uint32_t BSQueuedResourceCollectionBSResource_EntryDBBShkbHkxDB_DBTraits2_Handle
 // @f4 0x1414ab780  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x400;
         if (begin >= limit) {
@@ -692,13 +689,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_BSAnimationDBData(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 

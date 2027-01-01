@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPathingSolution in the original source (src: PDB 1.10.155).
+#define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -17,6 +18,7 @@
 #include "types/MovementMessage.h"
 #include "types/BSPathingNode.h"
 #include "types/BSNavmeshMath.h"
+#include "NiPoint3A.h"
 
 // @f4 0x14249cbd0  bspathfinding/BSPathingSolution.cpp:134
 namespace ns_BSPathingSolution_ComputeVirtualPathLength_uint {
@@ -762,7 +764,7 @@ public:
 float BSPathingSolution::FindMaximumSpeedAtParameter(float aCurrentYawAngleC, float aParameterC, float aParameterDistanceC, float aCurrentRotSpeedC, float aRotationAccelerationC, float aMaxRotationSpeedC) const
 {
     float outSpeed = 3.402823466e+38f;
-    NiPoint3 tangentOnPath = NiPoint3_ZERO;
+    NiPoint3A tangentOnPath = NiPoint3_ZERO;
     if (FindTangentOnPath(aParameterC, tangentOnPath) && (tangentOnPath.x != 0.0f || tangentOnPath.y != 0.0f))
     {
         float difference = NormalizeAngle(tangentOnPath.GetZAngleFromVector() - aCurrentYawAngleC);
@@ -840,7 +842,7 @@ float BSPathingSolution::FindMaximumSpeedAtDistanceAheadOfParameter(float parame
 {
     float speed = FLT_MAX;
     float fforwardParameter = parameter;
-    NiPoint3 currentTangent;
+    NiPoint3A currentTangent;
     NiPoint3A pointUnused;
     if (FindPointOnPath(parameter, aParameterDistanceC, true, fforwardParameter, pointUnused, 1.0f) &&
         FindTangentOnPath(parameter, currentTangent) && !currentTangent.IsZeroXY()) {

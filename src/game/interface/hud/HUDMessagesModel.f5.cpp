@@ -1,18 +1,14 @@
 // Functions of game/interface/hud/HUDMessagesModel in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <new>
 #include "shared/HUDModes.h"
 #include "types/UI.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a48bf0  game/interface/hud/HUDMessagesModel.cpp:53
 namespace ns_HUDMessagesModel_UpdateHUDModel {
-class BSFixedString {
-public:
-  const char *pData;
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-};
 struct Guard {
   BSSpinLock *lock;
   Guard(BSSpinLock &l) : lock(&l) { lock->Lock(); }

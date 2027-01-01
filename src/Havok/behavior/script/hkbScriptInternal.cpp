@@ -3068,12 +3068,11 @@ struct HksGlobal
 };
 
 
-void* hkbInternal_hksi_lua_setallocf(lua_State* s, void* f, void* ud)
+void hkbInternal_hksi_lua_setallocf(lua_State* s, void* f, void* ud)
 {
     HksGlobal* value = s->m_global;
     s->m_global->m_memory_m_allocator = f;
     value->m_memory_m_allocatorUd = ud;
-    return value;
 }
 }   // namespace ns_hkbInternal_hksi_lua_setallocf
 
@@ -12212,16 +12211,15 @@ void hkbInternal::hks::GarbageCollector::finalizeUserdataWorker(lua_State* calli
             stepsLeft = m_stepsLeft - m_costs_m_traverseUserdata;
         }
         m_activeUD = next;
-        if (stepsLeft < m_target) goto finish;
+        if (stepsLeft < m_target)
+        {
+            stack = callingState->m_apistack_top;
+            *(unsigned int*)((char*)stack + 8) = 0;
+            goto common;
+        }
         m_stepsLeft = stepsLeft;
         ud = (UserData*)next;
-        if (next) continue;
-        goto tail;
-
-    finish:
-        stack = callingState->m_apistack_top;
-        *(unsigned int*)((char*)stack + 8) = 0;
-        goto common;
+        if (!next) break;
     }
 
 tail:
@@ -14936,12 +14934,12 @@ struct HksObject {
 void* hkbInternal_hks_StructInst_ensureBackTableForArrayInsert(void* object, void* first, uint32_t zero1, uint32_t zero2, uint32_t value);
 void* hkbInternal_hks_HashTable_insertInteger(void* result, void* first, uint32_t value, void* fourth);
 
-void* hkbInternal_hks_obj_rawseti(void* s, HksObject* tbl, int key, void* value)
+void hkbInternal_hks_obj_rawseti(void* s, HksObject* tbl, int key, void* value)
 {
     if ((tbl->t & 0xf) == 5)
-        return hkbInternal_hks_HashTable_insertInteger(tbl->v, s, key, value);
+        { hkbInternal_hks_HashTable_insertInteger(tbl->v, s, key, value); return; }
 
-    return hkbInternal_hks_HashTable_insertInteger(hkbInternal_hks_StructInst_ensureBackTableForArrayInsert(tbl->v, s, 0, 0, key), s, key, value);
+    hkbInternal_hks_HashTable_insertInteger(hkbInternal_hks_StructInst_ensureBackTableForArrayInsert(tbl->v, s, 0, 0, key), s, key, value);
 }
 }   // namespace ns_hkbInternal_hks_obj_rawseti
 
@@ -14978,7 +14976,7 @@ struct StackObj20
 void hkbInternal_hks_StructInst_getNext(void*, void*, void*);
 void hkbInternal_hks_HashTable_getNext(void*, void*);
 
-void* hkbInternal_hks_obj_next(void* s, HksObject* tbl, hkbInternal_HksObject* key, Object2* retval)
+void hkbInternal_hks_obj_next(void* s, HksObject* tbl, hkbInternal_HksObject* key, Object2* retval)
 {
     StackObj20 res;
     if ((tbl->t & 0xf) == 5)
@@ -14995,7 +14993,6 @@ void* hkbInternal_hks_obj_next(void* s, HksObject* tbl, hkbInternal_HksObject* k
     {
         key->t = 0;
     }
-    return res.m8;
 }
 }   // namespace ns_hkbInternal_hks_obj_next
 
@@ -15797,7 +15794,7 @@ struct Object
     char padc[0x34];
     unsigned short m40; // +0x40
     unsigned char m42; // +0x42
-    int hkbInternal_hks_StructProto_enableMeta(StructProto* apArg2) throw();
+    void hkbInternal_hks_StructProto_enableMeta(StructProto* apArg2) throw();
 };
 
 struct StructProto
@@ -15807,13 +15804,11 @@ struct StructProto
 };
 
 
-int Object::hkbInternal_hks_StructProto_enableMeta(StructProto* proto)
+void Object::hkbInternal_hks_StructProto_enableMeta(StructProto* proto)
 {
     this->m8 = 1;
     this->m42 = 0xc;
-    auto t1 = proto->m_protoIndex;
     this->m40 = proto->m_protoIndex;
-    return (((t1)));
 }
 }   // namespace ns_hkbInternal_hks_StructProto_enableMeta_hkbScriptInternal
 
@@ -18330,12 +18325,11 @@ struct luaL_Buffer
 };
 
 
-void* hkbInternal_hksi_luaL_buffinit(void* s, luaL_Buffer* b)
+void hkbInternal_hksi_luaL_buffinit(void* s, luaL_Buffer* b)
 {
     b->L = s;
     b->lvl = 0;
     b->p = b->buffer;
-    return b->buffer;
 }
 }   // namespace ns_hkbInternal_hksi_luaL_buffinit
 
@@ -21037,10 +21031,8 @@ void hkbInternal_hks_BreakpointList_DeleteAll(int64_t self)
 {
   int64_t value1;
   int64_t value2;
-  int64_t index;
 
-  index = 0;
-  do {
+  for (int64_t index = 0; index < 0x80; ++index) {
     value2 = *(int64_t *)(self + index * 8);
     while (value2 != 0) {
       value1 = *(int64_t *)(value2 + 0x400);
@@ -21048,8 +21040,7 @@ void hkbInternal_hks_BreakpointList_DeleteAll(int64_t self)
       value2 = value1;
     }
     *(uint64_t *)(self + index * 8) = 0;
-    index = index + 1;
-  } while (index < 0x80);
+  }
   *(uint64_t *)(self + 0x408) = 0;
   return;
 }

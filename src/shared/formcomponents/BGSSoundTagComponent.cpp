@@ -1019,8 +1019,7 @@ void BSTScatterTableBase_dtor_BGSSoundTagComponent(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSSoundTagComponent(entry, &entry->owner);
                 entry->data = 0;
@@ -1639,9 +1638,9 @@ void atexit_ComponentMap();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_ComponentMap()
+void init_ComponentMap()
 {
-    return atexit_atonexit(atexit_ComponentMap);
+    atexit_atonexit(atexit_ComponentMap);
 }
 
 // @f4 0x1429a2a60  shared/formcomponents/BGSSoundTagComponent.cpp:19

@@ -1,4 +1,9 @@
 // Functions of game/script/bindings/BGSActorBindings in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -100,6 +105,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/NiTFlags_unsigned_int.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x141386200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActorBindings_lambda_3917b636_operator_call {
@@ -718,11 +725,6 @@ void GameScript_mem_Actor_AddPerk(ErrorReporter* apVM, int auiStackID, void* apS
 
 // @f4 0x1413874a0  game/script/bindings/BGSActorBindings.cpp:517
 namespace ns_GameScript_mem_Actor_RemoveSpell {
-struct Actor
-{
-    uint8_t unknown000[0x28];
-    uint32_t m_uiRefCount;
-};
 
 struct BSPointerHandle_Actor
 {
@@ -751,11 +753,6 @@ bool GameScript_mem_Actor_RemoveSpell(void* apVM, void* auiStackID, const Actor*
 
 // @f4 0x141387500  game/script/bindings/BGSActorBindings.cpp:530
 namespace ns_GameScript_mem_Actor_DispelSpell {
-struct Actor
-{
-    uint8_t unknown000[0x28];
-    uint32_t m_uiRefCount;
-};
 
 struct BSPointerHandle_Actor
 {
@@ -2230,10 +2227,6 @@ public:
     virtual bool IsDead(bool) const;
 };
 
-class Actor : public TESObjectREFR
-{
-};
-
 namespace GameScript {
 
 // src: STRING "IsDead" (native function of the script class Actor)
@@ -3637,11 +3630,10 @@ struct Object
 };
 
 
-int GameScript_mem_Actor_SetHeadTracking(void* apVM, void* auiStackID, Object* apSelf, unsigned char arg1)
+void GameScript_mem_Actor_SetHeadTracking(void* apVM, void* auiStackID, Object* apSelf, unsigned char arg1)
 {
     apSelf->m130 &= 0x7fffffff;
     apSelf->m130 |= arg1 << 0x1f;
-    return arg1 << 0x1f;
 }
 }   // namespace ns_GameScript_mem_Actor_SetHeadTracking
 
@@ -3950,7 +3942,7 @@ char* MovementControllerNPC_SetAIDriven(char*);
 char* MovementControllerNPC_SetControlsDriven(char*);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-char* GameScript_mem_Actor_SetPlayerControls(char* apVM, char* auiStackID, char* apSelf, uint8_t arg1)
+void GameScript_mem_Actor_SetPlayerControls(char* apVM, char* auiStackID, char* apSelf, uint8_t arg1)
 {
     char* result1 = Actor_QMovementControllerNPC(apSelf);
     char* value2 = *reinterpret_cast<char**>(result1);
@@ -3960,12 +3952,12 @@ char* GameScript_mem_Actor_SetPlayerControls(char* apVM, char* auiStackID, char*
         char* result5 = Actor_QMovementControllerNPC(apSelf);
         char* value6 = *reinterpret_cast<char**>(result5);
         if (arg1 != 0) {
-            return MovementControllerNPC_SetControlsDriven(value6);
+            MovementControllerNPC_SetControlsDriven(value6);
+            return;
         }
-        char* result7 = MovementControllerNPC_SetAIDriven(value6);
-        return result7;
+        MovementControllerNPC_SetAIDriven(value6);
+        return;
     }
-    return result1;
 }
 }   // namespace ns_GameScript_mem_Actor_SetPlayerControls
 
@@ -4005,27 +3997,27 @@ extern uint64_t TESObjectREFR_pPlayerRefr;
 extern uint64_t tes;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
-uint64_t GameScript_mem_Actor_SetRace(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
+void GameScript_mem_Actor_SetRace(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apSelf + 0x418);
     if (arg1 == value1) {
-        return arg1;
+        return;
     }
     const uint64_t value2 = TESObjectREFR_pPlayerRefr;
-    const uint64_t callResult1 = Actor_SwitchRace(apSelf, arg1, apSelf == value2, 1);
+    Actor_SwitchRace(apSelf, arg1, apSelf == value2, 1);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apSelf + 0xb8);
     if (value4 == 0) {
-        return callResult1;
+        return;
     }
     const uint64_t value5 = tes;
     const uint64_t callResult2 = TES_IsCellLoaded(value5, value4, 0);
     if (static_cast<uint8_t>(callResult2) == 0) {
-        return callResult2;
+        return;
     }
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apSelf + 0x300);
     AIProcess_Set3DUpdateFlag(value7, RESET_MODEL | RESET_SKIN | RESET_HEAD | RESET_SCALE);
     const uint64_t value9 = BSTSingletonSDMBase_pinstanceS_ModelLoader;
-    return ModelLoader_QueueReference(value9, apSelf, IO_TASK_PRIORITY_CRITICAL, 0);
+    ModelLoader_QueueReference(value9, apSelf, IO_TASK_PRIORITY_CRITICAL, 0);
 }
 }   // namespace ns_GameScript_mem_Actor_SetRace
 
@@ -4250,14 +4242,15 @@ uint64_t GameScript_LogFormError_TESForm(uint64_t, uint64_t, uint64_t, uint32_t,
 uint64_t AIProcess_SetAvoidPlayer(AIProcess*, uint8_t);
 
 
-uint64_t GameScript_mem_Actor_SetAvoidPlayer(uint64_t apVM, uint64_t auiStackID, Actor* apSelf, uint64_t arg1)
+void GameScript_mem_Actor_SetAvoidPlayer(uint64_t apVM, uint64_t auiStackID, Actor* apSelf, uint64_t arg1)
 {
     AIProcess* pproc = apSelf->pCurrentProcess;
     if (!(pproc == 0)) {
-        return AIProcess_SetAvoidPlayer(pproc, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg1))));
+        AIProcess_SetAvoidPlayer(pproc, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg1))));
+        return;
     } else {
-        const uint64_t callResult561 = GameScript_LogFormError_TESForm(reinterpret_cast<uint64_t>(apSelf), reinterpret_cast<uintptr_t>("has no AI process, so cannot SetAvoidPlayer on it."), apVM, static_cast<uint32_t>(auiStackID), BSScript::ErrorLogger::ERR_ERROR);
-        return callResult561;
+        GameScript_LogFormError_TESForm(reinterpret_cast<uint64_t>(apSelf), reinterpret_cast<uintptr_t>("has no AI process, so cannot SetAvoidPlayer on it."), apVM, static_cast<uint32_t>(auiStackID), BSScript::ErrorLogger::ERR_ERROR);
+        return;
     }
 }
 }   // namespace ns_GameScript_mem_Actor_SetAvoidPlayer
@@ -4748,126 +4741,6 @@ struct IVirtualMachine {
     virtual void PostCachedErrorToLogger(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
-// Stand-in for the actor class: only the virtual slots up to the one this function calls.
-struct Actor {
-    virtual void Slot000() {}
-    virtual void GetFormComponentType() {}
-    virtual void InitializeDataComponent() {}
-    virtual void ClearDataComponent() {}
-    virtual void InitComponent() {}
-    virtual void Slot005() {}
-    virtual void Slot006() {}
-    virtual void InitializeData() {}
-    virtual void ClearData() {}
-    virtual void Load() {}
-    virtual void LoadPartial() {}
-    virtual void LoadEdit() {}
-    virtual void CreateDuplicateForm() {}
-    virtual void AddChange() {}
-    virtual void RemoveChange() {}
-    virtual void FindInFileFast() {}
-    virtual void CheckSaveGame() {}
-    virtual void SaveGame() {}
-    virtual void LoadGame() {}
-    virtual void InitLoadGame() {}
-    virtual void FinishLoadGame() {}
-    virtual void Revert() {}
-    virtual void InitItemImpl() {}
-    virtual void GetRevertFile() {}
-    virtual void GetDescriptionOwnerFile() {}
-    virtual void GetSavedFormType() {}
-    virtual void GetFormDetailedString() {}
-    virtual void GetKnown() {}
-    virtual void GetRandomAnim() {}
-    virtual void GetPlayable() {}
-    virtual void IsHeadingMarker() {}
-    virtual void IsHeadtrackMarker() {}
-    virtual void GetDangerous() {}
-    virtual void QHasCurrents() {}
-    virtual void GetObstacle() {}
-    virtual void QIsLODLandObject() {}
-    virtual void GetOnLocalMap() {}
-    virtual void GetMustUpdate() {}
-    virtual void SetOnLocalMap() {}
-    virtual void GetIgnoredBySandbox() {}
-    virtual void SetDelete() {}
-    virtual void SetAltered() {}
-    virtual void SaveObjectBound() {}
-    virtual void LoadObjectBound() {}
-    virtual void SavePreviewTransform() {}
-    virtual void LoadPreviewTransform() {}
-    virtual void IsBoundObject() {}
-    virtual void IsObject() {}
-    virtual void IsMagicItem() {}
-    virtual void IsWater() {}
-    virtual void Slot050() {}
-    virtual void Slot051() {}
-    virtual void GetRefCount() {}
-    virtual void GetTextForParsedSubTag() {}
-    virtual void Copy() {}
-    virtual void BelongsInGroup() {}
-    virtual void CreateGroupData() {}
-    virtual void GetFormEditorIDLength() {}
-    virtual void GetFormEditorID() {}
-    virtual void SetFormEditorID() {}
-    virtual void IsParentForm() {}
-    virtual void IsParentFormTree() {}
-    virtual void IsFormTypeChild() {}
-    virtual void LoopingActivate() {}
-    virtual void Activate() {}
-    virtual void SetFormID() {}
-    virtual void GetObjectTypeName() {}
-    virtual void QAvailableInGame() {}
-    virtual void GetObjectTemplate() {}
-    virtual void GetPreviewTransform() {}
-    virtual void GetSoundTagComponent() {}
-    virtual void GetFilledSlots() {}
-    virtual void GetFilledSlotsImpl() {}
-    virtual void GetDesirability() {}
-    virtual void Predestroy() {}
-    virtual void PreModelLoaderQueueing() {}
-    virtual void Slot076() {}
-    virtual void Slot077() {}
-    virtual void IsTalking() {}
-    virtual void ForceEditorLocation() {}
-    virtual void Update3DPosition() {}
-    virtual void UpdateSoundCallBack() {}
-    virtual void SetDialoguewithPlayer() {}
-    virtual void AddDynamicIdleCRC() {}
-    virtual void GetPreviousDynamicIdleCRCS() {}
-    virtual void GetFullLODRef() {}
-    virtual void SetFullLODRef() {}
-    virtual void GetSequencer() {}
-    virtual void QCanUpdateSync() {}
-    virtual void GetAllowPromoteToPersistent() {}
-    virtual void DoesFloat() {}
-    virtual void CheckForCurrentAliasPackage() {}
-    virtual void GetCurrentScene() {}
-    virtual void SetCurrentScene() {}
-    virtual void UpdateInDialogue() {}
-    virtual void GetExclusiveBranch() {}
-    virtual void SetExclusiveBranch() {}
-    virtual void StopCurrentDialogue() {}
-    virtual void FadeCurrentDialogue() {}
-    virtual void PauseCurrentDialogue() {}
-    virtual void ResumeCurrentDialogue() {}
-    virtual void SetActorCause() {}
-    virtual void GetActorCause() {}
-    virtual void GetActorWidthOrRefDiameter() {}
-    virtual void GetActorHeightOrRefBound() {}
-    virtual void GetStartingAngle() {}
-    virtual void GetStartingLocation() {}
-    virtual void SetStartingPosition() {}
-    virtual void UpdateRefLight() {}
-    virtual void RemoveItem() {}
-    virtual void AddWornOutfitImpl() {}
-    virtual void AddWornItem() {}
-    virtual void Slot112() {}
-    virtual void Slot113() {}
-    virtual void SetEquipStateLocked() {}
-    virtual void SendContainerChangedEvent() {}
-    virtual void UnequipArmorFromSlot(unsigned int slot, void* extra) {}
-};
 
 struct CachedErrorMessageBase {
     void* vtable;
@@ -5307,14 +5180,6 @@ public:
 };
 
 // The virtual functions an actor adds, in the order of its table
-class Actor : public TESObjectREFR
-{
-public:
-    virtual void PlayPickUpSound(TESBoundObject* apBoundObj, bool abPickUp, bool abUse);
-    virtual float GetHeading() const;
-    virtual void SetAvoidanceDisabled(bool abTF);
-    virtual void DrawWeaponMagicHands(bool abDraw);
-};
 
 namespace GameScript {
 
@@ -6777,11 +6642,6 @@ void GameScript_BindActorToScript_mem_Actor_GetLightLevel_Actor_GetLightLevel(vo
 
 // @f4 0x141391000  game/script/bindings/BGSActorBindings.cpp:3297
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetNoBleedoutRecovery_Actor_GetNoBleedoutRecovery {
-struct Actor
-{
-    unsigned char unknown[0x43c];
-    unsigned uiFlags;
-};
 
 unsigned char GameScript_BindActorToScript_mem_Actor_GetNoBleedoutRecovery_Actor_GetNoBleedoutRecovery(void*, void*, const Actor* apSelf)
 {
@@ -6977,10 +6837,6 @@ public:
     virtual bool IsChild() const;
 };
 
-class Actor : public TESObjectREFR
-{
-};
-
 namespace GameScript {
 
 // src: STRING "IsChild" (native function of the script class Actor)
@@ -7021,11 +6877,6 @@ void GameScript_BindActorToScript_mem_Actor_IsDoingFavor_Actor_IsDoingFavor(void
 
 // @f4 0x141391100  game/script/bindings/BGSActorBindings.cpp:3328
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsEssential_Actor_IsEssential {
-struct Actor
-{
-    unsigned char unknown[0x43c];
-    unsigned uiFlags;
-};
 
 unsigned char GameScript_BindActorToScript_mem_Actor_IsEssential_Actor_IsEssential(void*, void*, const Actor* apSelf)
 {
@@ -7587,9 +7438,6 @@ public:
     unsigned int uiMovementFlags;
     unsigned int uiWeaponFlags;
 };
-class Actor : public TESObjectREFR, public MagicTarget, public ActorState
-{
-};
 
 namespace GameScript {
 
@@ -7620,11 +7468,6 @@ void GameScript_BindActorToScript_mem_Actor_IsTalking_Actor_IsTalking(void*, voi
 
 // @f4 0x141391340  game/script/bindings/BGSActorBindings.cpp:3348
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsTrespassing_Actor_IsTrespassing {
-struct Actor
-{
-    unsigned char unknown[0x43c];
-    unsigned uiFlags;
-};
 
 unsigned char GameScript_BindActorToScript_mem_Actor_IsTrespassing_Actor_IsTrespassing(void*, void*, const Actor* apSelf)
 {
@@ -10413,51 +10256,10 @@ void* BSScript_ArrayWrapper_Actor_ctor_BGSActorBindings(void* apArg1)
 }   // namespace ns_BSScript_ArrayWrapper_Actor_ctor_BGSActorBindings
 
 // @f4 0x141395170  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_BGSEquipSlot_ctor {
-struct ScriptEntry;
-struct ScriptStorage;
-
-uint32_t* BSTArrayBase_ctor(uint32_t* count);
-
-struct BSScrapArray_BGSEquipSlot_ptr
-{
-    struct Storage
-    {
-        ScriptStorage* pScrapHeap;
-        ScriptEntry* pBuffer;
-        uint32_t uiAllocSize;
-    } storage;
-
-    uint32_t count;
-
-    BSScrapArray_BGSEquipSlot_ptr* BSScrapArray_BGSEquipSlot_ctor();
-};
-
-BSScrapArray_BGSEquipSlot_ptr* BSScrapArray_BGSEquipSlot_ptr::BSScrapArray_BGSEquipSlot_ctor()
-{
-    storage.pScrapHeap = 0;
-    storage.pBuffer = 0;
-    storage.uiAllocSize = 0;
-    BSTArrayBase_ctor(&count);
-    return this;
-}
-}   // namespace ns_BSScrapArray_BGSEquipSlot_ctor
+template BSScrapArray<BGSEquipSlot const*>::BSScrapArray();
 
 // @f4 0x1413951a0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_ctor {
-struct BSTArray_BGSEquipSlot_ptr_BSScrapArrayAllocator { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
-
-void BSTArrayBase_ctor(void* apThis);
-
-void** BSTArray_BGSEquipSlot_BSScrapArrayAllocator_ctor(BSTArray_BGSEquipSlot_ptr_BSScrapArrayAllocator* apThis)
-{
-	apThis->pScrapHeap = nullptr;
-	apThis->pBuffer = nullptr;
-	apThis->uiAllocSize = 0;
-	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
-	return reinterpret_cast<void**>(apThis);
-}
-}   // namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_ctor
+template BSTArray<BGSEquipSlot const*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x1413951f0  game/script/BGSGameScriptDelayFunctor.h:131
 namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_AttachAshPileFunctor {
@@ -11560,44 +11362,10 @@ uint64_t GameScript_A0x930aebc0_SetSubGraphFloatVariableFunctor_ctor(uint64_t se
 }   // namespace ns_GameScript_A0x930aebc0_SetSubGraphFloatVariableFunctor_ctor
 
 // @f4 0x141399330
-namespace ns_BSScrapArray_BGSEquipSlot_dtor {
-struct BGSEquipSlot;  // BGSEquipSlot
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BGSEquipSlot*, BSScrapArrayAllocator>
-struct BGSEquipSlotPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BGSEquipSlot_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BGSEquipSlotPtrArrayScrap::BSScrapArray_BGSEquipSlot_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BGSEquipSlot_dtor
+template BSScrapArray<BGSEquipSlot const*>::~BSScrapArray();
 
 // @f4 0x141399360  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_dtor {
-void BSScrapArrayAllocator_Deallocate(void* array);
-void BSTArrayBase_dtor(void* base);
-
-// src: REASONED; Releases the small array storage and base.
-void BSTArray_BGSEquipSlot_BSScrapArrayAllocator_dtor(void* array) {
-    auto bytes = static_cast<unsigned char*>(array);
-    if (*reinterpret_cast<void**>(bytes + 8)) {
-        BSScrapArrayAllocator_Deallocate(array);
-        reinterpret_cast<BSTArrayBase*>(bytes + 0x18)->size = 0;
-    }
-    BSTArrayBase_dtor(bytes + 0x18);
-}
-}   // namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_dtor
+template BSTArray<BGSEquipSlot const*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x1413993b0  game/script/BGSGameScriptDelayFunctor.h:132
 namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_AttachAshPileFunctor {
@@ -16825,30 +16593,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESObjectREFR(BSSc
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESObjectREFR
 
 // @f4 0x14139ee00  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BGSEquipSlot_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BGSEquipSlot_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_Clear
+template void BSTArray<BGSEquipSlot const*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14139ee30  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_AttachAshPileFunctor {

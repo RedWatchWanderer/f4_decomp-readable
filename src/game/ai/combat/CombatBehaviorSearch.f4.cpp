@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorSearch in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -927,18 +928,6 @@ public:
 struct TESFileContainer
 {
     class TESFileArray* pFiles; // inferred from TESForm source-file access
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
@@ -2006,18 +1995,6 @@ CombatPath::SPEED CalculateSearchMovementSpeed()
 // @f4 0x14119b7a0  game/ai/combat/CombatBehaviorSearch.cpp:323
 namespace ns_CombatPathingGoalPolicySearch_SaveGame {
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  unsigned int uiRefCount;
-};
-
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 
@@ -2117,7 +2094,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
       aHandle.iBits = 0;
       spSmartPointerOut = 0;
     }
@@ -2174,52 +2151,7 @@ class Actor;
 
 // src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
 // references, which the game's own copy of DecRefCount (0x14000aa20) tests, the bits from 11 up the object's handle entry
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
-
-// src: PDB 1.10.155 (member, the constructor, the destructor, operator= and its parameter, the conversion and
-// operator->)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    // takes a reference to the new object before it lets go of the old one
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (member, IsBitwiseNull, SetBitwiseNull, QIndex, QAge): the index in the low bits, the age above it
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -2273,7 +2205,7 @@ public:
             unsigned int uiIndex = aHandle.QIndex();
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-            spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+            spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
             if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
             {
                 aHandle.SetBitwiseNull();
@@ -2302,15 +2234,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -2322,23 +2245,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-// src: PDB 1.10.155 (members, the copy constructor and copy assignment it declares, with their parameter)
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveFormID template
 // for a handle with its local spForm, the SaveData overload used here and SaveSimpleData, with their parameters);
@@ -2432,11 +2338,6 @@ void CombatPathingGoalPolicySearchWander::SaveGame(BGSSaveGameBuffer* apSaveGame
 
 // @f4 0x14119c980  game/ai/combat/CombatBehaviorTree.inl:41
 namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextSearch {
-struct BSFixedString {
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct Node {
     char header[8];
@@ -2464,11 +2365,6 @@ void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextSearch(
 
 // @f4 0x14119ca30  game/ai/combat/CombatBehaviorTree.inl:41
 namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_Actor_ActorState {
-struct BSFixedString {
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct Node {
     char header[8];
@@ -2496,11 +2392,6 @@ void* CombatBehaviorTree_AddConditionalSelectorNode_Actor_ActorState(void* resul
 
 // @f4 0x14119cae0  game/ai/combat/CombatBehaviorTree.inl:41
 namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorMemberFunc1 {
-struct BSFixedString {
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct Node {
     char header[8];
@@ -3211,7 +3102,6 @@ public:
 };
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class P> class BSTSmartPointer { public: BSTSmartPointer():pObject(0) {} T* pObject; T& operator*() const { return *pObject; } T* operator->() const { return pObject; } };
-class NiPoint3 { public: float x,y,z; NiPoint3() {} NiPoint3(const NiPoint3& p):x(p.x),y(p.y),z(p.z) {} };
 extern NiPoint3 NiPoint3_ZERO;
 template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
 public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;
@@ -3334,7 +3224,6 @@ public:
 };
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class P> class BSTSmartPointer { public: T* pObject; BSTSmartPointer():pObject(0){} T& operator*() const { return *pObject; } T* operator->() const { return pObject; } };
-class NiPoint3 { public: float x,y,z; NiPoint3() {} NiPoint3(const NiPoint3& p):x(p.x),y(p.y),z(p.z) {} };
 extern NiPoint3 NiPoint3_ZERO;
 template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
 public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;

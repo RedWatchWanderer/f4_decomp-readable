@@ -7,6 +7,7 @@
 #include "types/NiRTTI.h"
 #include "types/Calendar.h"
 #include "types/TESWeather.h"
+#include "NiPointer.h"
 
 // @f4 0x140658fd0  shared/sky/Stars.cpp:116
 namespace ns_Stars_Update {
@@ -24,24 +25,6 @@ public:
     }
     volatile long refCount;
 };
-
-template <class T> class NiPointer {
-public:
-    NiPointer &operator=(const NiPointer &other) {
-        T *previous = m_pObject;
-        T *object = other.m_pObject;
-        if (previous != object) {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    T *m_pObject;
-};
-
 
 class BSGeometry : public NiRefObject {
 public:
@@ -212,9 +195,9 @@ void Stars::Update(Sky *apSky, float afSecondsPassed) {
         unsigned state = hStars.pEntry->Ctrl & 0x70000000;
         if (state == 0x30000000 || state == 0x40000000) {
             spStars = hStars.pEntry->Data;
-            if (spStars.m_pObject) {
-                spStars.m_pObject->m_uFlags |= 2;
-                pRoot->AttachChild(spStars.m_pObject, true);
+            if (spStars) {
+                spStars->m_uFlags |= 2;
+                pRoot->AttachChild(spStars, true);
             } else if (pRoot) {
                 pRoot->m_uFlags &= ~0x20ULL;
             }
@@ -248,9 +231,9 @@ void Stars::Update(Sky *apSky, float afSecondsPassed) {
         fAlpha = 1.0f;
     if (fAlpha > 0.0f && !(NiColor_BLACK.r == apSky->kColor.r && NiColor_BLACK.g == apSky->kColor.g && NiColor_BLACK.b == apSky->kColor.b)) {
         pRoot->SetAppCulled(false);
-        unsigned uicount = spStars.m_pObject ? spStars.m_pObject->m_kChildren_m_usSize : 0;
+        unsigned uicount = spStars ? spStars->m_kChildren_m_usSize : 0;
         for (unsigned i = 0; i < uicount; i++) {
-            NiAVObject *pchild = spStars.m_pObject->m_kChildren_m_pBase[i];
+            NiAVObject *pchild = spStars->m_kChildren_m_pBase[i];
             if (pchild) {
                 BSGeometry *pGeom = pchild->GetAsGeometry();
                 if (pGeom && pGeom->spShaderProperty && pGeom->spShaderProperty->GetRTTI() == &BSSkyShaderProperty_ms_RTTI && pGeom->spShaderProperty) {
@@ -268,8 +251,8 @@ void Stars::Update(Sky *apSky, float afSecondsPassed) {
         float fAngle = fmodf(felapsed, fRotateDays) * 6.2831855f / fRotateDays;
         NiPoint3 kAxis(fStarsRotateXAxis.uValue.f, fStarsRotateYAxis.uValue.f, fStarsRotateZAxis.uValue.f);
         kAxis.Unitize();
-        if (spStars.m_pObject)
-            spStars.m_pObject->m_kLocal_m_Rotate.MakeRotation(fAngle, kAxis.x, kAxis.y, kAxis.z);
+        if (spStars)
+            spStars->m_kLocal_m_Rotate.MakeRotation(fAngle, kAxis.x, kAxis.y, kAxis.z);
     } else {
         pRoot->SetAppCulled(true);
     }

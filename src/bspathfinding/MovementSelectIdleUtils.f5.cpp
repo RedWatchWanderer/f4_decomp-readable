@@ -59,14 +59,14 @@ void DestroyINISetting_fMaxAcceptablePercentStartSpeed_Pathfinding();  // src: s
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fMaxAcceptablePercentStartSpeedS()
+void init_fMaxAcceptablePercentStartSpeedS()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fMaxAcceptablePercentStartSpeedS);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fMaxAcceptablePercentStartSpeed_Pathfinding);
+	atexit_atonexit(DestroyINISetting_fMaxAcceptablePercentStartSpeed_Pathfinding);
 }
 }   // namespace ns_init_fMaxAcceptablePercentStartSpeedS
 
@@ -192,14 +192,14 @@ void DestroyINISetting_fWeightOfSpeedPercentageToTies_Pathfinding();  // src: sy
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fWeightOfSpeedPercentageToTiesS()
+void init_fWeightOfSpeedPercentageToTiesS()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fWeightOfSpeedPercentageToTiesS);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fWeightOfSpeedPercentageToTies_Pathfinding);
+	atexit_atonexit(DestroyINISetting_fWeightOfSpeedPercentageToTies_Pathfinding);
 }
 }   // namespace ns_init_fWeightOfSpeedPercentageToTiesS
 
@@ -222,13 +222,13 @@ void DestroyINISetting_fWrongRotationalDirectionAdditiveToTies_Pathfinding();  /
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fWrongRotationalDirectionAdditiveToTiesS()
+void init_fWrongRotationalDirectionAdditiveToTiesS()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fWrongRotationalDirectionAdditiveToTiesS);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fWrongRotationalDirectionAdditiveToTies_Pathfinding);
+	atexit_atonexit(DestroyINISetting_fWrongRotationalDirectionAdditiveToTies_Pathfinding);
 }
 }   // namespace ns_init_fWrongRotationalDirectionAdditiveToTiesS

@@ -885,24 +885,20 @@ extern "C" bool BSFaceGenNiNode_QMorphLoaded(const BSFaceGenNiNode* self, uint8_
 {
     uint32_t uiobjCount = self->m_kChildren_m_usSize;
     bool bresult = false;
-    uint32_t i = 0;
-    if (uiobjCount != 0) {
-        do {
-            void* pobj = self->m_kChildren_m_pBase[i];
-            if (pobj != nullptr) {
-                void* ptri = reinterpret_cast<NiObject*>(pobj)->IsTriShape();
-                if (ptri != nullptr) {
-                    void* pmorph = BSFaceGenUtils_GetFaceGenMorphDataHead(ptri);
-                    if (pmorph != nullptr) {
-                        if (BSFaceGenMorphDataHead_MorphExists(pmorph, auiWhich)) {
-                            i = uiobjCount;
-                            bresult = true;
-                        }
+    for (uint32_t i = 0; i < uiobjCount; ++i) {
+        void* pobj = self->m_kChildren_m_pBase[i];
+        if (pobj != nullptr) {
+            BSTriShape* ptri = reinterpret_cast<NiObject*>(pobj)->IsTriShape();
+            if (ptri != nullptr) {
+                void* pmorph = BSFaceGenUtils_GetFaceGenMorphDataHead(ptri);
+                if (pmorph != nullptr) {
+                    if (BSFaceGenMorphDataHead_MorphExists(pmorph, auiWhich)) {
+                        i = uiobjCount;
+                        bresult = true;
                     }
                 }
             }
-            ++i;
-        } while (i < uiobjCount);
+        }
     }
     return bresult;
 }
@@ -969,13 +965,13 @@ void BSFaceGenNiNode::ResetFaceBaseMorphData()
 struct BSFaceGenNiNode_ClearMorphingDataFromChildren_Object
 {
     uint32_t BSVisit_TraverseScenegraphGeometries_DoClearMorphingData(uint32_t* out);
-    uint32_t BSFaceGenNiNode_ClearMorphingDataFromChildren();
+    void BSFaceGenNiNode_ClearMorphingDataFromChildren();
 };
 
-uint32_t BSFaceGenNiNode_ClearMorphingDataFromChildren_Object::BSFaceGenNiNode_ClearMorphingDataFromChildren()
+void BSFaceGenNiNode_ClearMorphingDataFromChildren_Object::BSFaceGenNiNode_ClearMorphingDataFromChildren()
 {
     uint32_t processClearMorphingData;
-    return BSVisit_TraverseScenegraphGeometries_DoClearMorphingData(&processClearMorphingData);
+    BSVisit_TraverseScenegraphGeometries_DoClearMorphingData(&processClearMorphingData);
 }
 
 // @f4 0x140686270  shared/facegen/BSFaceGenNiNode.cpp:591
@@ -1341,17 +1337,13 @@ void BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableScrapAllocator(BSTS
 {
     BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
@@ -1570,15 +1562,6 @@ public:
     uint64_t unk118;
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return object; }
-    T* operator->() const { return object; }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T, class TAlloc>
@@ -1834,8 +1817,7 @@ void BSTScatterTableBase_dtor_NiAVObject_BSTScatterTableScrapAllocator(EntryTabl
     Entry* entry = table->entries;
     if (entry)
     {
-        uint32_t remaining = table->capacity;
-        while (remaining--)
+        for (uint32_t remaining = table->capacity; remaining-- != 0;)
         {
             if (entry->next)
             {
@@ -1999,7 +1981,7 @@ void BSTScatterTableKernel_ConstructEntry_NiAVObject_BSTScatterTableScrapAllocat
         return;
     BSFixedString_ctor_2(target, key);
     target->unk08 = *link;
-    target->unk10 = payload;
+    target->pNext = payload;
 }
 
 // @f4 0x1406870c0  bscore/BSTScatterTable.h:301
@@ -2252,7 +2234,7 @@ void BSTScatterTableKernel_InitializeTable_NiAVObject_BSTScatterTableScrapAlloca
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;

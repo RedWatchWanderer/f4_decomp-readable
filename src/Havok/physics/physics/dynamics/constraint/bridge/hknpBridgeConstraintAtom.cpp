@@ -233,12 +233,11 @@ struct ConstraintInfo
 };
 
 
-void* hknpMalleableConstraintData_getConstraintInfo(hknpMalleableConstraintData* apArg1, ConstraintInfo* info)
+void hknpMalleableConstraintData_getConstraintInfo(hknpMalleableConstraintData* apArg1, ConstraintInfo* info)
 {
     apArg1->m_constraintData->getConstraintInfo(info);
     info->m_atoms = &apArg1->m20;
     info->m_sizeOfAllAtoms = 0x18;
-    return &apArg1->m20;
 }
 }   // namespace ns_hknpMalleableConstraintData_getConstraintInfo
 

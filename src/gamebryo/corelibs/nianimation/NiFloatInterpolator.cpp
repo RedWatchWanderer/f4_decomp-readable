@@ -87,29 +87,29 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t NiFloatInterpolator_LoadBinary(NiFloatInterpolator* self, NiStream* kStream)
+void NiFloatInterpolator_LoadBinary(NiFloatInterpolator* self, NiStream* kStream)
 {
     NiKeyBasedInterpolator_LoadBinary();
     kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x18, 4);
     const uint64_t callResult591 = NiStream_ResolveLinkID(kStream);
     NiFloatData* value641 = self->m_spFloatData.m_pObject;
     if (reinterpret_cast<uint64_t>(value641) == callResult591) {
-        return callResult591;
+        return;
     } else {
         if (!(callResult591 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult591)->value);
         }
         self->m_spFloatData.m_pObject = reinterpret_cast<NiFloatData*>(callResult591);
         if (value641 == 0) {
-            return callResult591;
+            return;
         } else {
             const uint32_t atomicValue911 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value641)->value));
             if (atomicValue911 != 0) {
-                return callResult591;
+                return;
             } else {
                 const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value641);
-                const uint64_t callResult1001 = reinterpret_cast<DispatchInterface141c1dc50_64*>(value641)->DeleteThis();
-                return callResult1001;
+                reinterpret_cast<DispatchInterface141c1dc50_64*>(value641)->DeleteThis();
+                return;
             }
         }
     }

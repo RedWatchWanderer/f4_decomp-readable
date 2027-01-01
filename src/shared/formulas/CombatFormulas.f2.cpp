@@ -12,6 +12,7 @@
 #include "BSTEventSink.h"
 #include "BSTSingletonImplicit.h"
 #include "Actor.h"
+#include "TESForm.h"
 
 // @f4 0x14065fa90  shared/formulas/CombatFormulas.cpp:1488
 namespace ns_CombatFormulas_CalcWeaponAnimationSpeed {
@@ -389,12 +390,12 @@ void CombatFormulas_CheckDismemberOrExplode(void* unused, R09C0Context* context,
 {
     *second = false;
     *first = false;
-    const uint32_t idieRoll = BSRandom_UnsignedInt_uint(-1) % 100;
+    const int idieRoll = BSRandom_UnsignedInt_uint(-1) % 100;
     const int32_t iexplodeChance = flat ? skill + firstBase
                                      : static_cast<int32_t>(static_cast<float>(skill + iCombatExplodePartChance_uValue_str) * (static_cast<float>(firstBase) * 0.01f));
-    if (static_cast<float>(static_cast<int32_t>(idieRoll)) < static_cast<float>(iexplodeChance) * scale) {
+    if (static_cast<float>(idieRoll) < static_cast<float>(iexplodeChance) * scale) {
         *first = true;
-    } else if (static_cast<float>(static_cast<int32_t>(idieRoll)) < static_cast<float>(iCombatDismemberPartChance_uValue_str + secondBase) * scale) {
+    } else if (static_cast<float>(idieRoll) < static_cast<float>(iCombatDismemberPartChance_uValue_str + secondBase) * scale) {
         *second = true;
     }
     if (context->pObject && (*first || *second)) {
@@ -493,17 +494,6 @@ namespace BGSInventoryListEvent { class Event; }
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();                 // 00
-
-    TESFileArray* sourceFiles;                  // 08
-    unsigned int formFlags;             // 10
-    unsigned int formID;                // 14
-    unsigned short inGameFormFlags;     // 18
-    unsigned char formType;             // 1a
-};
 
 
 
@@ -709,7 +699,7 @@ float CombatFormulas::CalcTargetedLimbDamage(Actor& arTarget, const BGSBodyPart&
         for (BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>& rEntry : *apDamageTypes) {
             BGSTypedFormValuePair::SharedVal value = rEntry.second;
             TESForm* pForm = rEntry.first;
-            if (pForm && pForm->formType == ENUM_FORM_ID_DMGT) {
+            if (pForm && pForm->cFormType == ENUM_FORM_ID_DMGT) {
                 const ActorValueInfo* pResistance = static_cast<BGSDamageType*>(pForm)->pResistance;
                 fDamage += pResistance ? calcLimbDamage.CombatFormulas_lambda_a0c20160_operator_call(value.f, pResistance) : value.f;
             }

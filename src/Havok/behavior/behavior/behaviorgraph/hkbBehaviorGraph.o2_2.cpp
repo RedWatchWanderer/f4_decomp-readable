@@ -518,47 +518,42 @@ void hkbBehaviorGraph::updateSyncOnActiveNodesImplementation(hkbContext* context
     __int64 errorString;
     hkStringPtr_ctor(&errorString);
     int count = m_activeNodes->m_size;
-    int index = 0;
-    if (count > 0)
+    for (int index = 0; index < count; ++index)
     {
-        do
+        Object3* node = (Object3*)((void**)m_activeNodes->m_data)[index];
+        if (((uint8_t)(((uint32_t)node->m3c) >> 1) & 1) != 0)
         {
-            Object3* node = (Object3*)((void**)m_activeNodes->m_data)[index];
-            if (((uint8_t)(((uint32_t)node->m3c) >> 1) & 1) != 0)
+            hkbGenerator* clone = node->m8;
+            if (clone->isValid(context->m_character, &errorString) != 0)
             {
-                hkbGenerator* clone = node->m8;
-                if (clone->isValid(context->m_character, &errorString) != 0)
-                {
-                    context->m_behavior = node->m10;
-                    clone->updateSync(context);
-                }
-                else
-                {
-                    if (clone->m_syncInfo == 0)
-                    {
-                        Object6* tls = (Object6*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                        void* allocated = tls->m58->blockAlloc(0xa8);
-                        void* syncInfo = allocated;
-                        if (allocated != 0)
-                        {
-                            syncInfo = hkbGeneratorSyncInfo_ctor(allocated);
-                        }
-                        else
-                        {
-                            syncInfo = 0;
-                        }
-                        clone->m_syncInfo = (hkbGeneratorSyncInfo*)syncInfo;
-                    }
-                    hkbGeneratorSyncInfo* syncInfo2 = clone->m_syncInfo;
-                    syncInfo2->m_numSyncPoints = 0;
-                    syncInfo2->m80 = 0;
-                    syncInfo2->m_playbackSpeed = 0x3f800000;
-                    syncInfo2->m_nativePlaybackSpeed = 0x3f800000;
-                    syncInfo2->m_activeInterval_m_fraction = 0xbf800000;
-                }
+                context->m_behavior = node->m10;
+                clone->updateSync(context);
             }
-            index++;
-        } while (index < count);
+            else
+            {
+                if (clone->m_syncInfo == 0)
+                {
+                    Object6* tls = (Object6*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                    void* allocated = tls->m58->blockAlloc(0xa8);
+                    void* syncInfo = allocated;
+                    if (allocated != 0)
+                    {
+                        syncInfo = hkbGeneratorSyncInfo_ctor(allocated);
+                    }
+                    else
+                    {
+                        syncInfo = 0;
+                    }
+                    clone->m_syncInfo = (hkbGeneratorSyncInfo*)syncInfo;
+                }
+                hkbGeneratorSyncInfo* syncInfo2 = clone->m_syncInfo;
+                syncInfo2->m_numSyncPoints = 0;
+                syncInfo2->m80 = 0;
+                syncInfo2->m_playbackSpeed = 0x3f800000;
+                syncInfo2->m_nativePlaybackSpeed = 0x3f800000;
+                syncInfo2->m_activeInterval_m_fraction = 0xbf800000;
+            }
+        }
     }
     hkStringPtr_dtor(&errorString);
 }

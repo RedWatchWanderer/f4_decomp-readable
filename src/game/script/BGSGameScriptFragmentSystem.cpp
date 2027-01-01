@@ -1,4 +1,5 @@
 // Functions of game/script/BGSGameScriptFragmentSystem in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
@@ -2054,29 +2055,24 @@ void BSTScatterTableBase_KillTable_BeginEndFragments(BSTScatterTableBase* list, 
     BSTScatterTableEntry* pentry = list->pTable;
     if (pentry != 0)
     {
-        uint32_t uisize = list->uiSize;
-        if (uisize != 0)
+        for (uint32_t uisize = list->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->pNext != 0)
             {
-                --uisize;
-                if (pentry->pNext != 0)
+                aFunctor(pentry, &pentry->Value);
+                BeginEndFragments* holder = pentry->Value;
+                pentry->pNext = 0;
+                if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
                 {
-                    aFunctor(pentry, &pentry->Value);
-                    BeginEndFragments* holder = pentry->Value;
-                    pentry->pNext = 0;
-                    if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
+                    GameScript_FragmentSystem_BeginEndFragments_dtor(holder);
+                    if (MemoryManager_Instance_uiinitFence != 2)
                     {
-                        GameScript_FragmentSystem_BeginEndFragments_dtor(holder);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                        {
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     }
+                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -2130,27 +2126,23 @@ extern "C" void BSTScatterTableBase_KillTable_Fragment(BSTScatterTableBase* self
 {
     BSTScatterTableEntry* pentry = static_cast<BSTScatterTableEntry*>(self->pTable);
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != nullptr) {
-                    aFunctor(pentry, &pentry->Value);
-                    void* rbx = pentry->Value;
-                    pentry->pNext = nullptr;
-                    if (rbx != nullptr) {
-                        if (_InterlockedDecrement(&static_cast<RefCounted*>(rbx)->refCount) == 0) {
-                            BSFixedString_dtor(reinterpret_cast<uint8_t*>(rbx) + 0x10);
-                            BSFixedString_dtor(reinterpret_cast<uint8_t*>(rbx) + 8);
-                            if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            }
-                            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != nullptr) {
+                aFunctor(pentry, &pentry->Value);
+                void* rbx = pentry->Value;
+                pentry->pNext = nullptr;
+                if (rbx != nullptr) {
+                    if (_InterlockedDecrement(&static_cast<RefCounted*>(rbx)->refCount) == 0) {
+                        BSFixedString_dtor(reinterpret_cast<uint8_t*>(rbx) + 0x10);
+                        BSFixedString_dtor(reinterpret_cast<uint8_t*>(rbx) + 8);
+                        if (MemoryManager_Instance_uiinitFence != 2) {
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         }
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
                     }
                 }
-                pentry = reinterpret_cast<BSTScatterTableEntry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
-            } while (uisize != 0);
+            }
+            pentry = reinterpret_cast<BSTScatterTableEntry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
         }
         if (abFreeMemory != 0) {
             void* rbx = self->pTable;
@@ -2214,23 +2206,19 @@ static inline void HeapFree(void* memory) {
 void BSTScatterTableBase_KillTable_QuestStageFragments(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    QuestStageFragments* shared = pentry->Value;
-                    pentry->pNext = 0;
-                    if (shared) {
-                        if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
-                            BSTScatterTableBase_KillTable_Fragment(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
-                            HeapFree(shared);
-                        }
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                QuestStageFragments* shared = pentry->Value;
+                pentry->pNext = 0;
+                if (shared) {
+                    if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
+                        BSTScatterTableBase_KillTable_Fragment(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
+                        HeapFree(shared);
                     }
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -4401,14 +4389,6 @@ struct Fragment;
 struct GameScript_FragmentSystem_Fragment;
 struct Type3_8;
 
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	void* pData;
-};
-
 struct PackageFragments
 {
 	char pad00[0x8];
@@ -4497,14 +4477,6 @@ namespace ns_GameScript_FragmentSystem_SceneFragments_dtor {
 struct SceneFragments;
 struct Fragment;
 struct GameScript_FragmentSystem_Fragment;
-
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	void* pData;
-};
 
 struct Member20_Object
 {
@@ -9243,10 +9215,10 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem()
+void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_BGSGameScriptFragmentSystem, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem);
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem
 
@@ -9273,10 +9245,10 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "self" string and schedules its release.  src: STRING "self"
-int init_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem()
+void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_BGSGameScriptFragmentSystem, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem);
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem
 

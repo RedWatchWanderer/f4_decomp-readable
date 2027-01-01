@@ -1,4 +1,5 @@
 // Functions of shared/distantterrain/BGSTerrainManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -19,6 +20,7 @@
 #include "shared/NiTNewInterface.h"
 #include "types/NiCamera.h"
 #include "types/BGSTerrainManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x1407c0ec0  shared/distantterrain/BGSTerrainManager.cpp:97
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -29,14 +31,6 @@ namespace ns_BGSTerrainManager_ctor {
 
 class NiNode;
 class NiAVObject;
-
-class BSFixedString {
-public:
-    BSFixedString(const char* pcText);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 class NiAVObject : public NiRefObject {
 public:

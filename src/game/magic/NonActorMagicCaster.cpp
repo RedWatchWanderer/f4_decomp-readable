@@ -21,6 +21,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "TESForm.h"
 
 // @f4 0x140c772b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NonActorMagicCaster_lambda_3917b636_operator_call {
@@ -480,11 +481,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
 
 class MagicItem;
-class TESForm
-{
-public:
-    static ::TESForm* GetFormByNumericID(unsigned int aiSearchID);
-};
 
 class BGSLoadGameBuffer
 {
@@ -1007,10 +1003,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_NonActorMagicCaster {
 extern float fHk2BSScaleSC_NonActorMagicCaster;
 extern float fBS2HkScaleSC_NonActorMagicCaster;
 
-float init_bhkConvert_fBS2HkScaleSC_NonActorMagicCaster()
+void init_bhkConvert_fBS2HkScaleSC_NonActorMagicCaster()
 {
     fBS2HkScaleSC_NonActorMagicCaster = 1.0f / fHk2BSScaleSC_NonActorMagicCaster;
-    return 1.0f / fHk2BSScaleSC_NonActorMagicCaster;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_NonActorMagicCaster
 

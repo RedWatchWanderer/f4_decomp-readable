@@ -16,6 +16,7 @@
 #include "hknpCollisionTypes.h"
 #include "enums/WEAPON_CULL_TYPE.h"
 #include "types/hknpWorld.h"
+#include "TESForm.h"
 
 // @f4 0x140da0660  game/ai/Actor.cpp:18764
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -99,11 +100,6 @@ struct ActorValue {
     void* pINVISIBILITY;
     uint8_t pad110[0x1a0];
     void* pAP_RATE_MULT;
-};
-
-struct TESForm {
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;
 };
 
 struct ActorStateSub {
@@ -695,7 +691,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (a->spMovementController) MovementControllerNPC_FinishLoadGame(a->spMovementController);
     TESNPC* base = a->data_pObjectReference;
     if (base && (bool)((base->actorData_iActorBaseFlags >> 5) & 1) && !TESActorBaseData_GetUsesLeveledTemplate(&base->actorBaseData, 0xffffffffu)) {
-        void* pfaction = a->data_pObjectReference->pCrimeFaction;
+        TESFaction* pfaction = a->data_pObjectReference->pCrimeFaction;
         if (pfaction && Actor_GetFactionRank(a, pfaction, 0) == -1)
             a->data_pObjectReference->pCrimeFaction = 0;
     }

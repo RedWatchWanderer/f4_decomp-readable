@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/niparticle/NiParticleSystem in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "BSFixedString.h"
@@ -12,25 +13,13 @@
 #include "shared/NiColorA.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCollisionObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141c57850  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:104
 #pragma push_macro("NI_INFINITY")
 namespace ns_NiParticleSystem_Do_UpdateSystem {
 #define NI_INFINITY 3.402823466e+38F
 
-// src: modding community (member-wise copy, as Gamebryo's NiPoint3)
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3& operator=(const NiPoint3& rhs)
-    {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-};
 
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
@@ -231,7 +220,7 @@ void NiParticleSystem::Do_UpdateSystem(float fTime)
     m_kWorldBound.m_kCenter = NiPoint3_ZERO;
     m_kWorldBound.m_iRadiusAsInt = 0;
 
-    void* ppos = pkData->pPositions;
+    NiPoint3* ppos = pkData->pPositions;
     void* pkColor = pkData->pColors;
     while (kIter && bContinue) {
         NiPSysModifier* const& pkModifier = kIter->m_element;
@@ -269,13 +258,6 @@ extern const NiRTTI NiParticleSystem_ms_RTTI; // NiParticleSystem
 extern const NiRTTI NiPSysModifierCtlr_ms_RTTI; // NiPSysModifierCtlr
 class NiTimeController;
 
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject
 {
@@ -358,8 +340,8 @@ void NiParticleSystem::FindMinBeginKeyTimeRecursive(NiAVObject* pkObject, float&
 
     if (pkObject->IsKindOf(&NiParticleSystem_ms_RTTI))
     {
-        for (NiTimeController* pkCtlr = pkObject->m_spControllers.m_pObject; pkCtlr;
-             pkCtlr = pkCtlr->m_spNext.m_pObject)
+        for (NiTimeController* pkCtlr = pkObject->m_spControllers; pkCtlr;
+             pkCtlr = pkCtlr->m_spNext)
         {
             if (pkCtlr->IsKindOf(&NiPSysModifierCtlr_ms_RTTI) && pkCtlr->m_fLoKeyTime < fMinTime)
                 fMinTime = pkCtlr->m_fLoKeyTime;
@@ -370,7 +352,7 @@ void NiParticleSystem::FindMinBeginKeyTimeRecursive(NiAVObject* pkObject, float&
         NiNode* pkNode = static_cast<NiNode*>(pkObject);
         for (unsigned int ui = 0; ui < pkNode->m_kChildren.m_usSize; ++ui)
         {
-            NiAVObject* pkChild = pkNode->m_kChildren.m_pBase[ui].m_pObject;
+            NiAVObject* pkChild = pkNode->m_kChildren.m_pBase[ui];
             if (pkChild)
                 FindMinBeginKeyTimeRecursive(pkChild, fMinTime);
         }

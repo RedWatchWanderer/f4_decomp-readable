@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSSceneActionDialogue in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -37,6 +38,7 @@
 #include "enums/SCENE_ACTION_TYPE.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x140598410  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneActionDialogue_lambda_3917b636_operator_call {
@@ -772,12 +774,6 @@ int BGSSceneActionDialogue_lambda_ee3735f9_operator_call(Target** slot)
 
 // @f4 0x14059a660  shared/tesforms/character/BGSSceneActionDialogue.cpp:268
 namespace ns_BGSSceneActionDialogue_lambda_2633b694_operator_call {
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* string);
-
-    const char* pData;
-};
 
 int32_t FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
@@ -1204,8 +1200,7 @@ void BSTScatterTableBase_dtor_BGSSceneActionDialogue(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSSceneActionDialogue(entry, &entry->owner);
                 entry->data = 0;

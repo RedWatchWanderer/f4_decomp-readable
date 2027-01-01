@@ -1038,20 +1038,6 @@ class NiAVObject : public NiObject
 {
 };
 
-// src: PDB 1.10.155 (class template NiPointer over NiSkinData: the member and operator->)
-template <class T0>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer<T0>&);
-    NiPointer(T0* apObject);
-    NiPointer();
-    ~NiPointer();
-    NiPointer<T0>& operator=(const NiPointer<T0>& arPtr);
-    T0* operator->() const { return m_pObject; }
-
-    T0* m_pObject;
-};
 
 class NiSkinPartition;
 class NiTransform;
@@ -1306,14 +1292,6 @@ void* NiMalloc(unsigned __int64 uiSize);
 class NiCloningProcess;
 
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
-
 // Clone map of NiCloningProcess: entries {key, value, next} of 0x18 bytes, ended by a sentinel.
 class BSTHashMap_NiObject_ptr_NiObject_ptr_NiCloningProcess_TableType
 {
@@ -1388,7 +1366,7 @@ void NiSkinInstance::PostCopy(NiSkinInstance* pkSkinInstance, NiCloningProcess& 
     else
         pkSkinInstance->m_pkRootParent = m_pkRootParent;
 
-    unsigned int uiBones = m_spSkinData.m_pObject->m_uiBones;
+    unsigned int uiBones = m_spSkinData->m_uiBones;
     pkSkinInstance->m_ppkBones = (NiAVObject**)NiMalloc(sizeof(NiAVObject*) * uiBones);
     for (unsigned int i = 0; i < uiBones; i++)
     {
@@ -1400,7 +1378,7 @@ void NiSkinInstance::PostCopy(NiSkinInstance* pkSkinInstance, NiCloningProcess& 
         pkSkinInstance->m_ppkBones[i] = pkBone;
     }
 
-    uiBones = pkSkinInstance->m_spSkinData.m_pObject->m_uiBones;
+    uiBones = pkSkinInstance->m_spSkinData->m_uiBones;
     pkSkinInstance->m_ppkBoneWorldTransforms = (const NiTransform**)NiMalloc(sizeof(NiTransform*) * uiBones);
     for (unsigned int i = 0; i < uiBones; i++)
     {

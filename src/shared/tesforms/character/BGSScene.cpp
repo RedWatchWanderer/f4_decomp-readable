@@ -1,4 +1,8 @@
 // Functions of shared/tesforms/character/BGSScene in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "BaseFormComponent.h"
@@ -66,6 +70,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTArray_unsigned_int.h"
 #include "layout/TESQuest.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -2479,8 +2484,8 @@ void BGSScene_EvaluateOutsideActorAction(void* self, void* apRef, uint32_t aeAct
     if (apRef == 0)
         return;
 
-    int32_t iid = BGSScene_GetReferencesSceneID(self, apRef);
-    if (iid == -1)
+    unsigned int iid = BGSScene_GetReferencesSceneID(self, apRef);
+    if (iid == 0xFFFFFFFF)
         return;
 
     int32_t iSlot = BGSScene_GetSceneProgressionType(self, iid, aeAction);
@@ -2870,15 +2875,10 @@ void BGSScene_Revert(BGSScene* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
     apThis->m_uFlags_Flags = 0;
     (&apThis->uiFlags)[0] &= 0xffffff7f;
     apThis->iCurrentActivePhase = 0xffffffff;
-    unsigned int actionIndex = 0;
-    if (apThis->ActionsA_iSize > 0)
+    for (unsigned int actionIndex = 0; actionIndex < apThis->ActionsA_iSize; ++actionIndex)
     {
-        do
-        {
-            BGSSceneAction* action = (BGSSceneAction*)(((void**)apThis->ActionsA_pBuffer)[actionIndex]);
-            action->Revert(apLoadGameBuffer);
-            ++actionIndex;
-        } while (actionIndex < apThis->ActionsA_iSize);
+        BGSSceneAction* action = (BGSSceneAction*)(((void**)apThis->ActionsA_pBuffer)[actionIndex]);
+        action->Revert(apLoadGameBuffer);
     }
     if (apThis->PhasesA_iSize > 0)
     {
@@ -7876,32 +7876,10 @@ void BSTScatterTableBase_SetAtImpl_BGSScene_SCENE_QUESTSTAGEDATA_BSTScatterTable
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSScene_SCENE_QUESTSTAGEDATA_BSTScatterTableKernel
 
 // @f4 0x140593d00  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSSceneAction_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSSceneAction_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BGSSceneAction_BSTArrayHeapAllocator_ctor
+template BSTArray<BGSSceneAction*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140593d20  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSScenePhase_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_ctor
+template BSTArray<BGSScenePhase*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1405940b0  shared/tesforms/world/TESObjectREFR_Events.h:92
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_SceneResultsCallBack {
@@ -7954,54 +7932,10 @@ ConcreteFormFactory<BGSScene, 126>::ConcreteFormFactory(const char* name)
 }   // namespace ns_ConcreteFormFactory_BGSScene_126_ctor
 
 // @f4 0x1405943e0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSSceneAction_BSTArrayHeapAllocator_dtor {
-struct BGSSceneAction;  // BGSSceneAction
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSSceneAction*, BSTArrayHeapAllocator>
-struct BGSSceneActionPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSSceneAction_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSSceneActionPtrArray::BSTArray_BGSSceneAction_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BGSSceneAction_BSTArrayHeapAllocator_dtor
+template BSTArray<BGSSceneAction*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140594420  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_dtor {
-struct BGSScenePhase;  // BGSScenePhase
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSScenePhase*, BSTArrayHeapAllocator>
-struct BGSScenePhasePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSScenePhase_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSScenePhasePtrArray::BSTArray_BGSScenePhase_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_dtor
+template BSTArray<BGSScenePhase*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140594560  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSScene_float_BSTScatterTableHeapAllocator {
@@ -8032,8 +7966,7 @@ void BSTScatterTableBase_dtor_BGSScene_float_BSTScatterTableHeapAllocator(Collec
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSScene_float_BSTScatterTableHeapAllocator(entry, &entry->owner);
                 entry->data = 0;
@@ -8085,8 +8018,7 @@ void BSTScatterTableBase_dtor_BGSScene_BGSKeywordForm(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSScene_BGSKeywordForm(entry, &entry->owner);
                 entry->data = 0;
@@ -8138,8 +8070,7 @@ void BSTScatterTableBase_dtor_BGSScene_SCENE_QUESTSTAGEDATA(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSScene_SCENE_QUESTSTAGEDATA(entry, &entry->owner);
                 entry->data = 0;
@@ -8433,101 +8364,16 @@ void* SceneResultsCallBack_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_SceneResultsCallBack_scalar_deleting_dtor
 
 // @f4 0x140594d80  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSSceneAction_BSTArrayHeapAllocator_Add {
-struct Element;
-
-struct ArrayStorage
-{
-    Element** pBuffer;
-    uint32_t iAllocSize;
-};
-
-struct BSTArray_BGSSceneAction_ptr
-{
-    ArrayStorage storage;
-    uint32_t size;
-};
-
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-struct ArrayAllocator
-{
-    const void* vtable;
-    ArrayStorage* storage;
-
-    explicit ArrayAllocator(ArrayStorage& owner) : vtable(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable), storage(&owner) {}
-};
-
-uint32_t BSTArrayBase_AddUninitialized(uint32_t* size, ArrayAllocator* allocator, uint32_t capacity, uint32_t elementSize);
-
-uint32_t BSTArray_BGSSceneAction_BSTArrayHeapAllocator_Add(BSTArray_BGSSceneAction_ptr* array, Element* const& aValue)
-{
-    ArrayAllocator allocator(array->storage);
-    uint32_t iindex = BSTArrayBase_AddUninitialized(&array->size, &allocator, array->storage.iAllocSize, sizeof(Element*));
-    if (iindex != uint32_t(-1))
-        new (array->storage.pBuffer + iindex) Element*(aValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSSceneAction_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BGSSceneAction*, BSTArrayHeapAllocator>::Add(BGSSceneAction* const&);
 
 // @f4 0x140594de0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSScenePhase_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BGSScenePhase*, BSTArrayHeapAllocator>::Add(BGSScenePhase* const&);
 
 // @f4 0x140594e40  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSSceneAction_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSSceneAction;  // BGSSceneAction
-
-// BSTArray<BGSSceneAction*, BSTArrayHeapAllocator>
-struct BGSSceneActionPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSSceneActionPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSSceneAction*));
-}
-}   // namespace ns_BSTArray_BGSSceneAction_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BGSSceneAction*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140594e80  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSScenePhase;  // BGSScenePhase
-
-// BSTArray<BGSScenePhase*, BSTArrayHeapAllocator>
-struct BGSScenePhasePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSScenePhasePtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSScenePhase*));
-}
-}   // namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BGSScenePhase*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140594ec0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSScene_float {
@@ -8593,46 +8439,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSScene_SCENE_QUESTSTAGEDATA(ArrayA
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSScene_SCENE_QUESTSTAGEDATA
 
 // @f4 0x140594fb0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSSceneAction_BSTArrayHeapAllocator_Clear {
-struct BGSSceneAction;  // BGSSceneAction
-
-// BSTArray<BGSSceneAction*, BSTArrayHeapAllocator>
-struct BGSSceneActionPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSSceneActionPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSSceneAction_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSSceneAction*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140594fe0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_Clear {
-struct BGSScenePhase;  // BGSScenePhase
-
-// BSTArray<BGSScenePhase*, BSTArrayHeapAllocator>
-struct BGSScenePhasePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSScenePhasePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSScenePhase*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1405950d0  shared/tesforms/world/TESObjectREFR_Events.h:100
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_SceneResultsCallBack {
@@ -9506,48 +9316,10 @@ __int64 BSTScatterTableDefaultHashPolicy_BGSScene_Hash(void* aThis, const void* 
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSScene_Hash
 
 // @f4 0x140595a40  bscore/BSTArray.inl:745
-namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_Insert {
-// Array object: the allocator (block pointer and capacity) followed by the element count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_BGSScenePhase_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (bres) {
-        void** element = static_cast<void**>(array->allocator.data) + aiIndex;
-        if (element != nullptr) {
-            *element = *aValue;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_Insert
+template bool BSTArray<BGSScenePhase*, BSTArrayHeapAllocator>::Insert(unsigned int, BGSScenePhase* const&);
 
 // @f4 0x140595ab0  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BGSScenePhase_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_BGSScenePhase_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
-}
-}   // namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<BGSScenePhase*, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140595b10  shared/tesforms/character/BGSScene.cpp:126
 namespace ns_SceneResultsCallBack_Load {
@@ -9594,36 +9366,10 @@ bool SceneResultsCallBack::Load(const BSStorage& akStorage)
 }   // namespace ns_SceneResultsCallBack_Load
 
 // @f4 0x140595b70  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSSceneAction_BSTArrayHeapAllocator_MoveItems {
-struct BGSSceneAction;  // BGSSceneAction
-
-// BSTArray<BGSSceneAction*, BSTArrayHeapAllocator>
-struct BGSSceneActionPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSSceneActionPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSSceneAction*));
-}
-}   // namespace ns_BSTArray_BGSSceneAction_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSSceneAction*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140595ba0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_MoveItems {
-struct BGSScenePhase;  // BGSScenePhase
-
-// BSTArray<BGSScenePhase*, BSTArrayHeapAllocator>
-struct BGSScenePhasePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSScenePhasePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSScenePhase*));
-}
-}   // namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSScenePhase*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140595bd0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSScene_float_BSTScatterTableHeapAllocator {
@@ -10534,42 +10280,10 @@ void BSTScatterTable<uint64_t, uint64_t, ActorRefTertiaryMapTag>::Grow() {
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSScene_SCENE_QUESTSTAGEDATA
 
 // @f4 0x140596280  bscore/BSTArray.inl:1040
-void BSTArray_BGSSceneAction_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BGSSceneAction*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1405962e0  bscore/BSTArray.inl:1040
-void BSTArray_BGSScenePhase_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BGSScenePhase*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140596340  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_BGSScene_float {

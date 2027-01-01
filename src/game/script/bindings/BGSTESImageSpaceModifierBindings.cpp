@@ -42,10 +42,10 @@ namespace ns_GameScript_mem_ImageSpaceModifier_PopTo {
 uint64_t ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(uint64_t);
 uint64_t ImageSpaceModifierInstanceForm_Trigger(uint64_t, float, uint32_t);
 
-uint64_t GameScript_mem_ImageSpaceModifier_PopTo(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1, float arg2)
+void GameScript_mem_ImageSpaceModifier_PopTo(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1, float arg2)
 {
     ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(apSelf);
-    return ImageSpaceModifierInstanceForm_Trigger(arg1, arg2, 0);
+    ImageSpaceModifierInstanceForm_Trigger(arg1, arg2, 0);
 }
 }   // namespace ns_GameScript_mem_ImageSpaceModifier_PopTo
 

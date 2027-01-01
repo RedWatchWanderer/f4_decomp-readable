@@ -279,14 +279,13 @@ extern uint32_t SitWaitMenu_hFurnitureRef;
 void* InterfaceStrings_QSitWaitMenu();
 void UIMessageQueue_AddMessage(void*, void*, int);
 
-uint32_t SitWaitMenu_OnExitFurniture()
+void SitWaitMenu_OnExitFurniture()
 {
     if (SitWaitMenu_hFurnitureRef != BSUntypedPointerHandle_21_5_hNull) {
         void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         UIMessageQueue_AddMessage(value, InterfaceStrings_QSitWaitMenu(), UIMT_HIDE);
         SitWaitMenu_hFurnitureRef = BSUntypedPointerHandle_21_5_hNull;
     }
-    return BSUntypedPointerHandle_21_5_hNull;
 }
 
 // @f4 0x1412b0310  game/interface/menus/SitWaitMenu.cpp:76
@@ -744,10 +743,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_SitWaitMenu {
 extern float fHk2BSScaleSC_SitWaitMenu;
 extern float fBS2HkScaleSC_SitWaitMenu;
 
-float init_bhkConvert_fBS2HkScaleSC_SitWaitMenu()
+void init_bhkConvert_fBS2HkScaleSC_SitWaitMenu()
 {
     fBS2HkScaleSC_SitWaitMenu = 1.0f / fHk2BSScaleSC_SitWaitMenu;
-    return 1.0f / fHk2BSScaleSC_SitWaitMenu;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SitWaitMenu
 
@@ -790,14 +788,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu();
 
-uint64_t init_g_SitWaitMenuFactory()
+void init_g_SitWaitMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "SitWaitMenu", (void*)&TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "SitWaitMenu", (void*)&TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_SitWaitMenuFactory
 

@@ -2429,19 +2429,15 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_CellLoaderTask
 {
     BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* pentry = pTable;
     if (pentry) {
-        uint32_t uisize = uiSize;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value);
-                    CellLoaderTask* r = pentry->Value;
-                    pentry->pNext = 0;
-                    if (r && AtomicDecrement(&r->iRefCount) == 0)
-                        r->Delete(1);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                CellLoaderTask* r = pentry->Value;
+                pentry->pNext = 0;
+                if (r && AtomicDecrement(&r->iRefCount) == 0)
+                    r->Delete(1);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* p = pTable;
@@ -2958,22 +2954,18 @@ void BSTScatterTableBase_dtor_CellLoaderTask(HashMap* map)
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
-        uint32_t remaining = map->count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->next != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_CellLoaderTask(entry, &entry->value);
-                    CellLoaderTask* value = entry->value;
-                    entry->next = 0;
-                    if (value != 0) {
-                        long count0 = _InterlockedDecrement(&value->iRefCount);
-                        if (count0 == 0)
-                            value->unk00(1);
-                    }
+        for (uint32_t remaining = map->count; remaining-- != 0;) {
+            if (entry->next != 0) {
+                BSTScatterTableKernel_NoOpFunctor_CellLoaderTask(entry, &entry->value);
+                CellLoaderTask* value = entry->value;
+                entry->next = 0;
+                if (value != 0) {
+                    long count0 = _InterlockedDecrement(&value->iRefCount);
+                    if (count0 == 0)
+                        value->unk00(1);
                 }
-                ++entry;
-            } while (remaining != 0);
+            }
+            ++entry;
         }
         void* block = map->buckets;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -3545,7 +3537,7 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t BSTObjectArena_ClearFront_CellLoaderTask(BSTObjectArena* self, uint8_t abFreeMemory)
+void BSTObjectArena_ClearFront_CellLoaderTask(BSTObjectArena* self, uint8_t abFreeMemory)
 {
     const uint64_t value101 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     const uint64_t value201 = *reinterpret_cast<const uint64_t*>(value101);
@@ -3561,11 +3553,11 @@ uint64_t BSTObjectArena_ClearFront_CellLoaderTask(BSTObjectArena* self, uint8_t 
     const uint64_t value591 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     if (value591 < (reinterpret_cast<uint64_t>(value441) + 0x200)) {
         self->Size = (self->Size - 1);
-        return (reinterpret_cast<uint64_t>(value441) + 0x200);
+        return;
     } else {
-        const uint64_t callResult721 = BSTObjectArena_RemoveHeadPage_CellLoaderTask(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
+        BSTObjectArena_RemoveHeadPage_CellLoaderTask(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
         self->Size = (self->Size - 1);
-        return callResult721;
+        return;
     }
 }
 }   // namespace ns_BSTObjectArena_ClearFront_CellLoaderTask
@@ -4397,7 +4389,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Ext
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExteriorCellLoader() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExteriorCellLoader() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4406,7 +4398,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Exteri
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExteriorCellLoader);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExteriorCellLoader);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExteriorCellLoader
 

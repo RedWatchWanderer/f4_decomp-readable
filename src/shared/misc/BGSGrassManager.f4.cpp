@@ -739,11 +739,11 @@ void BGSGrassManager::AddCellGrass(TESObjectCELL &arCell, volatile bool *abCance
         arCell.GetDataXandY(icellx, icelly);
         const int igrassx = icellx / 12;
         const int igrassy = icelly / 12;
-        const int uistride = iGrassEvalRadius * 2;
+        const unsigned int uistride = iGrassEvalRadius * 2;
         TESObjectLAND *pland = arCell.GetLand();
         BSTArray<CellGrassData *, BSTArrayHeapAllocator> *pgrassdata = arCell.spExtraList->GetGrassHandleArray(true);
         TESGrassAreaParam pparam[16];
-        const int seed = icellx * icelly;
+        const unsigned int seed = icellx * icelly;
         for (unsigned uiquad = 0; uiquad < 4; ++uiquad) {
           if (*abCancel)
             break;

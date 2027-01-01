@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESObjectREFR_ExtraData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSSoundHandle.h"
@@ -6402,14 +6403,6 @@ class NiNode;
 class BSGeometry;
 
 template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
-
-template <class T>
 class NiTArray
 {
 public:
@@ -6480,7 +6473,7 @@ bool FindEmittanceProperty(NiAVObject* apObj)
         BSGeometry* pgeom = apObj->IsGeometry();
         if (pgeom)
         {
-            BSShaderProperty* pprop = pgeom->spShaderProperty.m_pObject;
+            BSShaderProperty* pprop = pgeom->spShaderProperty;
             if (pprop && (pprop->ulFlags & 0x20000000) > 0)
                 bResult = true;
         }
@@ -7502,8 +7495,7 @@ void BSTScatterTableBase_KillTable_TESObjectREFR_ExtraData(BSTScatterTableBase* 
 {
     BSTScatterTableEntry_unsigned_int_bool* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        while (uisize--) {
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->value);
                 pentry->pNext = 0;
@@ -8064,7 +8056,7 @@ InitObject* BSTHashMapBase_ctor_bool_BSTDefaultScrapScatterTable(InitObject* sel
     self->vtable = &BSTScatterTableKernel_deadbeef_uint_bool_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8090,7 +8082,7 @@ InitObject* BSTHashMapBase_ctor_TESObjectREFR_bool(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_TESObjectREFR_bool_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8212,7 +8204,7 @@ InitObject* BSTScrapHashMap_unsigned_int_bool_ctor(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_uint_bool_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8270,11 +8262,6 @@ BSTScrapHashMap_TESObjectREFR_ptr_bool* BSTScrapHashMap_TESObjectREFR_ptr_bool::
 
 // @f4 0x140485f80  shared/extradata/ExtraDataObjects.h:3847
 namespace ns_ExtraAnimSounds_SoundData_ctor_BSFixedString {
-class BSFixedString {
-public:
-  BSFixedString(const BSFixedString &source);
-  const char *pData;
-};
 // src: reasoned — constructs a tagged name/value record with a copied fixed
 // string.
 struct ExtraAnimSounds_SoundData {
@@ -8368,16 +8355,12 @@ void BSTScatterTableBase_dtor_TESObjectREFR_bool_BSTScatterTableScrapAllocator(B
 {
     Entry* entry = table->pTable;
     if (entry) {
-        uint32_t remaining = table->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableScrapAllocator(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableScrapAllocator(entry, &entry->field_08);
+                entry->field_10 = 0;
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
         table->uiSize = 0;
@@ -8496,16 +8479,12 @@ extern "C" uint32_t BSTScatterTableBase_ClearImpl_uint(BSTScatterTableBase* self
     Node* node = static_cast<Node*>(self->pTable);
     uint32_t result;
     if (node != nullptr) {
-        uint32_t count = self->uiSize;
-        if (count != 0) {
-            do {
-                --count;
-                if (node->unk08 != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_uint_bool_BSTScatterTableScrapAllocator(node, &node->unk04);
-                    node->unk08 = nullptr;
-                }
-                node = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(node) + 0x10);
-            } while (count != 0);
+        for (uint32_t count = self->uiSize; count-- != 0;) {
+            if (node->unk08 != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_uint_bool_BSTScatterTableScrapAllocator(node, &node->unk04);
+                node->unk08 = nullptr;
+            }
+            node = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(node) + 0x10);
         }
         if (abFreeMemory != 0) {
             ScrapHeap_Deallocate(self->pThreadScrapHeap, self->pTable);

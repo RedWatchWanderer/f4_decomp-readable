@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
@@ -16,6 +17,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiUpdateData.h"
 #include "shared/NiBinaryStream.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c3aac0  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:152
 extern "C" {
@@ -336,14 +338,6 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 class NiFloatsExtraData;
 float NiFloatsExtraData_GetValue(NiFloatsExtraData* data, uint32_t index);   // the float at that index
 
-// src: Gamebryo (NiPoint3)
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(float px, float py, float pz) throw() : x(px), y(py), z(pz) {}
-};
 
 NiPoint3Interpolator* NiPoint3Interpolator_ctor_NiPoint3(void* memory, const NiPoint3& value);   // NiPoint3Interpolator's constructor; returns it
 
@@ -428,14 +422,6 @@ inline bool IsKindOf(const ColorControllerRTTI* rtti, NiInterpolator* object)
 }
 
 float NiFloatsExtraData_GetValue(FloatsExtraDataView* data, int index);           // NiFloatsExtraData::GetValue (modding-community name)
-// src: Gamebryo (NiPoint3)
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(float px, float py, float pz) throw() : x(px), y(py), z(pz) {}
-};
 
 void NiPoint3Interpolator_SetPoseValue(NiInterpolator* interpolator, const NiPoint3& value);  // NiPoint3Interpolator::SetPoseValue (modding-community name)
 

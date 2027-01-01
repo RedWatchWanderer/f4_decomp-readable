@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/ContainerMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -221,14 +222,6 @@ ContainerMenu::ContainerMenu(const UIMessage&)
 // @f4 0x1412638c0  game/interface/menus/ContainerMenu.cpp:365
 namespace ns_ContainerMenu_ProcessMessage {
 // ContainerMenu_ProcessMessage: the container menu's message handler (open, close, item changes, updates).
-
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    void* pData;
-};
 
 struct TutorialEvent {
     TutorialEvent(const BSFixedString& text) : EventName(text), pAssocMsg(0) {}
@@ -503,7 +496,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
             }
         }
         if (!(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode > 0) && !menu->bMenuOpening) {
-            void* pFirstPersonGraph = ((PlayerCharacter *)pPlayer)->Get3D(true);
+            NiAVObject* pFirstPersonGraph = ((PlayerCharacter *)pPlayer)->Get3D(true);
             if (pFirstPersonGraph) {
                 NiUpdateData data;
                 data.pCamera = 0;
@@ -1741,38 +1734,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-// src: PDB 1.10.155 (class template, member, the constructors, the destructor, the conversion, the dereference, the assignment
-// of a pointer and getPtr)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pReleased = m_pObject;
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pReleased) pReleased->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* getPtr() const { return m_pObject; }
-
-protected:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template, the nested class Entry with its constants, members, IsValid with its parameter aiAge, QAge
 // and IsInUse)

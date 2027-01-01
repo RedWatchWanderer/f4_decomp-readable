@@ -21,6 +21,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiNode.h"
 #include "layout/NiTObjectArray_NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140266160  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -555,19 +556,15 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode
 {
     BSTScatterTableEntry* pentry = pTable;
     if (pentry) {
-        uint32_t uisize = uiSize;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value);
-                    NiRefObject* s = pentry->Value;
-                    pentry->pNext = 0;
-                    if (s && AtomicDecrement(&s->m_uiRefCount) == 0)
-                        s->DeleteThis();
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                NiRefObject* s = pentry->Value;
+                pentry->pNext = 0;
+                if (s && AtomicDecrement(&s->m_uiRefCount) == 0)
+                    s->DeleteThis();
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* block = pTable;
@@ -628,7 +625,7 @@ void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFuncto
     int64_t *v2;
     uint8_t *v3;
     int64_t *v4;
-    int uisize;
+    unsigned int uisize;
 
     if (*(int64_t *)(self + 0x20) != 0) {
         uisize = *(int *)(self + 4);
@@ -974,11 +971,6 @@ struct DebrisNode {
 };
 } // namespace NVFlex
 
-template <class T>
-struct NiPointer {
-    T* m_pObject;
-};
-
 template <class TKey, class TValue>
 struct BSTScatterTableDefaultKVStorage {
     TKey Key;
@@ -999,7 +991,7 @@ DebrisNodeEntry* BSTScatterTableEntry_scalar_deleting_dtor_DebrisNode(DebrisNode
 {
     entry->pNext = nullptr;
 
-    NVFlex::DebrisNode* object = entry->Value.m_pObject;
+    NVFlex::DebrisNode* object = entry->Value;
     if (object != nullptr && _InterlockedDecrement(&object->m_uiRefCount) == 0)
         object->DeleteThis();
 

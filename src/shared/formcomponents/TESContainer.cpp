@@ -1,4 +1,5 @@
 // Functions of shared/formcomponents/TESContainer in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "ActorValueOwner.h"
 #include <stdint.h>
@@ -49,6 +50,7 @@
 #include "layout/BGSProjectile.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 // @f4 0x14014e1a0  bsmain/BSModelDB.h:365
 namespace ns_TESContainer_lambda_3763db3e_ctor {
@@ -570,17 +572,13 @@ struct DataWithKey {
 bool TESContainer::HasObject(uint32_t aiFormID)
 {
     bool bresult = false;
-    uint32_t i = 0;
-    if (uiNumContainerObjects != 0) {
-        do {
-            KeyedEntry* entry = (KeyedEntry*)pContainerObjectsA[i];
-            DataWithKey* data = (DataWithKey*)entry->data;
-            if (data->key == aiFormID) {
-                bresult = true;
-                i = uiNumContainerObjects;
-            }
-            ++i;
-        } while (i < uiNumContainerObjects);
+    for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
+        KeyedEntry* entry = (KeyedEntry*)pContainerObjectsA[i];
+        DataWithKey* data = (DataWithKey*)entry->data;
+        if (data->key == aiFormID) {
+            bresult = true;
+            i = uiNumContainerObjects;
+        }
     }
     return bresult;
 }
@@ -1144,42 +1142,10 @@ TESContainer_scalar_deleting_dtor::TESContainer_scalar_deleting_dtor(int flag)
 }   // namespace ns_TESContainer_scalar_deleting_dtor
 
 // @f4 0x14014f920  bscore/BSTArray.inl:584
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_ContainerObject_BSScrapArrayAllocator_Add(ScrapArray* array, void** element)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *element;
-        }
-    }
-    return iindex;
-}
+template unsigned int BSTArray<ContainerObject*, BSScrapArrayAllocator>::Add(ContainerObject* const&);
 
 // @f4 0x14014f980  bscore/BSTArray.inl:731
-namespace ns_BSTArray_ContainerObject_BSScrapArrayAllocator_AddUninitialized {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_ContainerObject_BSScrapArrayAllocator_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_ContainerObject_BSScrapArrayAllocator_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_ContainerObject_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ContainerObject*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14014f9e0  shared/formcomponents/TESContainer.h:113
 namespace ns_TESContainer_GetFormComponentType {
@@ -1206,7 +1172,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESContainer() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESContainer() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1215,7 +1181,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCon
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESContainer);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESContainer);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESContainer
 
@@ -1223,8 +1189,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCon
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESContainer(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESContainer(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429abc30  bsresource/bsresourcestreamer.h:162
@@ -1232,8 +1198,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESCo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContainer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContainer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContainer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContainer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContainer);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContainer
 
@@ -1241,8 +1207,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContainer
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESContainer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESContainer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESContainer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESContainer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESContainer);
 }
 
 // @f4 0x1429abc50  bsresource/bsresourcestreamer.h:162
@@ -1250,8 +1216,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESContainer {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESContainer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESContainer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESContainer);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESContainer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESContainer);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESContainer
 
@@ -1262,9 +1228,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object ClipboardContainer is statically initialised with the TESContainer vtable)
 // Registers the exit-time destructor of that TESContainer object.
-int RegisterExitDestructor_TESContainer()
+void RegisterExitDestructor_TESContainer()
 {
-    return atexit_atonexit(atexit_ClipboardContainer);
+    atexit_atonexit(atexit_ClipboardContainer);
 }
 }   // namespace ns_init_ClipboardContainer
 

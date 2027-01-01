@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptWaitEventHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -345,14 +346,6 @@ void GameScript_WaitEventHandler_DumpEventInformationToLog(uint8_t* self, uint8_
 namespace ns_BGSGameScriptWaitEventHandler_lambda_231741e1_operator_call {
 struct lambda_231741e1 { const char* apLinePrefix; };   // the members used here
 
-// src: modding community (shared symbol map)
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-
-    const char* pData;
-};
 
 struct BSStaticStringT_1024
 {

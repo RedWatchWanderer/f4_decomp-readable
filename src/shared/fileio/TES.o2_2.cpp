@@ -1,4 +1,5 @@
 // Functions of shared/fileio/TES in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -11,6 +12,9 @@
 #include "types/BGSSaveLoadGame.h"
 #include "layout/NiNode.h"
 #include "layout/NiTObjectArray_NiAVObject.h"
+#include "BSTArray.inl"
+#include "NiPointer.h"
+#include "shared/BSTTuple.h"
 
 // @f4 0x140109010  bsresource/bsresourcestreamer.h:365
 // A 64-byte node of the pool; nodes are chained through next.
@@ -60,129 +64,21 @@ PoolNode* NodePool::BSResource_Streamer_AcquireEntry_BSShaderData(PoolNode* node
 }
 
 // @f4 0x140109070  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_CellAttachDetachEvent_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkCellAttachDetachEvent;  // BSTEventSink<CellAttachDetachEvent>
-
-// BSTArray<BSTEventSink<CellAttachDetachEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSTEventSink_CellAttachDetachEvent_BSTArrayHeapAllocator_Add(BSTEventSinkCellAttachDetachEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkCellAttachDetachEventPtrArray::BSTArray_BSTEventSink_CellAttachDetachEvent_BSTArrayHeapAllocator_Add(BSTEventSinkCellAttachDetachEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkCellAttachDetachEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkCellAttachDetachEvent**>(data)[iindex]) BSTEventSinkCellAttachDetachEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_CellAttachDetachEvent_BSTArrayHeapAllocator_Add
+struct CellAttachDetachEvent;
+template unsigned int BSTArray<BSTEventSink<CellAttachDetachEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<CellAttachDetachEvent>* const&);
 
 // @f4 0x1401090d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_LoadingStatusChanged {
-struct BSTEventSinkLoadingStatusChanged_Event;  // BSTEventSink<LoadingStatusChanged::Event>
-
-// BSTArray<BSTEventSink<LoadingStatusChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLoadingStatusChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_LoadingStatusChanged(BSTEventSinkLoadingStatusChanged_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkLoadingStatusChanged_EventPtrArray::BSTArray_Add_LoadingStatusChanged(BSTEventSinkLoadingStatusChanged_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkLoadingStatusChanged_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkLoadingStatusChanged_Event**>(data)[iindex]) BSTEventSinkLoadingStatusChanged_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_LoadingStatusChanged
+namespace LoadingStatusChanged { struct Event; }
+template unsigned int BSTArray<BSTEventSink<LoadingStatusChanged::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<LoadingStatusChanged::Event>* const&);
 
 // @f4 0x140109130  bscore/BSTArray.inl:584
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_TESObjectCELL_BSScrapArrayAllocator_Add(ScrapArray* array, void** element)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *element;
-        }
-    }
-    return iindex;
-}
+template unsigned int BSTArray<TESObjectCELL*, BSScrapArrayAllocator>::Add(TESObjectCELL* const&);
 
 // @f4 0x140109190  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_TESObjectREFR_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return iindex;
-}
+template unsigned int BSTArray<TESObjectREFR*, BSTArrayHeapAllocator>::Add(TESObjectREFR* const&);
 
 // @f4 0x1401091f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add {
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;                           // +0x00
-};
-
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    unsigned int Add(const T& aValue);
-};
-
-// src: PC_PDB_2019 0x1401091f0
-template <class T, class Allocator>
-unsigned int BSTArray<T, Allocator>::Add(const T& aValue)
-{
-    BSTArrayAllocatorFunctor<Allocator> functor(this);
-    unsigned int index = AddUninitialized(functor, capacity, sizeof(T));
-    if (index != 0xFFFFFFFF)
-    {
-        T* pNew = &((T*)data)[index];
-        if (pNew)
-        {
-            pNew->m_pObject = aValue.m_pObject;
-            auto pObject = aValue.m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            pNew->m_pObject = pObject;
-        }
-    }
-    return index;
-}
-
-template class BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>;
-}   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>::Add(const NiPointer<TESObjectREFR>&);
 
 // @f4 0x140109260  bscore/bstlocklessqueue.h:218
 struct LockFreeQueue {
@@ -246,7 +142,7 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(void* item) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x3fff) == 0) {
             Sleep(0);
@@ -255,7 +151,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(void* ite
         }
     }
     QueueA[i & 0x3fff] = item;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x3fff]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -270,114 +166,24 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(void* ite
 }
 
 // @f4 0x140109330  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_CellAttachDetachEvent {
-struct BSTEventSinkCellAttachDetachEvent;  // BSTEventSink<CellAttachDetachEvent>
-
-// BSTArray<BSTEventSink<CellAttachDetachEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkCellAttachDetachEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkCellAttachDetachEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_CellAttachDetachEvent
+struct CellAttachDetachEvent;
+template unsigned int BSTArray<BSTEventSink<CellAttachDetachEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140109370  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_LoadingStatusChanged {
-struct BSTEventSinkLoadingStatusChanged_Event;  // BSTEventSink<LoadingStatusChanged::Event>
-
-// BSTArray<BSTEventSink<LoadingStatusChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLoadingStatusChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkLoadingStatusChanged_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkLoadingStatusChanged_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_LoadingStatusChanged
+namespace LoadingStatusChanged { struct Event; }
+template unsigned int BSTArray<BSTEventSink<LoadingStatusChanged::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1401093b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_AddUninitialized {
-struct TESObjectCELL;  // TESObjectCELL
-class ScrapHeap;
-
-// BSTArray<TESObjectCELL*, BSScrapArrayAllocator>
-struct TESObjectCELLPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESObjectCELLPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectCELL*));
-}
-}   // namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<TESObjectCELL*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1401093f0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESObjectREFR_BSTArrayHeapAllocator_AddUninitialized {
-struct TESObjectREFR;  // TESObjectREFR
-
-// BSTArray<TESObjectREFR*, BSTArrayHeapAllocator>
-struct TESObjectREFRPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESObjectREFRPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectREFR*));
-}
-}   // namespace ns_BSTArray_TESObjectREFR_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<TESObjectREFR*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140109430  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_TESActorBase {
-struct BSTTupleTESActorBaseUshort;  // BSTTuple<TESActorBase*,ushort>
-
-// BSTArray<BSTTuple<TESActorBase*,ushort>, BSTArrayHeapAllocator>
-struct BSTTupleTESActorBaseUshortArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleTESActorBaseUshortArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<TESActorBase*,ushort>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_TESActorBase
+template unsigned int BSTArray<BSTTuple<TESActorBase*,unsigned short>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140109470  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_AddUninitialized {
-struct NiPointerTESObjectREFR;  // NiPointer<TESObjectREFR>
-class ScrapHeap;
-
-// BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>
-struct NiPointerTESObjectREFRArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerTESObjectREFRArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<TESObjectREFR>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1401094d0  bsresource/BSResourceEntryDB.h:615
 // The record whose member at +0x20 is handed on.
@@ -407,222 +213,31 @@ void BSResource_EntryDBBase_CallFactoryCreate_BSMaterialDB(Context094d0 a_contex
 }
 
 // @f4 0x140109540  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_CellAttachDetachEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkCellAttachDetachEvent;  // BSTEventSink<CellAttachDetachEvent>
-
-// BSTArray<BSTEventSink<CellAttachDetachEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkCellAttachDetachEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_CellAttachDetachEvent_BSTArrayHeapAllocator_Clear
+struct CellAttachDetachEvent;
+template void BSTArray<BSTEventSink<CellAttachDetachEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140109570  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_LoadingStatusChanged {
-struct BSTEventSinkLoadingStatusChanged_Event;  // BSTEventSink<LoadingStatusChanged::Event>
-
-// BSTArray<BSTEventSink<LoadingStatusChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLoadingStatusChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkLoadingStatusChanged_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_LoadingStatusChanged
+namespace LoadingStatusChanged { struct Event; }
+template void BSTArray<BSTEventSink<LoadingStatusChanged::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1401095a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Clear {
-struct BGSDefaultObject;  // BGSDefaultObject
-
-// BSTArray<BGSDefaultObject*, BSTArrayHeapAllocator>
-struct BGSDefaultObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSDefaultObjectPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Clear
+class BGSDefaultObject;
+template void BSTArray<BGSDefaultObject*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1401095d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_TESObjectCELL_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_TESObjectCELL_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_Clear
+template void BSTArray<TESObjectCELL*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140109600  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Clear {
-struct TESObjectCELL;  // TESObjectCELL
-
-// BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>
-struct TESObjectCELLPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESObjectCELLPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Clear
+template void BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140109630  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESObjectREFR_BSTArrayHeapAllocator_Clear {
-struct TESObjectREFR;  // TESObjectREFR
-
-// BSTArray<TESObjectREFR*, BSTArrayHeapAllocator>
-struct TESObjectREFRPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESObjectREFRPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESObjectREFR_BSTArrayHeapAllocator_Clear
+template void BSTArray<TESObjectREFR*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140109660  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_TESActorBase {
-struct BSTTupleTESActorBaseUshort;  // BSTTuple<TESActorBase*,ushort>
-
-// BSTArray<BSTTuple<TESActorBase*,ushort>, BSTArrayHeapAllocator>
-struct BSTTupleTESActorBaseUshortArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleTESActorBaseUshortArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_TESActorBase
+template void BSTArray<BSTTuple<TESActorBase*,unsigned short>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140109690  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Clear {
-// BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Clear: empties a scrap array of counted reference pointers: when it has a buffer, destroys each element
-// (releasing its reference), gives the buffer back when asked, and sets the size to 0. The references' objects have
-// their BSHandleRefObject part (CommonLibF4 BSHandleRefObject.h: the count in the low 10 bits) at +0x20; the array
-// follows CommonLibF4 BSTArray.h (BSScrapArrayAllocator by RTTI); private stand-ins until include/ has them.
-
-class FormPart
-{
-public:
-    virtual ~FormPart();
-
-    uint8_t unknown008[0x18];
-};
-
-
-class Reference : public FormPart, public BSHandleRefObject
-{
-};
-
-class ReferencePointer
-{
-public:
-    ~ReferencePointer()
-    {
-        if (_ptr)
-            _ptr->DecRefCount();
-    }
-
-    Reference* _ptr;
-};
-
-// src: RTTI (class name); fields after CommonLibF4 BSTArray.h
-class BSScrapArrayAllocator
-{
-public:
-    void BSScrapArrayAllocator_Deallocate();   // gives the buffer back to the scrap heap
-
-    uint8_t unknown000[0x8];
-    void* pBuffer;
-    uint32_t uiAllocSize;
-};
-
-struct ReferenceArray
-{
-    void BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Clear(bool release);
-
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-void ReferenceArray::BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (allocator.pBuffer)
-    {
-        ReferencePointer* elements = static_cast<ReferencePointer*>(allocator.pBuffer);
-        uint32_t size = base.size;
-        for (uint32_t i = 0; i < size; ++i)
-            elements[i].~ReferencePointer();
-        if (abFreeMemory)
-            allocator.BSScrapArrayAllocator_Deallocate();
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Clear
+template void BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140109950  bsresource/bsresourceentrycache.h:796
 namespace ns_BSResource_REntryCache_Destroy_BGSDistantObjectBlock {
@@ -700,68 +315,32 @@ void BSResource_REntryCache_Destroy_BGSTerrainChunk(void*, Resource* apEntry)
 
 // @f4 0x140109a50  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_LoadingStatusChanged()
-{
-}
+namespace LoadingStatusChanged { struct Event; }
+template void BSTArray<BSTEventSink<LoadingStatusChanged::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140109a60  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_DestructItems()
-{
-}
+class BGSDefaultObject;
+template void BSTArray<BGSDefaultObject*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140109a70  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_TESObjectCELL_BSScrapArrayAllocator_DestructItems()
-{
-}
+template void BSTArray<TESObjectCELL*, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140109a80  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_TESObjectCELL_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140109a90  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_TESObjectREFR_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<TESObjectREFR*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140109aa0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_TESActorBase()
-{
-}
+template void BSTArray<BSTTuple<TESActorBase*,unsigned short>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140109ab0  bscore/BSTArray.inl:1452
-struct NiRef {
-    virtual void Vfn0();
-    virtual void Vfn8();
-    long refCount;
-};
-struct Elem {
-    uint64_t u00, u08, u10, u18;
-    NiRef ref;
-};
-struct Container {
-    uint64_t pScrapHeap;
-    Elem** pBuffer;
-    void BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_DestructItems(uint32_t startIdx, uint32_t count);
-};
-
-void Container::BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_DestructItems(uint32_t startIdx, uint32_t count) {
-    Elem** p = pBuffer + startIdx;
-    for (uint32_t i = 0; i < count; ++i) {
-        Elem* obj = p[i];
-        if (obj) {
-            NiRef* r = &obj->ref;
-            if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3FF) == 0) {
-                r->Vfn8();
-            }
-        }
-    }
-}
+template void BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140109b20  shared/fileio/TES.h:170
 // Does nothing (an empty override or callback).

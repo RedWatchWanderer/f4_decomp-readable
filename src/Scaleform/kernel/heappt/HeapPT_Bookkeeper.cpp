@@ -479,7 +479,7 @@ public:
 
 extern uint64_t Scaleform_HeapPT_GlobalPageTable;
 
-uint64_t Scaleform_HeapPT_Bookkeeper_freeSegment(uint64_t self, uint64_t seg)
+void Scaleform_HeapPT_Bookkeeper_freeSegment(uint64_t self, uint64_t seg)
 {
     Scaleform_HeapPT_AllocBitSet1_ReleaseSegment((self + 0x20));
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(seg);
@@ -495,6 +495,6 @@ uint64_t Scaleform_HeapPT_Bookkeeper_freeSegment(uint64_t self, uint64_t seg)
     const uint64_t value12 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint64_t*>(self + 0x650) = (*reinterpret_cast<const uint64_t*>(self + 0x650) - value11);
     const uint64_t value15 = *reinterpret_cast<const uint64_t*>(seg + 0x10);
-    return reinterpret_cast<SysAllocPaged*>(value12)->Free(seg, value15, 0x1000);
+    reinterpret_cast<SysAllocPaged*>(value12)->Free(seg, value15, 0x1000);
 }
 }   // namespace ns_Scaleform_HeapPT_Bookkeeper_freeSegment

@@ -1705,36 +1705,6 @@ bool NiTriIntersect::FindE1xF2()
 
 // @f4 0x141bf9680  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:1229
 namespace ns_NiTriIntersect_PEdgeQEdgeIntersect {
-struct NiPoint3 {
-    float x, y, z;
-
-    NiPoint3() {}
-    NiPoint3(float xx, float yy, float zz) : x(xx), y(yy), z(zz) {}
-    NiPoint3 &operator=(const NiPoint3 &b) {
-        x = b.x;
-        y = b.y;
-        z = b.z;
-        return *this;
-    }
-    NiPoint3 operator+(const NiPoint3 &b) const {
-        NiPoint3 v;
-        v.x = x + b.x;
-        v.y = y + b.y;
-        v.z = z + b.z;
-        return v;
-    }
-    NiPoint3 operator-(const NiPoint3 &b) const {
-        return NiPoint3(x - b.x, y - b.y, z - b.z);
-    }
-    NiPoint3 operator*(float s) const {
-        NiPoint3 v;
-        v.x = x * s;
-        v.y = y * s;
-        v.z = z * s;
-        return v;
-    }
-    float dot(const NiPoint3 &b) const { return x * b.x + y * b.y + z * b.z; }
-};
 
 struct NiTriIntersect {
     const NiPoint3 *m_apkP[3], *m_rkV0, *m_apkQ[3], *m_rkV1;
@@ -1762,14 +1732,14 @@ void FindSweptEdgeContact(NiTriIntersect* q, const NiPoint3& rkP0, const NiPoint
     NiPoint3 diffp = rkP1 - rkP0;
     NiPoint3 delta = q->m_kW * q->m_fIntrTime;
     NiPoint3 diff0 = (rkQ0 + delta) - rkP0;
-    float fDot = q->m_kM.dot(diffp);
+    float fDot = q->m_kM.Dot(diffp);
     if (fabsf(fDot) > NiTriIntersect_ms_fEpsilon) {
-        float t = q->m_kM.dot(diff0) / fDot;
+        float t = q->m_kM.Dot(diff0) / fDot;
         q->m_kIntrPt = (rkP0 + *q->m_rkV0 * q->m_fIntrTime) + diffp * t;
     } else {
         NiPoint3 diff1 = (rkQ1 + delta) - rkP1;
-        float fDot0 = diffp.dot(diff0);
-        float fDot1 = diffp.dot(diff1);
+        float fDot0 = diffp.Dot(diff0);
+        float fDot1 = diffp.Dot(diff1);
         if (fDot0 <= fDot1) {
             if (fDot0 >= 0.0f)
                 q->m_kIntrPt = rkQ0 + *q->m_rkV1 * q->m_fIntrTime;
@@ -1787,43 +1757,6 @@ void FindSweptEdgeContact(NiTriIntersect* q, const NiPoint3& rkP0, const NiPoint
 
 // @f4 0x141bf9a20  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:1284
 namespace ns_NiTriIntersect_PEdgeQFaceIntersect {
-struct NiPoint3 {
-    float x, y, z;
-
-    NiPoint3() {}
-    NiPoint3(float xx, float yy, float zz) : x(xx), y(yy), z(zz) {}
-    NiPoint3 &operator=(const NiPoint3 &b) {
-        x = b.x;
-        y = b.y;
-        z = b.z;
-        return *this;
-    }
-    NiPoint3 operator+(const NiPoint3 &b) const {
-        NiPoint3 v;
-        v.x = x + b.x;
-        v.y = y + b.y;
-        v.z = z + b.z;
-        return v;
-    }
-    NiPoint3 operator-(const NiPoint3 &b) const {
-        NiPoint3 v;
-        v.x = x - b.x;
-        v.y = y - b.y;
-        v.z = z - b.z;
-        return v;
-    }
-    NiPoint3 operator*(float s) const {
-        NiPoint3 v;
-        v.x = x * s;
-        v.y = y * s;
-        v.z = z * s;
-        return v;
-    }
-    NiPoint3 cross(const NiPoint3 &b) const {
-        return NiPoint3(y * b.z - z * b.y, z * b.x - x * b.z, x * b.y - y * b.x);
-    }
-    float dot(const NiPoint3 &b) const { return x * b.x + y * b.y + z * b.z; }
-};
 
 struct NiTriIntersect {
     const NiPoint3 *m_apkP[3];
@@ -1850,32 +1783,32 @@ extern float NiTriIntersect_ms_fEpsilon;
 void NiTriIntersect::PEdgeQFaceIntersect(const NiPoint3 &rkP0, const NiPoint3 &rkP1) {
     NiPoint3 delta = *m_apkQ[0] + m_kW * m_fIntrTime;
     NiPoint3 diff0 = rkP0 - delta;
-    float u = -normal.dot(secondEdge.cross(diff0));
+    float u = -normal.Dot(secondEdge.Cross(diff0));
     if (u >= 0.0f) {
-        float v = normal.dot(firstEdge.cross(diff0));
+        float v = normal.Dot(firstEdge.Cross(diff0));
         if (v >= 0.0f && u + v <= m_fNdN) {
             m_kIntrPt = rkP0 + *m_rkV0 * m_fIntrTime;
             return;
         }
     }
     NiPoint3 diff1 = rkP1 - delta;
-    u = -normal.dot(secondEdge.cross(diff1));
+    u = -normal.Dot(secondEdge.Cross(diff1));
     if (u >= 0.0f) {
-        float v = normal.dot(firstEdge.cross(diff1));
+        float v = normal.Dot(firstEdge.Cross(diff1));
         if (v >= 0.0f && u + v <= m_fNdN) {
             m_kIntrPt = rkP1 + *m_rkV0 * m_fIntrTime;
             return;
         }
     }
     if (edgeProjection[0] > NiTriIntersect_ms_fEpsilon) {
-        float p = diff0.dot(m_kM);
+        float p = diff0.Dot(m_kM);
         if (p >= 0.0f && p <= edgeProjection[0]) {
             m_kIntrPt = *m_apkQ[0] + *m_rkV1 * m_fIntrTime +
                        firstEdge * (p / edgeProjection[0]);
             return;
         }
     } else if (edgeProjection[0] < -NiTriIntersect_ms_fEpsilon) {
-        float p = diff0.dot(m_kM);
+        float p = diff0.Dot(m_kM);
         if (edgeProjection[0] <= p && p <= 0.0f) {
             m_kIntrPt = *m_apkQ[0] + *m_rkV1 * m_fIntrTime +
                        firstEdge * (p / edgeProjection[0]);
@@ -1883,14 +1816,14 @@ void NiTriIntersect::PEdgeQFaceIntersect(const NiPoint3 &rkP0, const NiPoint3 &r
         }
     }
     if (edgeProjection[1] > NiTriIntersect_ms_fEpsilon) {
-        float p = diff0.dot(m_kM);
+        float p = diff0.Dot(m_kM);
         if (p >= 0.0f && p <= edgeProjection[1]) {
             m_kIntrPt = *m_apkQ[0] + *m_rkV1 * m_fIntrTime +
                        secondEdge * (p / edgeProjection[1]);
             return;
         }
     } else if (edgeProjection[1] < -NiTriIntersect_ms_fEpsilon) {
-        float p = diff0.dot(m_kM);
+        float p = diff0.Dot(m_kM);
         if (edgeProjection[1] <= p && p <= 0.0f) {
             m_kIntrPt = *m_apkQ[0] + *m_rkV1 * m_fIntrTime +
                        secondEdge * (p / edgeProjection[1]);
@@ -1903,43 +1836,6 @@ void NiTriIntersect::PEdgeQFaceIntersect(const NiPoint3 &rkP0, const NiPoint3 &r
 
 // @f4 0x141bfa050  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:1380
 namespace ns_NiTriIntersect_PFaceQEdgeIntersect {
-struct NiPoint3 {
-    float x, y, z;
-
-    NiPoint3() {}
-    NiPoint3(float xx, float yy, float zz) : x(xx), y(yy), z(zz) {}
-    NiPoint3 &operator=(const NiPoint3 &b) {
-        x = b.x;
-        y = b.y;
-        z = b.z;
-        return *this;
-    }
-    NiPoint3 operator+(const NiPoint3 &b) const {
-        NiPoint3 v;
-        v.x = x + b.x;
-        v.y = y + b.y;
-        v.z = z + b.z;
-        return v;
-    }
-    NiPoint3 operator-(const NiPoint3 &b) const {
-        NiPoint3 v;
-        v.x = x - b.x;
-        v.y = y - b.y;
-        v.z = z - b.z;
-        return v;
-    }
-    NiPoint3 operator*(float s) const {
-        NiPoint3 v;
-        v.x = x * s;
-        v.y = y * s;
-        v.z = z * s;
-        return v;
-    }
-    NiPoint3 cross(const NiPoint3 &b) const {
-        return NiPoint3(y * b.z - z * b.y, z * b.x - x * b.z, x * b.y - y * b.x);
-    }
-    float dot(const NiPoint3 &b) const { return x * b.x + y * b.y + z * b.z; }
-};
 
 struct NiTriIntersect {
     const NiPoint3 *m_apkP[3], *m_rkV0, *m_apkQ[3], *m_rkV1;
@@ -1964,32 +1860,32 @@ extern float NiTriIntersect_ms_fEpsilon;
 void NiTriIntersect::PFaceQEdgeIntersect(const NiPoint3 &rkQ0, const NiPoint3 &rkQ1) {
     NiPoint3 delta = m_kW * m_fIntrTime - *m_apkP[0];
     NiPoint3 diff0 = rkQ0 + delta;
-    float u = -m_kN.dot(secondEdge.cross(diff0));
+    float u = -m_kN.Dot(secondEdge.Cross(diff0));
     if (u >= 0.0f) {
-        float v = m_kN.dot(firstEdge.cross(diff0));
+        float v = m_kN.Dot(firstEdge.Cross(diff0));
         if (v >= 0.0f && u + v <= m_fNdN) {
             m_kIntrPt = rkQ0 + *m_rkV1 * m_fIntrTime;
             return;
         }
     }
     NiPoint3 endOffset = rkQ1 + delta;
-    u = -m_kN.dot(secondEdge.cross(endOffset));
+    u = -m_kN.Dot(secondEdge.Cross(endOffset));
     if (u >= 0.0f) {
-        float v = m_kN.dot(firstEdge.cross(endOffset));
+        float v = m_kN.Dot(firstEdge.Cross(endOffset));
         if (v >= 0.0f && u + v <= m_fNdN) {
             m_kIntrPt = rkQ1 + *m_rkV1 * m_fIntrTime;
             return;
         }
     }
     if (edgeProjection[0] > NiTriIntersect_ms_fEpsilon) {
-        float p = diff0.dot(m_kM);
+        float p = diff0.Dot(m_kM);
         if (p >= 0.0f && p <= edgeProjection[0]) {
             m_kIntrPt = *m_apkP[0] + *m_rkV0 * m_fIntrTime +
                        firstEdge * (p / edgeProjection[0]);
             return;
         }
     } else if (edgeProjection[0] < -NiTriIntersect_ms_fEpsilon) {
-        float p = diff0.dot(m_kM);
+        float p = diff0.Dot(m_kM);
         if (edgeProjection[0] <= p && p <= 0.0f) {
             m_kIntrPt = *m_apkP[0] + *m_rkV0 * m_fIntrTime +
                        firstEdge * (p / edgeProjection[0]);
@@ -1997,14 +1893,14 @@ void NiTriIntersect::PFaceQEdgeIntersect(const NiPoint3 &rkQ0, const NiPoint3 &r
         }
     }
     if (edgeProjection[1] > NiTriIntersect_ms_fEpsilon) {
-        float p = diff0.dot(m_kM);
+        float p = diff0.Dot(m_kM);
         if (p >= 0.0f && p <= edgeProjection[1]) {
             m_kIntrPt = *m_apkP[0] + *m_rkV0 * m_fIntrTime +
                        secondEdge * (p / edgeProjection[1]);
             return;
         }
     } else if (edgeProjection[1] < -NiTriIntersect_ms_fEpsilon) {
-        float p = diff0.dot(m_kM);
+        float p = diff0.Dot(m_kM);
         if (edgeProjection[1] <= p && p <= 0.0f) {
             m_kIntrPt = *m_apkP[0] + *m_rkV0 * m_fIntrTime +
                        secondEdge * (p / edgeProjection[1]);

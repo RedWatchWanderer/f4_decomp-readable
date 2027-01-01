@@ -1,4 +1,7 @@
 // Functions of bsscript/BSScriptUnlinkedTypes in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -27,6 +30,8 @@
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSStorageDefs.h"
 #include "layout/BSTScatterTableKernel_unsigned_int_unsigned_int.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x14278aa00  bsscript/BSScriptUnlinkedTypes.cpp:459
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_ctor_uint {
@@ -1494,10 +1499,10 @@ void Function::BSScript_UnlinkedTypes_Function_SetArgument(uint32_t auiIndex, vo
 namespace ns_BSScript_UnlinkedTypes_Function_GetLocal {
 extern uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 
-uint64_t BSScript_UnlinkedTypes_Function_GetLocal(int64_t self,uint64_t auiIndex,uint64_t arsName,uint64_t arsType)
+void BSScript_UnlinkedTypes_Function_GetLocal(int64_t self,uint64_t auiIndex,uint64_t arsName,uint64_t arsType)
 {
   BSFixedString_operator_assign((uint64_t)(arsName), (uint64_t)(*(int64_t *)(self + 0x68) + (auiIndex & 0xffffffff) * 8));
-  return BSFixedString_operator_assign((uint64_t)(arsType), (uint64_t)(*(int64_t *)(self + 0x88) + (auiIndex & 0xffffffff) * 8));
+  BSFixedString_operator_assign((uint64_t)(arsType), (uint64_t)(*(int64_t *)(self + 0x88) + (auiIndex & 0xffffffff) * 8));
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Function_GetLocal
 
@@ -3048,17 +3053,13 @@ void BSTScatterTableBase_KillTable_uchar_BSTScatterTableScrapAllocator(BSTScatte
 {
     BSTScatterTableEntry_BSFixedString_unsigned_char* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->value);
-                    pentry->pNext = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->value);
+                pentry->pNext = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
@@ -3214,8 +3215,7 @@ private:
         EntryType* pEntry = pTable;
         if (pEntry)
         {
-            unsigned int uiCount = this->uiSize;
-            while (uiCount--)
+            for (unsigned int uiCount = this->uiSize; uiCount-- != 0;)
             {
                 if (pEntry->pNext)
                 {
@@ -3438,8 +3438,7 @@ void BSTScatterTableBase_KillTable_lambda_aa2e6866(BSTScatterTableBase<OuterTrai
     EntryType* pentry = arTable.pTable;
     if (pentry)
     {
-        unsigned int uisize = arTable.uiSize;
-        while (uisize--)
+        for (unsigned int uisize = arTable.uiSize; uisize-- != 0;)
         {
             if (pentry->pNext)
             {
@@ -3510,30 +3509,26 @@ struct BSTScatterTableBase {
     BSTScatterTableEntry* pTable;      // 0x20
 };
 
-int BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_ObjStruct_BSContainer(BSTScatterTableBase* table, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_ObjStruct_BSContainer(BSTScatterTableBase* table, void* aFunctor, bool abFreeMemory)
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry != 0) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    EntryObject* object = pentry->Value;
-                    if (object != 0) {
-                        BSTScatterTableBase_dtor_BSFixedString_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(object->unk68);
-                        BSTScatterTableBase_dtor_ByteCode(object->unk38);
-                        BSTScatterTableBase_dtor_ObjVariable(object->unk08);
-                        if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                EntryObject* object = pentry->Value;
+                if (object != 0) {
+                    BSTScatterTableBase_dtor_BSFixedString_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(object->unk68);
+                    BSTScatterTableBase_dtor_ByteCode(object->unk38);
+                    BSTScatterTableBase_dtor_ObjVariable(object->unk08);
+                    if (MemoryManager_Instance_uiinitFence != 2) {
+                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     }
-                    pentry->pNext = 0;
-                    BSFixedString_dtor((RefSlot*)pentry);
+                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, 0);
                 }
-                ++pentry;
-            } while (uisize != 0);
+                pentry->pNext = 0;
+                BSFixedString_dtor((RefSlot*)pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
@@ -3545,7 +3540,6 @@ int BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_ObjStruct_BSContainer(B
     }
     table->uiFree = table->uiSize;
     table->uiLastFree = table->uiSize;
-    return table->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_ObjStruct_BSContainer
 
@@ -4034,25 +4028,11 @@ void BSTScatterTableBase_SetAtImpl_uint_BSTScatterTableScrapAllocator_BSTScatter
 
 // @f4 0x142791140  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_ctor {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
+struct Argument {
+    uint32_t f[3];   // size 0xc
 };
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_ctor(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
 }   // namespace ns_BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_ctor::Argument, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1427911c0  bscore/bstscraphashmap.h:61
 namespace ns_BSTDefaultScrapScatterTable_unsigned_int_unsigned_int_ctor {
@@ -4106,7 +4086,7 @@ InitObject* BSTHashMapBase_ctor_uint_BSTDefaultScrapScatterTable(InitObject* sel
     self->vtable = &BSTScatterTableKernel_deadbeef_uint_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4529,158 +4509,28 @@ BSScript_UnlinkedTypes_UnpackInstructionsFunctor_ctor(uint64_t *self,uint64_t ar
 }
 
 // @f4 0x142791860
-namespace ns_BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_dtor {
-struct BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_ptr::BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_dtor
+namespace BSScript { namespace UnlinkedTypes { struct FunctionDebugInfo; } }
+template BSScrapArray<BSScript::UnlinkedTypes::FunctionDebugInfo*>::~BSScrapArray();
 
 // @f4 0x142791890
-namespace ns_BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_dtor {
-struct BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_ptr::BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_dtor
+namespace BSScript { namespace UnlinkedTypes { struct PropertyGroupInfo; } }
+template BSScrapArray<BSScript::UnlinkedTypes::PropertyGroupInfo*>::~BSScrapArray();
 
 // @f4 0x1427918c0
-namespace ns_BSScrapArray_BSScript_UnlinkedTypes_StructOrderInfo_dtor {
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator);
-void BSTArrayBase_dtor(BSTArrayBase* base);
-
-// BSScrapArray of any element type.
-struct ScrapArray : BSScrapArrayAllocator, BSTArrayBase
-{
-    void BSScrapArray_BSScript_UnlinkedTypes_StructOrderInfo_dtor();
-};
-
-// Destroys the array: frees the block, empties the count, then destroys the base.
-void ScrapArray::BSScrapArray_BSScript_UnlinkedTypes_StructOrderInfo_dtor()
-{
-    if (data)
-    {
-        BSScrapArrayAllocator_Deallocate(this);
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BSScript_UnlinkedTypes_StructOrderInfo_dtor
+namespace BSScript { namespace UnlinkedTypes { struct StructOrderInfo; } }
+template BSScrapArray<BSScript::UnlinkedTypes::StructOrderInfo*>::~BSScrapArray();
 
 // @f4 0x1427918f0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_FunctionDebugInfo {
-struct BSTArray {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor_FunctionDebugInfo();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray::BSTArray_dtor_FunctionDebugInfo()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_dtor_FunctionDebugInfo
+namespace BSScript { namespace UnlinkedTypes { struct FunctionDebugInfo; } }
+template BSTArray<BSScript::UnlinkedTypes::FunctionDebugInfo*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x142791920  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_UnlinkedTypes_PropertyGroupInfo {
-struct BSTArray {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor_UnlinkedTypes_PropertyGroupInfo();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray::BSTArray_dtor_UnlinkedTypes_PropertyGroupInfo()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_dtor_UnlinkedTypes_PropertyGroupInfo
+namespace BSScript { namespace UnlinkedTypes { struct PropertyGroupInfo; } }
+template BSTArray<BSScript::UnlinkedTypes::PropertyGroupInfo*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x142791950  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_StructOrderInfo {
-struct BSTArray {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor_StructOrderInfo();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray::BSTArray_dtor_StructOrderInfo()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_dtor_StructOrderInfo
+namespace BSScript { namespace UnlinkedTypes { struct StructOrderInfo; } }
+template BSTArray<BSScript::UnlinkedTypes::StructOrderInfo*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x142791980  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_dtor {
@@ -6412,56 +6262,12 @@ void* BSScript_UnlinkedTypes_WriteInstructionsFunctor_scalar_deleting_dtor(void*
 }   // namespace ns_BSScript_UnlinkedTypes_WriteInstructionsFunctor_scalar_deleting_dtor
 
 // @f4 0x142792d40  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_UnlinkedTypes_PropertyGroupInfo {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_UnlinkedTypes_PropertyGroupInfo(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_UnlinkedTypes_PropertyGroupInfo(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_UnlinkedTypes_PropertyGroupInfo
+namespace ns_BSTArray_Clear_UnlinkedTypes_PropertyGroupInfo { struct PropertyGroupInfo; }   // BSScript::UnlinkedTypes::PropertyGroupInfo
+template void BSTArray<ns_BSTArray_Clear_UnlinkedTypes_PropertyGroupInfo::PropertyGroupInfo*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x142792d70  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_StructOrderInfo {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_StructOrderInfo(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_StructOrderInfo(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_StructOrderInfo
+namespace ns_BSTArray_Clear_StructOrderInfo { struct StructOrderInfo; }   // BSScript::UnlinkedTypes::StructOrderInfo
+template void BSTArray<ns_BSTArray_Clear_StructOrderInfo::StructOrderInfo*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x142792da0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_Clear {
@@ -6586,7 +6392,7 @@ void BSScriptUnlinkedTypes_lambda_101df2fa_operator_call(void* owner, StringHand
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_101df2fa_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_101df2fa_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6596,7 +6402,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_101df2fa_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptUnlinkedTypes_lambda_101df2fa_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_101df2fa_GetErrorMsg
 
@@ -6612,7 +6418,7 @@ void BSScriptUnlinkedTypes_lambda_2941130b_operator_call(void* owner, StringHand
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_2941130b_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_2941130b_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6622,7 +6428,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_2941130b_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptUnlinkedTypes_lambda_2941130b_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2941130b_GetErrorMsg
 
@@ -6818,7 +6624,7 @@ void BSScriptUnlinkedTypes_lambda_642ffada_operator_call(void* owner, StringHand
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_642ffada_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_642ffada_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6828,7 +6634,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_642ffada_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptUnlinkedTypes_lambda_642ffada_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_642ffada_GetErrorMsg
 
@@ -6842,11 +6648,6 @@ extern "C" void atexit_atonexit(void* function);
 
 extern "C" uint8_t atexit_BSFixedString_QEmptyString_empty_address[];
 
-// An interned fixed string.  src: reasoned name
-struct BSFixedString
-{
-    const void* pData;  // 0x00
-};
 
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
@@ -6892,7 +6693,7 @@ void BSScriptUnlinkedTypes_lambda_a2cee023_operator_call(void* owner, StringHand
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_a2cee023_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_a2cee023_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6902,7 +6703,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_a2cee023_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptUnlinkedTypes_lambda_a2cee023_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a2cee023_GetErrorMsg
 

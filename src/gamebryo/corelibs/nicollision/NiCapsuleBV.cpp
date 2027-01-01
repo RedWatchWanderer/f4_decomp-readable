@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/nicollision/NiCapsuleBV in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
@@ -79,7 +81,7 @@ public:
 };
 uint64_t NiCapsuleBV_CalculateCapsule(uint64_t);
 
-uint64_t NiCapsuleBV_LoadBinary(uint64_t self, uint64_t stream)
+void NiCapsuleBV_LoadBinary(uint64_t self, uint64_t stream)
 {
     NiBoundingVolume_LoadBinary();
     NiPoint3_LoadBinary(self + 0x8, stream);
@@ -90,7 +92,7 @@ uint64_t NiCapsuleBV_LoadBinary(uint64_t self, uint64_t stream)
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_67*>(value8)->DoRead(self + 0x3c, 4);
     *reinterpret_cast<uint64_t*>(value8 + 0x8) = (*reinterpret_cast<const uint64_t*>(value8 + 0x8) + callResult5);
-    return NiCapsuleBV_CalculateCapsule(self);
+    NiCapsuleBV_CalculateCapsule(self);
 }
 }   // namespace ns_NiCapsuleBV_LoadBinary
 
@@ -423,27 +425,6 @@ void* NiBoundingVolume::NiCapsuleBV_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x141bee2e0  gamebryo/corelibs/nicollision/NiCapsuleBV.inl:97
 namespace ns_NiCapsuleBV_CalculateCapsule {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3& operator+=(const NiPoint3& arPt)
-    {
-        x += arPt.x;
-        y += arPt.y;
-        z += arPt.z;
-        return *this;
-    }
-
-    NiPoint3& operator*=(float afScalar)
-    {
-        x *= afScalar;
-        y *= afScalar;
-        z *= afScalar;
-        return *this;
-    }
-};
 
 struct NiSegment {
     NiPoint3 m_kOrigin;
@@ -488,14 +469,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: Gamebryo (NiPoint3, copied float by float)
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(const NiPoint3& other) throw() : x(other.x), y(other.y), z(other.z) {}
-};
 
 class NiCapsuleBV;
 class NiCapsuleBVView;

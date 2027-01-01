@@ -1,4 +1,6 @@
 // Functions of bspathfinding/BSPathSmootherPOV in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include "BSScrapArray.h"
@@ -11,6 +13,7 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSNavmesh.h"
 #include "types/BSNavmeshInfo.h"
+#include "NiPoint3.h"
 
 // @f4 0x1424cc940  bspathfinding/BSPathSmootherPOV.cpp:92
 namespace ns_BSPathSmootherPOVSearch_dtor {
@@ -132,21 +135,6 @@ inline void* MemoryManager::ScrapAlloc(size_t auiSize, size_t auiAlignment)
     return MemoryManager_Instance_cbuffer.GetThreadScrapHeap()->Allocate(auiSize, auiAlignment);
 }
 
-// A point.  src: PC_PDB_2019 NiPoint3
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& aPt) : x(aPt.x), y(aPt.y), z(aPt.z) {}
-    NiPoint3& operator=(const NiPoint3& aPt)
-    {
-        x = aPt.x;
-        y = aPt.y;
-        z = aPt.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // NiPoint3::ZERO.
 extern const NiPoint3 NiPoint3_ZERO;

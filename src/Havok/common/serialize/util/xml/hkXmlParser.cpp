@@ -1356,64 +1356,23 @@ public:
 
 void hkArrayBase_hkXmlParser_Node_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_hkXmlParser_Node_clearAndDeallocate
 
 // @f4 0x141945f10  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkXmlParser_Node_pushBack {
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
 namespace hkXmlParser { struct Node; }
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // src: PC_PDB_2019 0x141945f10
-    void _pushBack(hkMemoryAllocator& alloc, const T& t)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-        m_size++;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template void hkArrayBase<hkXmlParser::Node*>::_pushBack(hkMemoryAllocator& alloc, hkXmlParser::Node* const& t);
 }   // namespace ns_hkArrayBase_hkXmlParser_Node_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkXmlParser_Node_pushBack::hkXmlParser::Node*>::_pushBack(hkMemoryAllocator&, ns_hkArrayBase_hkXmlParser_Node_pushBack::hkXmlParser::Node* const&);
 
 // @f4 0x141945f60  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkXmlParser_Attribute_pushBack {
@@ -1749,25 +1708,8 @@ void hkTree::remove(Node* iter)
 // @f4 0x141946520  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap {
 struct Attribute;
-struct hkArray_hkXmlParser_Attribute { Attribute* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
-
-void hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap(hkArray_hkXmlParser_Attribute* self,hkArray_hkXmlParser_Attribute* a)
-{
-  uint32_t value1;
-  Attribute* value2;
-
-  value2 = self->m_data;
-  self->m_data = a->m_data;
-  a->m_data = value2;
-  value1 = self->m_size;
-  self->m_size = a->m_size;
-  a->m_size = value1;
-  value1 = self->m_capacityAndFlags;
-  self->m_capacityAndFlags = a->m_capacityAndFlags;
-  a->m_capacityAndFlags = value1;
-  return;
-}
 }   // namespace ns_hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap
+template void hkArray<ns_hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap::Attribute, hkContainerHeapAllocator>::swap(hkArray<ns_hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap::Attribute,hkContainerHeapAllocator>&);
 
 // @f4 0x141946550  Havok/common/base/types/hkrefptr.inl:127
 // src: PC_PDB_2019 0x141946550  hkXmlParser::Node* hkRefPtr<hkXmlParser::Node>::val() const

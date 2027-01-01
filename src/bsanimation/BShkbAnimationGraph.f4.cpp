@@ -5048,11 +5048,11 @@ bool ReplaceRagdoll(hkbCharacter &arCharacterInstance, NiAVObject &arRoot,
                     } else {
                         if (table.capacity - table.freeCount > 0) {
                             if (!pragdollSystem->HasObject(hkbnpRagdollSkeletonRemapDataClass_sInstance)) {
-                                auto *premapData = new hkbnpRagdollSkeletonRemapData(ragdollSkeletonRemap);
+                                hkbnpRagdollSkeletonRemapData *premapData = new hkbnpRagdollSkeletonRemapData(ragdollSkeletonRemap);
                                 pragdollSystem->AccessSystemData()->m_referencedObjects.pushBack(premapData);
                                 hkReferencedObject_removeReference(premapData);
                             }
-                            auto *pnewRagdollToAnimMap = new hkaSkeletonMapper(mapper->m_mapping);
+                            hkaSkeletonMapper *pnewRagdollToAnimMap = new hkaSkeletonMapper(mapper->m_mapping);
                             pnewRagdollToAnimMap->m_mapping.m_skeletonA = pragdollSystem->GetSkeleton();
                             for (auto &mapping : pnewRagdollToAnimMap->m_mapping.m_simpleMappings)
                                 table.Remap(mapping.m_boneA);
@@ -5062,7 +5062,7 @@ bool ReplaceRagdoll(hkbCharacter &arCharacterInstance, NiAVObject &arRoot,
                             }
                             arCharacterInstance.m_setup->m_ragdollToAnimationSkeletonMapper
                                 .setAndDontIncrementRefCount(pnewRagdollToAnimMap);
-                            auto *pnewAnimToRagdollMap = new hkaSkeletonMapper(
+                            hkaSkeletonMapper *pnewAnimToRagdollMap = new hkaSkeletonMapper(
                                 arCharacterInstance.m_setup->m_animationToRagdollSkeletonMapper->m_mapping);
                             pnewAnimToRagdollMap->m_mapping.m_skeletonB = pragdollSystem->GetSkeleton();
                             for (auto &mapping : pnewAnimToRagdollMap->m_mapping.m_simpleMappings)
@@ -5075,7 +5075,7 @@ bool ReplaceRagdoll(hkbCharacter &arCharacterInstance, NiAVObject &arRoot,
                                 .setAndDontIncrementRefCount(pnewAnimToRagdollMap);
                         }
                         if (!pragdollSystem->HasObject(hkbnpRagdollScaledSkeletonClass_sInstance)) {
-                            auto *pscaledRagdollData = new hkbnpRagdollScaledSkeleton(fHk2BSScaleSC_BShkbAnimationGraph);
+                            hkbnpRagdollScaledSkeleton *pscaledRagdollData = new hkbnpRagdollScaledSkeleton(fHk2BSScaleSC_BShkbAnimationGraph);
                             pragdollSystem->AccessSystemData()->m_referencedObjects.pushBack(pscaledRagdollData);
                             pscaledRagdollData->removeReference();
                             const hkaSkeleton *pragdollSkel = pragdollSystem->GetSkeleton();
@@ -5104,7 +5104,7 @@ bool ReplaceRagdoll(hkbCharacter &arCharacterInstance, NiAVObject &arRoot,
                         current->setRigidBodyDisabled(bodyId, (body.m_collisionFilterInfo & 0x4000) != 0);
                     }
                     MarkRagdoll mark = {pragdollSystem};
-                    unsigned i = 0;
+                    int i = 0;
                     int result = 0;
                     NiAVObject *object = &arRoot;
                     if (object) {
@@ -6833,50 +6833,6 @@ bool BSTArray<BShkbAnimationGraph::PushedSpeedContourInfo, BSTSmallArrayHeapAllo
 
 // @f4 0x1416498b0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkaSkeleton_Partition_copyFromArray {
-
-
-
-
-namespace hkTrait {
-template <bool B>
-struct TraitBool {};
-}
-
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    __forceinline hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-
-    static __forceinline void destruct(T* p, int32_t n)
-    {
-        for (int32_t i = n - 1; i >= 0; --i) {
-            p[i].~T();
-        }
-    }
-
-    static __forceinline void copy(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            dst[i] = src[i];
-        }
-    }
-
-    static __forceinline void construct(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            new (&dst[i]) T(src[i]);
-        }
-    }
-
-protected:
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<false>);
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<true>);
-};
-
 class hkaSkeleton {
 public:
     struct Partition {
@@ -6885,31 +6841,8 @@ public:
         int16_t m_numBones;
     };
 };
-
-// src: PC_PDB_2019 0x1416498b0
-template <>
-hkArrayBase<hkaSkeleton::Partition>&
-hkArrayBase<hkaSkeleton::Partition>::copyFromArray(
-    hkMemoryAllocator& alloc,
-    const hkArrayBase<hkaSkeleton::Partition>& a,
-    hkTrait::TraitBool<false>)
-{
-    int32_t oldSize = m_size;
-    int32_t newSize = a.m_size;
-    int32_t copiedSize = (newSize > oldSize) ? oldSize : newSize;
-    int32_t cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int32_t cap2 = 2 * cap;
-        int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkaSkeleton::Partition));
-    }
-    destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, a.m_data, copiedSize);
-    construct(m_data + copiedSize, a.m_data + copiedSize, newSize - copiedSize);
-    m_size = newSize;
-    return *this;
-}
 }   // namespace ns_hkArrayBase_hkaSkeleton_Partition_copyFromArray
+template hkArrayBase<ns_hkArrayBase_hkaSkeleton_Partition_copyFromArray::hkaSkeleton::Partition>& hkArrayBase<ns_hkArrayBase_hkaSkeleton_Partition_copyFromArray::hkaSkeleton::Partition>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_hkaSkeleton_Partition_copyFromArray::hkaSkeleton::Partition>&, hkTrait::TraitBool<0>);
 
 // @f4 0x141649ae0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkStringPtr_copyFromArray {
@@ -7017,50 +6950,6 @@ StringHandleArray& StringHandleArray::hkArrayBase_hkStringPtr_copyFromArray(hkMe
 
 // @f4 0x141649bf0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkaBone_copyFromArray {
-
-
-
-
-namespace hkTrait {
-template <bool B>
-struct TraitBool {};
-}
-
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    __forceinline hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-
-    static __forceinline void destruct(T* p, int32_t n)
-    {
-        for (int32_t i = n - 1; i >= 0; --i) {
-            p[i].~T();
-        }
-    }
-
-    static __forceinline void copy(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            dst[i] = src[i];
-        }
-    }
-
-    static __forceinline void construct(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            new (&dst[i]) T(src[i]);
-        }
-    }
-
-protected:
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<false>);
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<true>);
-};
-
 class hkaBone {
 public:
     hkStringPtr m_name;
@@ -7075,28 +6964,5 @@ public:
         return *this;
     }
 };
-
-// src: PC_PDB_2019 0x141649bf0
-template <>
-hkArrayBase<hkaBone>&
-hkArrayBase<hkaBone>::copyFromArray(
-    hkMemoryAllocator& alloc,
-    const hkArrayBase<hkaBone>& a,
-    hkTrait::TraitBool<false>)
-{
-    int32_t oldSize = m_size;
-    int32_t newSize = a.m_size;
-    int32_t copiedSize = (newSize > oldSize) ? oldSize : newSize;
-    int32_t cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int32_t cap2 = 2 * cap;
-        int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkaBone));
-    }
-    destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, a.m_data, copiedSize);
-    construct(m_data + copiedSize, a.m_data + copiedSize, newSize - copiedSize);
-    m_size = newSize;
-    return *this;
-}
 }   // namespace ns_hkArrayBase_hkaBone_copyFromArray
+template hkArrayBase<ns_hkArrayBase_hkaBone_copyFromArray::hkaBone>& hkArrayBase<ns_hkArrayBase_hkaBone_copyFromArray::hkaBone>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_hkaBone_copyFromArray::hkaBone>&, hkTrait::TraitBool<0>);

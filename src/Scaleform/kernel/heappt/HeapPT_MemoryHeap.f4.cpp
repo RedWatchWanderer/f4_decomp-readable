@@ -2278,11 +2278,9 @@ public:
 void MemoryHeapPT::releaseCachedMem()
 {
     Lock::Locker locker(&HeapLock);
-    MemoryHeap* heap = ChildHeaps.GetFirst();
-    while(!ChildHeaps.IsNull(heap))
+    for (MemoryHeap* heap = ChildHeaps.GetFirst(); !ChildHeaps.IsNull(heap); heap = heap->pNext)
     {
         heap->releaseCachedMem();
-        heap = heap->pNext;
     }
     pEngine->ReleaseCachedMem();
 }

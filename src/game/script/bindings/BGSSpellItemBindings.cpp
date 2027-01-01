@@ -1865,10 +1865,10 @@ void GameScript_DelayFunctorFactory_RegisterFactory(int, __int64);              
 __int64 atexit_atonexit(__int64);                             // atexit
 void atexit_GameScript_sCastFunctorFactory();                                       // atexit destructor for sCastFunctorFactory
 
-__int64 init_GameScript_sCastFunctorFactory()
+void init_GameScript_sCastFunctorFactory()
 {
     GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_CAST, (__int64)sCastFunctorFactory);
-    return atexit_atonexit((__int64)&atexit_GameScript_sCastFunctorFactory);
+    atexit_atonexit((__int64)&atexit_GameScript_sCastFunctorFactory);
 }
 
 // @f4 0x142ad9e50  bsscript/bsscriptconstants.h:42

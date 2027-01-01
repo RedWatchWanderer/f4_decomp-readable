@@ -255,27 +255,6 @@ namespace ns_CombatBehaviorGunReloadBehindCover_Update {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
-  void Release(T *p) {
-    if (p)
-      p->DecRefCount();
-  }
-  ~NiPointer() { Release(ptr); }
-  NiPointer &operator=(T *p) {
-    if (ptr != p) {
-      T *old = ptr;
-      if (p)
-        p->IncRefCount();
-      ptr = p;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
   unsigned iHandleEntryBits;
@@ -292,12 +271,12 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
     HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<Actor *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.ptr->m_uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.ptr != 0;
+  return spSmartPointerOut != 0;
 }
 
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
@@ -314,7 +293,7 @@ struct CombatHandlePtr_Actor {
   explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
       BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
-      pObject = spObject.ptr;
+      pObject = spObject;
     } else {
       pObject = source.direct;
     }
@@ -468,23 +447,23 @@ struct CombatAnimatedPath {
 // src: PC_PDB_2019 0x140892070
 void CombatBehaviorGunReloadBehindCover::Update() {
   CombatController *controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-  CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker.ptr, ActorHandle(controller->hAttacker)));
+  CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker, ActorHandle(controller->hAttacker)));
   Actor *attacker = spattacker.pObject;
-  if (spPath.ptr) {
-    spPath.ptr->Update();
-    if (spPath.ptr->Active())
+  if (spPath) {
+    spPath->Update();
+    if (spPath->Active())
       return;
     if (NiPoint3_INFINITY_POINT3 == StartLocation)
       CombatBehaviorController_pCurrentThread->Ascend();
-    else if (spPath.ptr->eState == 6 ||
-             (spPath.ptr->GetClassType() == CombatAnimatedPath::GetClassType() &&
+    else if (spPath->eState == 6 ||
+             (spPath->GetClassType() == CombatAnimatedPath::GetClassType() &&
               !CombatAnimation::Execute(attacker, CombatAnimation::RELOAD, 0.0f)))
       CombatBehaviorAccessors::Fail();
     spPath = 0;
   } else if (attacker->nGunState != 4) {
     controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
     Actor *target =
-        CombatHandlePtr_Actor(ActorSource(controller->spCachedTarget.ptr, ActorHandle(controller->hTarget))).pObject;
+        CombatHandlePtr_Actor(ActorSource(controller->spCachedTarget, ActorHandle(controller->hTarget))).pObject;
     __m128 diff = _mm_sub_ps(attacker->data.Location, target->data.Location);
     NiPoint3 delta(diff.m128_f32[0], diff.m128_f32[1], diff.m128_f32[2]);
     NiPoint3 movement = StartLocation - attacker->data.Location;
@@ -510,10 +489,10 @@ void CombatBehaviorGunReloadBehindCover::Update() {
                                                              attacker, shuffleAnim.EndLocation, 0)
                                                        : 0);
       }
-      if (!spPath.ptr) {
+      if (!spPath) {
         NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath,
                       CombatPathUtilities::CreateStraightPath(attacker, StartLocation, CombatPath_DEFAULT_RADIUS, 3));
-        spPath.ptr->Start();
+        spPath->Start();
       }
       StartLocation = NiPoint3_INFINITY_POINT3;
     } else

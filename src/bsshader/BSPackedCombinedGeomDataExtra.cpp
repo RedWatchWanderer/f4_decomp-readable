@@ -2166,28 +2166,21 @@ void BSTScatterTableBase_ForEachImpl_lambda_989cd099(BSTScatterTableBase* table,
         loopEnd = begin + table->uiSize;
 
     int keepGoing = 1;
-    if (it == loopEnd)
-        goto finished;
-
-process:
-    if (keepGoing != 1)
-        goto finished;
+    while (it != loopEnd)
     {
-        uint64_t object = it->Key;
-        uint64_t base = *(uint64_t*)((char*)aFunctor->__this + 0x78);
-        keepGoing = BSPackedCombinedGeomDataExtra_lambda_af23bc16_operator_call(aFunctor->aFunctor, (void*)object, base + (uint64_t)it->Value * 40);
+        if (keepGoing != 1)
+            break;
+        {
+            uint64_t object = it->Key;
+            uint64_t base = *(uint64_t*)((char*)aFunctor->__this + 0x78);
+            keepGoing = BSPackedCombinedGeomDataExtra_lambda_af23bc16_operator_call(aFunctor->aFunctor, (void*)object, base + (uint64_t)it->Value * 40);
+        }
+
+        do
+        {
+            ++it;
+        } while (it < scanEnd && it->pNext == 0);
     }
-
-    do
-    {
-        ++it;
-    } while (it < scanEnd && it->pNext == 0);
-
-    if (it != loopEnd)
-        goto process;
-
-finished:
-    ;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_989cd099
 
@@ -2566,12 +2559,12 @@ struct BSPackedCombinedGeomDataExtra {
 void* BSTScatterTableBase_ForEachImpl_lambda_d13fd16f(void* member, Pair* pair);
 
 // Calls BSTScatterTableBase_ForEachImpl_lambda_d13fd16f on the member at +0x20 with the object and argument as a pair.
-void* BSPackedCombinedGeomDataExtra_ForEachShape_lambda_5b59a855(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
+void BSPackedCombinedGeomDataExtra_ForEachShape_lambda_5b59a855(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
 {
     Pair pair;
     pair.__this = object;
     pair.aFunctor = aFunctor;
-    return BSTScatterTableBase_ForEachImpl_lambda_d13fd16f(object->member, &pair);
+    BSTScatterTableBase_ForEachImpl_lambda_d13fd16f(object->member, &pair);
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachShape_lambda_5b59a855
 
@@ -2588,12 +2581,12 @@ struct BSPackedCombinedGeomDataExtra {
 void* BSTScatterTableBase_ForEachImpl_lambda_4b97420e(void* member, Pair* pair);
 
 // Calls BSTScatterTableBase_ForEachImpl_lambda_4b97420e on the member at +0x20 with the object and argument as a pair.
-void* BSPackedCombinedGeomDataExtra_ForEachShape_lambda_68707ef3(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
+void BSPackedCombinedGeomDataExtra_ForEachShape_lambda_68707ef3(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
 {
     Pair pair;
     pair.__this = object;
     pair.aFunctor = aFunctor;
-    return BSTScatterTableBase_ForEachImpl_lambda_4b97420e(object->member, &pair);
+    BSTScatterTableBase_ForEachImpl_lambda_4b97420e(object->member, &pair);
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachShape_lambda_68707ef3
 
@@ -2610,12 +2603,12 @@ struct BSPackedCombinedGeomDataExtra {
 void* BSTScatterTableBase_ForEachImpl_lambda_113c176a(void* member, Pair* pair);
 
 // Calls BSTScatterTableBase_ForEachImpl_lambda_113c176a on the member at +0x50 with the object and argument as a pair.
-void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_77732676(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
+void BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_77732676(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
 {
     Pair pair;
     pair.__this = object;
     pair.aFunctor = aFunctor;
-    return BSTScatterTableBase_ForEachImpl_lambda_113c176a(object->member, &pair);
+    BSTScatterTableBase_ForEachImpl_lambda_113c176a(object->member, &pair);
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_77732676
 
@@ -2632,12 +2625,12 @@ struct BSPackedCombinedGeomDataExtra {
 void* BSTScatterTableBase_ForEachImpl_lambda_989cd099(void* member, Pair* pair);
 
 // Calls BSTScatterTableBase_ForEachImpl_lambda_989cd099 on the member at +0x50 with the object and argument as a pair.
-void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_af23bc16(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
+void BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_af23bc16(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
 {
     Pair pair;
     pair.__this = object;
     pair.aFunctor = aFunctor;
-    return BSTScatterTableBase_ForEachImpl_lambda_989cd099(object->member, &pair);
+    BSTScatterTableBase_ForEachImpl_lambda_989cd099(object->member, &pair);
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_af23bc16
 
@@ -2654,12 +2647,12 @@ struct BSPackedCombinedGeomDataExtra {
 void* BSTScatterTableBase_ForEachImpl_lambda_992ea5f0(void* member, Pair* pair);
 
 // Calls BSTScatterTableBase_ForEachImpl_lambda_992ea5f0 on the member at +0x50 with the object and argument as a pair.
-void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_ca936b57(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
+void BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_ca936b57(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
 {
     Pair pair;
     pair.__this = object;
     pair.aFunctor = aFunctor;
-    return BSTScatterTableBase_ForEachImpl_lambda_992ea5f0(object->member, &pair);
+    BSTScatterTableBase_ForEachImpl_lambda_992ea5f0(object->member, &pair);
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_ca936b57
 
@@ -2741,16 +2734,12 @@ void BSTScatterTableBase_KillTable_lambda_39f59bf9(BSTScatterTableBase* map, Ent
 {
     MapEntry* entry = map->pTable;
     if (entry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (entry->next != 0) {
-                    BSPackedCombinedGeomDataExtra_lambda_39f59bf9_operator_call(aFunctor, entry->key, entry->value);
-                    entry->next = 0;
-                }
-                ++entry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (entry->next != 0) {
+                BSPackedCombinedGeomDataExtra_lambda_39f59bf9_operator_call(aFunctor, entry->key, entry->value);
+                entry->next = 0;
+            }
+            ++entry;
         }
         if (abFreeMemory) {
             entry = map->pTable;

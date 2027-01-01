@@ -4887,19 +4887,16 @@ void Scaleform_ArrayData_Resize_RangeData_2(ArrayData* pThis, unsigned __int64 n
     unsigned __int64 Size = pThis->Size;
     if (newSize < Size)
     {
-        if (newSize >= pThis->Capacity >> 1)
+        if (!(newSize >= pThis->Capacity >> 1))
         {
-            goto skip_reserve;
+            Scaleform_ArrayDataBase_Reserve_RangeData_AllocatorLH(pThis, pThis, newSize);
         }
-        Scaleform_ArrayDataBase_Reserve_RangeData_AllocatorLH(pThis, pThis, newSize);
-        goto skip_reserve;
     }
-    if (newSize > pThis->Capacity)
+    else if (newSize > pThis->Capacity)
     {
         unsigned __int64 v5 = newSize + (newSize >> 2);
         Scaleform_ArrayDataBase_Reserve_RangeData_AllocatorLH(pThis, pThis, v5);
     }
-skip_reserve:
     pThis->Size = newSize;
     if (newSize > Size)
     {
@@ -5197,7 +5194,7 @@ void SetTarget(Owner* owner, void* pos)
 // @f4 0x1423f1330  Scaleform/kernel/sf_range.h:183
 uint64_t Scaleform_RangeDataArray_SetRange_ArrayLH(uint64_t, uint64_t);
 
-uint64_t Scaleform_RangeDataArray_SetRange_int64_uint64(uint64_t self, uint64_t index, uint64_t length, uint64_t data)
+void Scaleform_RangeDataArray_SetRange_int64_uint64(uint64_t self, uint64_t index, uint64_t length, uint64_t data)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -5209,8 +5206,7 @@ uint64_t Scaleform_RangeDataArray_SetRange_int64_uint64(uint64_t self, uint64_t 
     localState1.value1 = index;
     localState1.value3 = value1;
     localState1.value2 = length;
-    const uint64_t callResult1 = Scaleform_RangeDataArray_SetRange_ArrayLH(self, reinterpret_cast<uintptr_t>(&localState1));
-    return callResult1;
+    Scaleform_RangeDataArray_SetRange_ArrayLH(self, reinterpret_cast<uintptr_t>(&localState1));
 }
 
 // @f4 0x1423f1360  Scaleform/gfx/text/Text_EditorKit.cpp:1476

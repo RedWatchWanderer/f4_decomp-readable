@@ -290,63 +290,9 @@ HashSlot* hkArrayBase_hkResource_reserve(HashTable* table, HashSlot* slot, void*
 }
 
 // @f4 0x141748b70  Havok/common/base/container/array/hkarray.inl:310
-namespace ns_hkArrayBase_hkResource_setSize {
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
-    uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141748b70
-template <>
-void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = n;
-}
-}   // namespace ns_hkArrayBase_hkResource_setSize
+class hkResource;
+template void hkArrayBase<hkResource*>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141748be0  Havok/common/base/container/array/hkarray.h:348
-namespace ns_hkArray_hkResource_hkContainerHeapAllocator_setSize {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
-    uint8_t unk00[8];
-};
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x141748be0
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
-}   // namespace ns_hkArray_hkResource_hkContainerHeapAllocator_setSize
+class hkResource;
+template void hkArray<hkResource*, hkContainerHeapAllocator>::setSize(int);

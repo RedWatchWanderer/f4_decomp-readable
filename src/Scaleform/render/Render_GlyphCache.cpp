@@ -3729,7 +3729,7 @@ void Scaleform_Render_GlyphCache_EvictText(void*, void* value)
 }
 
 // @f4 0x142434ad0  Scaleform/render/Render_GlyphCache.h:172
-uint32_t Scaleform_Render_GlyphScanlineFilter_Filter(uint64_t self, uint64_t src, uint64_t dst)
+void Scaleform_Render_GlyphScanlineFilter_Filter(uint64_t self, uint64_t src, uint64_t dst)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(src + 0x2);
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + self) + 0x200);
@@ -3742,7 +3742,6 @@ uint32_t Scaleform_Render_GlyphScanlineFilter_Filter(uint64_t self, uint64_t src
     *reinterpret_cast<uint8_t*>(dst + 0x3) = (*reinterpret_cast<const uint8_t*>(dst + 0x3) + static_cast<uint8_t>(static_cast<uint32_t>(value8)));
     const uint8_t value10 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + self) + 0x200);
     *reinterpret_cast<uint8_t*>(dst + 0x4) = (*reinterpret_cast<const uint8_t*>(dst + 0x4) + static_cast<uint8_t>(static_cast<uint32_t>(value10)));
-    return static_cast<uint32_t>(value10);
 }
 
 // @f4 0x142434b10  Scaleform/render/Render_Stroker.h:286

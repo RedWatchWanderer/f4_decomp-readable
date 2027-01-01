@@ -1,4 +1,5 @@
 // Functions of bshavok/BSClothExtraData in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
@@ -33,6 +34,8 @@
 #include "types/hclClothInstance.h"
 #include "types/NiRTTI.h"
 #include "enums/BSContainer.h"
+#include "BSScrapArray.h"
+#include "BSTArray.inl"
 
 // @f4 0x141da6040  bshavok/BSClothExtraData.cpp:109
 void NiExtraData_LinkObject();
@@ -1008,20 +1011,15 @@ void CopyTo(const SetBase* this_, SetBase& rhs)
     unsigned int z = 0;
     if (e != (BSTScatterTableEntry*)z)
     {
-        unsigned int count = rhs.table.uiSize;
-        if (count != 0)
+        for (unsigned int count = rhs.table.uiSize; count-- != 0;)
         {
-            do
+            if (e->pNext != (BSTScatterTableEntry*)z)
             {
-                --count;
-                if (e->pNext != (BSTScatterTableEntry*)z)
-                {
-                    BSTScatterTableKernel_NoOpFunctor_hkRefPtr(&e->Item, &e->Item);
-                    e->pNext = (BSTScatterTableEntry*)z;
-                    e->Item = (HkRefObj*)z;
-                }
-                e = e + 1;
-            } while (count != 0);
+                BSTScatterTableKernel_NoOpFunctor_hkRefPtr(&e->Item, &e->Item);
+                e->pNext = (BSTScatterTableEntry*)z;
+                e->Item = (HkRefObj*)z;
+            }
+            e = e + 1;
         }
     }
     else
@@ -1506,25 +1504,20 @@ void BSTScatterTableBase_KillTable_hkRefPtr(BSTScatterTableBase* apArg1, void* a
     void* zero = nullptr;
     if (pentry != nullptr)
     {
-        uint32_t uisize = (uint32_t)apArg1->uiSize;
-        if (uisize != 0)
+        for (uint32_t uisize = (uint32_t)apArg1->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->m8 != zero)
             {
-                --uisize;
-                if (pentry->m8 != zero)
+                ((void (*)(void*, void*))aFunctor)(pentry, pentry);
+                (&pentry->m8)[0] = zero;
+                void* value = pentry->m0;
+                if (value != nullptr)
                 {
-                    ((void (*)(void*, void*))aFunctor)(pentry, pentry);
-                    (&pentry->m8)[0] = zero;
-                    void* value = pentry->m0;
-                    if (value != nullptr)
-                    {
-                        HkRemoveReference(value);
-                    }
-                    pentry->m0 = zero;
+                    HkRemoveReference(value);
                 }
-                pentry = (Object2*)((uint8_t*)pentry + 0x10);
-            } while (uisize != 0);
+                pentry->m0 = zero;
+            }
+            pentry = (Object2*)((uint8_t*)pentry + 0x10);
         }
         if (abFreeMemory != 0)
         {
@@ -2520,22 +2513,7 @@ uint32_t HkRefPtrHclClothDataArray::AddUninitialized()
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x141da9bb0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_hclClothInstance {
-struct HkRefPtrHclClothInstance;  // hkRefPtr<hclClothInstance>
-
-// BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator>
-struct HkRefPtrHclClothInstanceArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t HkRefPtrHclClothInstanceArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(hkRefPtr<hclClothInstance>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_hclClothInstance
+template unsigned int BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141da9bf0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_hkRefPtr {
@@ -2561,7 +2539,7 @@ void* BSTScatterTableHeapAllocator_Allocate_hkRefPtr(ArrayAllocator*, uint32_t a
 // @f4 0x141da9c40  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -2577,41 +2555,18 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 
 // @f4 0x141da9cf0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_Clear
+template void BSTArray<BSDynamicTriShape*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x141da9d20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear {
@@ -2666,61 +2621,7 @@ void BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear(RefCountedArray*
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x141da9dd0  bscore/BSTArray.inl:1188
-// A reference-counted element: slot 3 destroys it, and the low word of the
-// state field is the count with the flag word above it.  src: reasoned name
-struct Element {
-    virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Destroy();
-
-    union {
-        volatile long state;
-        struct {
-            short refcount;  // +0x08
-            short flags;     // +0x0a
-        };
-    };
-};
-
-// The array of element pointers.  src: reasoned name
-struct ElementArray {
-    BSTArrayHeapAllocator allocator;  // +0x00
-    BSTArrayBase base;                // +0x10
-};
-
-// Releases every element and optionally frees the block.  src: reasoned name
-void ReleaseAll(ElementArray* self, bool deallocate)
-{
-    if (self->allocator.data != NULL) {
-        if (self->base.size != 0) {
-            size_t count = self->base.size;
-            Element** cursor = (Element**)self->allocator.data;
-            do {
-                Element* element = *cursor;
-                if (element != NULL && element->flags != 0) {
-                    long old;
-                    for (;;) {
-                        old = element->state;
-                        long next = (old & ~0xFFFFL) | ((old - 1) & 0xFFFFL);
-                        if (_InterlockedCompareExchange(&element->state, next, old) == old) {
-                            if ((short)next == 0)
-                                element->Destroy();
-                            break;
-                        }
-                    }
-                }
-                *cursor = NULL;
-                ++cursor;
-            } while (--count != 0);
-        }
-
-        if (deallocate)
-            self->allocator.Deallocate();
-
-        self->base.size = 0;
-    }
-}
+template void BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141da9e80  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSClothUtils {
@@ -2910,24 +2811,7 @@ void ClearReferences(BSTArray_hkRefPtr_hclClothData* array, unsigned int aiStart
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x141daa1f0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_DestructItems {
-
-// An hkArray of hkRefPtr<T>: only its data pointer is used here.  src: reasoned
-struct BSTArray_hkRefPtr_hclClothInstance {
-    hkReferencedObject** pBuffer;
-};
-
-// src: reasoned name (drops the references of count pointers from start and clears them)
-void ClearReferences(BSTArray_hkRefPtr_hclClothInstance* array, unsigned int aiStartIndex, unsigned int aiCount)
-{
-    hkReferencedObject** pointers = array->pBuffer + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; i++) {
-        if (pointers[i])
-            pointers[i]->removeReference();
-        pointers[i] = 0;
-    }
-}
-}   // namespace ns_BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x141daa2e0  bscore/BSTScatterTable.h:236
 struct HashEntry
@@ -3082,9 +2966,18 @@ int bhkWorld_QNumClothUpdateSteps(void)
 // @f4 0x141daa460  bshavok/BSClothUtils.h:201
 // mov rax, qword ptr [rcx + 0x30]. // src: reasoned name
 
+namespace BSClothUtils
+{
+    struct BSTransformSet
+    {
+        char pad0[0x30];
+        void* spSkeleton; // +0x30
+    };
+}
+
 void* BSClothUtils_BSTransformSet_QSkeleton(void* self, void* a2)
 {
-    return *(void**)((char*)self + 0x30);
+    return ((BSClothUtils::BSTransformSet*)self)->spSkeleton;
 }
 
 // @f4 0x141daa470  bscore/BSTScatterTable.h:163
@@ -3527,13 +3420,6 @@ StreamCursor StreamReader::BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaSc
 
 // @f4 0x141daace0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkRootLevelContainer {
-extern uint8_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void*, void*, int) throw();
-void hkStringPtr_ctor_2(void*, const void*) throw();
-
-
-
-
 struct NamedVariant {
     hkStringPtr m_name;
     hkStringPtr m_className;
@@ -3546,25 +3432,8 @@ struct NamedVariant {
     {
     }
 };
-
-class hkArray {
-public:
-    NamedVariant* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void pushBack(const NamedVariant& e);
-};
-
-void hkArray::pushBack(const NamedVariant& e)
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, this, 0x18);
-    }
-    new (&m_data[m_size]) NamedVariant(e);
-    m_size++;
-}
 }   // namespace ns_hkArray_pushBack_hkRootLevelContainer
+template void hkArray<ns_hkArray_pushBack_hkRootLevelContainer::NamedVariant, hkContainerHeapAllocator>::pushBack(const ns_hkArray_pushBack_hkRootLevelContainer::NamedVariant&);
 
 // @f4 0x142af7ed0  bshavok/BSClothExtraData.cpp:32
 namespace ns_init_BSClothExtraData_ExtraDataStr {

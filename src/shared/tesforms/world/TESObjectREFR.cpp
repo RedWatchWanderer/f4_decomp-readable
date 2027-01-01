@@ -1607,7 +1607,7 @@ struct Info { uint8_t unk00[0x51]; bool bVoiceDone; };
 struct TESObjectREFR { uint8_t unk00[0x100]; ExtraDataList* spExtraList; };
 bool TESObjectREFR_IsTalking(const TESObjectREFR* self)
 {
-    Info* psayextra = (Info*)GetSayToTopicInfoExtraData(self->spExtraList);
+    ExtraSayToTopicInfo* psayextra = (ExtraSayToTopicInfo*)GetSayToTopicInfoExtraData(self->spExtraList);
     bool bdone = false;
     if (psayextra) bdone = !psayextra->bVoiceDone;
     return bdone;
@@ -2218,7 +2218,7 @@ extern "C" void TESObjectREFR_SayToCallBack(void* apRef, bool abSucceeded)
     if (pform == nullptr) {
         return;
     }
-    void* pref = reinterpret_cast<TESForm*>(pform)->IsReference();
+    TESObjectREFR* pref = reinterpret_cast<TESForm*>(pform)->IsReference();
     if (pref == nullptr) {
         return;
     }
@@ -4339,12 +4339,12 @@ struct TESObjectREFR {
     uint64_t unkD8;  // D8
     TESBoundObject* data_pObjectReference;  // E0
 
-    void TESObjectREFR_GetDangerous();
+    bool TESObjectREFR_GetDangerous();
 };
 
-void TESObjectREFR::TESObjectREFR_GetDangerous()
+bool TESObjectREFR::TESObjectREFR_GetDangerous()
 {
-    data_pObjectReference->GetDangerous();
+    return data_pObjectReference->GetDangerous();
 }
 }   // namespace ns_TESObjectREFR_GetDangerous
 
@@ -8470,11 +8470,6 @@ public:
   char pad08[0x120 - 8];
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-};
-
 template <class T> struct NiTObjectArray {
   void *vtbl;
   T *m_pBase;
@@ -8585,7 +8580,7 @@ void TESObjectREFR::ShowDefaultOffAddonLights(NiNode *apNode, bool abShow, bool 
     }
   }
   for (unsigned int n = 0; n < apNode->m_kChildren.GetSize(); ++n) {
-    NiAVObject *pobj = apNode->m_kChildren.GetAt(n).m_pObject;
+    NiAVObject *pobj = apNode->m_kChildren.GetAt(n);
     if (pobj) {
       NiNode *pnode = pobj->IsNode();
       if (pnode)
@@ -8626,7 +8621,7 @@ extern "C" void BSUtilities_GetObjectByName(void* self, void* name, uint8_t flag
 
 extern "C" void TESObjectREFR_GetLookAtNode(void* self)
 {
-    void* p3d = reinterpret_cast< ::TESObjectREFR*>(self)->Get3D();
+    NiAVObject* p3d = reinterpret_cast< ::TESObjectREFR*>(self)->Get3D();
     if (p3d != nullptr) {
         BSUtilities_GetObjectByName(p3d, &FixedStrings_strLookAtNode, 1, 1);
     }
@@ -9706,7 +9701,7 @@ extern "C" void BGSScene_SetCurrentActionComplete(void* self, void* obj, uint32_
 
 extern "C" void TESObjectREFR_SetCurrentSceneActionComplete(TESObjectREFR* self, uint32_t aeType)
 {
-    void* pscene = reinterpret_cast< ::TESObjectREFR*>(self)->GetCurrentScene();
+    BGSScene* pscene = reinterpret_cast< ::TESObjectREFR*>(self)->GetCurrentScene();
     if (pscene != nullptr) {
         BGSScene_SetCurrentActionComplete(pscene, self, aeType);
     }
@@ -11460,7 +11455,7 @@ void TESObjectREFR::AddLight()
     }
 
     ExtraDataList* extraList = *(ExtraDataList**)((uint8_t*)self + 0xe0);
-    if (extraList == nullptr || *(uint8_t*)((uint8_t*)extraList + 0x1a) != 0x22 || self == pPlayer)
+    if (extraList == nullptr || ((TESBoundObject*)extraList)->cFormType != 0x22 || self == pPlayer)
         return;
 
     if (ExtraDataList_GetLitWaterRefs(*(ExtraDataList**)((uint8_t*)self + 0x100)) != nullptr)
@@ -11936,7 +11931,7 @@ void PlayerCharacter_SetCurrentCommandTarget(PlayerCharacter* state, bool keep);
 
 int32_t ExtraDataList_GetAmmoCount(ExtraDataList* extra);
 void ExtraDataList_SetAmmoCount(ExtraDataList* extra, int32_t count);
-bool RemoveCountExtraData(ExtraDataList* extra);
+void RemoveCountExtraData(ExtraDataList* extra);
 void ExtraDataList_DuplicateExtraListForContainer(ExtraDataList* extra, ExtraDataList* source);
 bool ExtraDataList_GetExtraFlag(ExtraDataList* extra, uint32_t type);
 void ExtraDataList_SetExtraFlag(ExtraDataList* extra, uint32_t type, bool value);
@@ -12001,7 +11996,7 @@ void TESObjectREFR::TESObjectREFR_AddReferenceItem(TESObjectREFR* apObject, int3
     if (apObject == pPlayer->pCommandTarget)
         PlayerCharacter_SetCurrentCommandTarget(pPlayer, false);
 
-    int32_t iammocount = ExtraDataList_GetAmmoCount(apObject->spExtraList);
+    unsigned int iammocount = ExtraDataList_GetAmmoCount(apObject->spExtraList);
     if (iammocount)
     {
         ExtraDataList_SetAmmoCount(apObject->spExtraList, 0);
@@ -18429,12 +18424,12 @@ struct TESObjectREFR {
     uint64_t unkD8;  // D8
     TESBoundObject* data_pObjectReference;  // E0
 
-    void TESObjectREFR_GetRandomAnim();
+    bool TESObjectREFR_GetRandomAnim();
 };
 
-void TESObjectREFR::TESObjectREFR_GetRandomAnim()
+bool TESObjectREFR::TESObjectREFR_GetRandomAnim()
 {
-    data_pObjectReference->GetRandomAnim();
+    return data_pObjectReference->GetRandomAnim();
 }
 }   // namespace ns_TESObjectREFR_GetRandomAnim
 
@@ -25866,7 +25861,7 @@ uint32_t BGSWaterCollisionManager_ProcessBody(hknpBodyId id, void* world, float 
 
 // src: reasoned name (TESObjectREFR virtual slot 193; tests the id against the parent cell's world)
 bool TESObjectREFR_ProcessInWater(TESObjectREFR* ref, hknpBodyId aBodyId, float afWaterHeight, float afDeltaTime) {
-    void* pphysicsWorld;
+    hknpBSWorld* pphysicsWorld;
     if (ref->pParentCell)
         pphysicsWorld = TESObjectCELL_GetbhkWorld(ref->pParentCell)->spWorldNP;
     else

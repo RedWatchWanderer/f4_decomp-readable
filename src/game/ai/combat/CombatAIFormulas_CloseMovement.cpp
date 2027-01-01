@@ -42,6 +42,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/TESCombatStyle.h"
+#include "NiPointer.h"
 
 // @f4 0x14123bfe0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAIFormulas_CloseMovement_lambda_3917b636_operator_call {
@@ -253,7 +254,6 @@ public:
 
 // Member types inferred from the inventory and equipment constructors and their save routines.
 class CombatInventoryItem;
-template<class T> class NiPointer { T* m_pObject; };
 class CombatEquipment
 {
     BSTArray<NiPointer<CombatInventoryItem> > items; // name inferred
@@ -1017,10 +1017,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_CloseMovement {
 extern float fHk2BSScaleSC_CombatAIFormulas_CloseMovement;
 extern float fBS2HkScaleSC_CombatAIFormulas_CloseMovement;
 
-float init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_CloseMovement()
+void init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_CloseMovement()
 {
     fBS2HkScaleSC_CombatAIFormulas_CloseMovement = 1.0f / fHk2BSScaleSC_CombatAIFormulas_CloseMovement;
-    return 1.0f / fHk2BSScaleSC_CombatAIFormulas_CloseMovement;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_CloseMovement
 

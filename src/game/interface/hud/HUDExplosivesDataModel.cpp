@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDExplosivesDataModel in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -26,6 +27,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class ExplosiveIndicatorResultEvent;
@@ -1787,123 +1790,22 @@ void* HUDExplosivesDataModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDExplosivesDataModel_scalar_deleting_dtor
 
 // @f4 0x140a33430  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>* const&);
 
 // @f4 0x140a33490  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSTEventSink_ExplosiveIndicatorResultEvent {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_ExplosiveIndicatorResultEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSTEventSink_ExplosiveIndicatorResultEvent
+template unsigned int BSTArray<BSTEventSink<ExplosiveIndicatorResultEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ExplosiveIndicatorResultEvent>* const&);
 
 // @f4 0x140a334f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_Add {
-
-// BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>
-struct HUDExplosiveIndicatorDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const HUDExplosiveIndicatorData& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t HUDExplosiveIndicatorDataArray::Add(const HUDExplosiveIndicatorData& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(HUDExplosiveIndicatorData));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<HUDExplosiveIndicatorData*>(data)[iindex]) HUDExplosiveIndicatorData(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::Add(const HUDExplosiveIndicatorData&);
 
 // @f4 0x140a33570  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
-struct BSTEventSinkBSTValueRequestEventExplosiveIndicatorResultEvent;  // BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventExplosiveIndicatorResultEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSTValueRequestEventExplosiveIndicatorResultEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSTValueRequestEventExplosiveIndicatorResultEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a335b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTEventSink_ExplosiveIndicatorResultEvent {
-struct BSTEventSinkExplosiveIndicatorResultEvent;  // BSTEventSink<ExplosiveIndicatorResultEvent>
-
-// BSTArray<BSTEventSink<ExplosiveIndicatorResultEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkExplosiveIndicatorResultEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkExplosiveIndicatorResultEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkExplosiveIndicatorResultEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_ExplosiveIndicatorResultEvent
+template unsigned int BSTArray<BSTEventSink<ExplosiveIndicatorResultEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a335f0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_HUDExplosiveIndicatorData {
-// A BSTArray of 0xc-byte items on the engine heap (allocator at +0, count at +0x10).
-struct HeapArrayC : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0xc-byte item through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_HUDExplosiveIndicatorData(HeapArrayC* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0xc);
-}
-}   // namespace ns_BSTArray_AddUninitialized_HUDExplosiveIndicatorData
+template unsigned int BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a33630  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_BroadcastEvent {
@@ -2000,67 +1902,13 @@ void BSTValueEventSource_ExplosiveIndicatorResultEvent_BroadcastEvent(__int64 ob
 }   // namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_BroadcastEvent
 
 // @f4 0x140a33790  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
-struct BSTEventSinkBSTValueRequestEventExplosiveIndicatorResultEvent;  // BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventExplosiveIndicatorResultEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventExplosiveIndicatorResultEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a337c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTEventSink_ExplosiveIndicatorResultEvent {
-struct BSTEventSinkExplosiveIndicatorResultEvent;  // BSTEventSink<ExplosiveIndicatorResultEvent>
-
-// BSTArray<BSTEventSink<ExplosiveIndicatorResultEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkExplosiveIndicatorResultEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkExplosiveIndicatorResultEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTEventSink_ExplosiveIndicatorResultEvent
+template void BSTArray<BSTEventSink<ExplosiveIndicatorResultEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a337f0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_Clear {
-struct HUDExplosiveIndicatorData;  // HUDExplosiveIndicatorData
-
-// BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>
-struct HUDExplosiveIndicatorDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void HUDExplosiveIndicatorDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_Clear
+template void BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a33820  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_ClearValue {
@@ -2145,23 +1993,7 @@ void BSTOptional_HUDExplosiveIndicatorDataArray_DestructValue(BSTOptional_HUDExp
 }   // namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_DestructValue
 
 // @f4 0x140a339f0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_InitialReserve {
-// A BSTArray on the engine heap, seen as its allocator and base parts.
-struct HeapArrayParts {
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;                // 10
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
-                   uint32_t itemSize);  // reserves room for count items
-
-// src: reasoned name (BSTArray<T>::reserve, one instance of the template). Makes room for count items of 0xc bytes
-// through a temporary heap-allocator functor.
-void BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_InitialReserve(HeapArrayParts* array, uint32_t aiReserveSize)
-{
-    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), aiReserveSize, 0xc);
-}
-}   // namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140a33a30  bscore/BSTOptional.h:306
 // src: reasoned name. What the check fills in (unused here).
@@ -2285,36 +2117,10 @@ void BSTGlobalEvent_EventSourceExplosiveIndicatorResultEventSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ExplosiveIndicatorResultEvent
 
 // @f4 0x140a33b20  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
-struct BSTEventSinkBSTValueRequestEventExplosiveIndicatorResultEvent;  // BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventExplosiveIndicatorResultEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventExplosiveIndicatorResultEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventExplosiveIndicatorResultEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a33b50  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTEventSink_ExplosiveIndicatorResultEvent {
-struct BSTEventSinkExplosiveIndicatorResultEvent;  // BSTEventSink<ExplosiveIndicatorResultEvent>
-
-// BSTArray<BSTEventSink<ExplosiveIndicatorResultEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkExplosiveIndicatorResultEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkExplosiveIndicatorResultEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkExplosiveIndicatorResultEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTEventSink_ExplosiveIndicatorResultEvent
+template void BSTArray<BSTEventSink<ExplosiveIndicatorResultEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a33b80  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ExplosiveIndicatorResultEvent_Notify {
@@ -2627,145 +2433,16 @@ bool BSTValueEventSource_ExplosiveIndicatorResultEvent::BSTValueEventSource_Expl
 }   // namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_QHasValue
 
 // @f4 0x140a34190  bscore/bstevent.h:131
-namespace ns_BSTEventSource_RegisterSink_ExplosiveIndicatorResultEvent {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_RegisterSink_ExplosiveIndicatorResultEvent(BSTEventSource* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pendingRegisters;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    uint32_t index = source->pPendingUnregistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingUnregistersA.RemoveAt(index);
-    uint32_t count = source->mLock.lockCount;
-    if (count - 1 == 0)
-    {
-        source->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
-    }
-    else
-    {
-        _InterlockedDecrement((long*)&source->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_RegisterSink_ExplosiveIndicatorResultEvent
+template void BSTEventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent> >::RegisterSink(BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>*);
 
 // @f4 0x140a34340  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
-void BSTArray_RemoveFast_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a343a0  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSTEventSink_ExplosiveIndicatorResultEvent(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<BSTEventSink<ExplosiveIndicatorResultEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a34400  bscore/BSTArray.inl:451
-namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 12);
-}
-}   // namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140a34440  bscore/BSTArray.inl:380
 namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_SetSize {
@@ -2942,112 +2619,7 @@ void BSTArrayInternal_SwapItems_HUDExplosiveIndicatorData_12_Swap(Arg* apItem1, 
 }   // namespace ns_BSTArrayInternal_SwapItems_HUDExplosiveIndicatorData_12_Swap
 
 // @f4 0x140a346f0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_UnregisterSink_ExplosiveIndicatorResultEvent {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    long count = static_cast<long>(lock.lockCount);
-    if (count - 1 == 0) {
-        lock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock.lockCount, 0, count);
-    } else {
-        _InterlockedDecrement((long*)&lock.lockCount);
-    }
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_UnregisterSink_ExplosiveIndicatorResultEvent
+template void BSTEventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent> >::UnregisterSink(BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>*);
 
 // @f4 0x142a79f70  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExplosivesDataModel {
@@ -3056,7 +2628,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExplosivesDataModel() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExplosivesDataModel() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3065,7 +2637,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExp
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExplosivesDataModel);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExplosivesDataModel);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExplosivesDataModel
 
@@ -3121,9 +2693,9 @@ typedef void (*ExitCallback)();
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDExplosivesDataModel();
 int atexit_atonexit(ExitCallback callback);
 
-int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDExplosivesDataModel()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDExplosivesDataModel()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDExplosivesDataModel);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDExplosivesDataModel);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDExplosivesDataModel
 
@@ -3163,10 +2735,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDExplosivesDataModel {
 extern float fHk2BSScaleSC_HUDExplosivesDataModel;
 extern float fBS2HkScaleSC_HUDExplosivesDataModel;
 
-float init_bhkConvert_fBS2HkScaleSC_HUDExplosivesDataModel()
+void init_bhkConvert_fBS2HkScaleSC_HUDExplosivesDataModel()
 {
     fBS2HkScaleSC_HUDExplosivesDataModel = 1.0f / fHk2BSScaleSC_HUDExplosivesDataModel;
-    return 1.0f / fHk2BSScaleSC_HUDExplosivesDataModel;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDExplosivesDataModel
 

@@ -180,7 +180,7 @@ struct EntryOwner {
 // Creates a new entry, appends it to the list and returns its index.
 uint32_t EntryOwner::TESFaction_AddRankData()
 {
-    uint32_t iindex = 0;
+    int iindex = 0;
     Entry* pdata = new Entry();
     SimpleList<Entry>::Node* last = 0;
     SimpleList<Entry>::Node* plist = &m_rankDataList.head;

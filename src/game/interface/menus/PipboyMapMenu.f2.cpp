@@ -82,16 +82,6 @@ void nsPipboy_LocalMap_GetLocalMapCameraExtents(NiPoint3 &arTopLeft, NiPoint3 &a
 
 // @f4 0x140b89070  game/interface/menus/PipboyMapMenu.cpp:307
 namespace ns_nsPipboy_LocalMap_RenderCompanionLocalMap {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3& operator=(const NiPoint3& p) { x = p.x; y = p.y; z = p.z; return *this; }
-    NiPoint3 operator+(const NiPoint3& p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
-    NiPoint3 operator*(float k) const { return NiPoint3(x * k, y * k, z * k); }
-    bool operator==(const NiPoint3& p) const { return x == p.x && y == p.y && z == p.z; }
-};
 struct LocalMapBounds { NiPoint3 TopLeft, TopRight, BottomLeft; };
 struct NiFrustum {
     float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;

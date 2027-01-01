@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptCombatEventHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -28,6 +29,7 @@
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
 #include "layout/BSTSmartPointer_Object.h"
+#include "BSFixedString.h"
 
 // @f4 0x1412ea6e0  game/script/eventhandlers/BGSGameScriptCombatEventHandler.cpp:1500
 namespace ns_GameScript_CombatEventHandler_DropAllRunningData {
@@ -1715,8 +1717,7 @@ bool GameScript::HitFilterSet::Load(
 
     filters.Clear();
 
-    uint32_t index = 0;
-    while (retVal && index < count)
+    for (uint32_t index = 0; retVal && index < count; ++index)
     {
         HitFilter newFilter;
         retVal = GameScript_HitFilter_Load(&newFilter, aHandleReaderWriter, aStorage);
@@ -1724,7 +1725,6 @@ bool GameScript::HitFilterSet::Load(
         {
             filters.PushBack(newFilter);
         }
-        ++index;
     }
     return retVal;
 }
@@ -2424,18 +2424,6 @@ public:
     uint16_t sMaxLen;  // 40A
 };
 
-// src: modding community (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSFixedString& operator=(const char* apString);
-    const char* QString() const;
-
-    void* pData;
-};
 
 namespace BSScript
 {

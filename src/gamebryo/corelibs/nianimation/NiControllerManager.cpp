@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiControllerManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -209,12 +210,12 @@ void NiControllerManager::CopyMembers(Object2* pkDest, void* kCloning)
     int value9 = 0;
     if (0 < m_kSequenceArray_m_usSize)
     {
-        int ui = 0;
+        unsigned int ui = 0;
         do
         {
-            if ((((void**)m_kSequenceArray_m_pBase)[(unsigned int)ui]) != 0)
+            if ((((void**)m_kSequenceArray_m_pBase)[ui]) != 0)
             {
-                NiControllerSequence* pkSequence = (NiControllerSequence*)(((void**)m_kSequenceArray_m_pBase)[(unsigned int)ui]);
+                NiControllerSequence* pkSequence = (NiControllerSequence*)(((void**)m_kSequenceArray_m_pBase)[ui]);
                 void* result2 = pkSequence->CreateClone(kCloning);
                 if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
                 {
@@ -269,7 +270,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t NiControllerManager_LoadBinary(uint64_t self, uint64_t kStream)
+void NiControllerManager_LoadBinary(uint64_t self, uint64_t kStream)
 {
     uint8_t bCumulative;
     NiTimeController_LoadBinary();
@@ -289,16 +290,16 @@ uint64_t NiControllerManager_LoadBinary(uint64_t self, uint64_t kStream)
             const uint32_t atomicValue1201 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value871)->value));
             if (!(atomicValue1201 != 0)) {
                 const uint64_t value1261 = *reinterpret_cast<const uint64_t*>(value871);
-                const uint64_t callResult1291 = reinterpret_cast<DispatchInterface_81*>(value871)->DeleteThis();
-                return callResult1291;
+                reinterpret_cast<DispatchInterface_81*>(value871)->DeleteThis();
+                return;
             } else {
-                return callResult821;
+                return;
             }
         } else {
-            return callResult821;
+            return;
         }
     } else {
-        return callResult821;
+        return;
     }
 }
 
@@ -397,7 +398,7 @@ void NiTimeController_SaveBinary(NiControllerManager* manager, NiStream& stream)
 void NiControllerManager::SaveBinary(NiStream& stream)
 {
     NiTimeController_SaveBinary(this, stream);
-    bool bCumulative = m_bCumulative;
+    unsigned char bCumulative = m_bCumulative;
     stream.m_pkOstr->Write(&bCumulative, 1);
     uint32_t uiNumSequences = m_kSequenceArray_m_usSize;
     stream.m_pkOstr->Write(&uiNumSequences, 4);
@@ -713,12 +714,6 @@ void NiControllerManager_RemoveSequence(void* self, NiControllerSequence* pkSequ
 
 // @f4 0x141c0d9a0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:289
 namespace ns_NiControllerManager_RemoveAllSequences {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 
 template <class T>
@@ -3198,15 +3193,11 @@ extern "C" void NiControllerManager_PostLinkObject(NiControllerManager* self)
 {
     NiObject_PostLinkObject(self);
     void* pkRoot = self->m_pkTarget;
-    uint32_t ui = 0;
-    if (ui < self->m_kSequenceArray_m_usSize) {
-        do {
-            void* pkSequence = self->m_kSequenceArray_m_pBase[ui];
-            if (pkSequence != nullptr) {
-                NiControllerSequence_StoreTargets(pkSequence, pkRoot);
-            }
-            ui = ui + 1;
-        } while (ui < self->m_kSequenceArray_m_usSize);
+    for (uint32_t ui = 0; ui < self->m_kSequenceArray_m_usSize; ++ui) {
+        void* pkSequence = self->m_kSequenceArray_m_pBase[ui];
+        if (pkSequence != nullptr) {
+            NiControllerSequence_StoreTargets(pkSequence, pkRoot);
+        }
     }
 }
 }   // namespace ns_NiControllerManager_PostLinkObject
@@ -3240,52 +3231,48 @@ struct NiControllerSequence {
 
 extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager* self, NiInterpolator* apInterpolator, bool abActiveOnly)
 {
-    uint32_t n = 0;
-    if (n < self->m_kSequenceArray_m_usSize) {
-        do {
-            void** arr = self->m_kSequenceArray_m_pBase;
-            void* rbx = arr[n];
-            if (rbx != nullptr) {
-                RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rbx) + 8);
-                _InterlockedIncrement(&rc->refCount);
-                bool skip = false;
-                if (abActiveOnly != 0) {
-                    Inner* inner = reinterpret_cast<Inner*>(rbx);
-                    if (inner->unk68 == 0) {
-                        skip = true;
-                    }
-                }
-                if (!skip) {
-                    Inner* inner = reinterpret_cast<Inner*>(rbx);
-                    uint32_t count = inner->unk18;
-                    uint32_t i = 0;
-                    if (count != 0) {
-                        uint8_t* rax = inner->unk20;
-                        do {
-                            void* pint = *reinterpret_cast<void**>(rax);
-                            if (pint != nullptr) {
-                                if (pint == apInterpolator) {
-                                    long old = _InterlockedDecrement(&rc->refCount);
-                                    if (old == 0) {
-                                        void** vtbl = *reinterpret_cast<void***>(rbx);
-                                        reinterpret_cast<NiControllerSequence*>(rbx)->DeleteThis();
-                                    }
-                                    return rbx;
-                                }
-                            }
-                            ++i;
-                            rax += 0x20;
-                        } while (i < count);
-                    }
-                }
-                long old = _InterlockedDecrement(&rc->refCount);
-                if (old == 0) {
-                    void** vtbl = *reinterpret_cast<void***>(rbx);
-                    reinterpret_cast<NiControllerSequence*>(rbx)->DeleteThis();
+    for (uint32_t n = 0; n < self->m_kSequenceArray_m_usSize; ++n) {
+        void** arr = self->m_kSequenceArray_m_pBase;
+        void* rbx = arr[n];
+        if (rbx != nullptr) {
+            RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rbx) + 8);
+            _InterlockedIncrement(&rc->refCount);
+            bool skip = false;
+            if (abActiveOnly != 0) {
+                Inner* inner = reinterpret_cast<Inner*>(rbx);
+                if (inner->unk68 == 0) {
+                    skip = true;
                 }
             }
-            ++n;
-        } while (n < self->m_kSequenceArray_m_usSize);
+            if (!skip) {
+                Inner* inner = reinterpret_cast<Inner*>(rbx);
+                uint32_t count = inner->unk18;
+                uint32_t i = 0;
+                if (count != 0) {
+                    uint8_t* rax = inner->unk20;
+                    do {
+                        void* pint = *reinterpret_cast<void**>(rax);
+                        if (pint != nullptr) {
+                            if (pint == apInterpolator) {
+                                long old = _InterlockedDecrement(&rc->refCount);
+                                if (old == 0) {
+                                    void** vtbl = *reinterpret_cast<void***>(rbx);
+                                    reinterpret_cast<NiControllerSequence*>(rbx)->DeleteThis();
+                                }
+                                return rbx;
+                            }
+                        }
+                        ++i;
+                        rax += 0x20;
+                    } while (i < count);
+                }
+            }
+            long old = _InterlockedDecrement(&rc->refCount);
+            if (old == 0) {
+                void** vtbl = *reinterpret_cast<void***>(rbx);
+                reinterpret_cast<NiControllerSequence*>(rbx)->DeleteThis();
+            }
+        }
     }
     return nullptr;
 }
@@ -3308,18 +3295,14 @@ struct NiControllerSequence {
 
 extern "C" bool NiControllerManager_StopTransSourceSequence(NiControllerManager* self, float fEaseOutTime)
 {
-    uint32_t ui = 0;
-    if (self->m_kActiveSequences_m_uiUsed > 0) {
-        do {
-            NiControllerSequence* pkSequence = static_cast<NiControllerSequence*>(self->m_kActiveSequences_m_pBase[ui]);
-            if (pkSequence->m_eState == 4) {
-                void** vt = static_cast<void**>(pkSequence->vtable);
-                typedef void (*Fn)(NiControllerSequence*, float, int);
-                Fn fn = reinterpret_cast<Fn>(vt[0x140 / 8]);
-                fn(pkSequence, fEaseOutTime, 0);
-            }
-            ++ui;
-        } while (ui < self->m_kActiveSequences_m_uiUsed);
+    for (uint32_t ui = 0; ui < self->m_kActiveSequences_m_uiUsed; ++ui) {
+        NiControllerSequence* pkSequence = static_cast<NiControllerSequence*>(self->m_kActiveSequences_m_pBase[ui]);
+        if (pkSequence->m_eState == 4) {
+            void** vt = static_cast<void**>(pkSequence->vtable);
+            typedef void (*Fn)(NiControllerSequence*, float, int);
+            Fn fn = reinterpret_cast<Fn>(vt[0x140 / 8]);
+            fn(pkSequence, fEaseOutTime, 0);
+        }
     }
     return false;
 }
@@ -3798,11 +3781,10 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
             ui = (unsigned int)(ui + (unsigned int)1);
             v1017 = (__int64)(v1017 + (__int64)8);
             if (ui < v1009) goto LocalL;
-            goto LCopy;
+        } else {
+            v1015 = (__int64)(v1018);
         }
-        v1015 = (__int64)(v1018);
     }
-    LCopy:;
     v1019 = (unsigned char)((unsigned char)0);
     if (v1015 == (__int64)0) {
         if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
@@ -3958,17 +3940,13 @@ void BSTScatterTableBase_KillTable_NiControllerSequence(BSTScatterTableBase* con
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -4933,7 +4911,7 @@ void BSTScatterTableKernel_ConstructEntry_NiControllerSequence(ChainTarget* apEn
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_NiControllerSequence
 
@@ -5201,7 +5179,7 @@ void BSTScatterTableKernel_InitializeTable_NiControllerSequence(BSTScatterTableK
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;
@@ -5507,18 +5485,11 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& hash, uint64_t value, unsigned int seed);
 }
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& rhs);
-    const char* data;
-};
-
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
 template <> struct BSTScatterTableDefaultHashPolicy<BSFixedString> {
     static size_t Hash(const BSFixedString& key) {
         unsigned int hash;
-        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.data), 0);
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.pData), 0);
         return hash;
     }
 };

@@ -51,13 +51,13 @@ void DestroyINISetting_fSpecialIdlePickTime_Animation();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fSpecialIdlePickTime()
+void init_fSpecialIdlePickTime()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fSpecialIdlePickTime);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fSpecialIdlePickTime_Animation);
+	atexit_atonexit(DestroyINISetting_fSpecialIdlePickTime_Animation);
 }
 }   // namespace ns_init_fSpecialIdlePickTime

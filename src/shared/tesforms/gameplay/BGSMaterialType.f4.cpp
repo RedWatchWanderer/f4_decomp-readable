@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSMaterialType in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "NiPoint3.h"
@@ -8,6 +9,7 @@
 #include "shared/NiColor.h"
 #include "types/TESModel.h"
 #include "types/BGSImpactDataSet.h"
+#include "BSFixedString.h"
 
 // @f4 0x1404b2eb0  shared/tesforms/gameplay/BGSMaterialType.cpp:41
 namespace ns_BGSMaterialType_dtor {
@@ -23,14 +25,6 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& auiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-// src: PC_PDB_2019 (BSFixedString, reduced)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pData;   // 00
-};
 
 
 

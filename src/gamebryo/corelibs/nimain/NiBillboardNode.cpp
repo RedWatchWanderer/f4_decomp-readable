@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/nimain/NiBillboardNode in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include <intrin.h>
@@ -14,6 +16,7 @@
 #include "types/NiStream.h"
 #include "types/NiBillboardNode.h"
 #include "types/NiCamera.h"
+#include "NiPoint3.h"
 
 // @f4 0x141bb78a0  gamebryo/corelibs/nimain/NiBillboardNode.cpp:275
 namespace ns_NiBillboardNode_CreateClone {
@@ -328,26 +331,6 @@ namespace ns_NiBillboardNode_UpdateWorldData {
 
 // Private stand-ins until include/ has the types.
 
-// src: PDB 1.10.155 (members, constructors, assignment)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (base, constructors, the conversion to __m128, operator*, operator+); a point held in one SSE
 // register, 16-byte aligned, as its size and the game's aligned copies show

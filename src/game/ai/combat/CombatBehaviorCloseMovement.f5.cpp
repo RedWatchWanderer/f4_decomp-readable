@@ -17,6 +17,7 @@
 #include "types/CombatBlackboard.h"
 #include "types/CombatTargetMap.h"
 #include "types/CombatPath.h"
+#include "NiPointer.h"
 
 // @f4 0x1410f9cc0  game/ai/combat/CombatBehaviorCloseMovement.cpp:668
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -30,35 +31,6 @@ namespace ns_CombatBehaviorCircle_Enter {
 #define NIREFOBJECT_CTOR_SPECIAL_MEMBERS
 
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
-  NiPointer(T *p) {
-    if (p)
-      p->IncRefCount();
-    ptr = p;
-  }
-  NiPointer(const NiPointer &o) {
-    T *p = o.ptr;
-    if (p)
-      p->IncRefCount();
-    ptr = p;
-  }
-  void Release(T *p) { if (p) p->DecRefCount(); }
-  ~NiPointer() { Release(ptr); }
-  NiPointer &operator=(T *p) {
-    if (ptr != p) {
-      T *old = ptr;
-      if (p)
-        p->IncRefCount();
-      ptr = p;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
   unsigned iHandleEntryBits;
@@ -75,12 +47,12 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
     HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<Actor *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.ptr->m_uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.ptr != 0;
+  return spSmartPointerOut != 0;
 }
 
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
@@ -97,7 +69,7 @@ struct CombatHandlePtr_Actor {
   explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
       BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
-      pObject = spObject.ptr;
+      pObject = spObject;
     } else {
       pObject = source.direct;
     }
@@ -285,7 +257,7 @@ void CombatBehaviorCircle::Enter() {
           reservation->AddRef();
           NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath,
                         CombatPathUtilities_CreateStraightPath(spattacker.pObject, newLocation, -1.0f, 2));
-          spPath.ptr->Start();
+          spPath->Start();
           CombatBehaviorContextChild_GetContext_CombatBehaviorContextCloseMovement(this)->SetLocation(reservation);
           CheckPathTimer.fStartTime = AITimer_fTimer;
           CheckPathTimer.fTargetTime = 0.1f;
@@ -295,7 +267,7 @@ void CombatBehaviorCircle::Enter() {
       }
     }
   }
-  if (!spPath.ptr) {
+  if (!spPath) {
     CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
     CombatBehaviorThread_SetFailed(thread, true);
     CombatBehaviorThread_Ascend(thread);

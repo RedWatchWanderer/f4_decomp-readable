@@ -160,10 +160,8 @@ struct TableA : ScatterTable
         Entry* entry = entries;
         if (entry)
         {
-            uint32_t remaining = capacity;
-            while (remaining)
+            for (uint32_t remaining = capacity; remaining; --remaining)
             {
-                --remaining;
                 if (entry->next)
                 {
                     BSTScatterTableKernel_NoOpFunctor_uint_PipboyObject(entry, &entry->value);
@@ -187,9 +185,8 @@ struct TableB : ScatterTable
         if (entry)
         {
             uint32_t remaining = capacity;
-            while (remaining)
+            for (; remaining; --remaining)
             {
-                --remaining;
                 if (entry->next)
                 {
                     BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_TESObjectREFR(entry, &entry->value);
@@ -214,9 +211,8 @@ struct TableC : ScatterTable
         if (entry)
         {
             uint32_t remaining = capacity;
-            while (remaining)
+            for (; remaining; --remaining)
             {
-                --remaining;
                 if (entry->next)
                 {
                     BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_int(entry, &entry->value);
@@ -1273,7 +1269,7 @@ void BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_TESObjectREFR(ChainTar
         return;
     BSFixedStringCS_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_TESObjectREFR
 
@@ -2132,7 +2128,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyWorkshopData() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyWorkshopData() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2141,7 +2137,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyWorkshopData);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyWorkshopData);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyWorkshopData
 
@@ -2305,10 +2301,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyWorkshopData {
 extern float fHk2BSScaleSC_PipboyWorkshopData;
 extern float fBS2HkScaleSC_PipboyWorkshopData;
 
-float init_bhkConvert_fBS2HkScaleSC_PipboyWorkshopData()
+void init_bhkConvert_fBS2HkScaleSC_PipboyWorkshopData()
 {
     fBS2HkScaleSC_PipboyWorkshopData = 1.0f / fHk2BSScaleSC_PipboyWorkshopData;
-    return 1.0f / fHk2BSScaleSC_PipboyWorkshopData;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyWorkshopData
 

@@ -4776,33 +4776,6 @@ public:
 
 
 
-// A smart pointer to a scene graph object.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        T* pObject = arOther.m_pObject;
-        if (pObject) {
-            pObject->IncRefCount();
-        }
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    T* m_pObject;
-};
 
 // A BSTArray<NiPointer<NiAVObject> > on the heap allocator.  src: PC_PDB_2019 (BSTArray layout)
 class Unknown_ObjectArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -5069,7 +5042,7 @@ public:
 // src: PC_PDB_2019 0x140b1c9f0
 void ExamineMenu::HighlightWeaponPart()
 {
-    if (spWorkbenchRef.m_pObject) {
+    if (spWorkbenchRef) {
         Scaleform::GFx::Value shouldHighlight;
         if (MenuObj.GetMember("shouldHighlight", &shouldHighlight) && shouldHighlight.IsBool() && shouldHighlight.GetBool()) {
             BSShaderProperty::SetFlagRecurse(GetCurrent3D(), BSShaderProperty::BSSP_FLAG_VATS_TARGET_DRAW_ALL, true, true, BSShaderProperty::BSSP_FLAG_COUNT);

@@ -1,4 +1,5 @@
 // Functions of game/ai/Actor_Combat in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2087,16 +2088,6 @@ public:
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESBoundObject : public TESForm {};
 class TESObjectWEAP : public TESBoundObject {};
@@ -2352,15 +2343,6 @@ template <class T, class RefCount> class BSTSmartPointer {
 namespace BSStringPool {
 struct Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* entry;
-};
 
 class ActionInput {
 public:
@@ -2837,12 +2819,6 @@ void Actor::EndKillMove() {
 
 // @f4 0x140e04190  game/ai/Actor_Combat.cpp:4370
 namespace ns_Actor_EnterCover {
-class BSFixedString {
-public:
-  const char *data;
-  BSFixedString() throw();
-  ~BSFixedString() throw();
-};
 class TESIdleForm;
 
 class ActionInput {
@@ -3001,15 +2977,6 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount> class BSTSmartPointer { T* object; };
 namespace BSStringPool { struct Entry; }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* entry;
-};
-
 class ActionInput {
 public:
     enum ACTIONPRIORITY { kTry = 2 };
@@ -3117,7 +3084,6 @@ bool Actor::ExitCover()
 
 // @f4 0x140e04fb0  game/ai/Actor_Combat.cpp:4652
 namespace ns_Actor_PerformAction_BGSAction {
-class BSFixedString {public:const char* data;BSFixedString();~BSFixedString();};
 class ActionInput {
 public:
  enum ACTIONPRIORITY {kNormal=2};
@@ -4460,10 +4426,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_5eaa2077(Owner* owner, Visitor& ar
 
 // @f4 0x140e0ba90  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_be16747a {
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;              // +0x1a
-};
 
 struct Target {
     uint8_t unk00[0x38];
@@ -4879,10 +4841,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<lambda_f6564e63f8297b134410d9b3c3bc9223>(const lambda_f6564e63f8297b134410d9b3c3bc9223& arFunctor) const
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
-    const Stack* pstack = spStackData.ptr;
-    while (result == BSContainer::Continue && pstack) {
+    for (const Stack* pstack = spStackData.ptr; result == BSContainer::Continue && pstack; pstack = pstack->spNextStack.ptr) {
         result = arFunctor(*pstack);
-        pstack = pstack->spNextStack.ptr;
     }
     return result;
 }
@@ -5155,11 +5115,6 @@ void ProcessLists::ForHighProcessArray<SweepAttackFunctor>(SweepAttackFunctor& a
 
 // @f4 0x140e0c7a0  game/ai/Actor.h:1531
 namespace ns_Actor_GetCurrentItem_TESObjectLIGH_34 {
-struct TESForm
-{
-    uint8_t pad0[0x1a];
-    uint8_t cFormType;
-};
 
 struct TBO_InstanceData
 {

@@ -1,4 +1,6 @@
 // Functions of bssystem/Archive in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #define NIREFOBJECTDECREF_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
@@ -32,6 +34,7 @@
 #include "enums/ARCHIVE_TYPE.h"
 #include "layout/Archive.h"
 #include "layout/BSArchiveHeader_ArchiveFlag.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class Archive;
@@ -1981,9 +1984,9 @@ public:
 };
 
 // src: reasoned; vtable slot 7 with the value and a count of 1. Name unknown.
-void* ArchiveFile_Seek(ArchiveFile* stream, void* aiOffset)
+void ArchiveFile_Seek(ArchiveFile* stream, void* aiOffset)
 {
-    return stream->Seek(aiOffset, 1);
+    stream->Seek(aiOffset, 1);
 }
 }   // namespace ns_ArchiveFile_Seek
 
@@ -2274,7 +2277,7 @@ size_t ArchiveFile::ReadFromArchive(void *apReadBuffer, size_t auiByteCount,
   size_t current = spArchive->m_uiCurrentFilePos;
   __int64 ibufferStartPos = current - spArchive->m_uiBufferReadSize;
   if (ibufferStartPos <= (__int64)uiarchivePos && current > uiarchivePos) {
-    size_t ipos = uiarchivePos - ibufferStartPos;
+    __int64 ipos = uiarchivePos - ibufferStartPos;
     additional = spArchive->m_uiBufferReadSize - ipos;
     if (additional > auiByteCount)
       additional = auiByteCount;
@@ -2369,7 +2372,7 @@ size_t ArchiveFile_ReadString_wchar_t(ArchiveStream* file, void* arString)
     if (file->source) {
         EnterCriticalSection(file->source->lock);
     }
-    int64_t uiarchivePos = ArchiveStreamPosition(file) + file->offset;
+    unsigned __int64 uiarchivePos = ArchiveStreamPosition(file) + file->offset;
     if (ArchiveStreamPosition(file->source) != uiarchivePos) {
         file->source->Seek(uiarchivePos, 0);
     }
@@ -2390,11 +2393,6 @@ struct RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void EnterCriticalSection(RTL_CRITICAL_SECTION* lpSection);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(RTL_CRITICAL_SECTION* lpSection);
 
-// NiPointer<T>: smart pointer wrapper (src: reasoned)
-template <typename T>
-struct NiPointer {
-    T* m_pObject;
-};
 
 // Archive forward declaration (src: PDB 1.10.155)
 struct Archive;
@@ -2447,7 +2445,7 @@ struct Archive {
 // ArchiveFile::ReadString  // src: PDB 1.10.155
 uint64_t ArchiveFile_ReadString_char(ArchiveFile* pThis, BSStringT<char, -1, int>* arString, uint64_t auiMaxLength)
 {
-    Archive* pArchive = pThis->spArchive.m_pObject;
+    Archive* pArchive = pThis->spArchive;
     if (pArchive != nullptr) {
         EnterCriticalSection((RTL_CRITICAL_SECTION*)((char*)pArchive + 0x210));
     }
@@ -2459,7 +2457,7 @@ uint64_t ArchiveFile_ReadString_char(ArchiveFile* pThis, BSStringT<char, -1, int
     }
     int64_t targetPos = pos + pThis->iArchiveOffset;
 
-    Archive* pArchive2 = pThis->spArchive.m_pObject;
+    Archive* pArchive2 = pThis->spArchive;
     int64_t archivePos = (int64_t)pArchive2->iAuxTrueFilePos;
     if ((int32_t)archivePos == -1) {
         archivePos = pArchive2->uiTrueFilePos;
@@ -2469,12 +2467,12 @@ uint64_t ArchiveFile_ReadString_char(ArchiveFile* pThis, BSStringT<char, -1, int
         pArchive2->vtable->Seek(pArchive2, targetPos, 0);
     }
 
-    Archive* pArchive3 = pThis->spArchive.m_pObject;
+    Archive* pArchive3 = pThis->spArchive;
     uint64_t uibytesRead = pArchive3->vtable->ReadString(pArchive3, arString, pThis->uiFileSize);
 
     pThis->uiTrueFilePos += uibytesRead;
 
-    Archive* pArchive4 = pThis->spArchive.m_pObject;
+    Archive* pArchive4 = pThis->spArchive;
     if (pArchive4 != nullptr) {
         LeaveCriticalSection((RTL_CRITICAL_SECTION*)((char*)pArchive4 + 0x210));
     }
@@ -2621,9 +2619,9 @@ public:
 };
 
 // src: reasoned; vtable slot 7 with the value and a count of 1 (a second stream type). Name unknown.
-void* CompressedArchiveFile_Seek(CompressedArchiveFile* stream, void* aiOffset)
+void CompressedArchiveFile_Seek(CompressedArchiveFile* stream, void* aiOffset)
 {
-    return stream->Seek(aiOffset, 1);
+    stream->Seek(aiOffset, 1);
 }
 }   // namespace ns_CompressedArchiveFile_Seek
 
@@ -3515,45 +3513,10 @@ void* ScalarDeletingDestructor(CompressedArchiveFile* object, unsigned int flags
 }
 
 // @f4 0x141b60000  bscore/BSTArray.inl:602
-namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_Add {
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_BSHash_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& amValue)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSHash*, BSTArrayHeapAllocator>::Add(BSHash*&&);
 
 // @f4 0x141b60060  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_AddUninitialized {
-struct BSHash;  // BSHash
-
-// BSTArray<BSHash*, BSTArrayHeapAllocator>
-struct BSHashPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSHashPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSHash*));
-}
-}   // namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSHash*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141b600a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_AddUninitialized {
@@ -3574,25 +3537,7 @@ uint32_t NiPointerArchiveArray::AddUninitialized()
 }   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x141b60160  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_Clear {
-struct BSHash;  // BSHash
-
-// BSTArray<BSHash*, BSTArrayHeapAllocator>
-struct BSHashPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSHashPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSHash*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141b60190  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Clear {
@@ -4038,38 +3983,10 @@ int BSHash::BSHash_WildCardCompare(const BSHash* arHash) const
 }   // namespace ns_BSHash_WildCardCompare
 
 // @f4 0x141b60ac0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct Source {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_begin(Source* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
+template BSTArrayIterator<NiPointer<Archive>> BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x141b60ae0  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+template BSTArrayIterator<NiPointer<Archive>> BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::end();
 
 // @f4 0x142aee360  bssystem/Archive.cpp:242
 namespace ns_init_ArchiveManager_spLastArchive {

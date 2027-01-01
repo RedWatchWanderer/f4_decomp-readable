@@ -1,4 +1,8 @@
 // Functions of shared/misc/LocalMap in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
@@ -52,6 +56,8 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/TESWorldSpace.h"
+#include "NiPointer.h"
+#include "BSTArray.inl"
 
 // @f4 0x1401dc720  bsmain/BSModelDB.h:365
 namespace ns_LocalMap_lambda_3763db3e_ctor {
@@ -247,14 +253,6 @@ extern const __m128 DirectX_g_XMIdentityR2;
 extern const __m128 DirectX_g_XMNegateX;
 
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
-
 template <class T, class Ops>
 class BSTPoint3
 {
@@ -369,7 +367,7 @@ void LocalMapCamera::SetZRotation(float afRot)
         _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(col2, col2, 0x00), rot0), _mm_mul_ps(_mm_shuffle_ps(col2, col2, 0x55), rot1)),
         _mm_mul_ps(_mm_shuffle_ps(col2, col2, 0xaa), rot2));
 
-    NiMatrix3& localRotate = spCameraRoot.m_pObject->m_kLocal.m_Rotate;
+    NiMatrix3& localRotate = spCameraRoot->m_kLocal.m_Rotate;
     _mm_store_ss(&localRotate.m_pEntry[0].v.x, out0);
     _mm_store_ss(&localRotate.m_pEntry[1].v.x, out1);
     _mm_store_ss(&localRotate.m_pEntry[0].v.y, _mm_shuffle_ps(out0, out0, 0x55));
@@ -388,7 +386,7 @@ void LocalMapCamera::SetZRotation(float afRot)
     updateData.Flags = 0;
     updateData.RenderObjects = 0;
     updateData.FadeNodeDepth = 0;
-    spCameraRoot.m_pObject->Update(updateData);
+    spCameraRoot->Update(updateData);
 }
 }   // namespace ns_LocalMapCamera_SetZRotation
 
@@ -396,7 +394,7 @@ void LocalMapCamera::SetZRotation(float afRot)
 namespace ns_LocalMapCamera_SetExtents {
 extern float fMapLocalHeight_G_uValue_str;
 
-uint32_t LocalMapCamera_SetExtents(LocalMapCamera* self, uint64_t arMaxExtent, uint64_t arMinExtent)
+void LocalMapCamera_SetExtents(LocalMapCamera* self, uint64_t arMaxExtent, uint64_t arMinExtent)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arMaxExtent);
     *reinterpret_cast<uint32_t*>(&self->MaxExtent.x) = value1;
@@ -413,7 +411,6 @@ uint32_t LocalMapCamera_SetExtents(LocalMapCamera* self, uint64_t arMaxExtent, u
     const float value13 = fMapLocalHeight_G_uValue_str;
     const float value14 = self->MaxExtent.z;
     self->MaxExtent.z = (value13 + value14);
-    return value11;
 }
 }   // namespace ns_LocalMapCamera_SetExtents
 
@@ -1437,28 +1434,7 @@ void QuickSort_TESObjectCELL(CountedList* arArray, void* arFunctor) {
 }   // namespace ns_QuickSort_TESObjectCELL
 
 // @f4 0x1401df380  bscore/BSTArray.inl:56
-namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_uint {
-// BSTArray<PointerEntry, BSTArrayHeapAllocator>
-struct PointerEntryArray : BSTArrayHeapAllocator
-{
-    BSTArrayBase count;
-};
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* count);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFunctor* reserve,
-                   uint32_t capacity, uint32_t elementSize);
-
-// Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t aiReserveSize)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor(&array->count);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
-    return array;
-}
-}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x1401df3e0  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ctor {
@@ -2132,43 +2108,10 @@ void* TESCameraState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 }   // namespace ns_TESCameraState_scalar_deleting_dtor
 
 // @f4 0x1401e0280  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return iindex;
-}
+template unsigned int BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::Add(TESObjectCELL* const&);
 
 // @f4 0x1401e02e0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_AddUninitialized {
-struct TESObjectCELL;  // TESObjectCELL
-
-// BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>
-struct TESObjectCELLPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESObjectCELLPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectCELL*));
-}
-}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1401e0320  bsgraphics/win32/BSGraphicsRenderer.inl:352
 namespace ns_BSGraphics_Renderer_AlphaBlendStateSetWriteMode {
@@ -2869,26 +2812,7 @@ void BSInputEventUser::OnThumbstickEvent(const ThumbstickEvent*)
 }   // namespace ns_BSInputEventUser_HandleEvent_ThumbstickEvent
 
 // @f4 0x1401e0790  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve {
-// BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 8-byte items, with a functor
-// that lets it grow or free the array's BSTArrayHeapAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count);
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;  // 10
-};
-
-void Array::BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1401e07d0  gamebryo/corelibs/nimain/NiColor.inl:150
 namespace ns_NiColor_Linearize {
@@ -3020,7 +2944,7 @@ void BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(Nod
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -3061,7 +2985,7 @@ extern "C" void TESCameraState_SaveGame(TESCameraState*, BGSSaveFormBuffer*)
 }   // namespace ns_TESCameraState_SaveGame
 
 // @f4 0x1401e0e20  bsshader/shaders/BSEffectShaderProperty.h:213
-uint32_t BSEffectShaderProperty_SetBaseColor_NiColor(BSEffectShaderProperty* self, uint64_t aBaseColor)
+void BSEffectShaderProperty_SetBaseColor_NiColor(BSEffectShaderProperty* self, uint64_t aBaseColor)
 {
     BSShaderMaterial* value1 = self->pMaterial;
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(aBaseColor);
@@ -3072,7 +2996,6 @@ uint32_t BSEffectShaderProperty_SetBaseColor_NiColor(BSEffectShaderProperty* sel
     BSShaderMaterial* value7 = self->pMaterial;
     const uint32_t value8 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x8);
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(value7) + 0x50) = value8;
-    return value8;
 }
 
 // @f4 0x1401e0e40  gamebryo/corelibs/nimain/NiCullingProcess.h:116
@@ -3643,7 +3566,7 @@ extern float BackgroundColor;
 extern float BackgroundColor_g;
 extern float BackgroundColor_b;
 
-float init_BackgroundColor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void init_BackgroundColor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const float value1 = 2.2f;
     const float value2 = 0.5f;
@@ -3651,7 +3574,6 @@ float init_BackgroundColor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t
     BackgroundColor = powf;
     BackgroundColor_g = powf;
     BackgroundColor_b = powf;
-    return powf;
 }
 }   // namespace ns_init_BackgroundColor
 
@@ -3691,10 +3613,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_LocalMap {
 extern float fHk2BSScaleSC_LocalMap;
 extern float fBS2HkScaleSC_LocalMap;
 
-float init_bhkConvert_fBS2HkScaleSC_LocalMap()
+void init_bhkConvert_fBS2HkScaleSC_LocalMap()
 {
     fBS2HkScaleSC_LocalMap = 1.0f / fHk2BSScaleSC_LocalMap;
-    return 1.0f / fHk2BSScaleSC_LocalMap;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_LocalMap
 

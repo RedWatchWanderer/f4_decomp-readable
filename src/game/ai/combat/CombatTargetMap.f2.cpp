@@ -1,3 +1,4 @@
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 // Functions of game/ai/combat/CombatTargetMap in the original source (src: PDB 1.10.155).
 #include <float.h>
@@ -34,23 +35,6 @@ namespace ns_CombatTargetLocation_CheckPoint {
 // addr: 0x141092190
 // src: public symbol PC_PDB_2019 0x141092190
 // CombatTargetLocation::CheckPoint(arTargetLocation, arPoint, afAngleMult)
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-    NiPoint3& operator=(const NiPoint3& rhs) { x = rhs.x; y = rhs.y; z = rhs.z; return *this; }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const { return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z); }
-    float SqrLength() const { return x * x + y * y + z * z; }
-};
-
 
 class CombatTargetLocation
 {
@@ -825,21 +809,6 @@ bool CombatTargetReservation::GetUnreservedAngle(
 
 // @f4 0x141095da0  game/ai/combat/CombatTargetMap.cpp:1084
 namespace ns_CombatTargetMapUtilities_ReserveCurrentLocation {
-// src: PC_PDB_2019 NiPoint3; Cartesian components.
-class NiPoint3
-{
-public:
-    float GetZAngleFromVector() const;
-
-    float Length() const
-    {
-        return sqrtf(x * x + y * y + z * z);
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: reasoned from the aligned reference position and its SIMD subtraction.
 class __declspec(align(16)) NiPoint3A : public NiPoint3
@@ -1059,19 +1028,6 @@ bool CombatTargetMapUtilities::ReserveCurrentLocation(Actor* apActor, Actor* apT
 
 // @f4 0x141095ff0  game/ai/combat/CombatTargetMap.cpp:1119
 namespace ns_CombatPathingGoalPolicyFindTargetLocation_Setup {
-class NiPoint3 {
-public:
-  float x, y, z;
-  void operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-  }
-  float distanceSquared(const NiPoint3 &p) const {
-    float dx = x - p.x, dy = y - p.y, dz = z - p.z;
-    return dx * dx + dy * dy + dz * dz;
-  }
-};
 class BSPathingAvoidNode {
 public:
   enum AVOID_NODE_TYPE { kAvoidTargetArc = 3 };
@@ -1212,7 +1168,7 @@ void CombatPathingGoalPolicyFindTargetLocation::Setup(
   search->GoalTriangleKeyArray.clear();
   search->GoalLocationArray.clear();
   search->eState = ::CombatTargetLocationSearch::NONE;
-  if (start.Location.distanceSquared(goal.Location) <
+  if ((start.Location - goal.Location).SqrLength() <
           fCombatTargetLocationMaxDistance_uValue_str * fCombatTargetLocationMaxDistance_uValue_str &&
       BSTSingletonSDMBase_pinstanceS_Pathing->CheckLocationsConnected(prequest->start(),
                                              prequest->goal())) {
@@ -1223,7 +1179,7 @@ void CombatPathingGoalPolicyFindTargetLocation::Setup(
       pSearch->pBuilder->spSolution->bRequestGoalUnused = true;
       search = spTargetLocationSearch;
       float reach = search->fDistance;
-      if (start.Location.distanceSquared(search->TargetLocation) >
+      if ((start.Location - search->TargetLocation).SqrLength() >
           reach * reach) {
         prequest->RemoveAvoidNodes(BSPathingAvoidNode::kAvoidTargetArc);
         search = spTargetLocationSearch;
@@ -1254,17 +1210,6 @@ void CombatPathingGoalPolicyFindTargetLocation::Setup(
 
 // @f4 0x1410963f0  game/ai/combat/CombatTargetMap.cpp:1157
 namespace ns_CombatTargetMap_lambda_cbda6858_operator_call {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
-};
 
 struct BSPathingAvoidNode
 {
@@ -1984,7 +1929,6 @@ void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_Comb
 
 // @f4 0x14109cad0  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
-struct NiPoint3 { float x, y, z; };
 struct LocalVt { void* f0; uint32_t (*QNavmeshID)(void*); };
 struct Obj { LocalVt* vtbl; };
 struct BSFastNavmeshTriLocation { Obj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
@@ -2043,7 +1987,6 @@ void CombatNavmeshSearchT::InitStartNode(BSFastNavmeshTriLocation* arStartNode, 
 
 // @f4 0x14109cc20  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard {
-struct NiPoint3 { float x, y, z; };
 struct LocalVt { void* f0; uint32_t (*QNavmeshID)(void*); };
 struct Obj { LocalVt* vtbl; };
 struct BSFastNavmeshTriLocation { Obj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };

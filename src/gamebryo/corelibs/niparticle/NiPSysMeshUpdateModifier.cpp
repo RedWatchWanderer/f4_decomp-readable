@@ -669,7 +669,7 @@ void NiMeshPSysData::FillPool(unsigned int apArg2, NiAVObject* pkOriginal)
             int value7 = 0;
             if (0 < pkPool->m_usMaxSize)
             {
-                int uiLoop = 0;
+                unsigned int uiLoop = 0;
                 NiRefObject* result;
                 do
                 {

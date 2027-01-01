@@ -1,14 +1,7 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "shared/SWFToCodeFunctionHandler.h"
-class BSFixedString {
-    const char *pData;
-
-  public:
-    BSFixedString(const BSFixedString &);
-    ~BSFixedString();
-    BSFixedString &operator=(const BSFixedString &);
-    const char *QString() const;
-};
+#include "BSFixedString.h"
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;

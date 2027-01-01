@@ -435,7 +435,7 @@ bool BSMultiBoundAABB::WithinFrustum(const NiFrustumPlanes& aPlanes) const
 
     bool inside = true;
     int step = 1;
-    unsigned int iplaneActiveFlag = 1;
+    int iplaneActiveFlag = 1;
     int jstart = 0;
     unsigned int heightBits;
     memcpy(&heightBits, &HalfExtents.z, sizeof(heightBits));

@@ -2537,7 +2537,7 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextBow;
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextBow;
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextBow;
     if (witness != 2) {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextBow, 1, 0);
         if (witness == 1) {
@@ -2567,14 +2567,14 @@ uint64_t CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow(uint64_t, uint
 uint64_t BGSEquipIndex_SaveGame(uint64_t, uint64_t);
 uint64_t CombatObjectT_Save_CombatObject(uint64_t, uint64_t);
 
-uint64_t CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBow_SaveGame(uint64_t self, CombatBehaviorThread* apThread, uint64_t apSaveGameBuffer)
+void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBow_SaveGame(uint64_t self, CombatBehaviorThread* apThread, uint64_t apSaveGameBuffer)
 {
     const uint32_t value1 = apThread->uiStackPosition;
     const uint64_t value2 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow((static_cast<uint64_t>(value1) + value2), apSaveGameBuffer);
     BGSEquipIndex_SaveGame((static_cast<uint64_t>(value1) + value2) + 0x8, apSaveGameBuffer);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(value1) + value2));
-    return CombatObjectT_Save_CombatObject(apSaveGameBuffer, value5);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, value5);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBow_SaveGame
 
@@ -2746,7 +2746,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedBow() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedBow() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2755,7 +2755,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedBow);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedBow);
 }
 
 // @f4 0x142abeeb0  bsmain/bspointerhandlemanager.h:614

@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatController in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -900,22 +901,6 @@ public:
     uint8_t formType;
 };
 
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -1013,7 +998,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
@@ -1035,7 +1020,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {
@@ -2238,14 +2223,6 @@ bool CombatController::CanChangeTarget() const
 
 // @f4 0x14089ea60  game/ai/combat/CombatController.cpp:359
 namespace ns_CombatController_UpdateCurrentCombatStyle {
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 struct Block64
 {
@@ -3143,7 +3120,7 @@ void CombatController::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const {
         ActorPtr resolved(ref);
         apSaveGameBuffer->SaveFormID(resolved.value, 0);
     }
-    int icombatGroupID = pCombatGroup->uiGroupID;
+    unsigned int icombatGroupID = pCombatGroup->uiGroupID;
     apSaveGameBuffer->SaveData(&icombatGroupID, 4);
     apSaveGameBuffer->SaveDataEndian(&eCurrentStance, 4, 4, 0);
     apSaveGameBuffer->SaveDataEndian(&eDesiredStance, 4, 4, 0);
@@ -3228,13 +3205,6 @@ class BGSLoadFormBuffer;
 class CombatController;
 enum COMBAT_STANCE { COMBAT_STANCE_NONE };
 
-class BSFixedString {
-public:
-  BSFixedString();
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-  const char *pData;
-};
 class BSFixedStringCS : public BSFixedString {};
 
 namespace BSCRC32 {
@@ -3471,7 +3441,7 @@ public:
 
 // src: PC_PDB_2019 0x14089f5c0
 void CombatController::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
-  int icombatGroupID;
+  unsigned int icombatGroupID;
   BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, hAttacker);
   hAttacker = apLoadGameBuffer->formData.GetActor()->GetActorHandle();
   BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, hTarget);
@@ -4807,18 +4777,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the handle object base: the reference count and QHandleEntryIndex)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (the handle manager, with its nested Entry: IsValid, QAge, IsInUse, the entry bits and the pointer)
 template <class TUntyped>

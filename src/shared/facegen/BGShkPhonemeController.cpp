@@ -25,6 +25,7 @@
 #include "types/NiRTTI.h"
 #include "BSTSingletonImplicit.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "NiPointer.h"
 
 // @f4 0x140666780  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGShkPhonemeController_lambda_3917b636_operator_call {
@@ -86,7 +87,7 @@ struct ConstructionInfo {
     uint32_t field_28;  // 0x28
     uint32_t field_2C;  // 0x2C
     uint32_t field_30;  // 0x30
-    uint8_t  field_34;  // 0x34
+    char cParamA[32]; // +0x34
 };
 
 struct BGShkPhonemeController;
@@ -116,8 +117,8 @@ bool BGShkPhonemeController_Init(BGShkPhonemeController* pThis, ConstructionInfo
 {
     pThis->uiSource = arCInfo->uiSource;
     pThis->vtable->FindTarget(pThis, (char*)arCInfo + 0x54, arCInfo->pRoot);
-    if (arCInfo->field_34) {
-        pThis->nTarget = BSFaceGenUtils_GetFaceGenMorphFromText(&arCInfo->field_34);
+    if (arCInfo->cParamA[0]) {
+        pThis->nTarget = BSFaceGenUtils_GetFaceGenMorphFromText(&arCInfo->cParamA[0]);
         return true;
     }
     return false;
@@ -169,27 +170,6 @@ class NiAVObject : public NiObject  // src: PDB 1.10.155
 public:
 };
 
-template <class T>
-class NiPointer  // src: CommonLibF4
-{
-public:
-    T* m_pObject;
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-};
-
 class BShkNonTransformController  // src: PDB 1.10.155
 {
 public:
@@ -232,7 +212,7 @@ bool BGShkPhonemeController::FindTarget(const char* apName, NiAVObject* apRoot)
     if (bres)
     {
         iTargetState = -1;
-        bres = NiObject::IsKindOf(&BSFaceGenNiNode_ms_RTTI, spTarget.m_pObject);
+        bres = NiObject::IsKindOf(&BSFaceGenNiNode_ms_RTTI, spTarget);
         if (!bres)
             spTarget = 0;
     }
@@ -282,17 +262,13 @@ void BSTScatterTableBase_KillTable_BShkNonTransformController(NameTable* table, 
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->capacity;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry->Key, pentry->Value);
-                    pentry->pNext = 0;
-                    BSFixedString_dtor(&pentry->Key);
-                }
-                ++pentry;
-            } while (uisize);
+        for (uint32_t uisize = table->capacity; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry->Key, pentry->Value);
+                pentry->pNext = 0;
+                BSFixedString_dtor(&pentry->Key);
+            }
+            ++pentry;
         }
 
         if (abFreeMemory) {

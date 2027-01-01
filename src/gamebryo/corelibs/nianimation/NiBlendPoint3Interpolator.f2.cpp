@@ -9,16 +9,6 @@
 // @f4 0x141c32440  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:160
 namespace ns_NiBlendPoint3Interpolator_LoadBinary {
 // src: modding community (NiPoint3 with its inline equality)
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    bool operator==(const NiPoint3& other) const
-    {
-        return x == other.x && y == other.y && z == other.z;
-    }
-};
 
 extern NiPoint3 NiInterpolator_INVALID_POINT3;  // NiPoint3 INVALID_POINT3 (modding-community name)
 

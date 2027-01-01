@@ -1,23 +1,18 @@
 // Functions of gamebryo/corelibs/nimain/NiGeometry in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <cmath>
 #include <math.h>
 #include "NiTransform.h"
 #include "types/NiProperty.h"
+#include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x141bc87e0  gamebryo/corelibs/nimain/NiGeometry.cpp:132
 namespace ns_NiGeometry_UpdateWorldBound {
 // src: PC_PDB_2019 0x141bc87e0
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    bool operator==(const NiPoint3& p) const
-    {
-        return x == p.x && y == p.y && z == p.z;
-    }
-    float x, y, z;
-};
 extern "C" const NiPoint3 NiPoint3_ZERO;
 
 class NiBound
@@ -45,11 +40,6 @@ class NiGeometryData
 public:
     unsigned char prefix[0x20];
     NiBound modelBound;
-};
-template<class T> class NiPointer
-{
-public:
-    T* ptr;
 };
 template<class T, class Owner> class NiTFlags
 {
@@ -94,15 +84,15 @@ void NiGeometry::UpdateWorldBound()
     if (flags.Get(13) && oldBound.fRadius != 0.0f)
         return;
 
-    if (m_spSkinInstance.ptr)
+    if (m_spSkinInstance)
     {
         NiBound kskinBound;
-        m_spSkinInstance.ptr->UpdateModelBound(kskinBound);
+        m_spSkinInstance->UpdateModelBound(kskinBound);
         worldBound.Update(kskinBound, world);
     }
     else
     {
-        worldBound.Update(m_spModelData.ptr->modelBound, world);
+        worldBound.Update(m_spModelData->modelBound, world);
     }
 
     if (flags.Get(30))

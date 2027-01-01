@@ -1,9 +1,12 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysBombModifier in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "NiAVObject.h"
 #include "types/NiCloningProcess.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c6a660  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:148
 namespace ns_NiPSysBombModifier_CreateClone {
@@ -147,16 +150,6 @@ struct AllocationContextScope {
     ~AllocationContextScope() { etMemContextS = m_uiSaved; }
 
     uint32_t m_uiSaved;
-};
-
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& kOther) : x(kOther.x), y(kOther.y), z(kOther.z) {}
-
-    float x;
-    float y;
-    float z;
 };
 
 // The unit vector along x.

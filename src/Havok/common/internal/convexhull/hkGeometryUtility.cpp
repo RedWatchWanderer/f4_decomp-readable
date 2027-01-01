@@ -936,12 +936,10 @@ extern "C" void MinBoundingSphereFinder_SimplexBoundingSphere_dtor(void* self);
 extern "C" void MinBoundingSphereFinder_dtor(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x380;
-    int count = 4;
-    do {
+    for (int count = 4; count >= 0; --count) {
         p -= 0xB0;
         MinBoundingSphereFinder_SimplexBoundingSphere_dtor(p);
-        --count;
-    } while (count >= 0);
+    }
 }
 
 // @f4 0x1416a2240
@@ -1023,43 +1021,7 @@ struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* (*Allocate)(Heap*
 }   // namespace ns_MinBoundingSphereFinder_SimplexBoundingSphere_operator_assign
 
 // @f4 0x1416a2720  Havok/common/base/container/array/hkarray.inl:351
-namespace ns_hkArrayBase_hkVector4f_expandBy {
-// src: reasoned name
-struct hkVector4f {
-    char unknown00[0x10];
-};
-
-// A growable array: data, size, then capacity with two flag bits on top.  src: modding community (Scaleform ArrayData)
-struct hkArrayBase_hkVector4f {
-    hkVector4f* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    hkVector4f* hkArrayBase_hkVector4f_expandBy(void* heap, int count);
-};
-
-// The array's allocation policy (stateless).  src: reasoned name
-struct ArrayAllocator {
-    void hkArrayUtil_reserve(void* heap, void* array, int capacity, int elementSize);
-};
-
-// Appends `count` uninitialised elements and returns the first of them.
-hkVector4f* hkArrayBase_hkVector4f::hkArrayBase_hkVector4f_expandBy(void* alloc, int count)
-{
-    int oldSize = m_size;
-    int needed = oldSize + count;
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < needed) {
-        int grown = cap * 2;
-        if (needed < grown)
-            needed = grown;
-        ArrayAllocator allocator;
-        allocator.hkArrayUtil_reserve(alloc, this, needed, sizeof(hkVector4f));
-    }
-    m_size += count;
-    return m_data + oldSize;
-}
-}   // namespace ns_hkArrayBase_hkVector4f_expandBy
+template hkVector4f* hkArrayBase<hkVector4f>::_expandBy(hkMemoryAllocator&, int);
 
 // @f4 0x1416a27c0  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_hkVector4f_copyFromArray {

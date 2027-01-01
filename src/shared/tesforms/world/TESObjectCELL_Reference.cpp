@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESObjectCELL_Reference in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
@@ -58,6 +59,7 @@
 #include "types/BSAnimationGraphVariableCache.h"
 #include "enums/BSContainer.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -4213,7 +4215,7 @@ typedef bool (*QueuePredicate)(const QueueRecord* record, void* context);
 
 int32_t Find_QueuedAttachData(const PagedQueue* arObjectArena, void* arValue, QueuePredicate arFunctor)
 {
-    int32_t iretIndex = 0;
+    unsigned int iretIndex = 0;
     QueueIterator current = arObjectArena->Begin();
     const QueueIterator end = arObjectArena->End();
     for (; current != end; ++iretIndex, current.Advance())
@@ -5692,8 +5694,7 @@ void BSTScatterTableBase_dtor_BSTTuple_BSPointerHandle(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSTTuple_BSPointerHandle(entry, &entry->owner);
                 entry->data = 0;
@@ -6598,21 +6599,11 @@ void NiTPointerListBase_AddTail_BSMultiBound(NiTPointerListBase* list, BSMultiBo
 
 // @f4 0x1403e8280  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_LOADED_CELL_DATA {
-struct LOADED_CELL_DATA_AnimatedRefObject;  // LOADED_CELL_DATA::AnimatedRefObject
-
-// BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>
-struct LOADED_CELL_DATA_AnimatedRefObjectArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct AnimatedRefObject {
+    uint64_t f[1];   // size 0x8
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t LOADED_CELL_DATA_AnimatedRefObjectArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(LOADED_CELL_DATA::AnimatedRefObject) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_LOADED_CELL_DATA
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1403e82c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_QueuedNodeAttaches {
@@ -7795,13 +7786,6 @@ public:
     } handle;           // 0x20
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
 // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t* handle, TESObjectREFR** out) throw();
 
@@ -7823,7 +7807,7 @@ void QueuedAttachData::QueuedAttachData_PerformAttach(const NiPointer<NiNode>& a
     if (childRef)
     {
         if (childRef->Get3D())
-            apPerformAttachFunc(*childRef, aspParent.m_pObject, RunMultiboundTest);
+            apPerformAttachFunc(*childRef, aspParent, RunMultiboundTest);
         childRef->handle.DecRefHandle();
     }
 }

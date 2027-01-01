@@ -1088,10 +1088,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLoadScreen {
 extern float fHk2BSScaleSC_TESLoadScreen;
 extern float fBS2HkScaleSC_TESLoadScreen;
 
-float init_bhkConvert_fBS2HkScaleSC_TESLoadScreen()
+void init_bhkConvert_fBS2HkScaleSC_TESLoadScreen()
 {
     fBS2HkScaleSC_TESLoadScreen = 1.0f / fHk2BSScaleSC_TESLoadScreen;
-    return 1.0f / fHk2BSScaleSC_TESLoadScreen;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLoadScreen
 

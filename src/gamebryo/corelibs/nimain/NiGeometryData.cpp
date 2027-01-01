@@ -194,28 +194,28 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
+void NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
 {
     NiObject_LinkObject();
     const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x60);
     if (value291 == callResult241) {
-        return callResult241;
+        return;
     } else {
         if (!(callResult241 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x60) = callResult241;
         if (value291 == 0) {
-            return callResult241;
+            return;
         } else {
             const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
             if (atomicValue561 != 0) {
-                return callResult241;
+                return;
             } else {
                 const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value291);
-                const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(value291)->DeleteThis();
-                return callResult651;
+                reinterpret_cast<DispatchInterface_41*>(value291)->DeleteThis();
+                return;
             }
         }
     }
@@ -305,9 +305,9 @@ void NiGeometryData::SaveBinary(NiStream & kStream)
     int64_t v2;
     int64_t v3;
     uint32_t uiNumberOfNormals;
-    char bHasVertex;
-    char bHasNormal;
-    char bHasColor;
+    unsigned char bHasVertex;
+    unsigned char bHasNormal;
+    unsigned char bHasColor;
     uint16_t home_20;
     uint32_t  uiIgnoredGroupID;
 

@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSNamedPackageData in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
@@ -21,6 +22,7 @@
 #include "TESForm.h"
 #include "types/ScrapHeap.h"
 #include "BSTSingletonImplicit.h"
+#include "BSTArray.inl"
 
 // @f4 0x1406a6b70  shared/ai/BGSNamedPackageData.cpp:40
 // src: REASONED initializes the selected object fields to their observed default values.
@@ -1394,8 +1396,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_IPackageData(EntryCallba
     if (pTable)
     {
         Entry* pentry = pTable;
-        uint32_t uisize = uiSize;
-        while (uisize--)
+        for (uint32_t uisize = uiSize; uisize-- != 0;)
         {
             if (pentry->pNext)
             {
@@ -1680,36 +1681,7 @@ NameMapData* NameMapData::BGSPackageDataNameMap_NameMapData_scalar_deleting_dtor
 }   // namespace ns_BGSPackageDataNameMap_NameMapData_scalar_deleting_dtor
 
 // @f4 0x1406a8a90  bscore/BSTArray.inl:584
-namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_IPackageData_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<IPackageData*, BSScrapArrayAllocator>::Add(IPackageData* const&);
 
 // @f4 0x1406a8af0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData {
@@ -1809,23 +1781,7 @@ uint32_t Unknown_Array::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapA
 }   // namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData_2
 
 // @f4 0x1406a8c30  bscore/BSTArray.inl:731
-namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_AddUninitialized {
-struct IPackageData;  // IPackageData
-class ScrapHeap;
-
-// BSTArray<IPackageData*, BSScrapArrayAllocator>
-struct IPackageDataPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t IPackageDataPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(IPackageData*));
-}
-}   // namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<IPackageData*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1406a8c70  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSPackageDataNameMap {
@@ -1846,30 +1802,7 @@ uint32_t BGSPackageDataNameMap_NameMapDataArray::AddUninitialized()
 }   // namespace ns_BSTArray_AddUninitialized_BGSPackageDataNameMap
 
 // @f4 0x1406a8cb0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_IPackageData_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_IPackageData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_Clear
+template void BSTArray<IPackageData*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1406a8ce0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Clear {
@@ -2142,14 +2075,7 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 }   // namespace ns_BSTFactoryManager_GetFactory_IPackageData
 
 // @f4 0x1406a9030  bscore/BSTArray.inl:1486
-extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_IPackageData_BSScrapArrayAllocator_InitialReserve(void* self, uint32_t index)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, index, 8);
-}
+template bool BSTArray<IPackageData*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1406a9070  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSPackageDataNameMap {

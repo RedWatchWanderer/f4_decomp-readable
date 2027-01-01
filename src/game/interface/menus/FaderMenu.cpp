@@ -1,4 +1,9 @@
 // Functions of game/interface/menus/FaderMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -20,6 +25,7 @@
 #include "shared/NiColorA.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "BSTEventSource.inl"
 
 // @f4 0x14126d4e0  game/interface/menus/FaderMenu.cpp:83
 namespace ns_FaderMenu_dtor {
@@ -881,146 +887,8 @@ void BSTValueEventSource_FaderMenuDisplayState::LockedReset() {
 }   // namespace ns_BSTValueEventSource_FaderMenuDisplayState_ClearValue
 
 // @f4 0x14126e900  bscore/bstevent.h:207
-namespace ns_BSTEventSource_FaderMenuDisplayState_Notify {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent;
-class BSTEventSource_FaderMenuDisplayState;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink {
-public:
-    virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_FaderMenuDisplayState* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource_FaderMenuDisplayState {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink*> pSinksA;
-    BSTArray<UnknownSink*> pPendingRegistersA;
-    BSTArray<UnknownSink*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_FaderMenuDisplayState_Notify(const UnknownEvent* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_FaderMenuDisplayState::BSTEventSource_FaderMenuDisplayState_Notify(const UnknownEvent* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_FaderMenuDisplayState_Notify
+class FaderMenuDisplayState;
+template void BSTEventSource<FaderMenuDisplayState>::Notify(const FaderMenuDisplayState&);
 
 // @f4 0x14126ecc0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_RegisterSink {
@@ -1272,7 +1140,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Fad
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FaderMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FaderMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1281,7 +1149,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FaderM
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FaderMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FaderMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FaderMenu
 
@@ -1348,14 +1216,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_FaderMenu_g_pFaderMenuNameA_CreateMenu();
 
-uint64_t init_g_FaderMenuFactory()
+void init_g_FaderMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "FaderMenu", (void*)&TMenuFactory_FaderMenu_g_pFaderMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "FaderMenu", (void*)&TMenuFactory_FaderMenu_g_pFaderMenuNameA_CreateMenu, 0);
 }
 
 // @f4 0x142bf1790

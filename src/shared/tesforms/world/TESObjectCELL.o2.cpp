@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/world/TESObjectCELL in the original source (src: PDB 1.10.155).
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSReadWriteLock.h"
@@ -87,6 +89,9 @@
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/NiPointer_TESObjectREFR.h"
 #include "layout/TESWorldSpace.h"
+#include "BSTArray.inl"
+#include "NiPoint3.h"
+#include "shared/BSTTuple.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -2349,17 +2354,13 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_NiNode(BSTScatterTableBase* t
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* storage = table->pTable;
@@ -2406,17 +2407,13 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_TESForm(BSTScatterTableBase* 
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* storage = table->pTable;
@@ -4761,7 +4758,7 @@ InitObject* BSTScrapHashMap_bhkPhysicsSystem_bhkPhysicsSystem_ctor(InitObject* s
     self->vtable = &BSTScatterTableKernel_deadbeef_bhkPhysicsSystem_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5986,16 +5983,12 @@ void BSTScatterTableBase_dtor_NiNode_TESObjectREFR(BSTScatterTableBase* table)
 {
     Entry* entry = table->pTable;
     if (entry) {
-        uint32_t remaining = table->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_NiNode_TESObjectREFR(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_NiNode_TESObjectREFR(entry, &entry->field_08);
+                entry->field_10 = 0;
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
         table->uiSize = 0;
@@ -6036,16 +6029,12 @@ void BSTScatterTableBase_dtor_bhkPhysicsSystem_BSTScatterTableScrapAllocator(BST
 {
     Entry* entry = table->pTable;
     if (entry) {
-        uint32_t remaining = table->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_bhkPhysicsSystem_BSTScatterTableScrapAllocator(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_bhkPhysicsSystem_BSTScatterTableScrapAllocator(entry, &entry->field_08);
+                entry->field_10 = 0;
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
         table->uiSize = 0;
@@ -8312,42 +8301,7 @@ TESObjectCELL* TESObjectCELL::ActorNode()
 }   // namespace ns_TESObjectCELL_ActorNode
 
 // @f4 0x1403d79d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Actor_BSScrapArrayAllocator_Add {
-struct ArrayItem;
-struct ScrapAllocatorVTable;
-
-struct ScrapArray
-{
-    void* scratchHeap;
-    ArrayItem** entries;
-    uint32_t capacity;
-    uint32_t allocationFlags;
-    uint32_t count;
-};
-
-extern const ScrapAllocatorVTable BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-
-struct ArrayGrowth
-{
-    const ScrapAllocatorVTable* vtable;
-    ScrapArray* array;
-
-    explicit ArrayGrowth(ScrapArray* owner) : vtable(&BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable), array(owner) {}
-};
-
-uint32_t BSTArrayBase_AddUninitialized(uint32_t* count, ArrayGrowth* allocator, uint32_t capacity, uint32_t elementSize);
-
-uint32_t BSTArray_Actor_BSScrapArrayAllocator_Add(ScrapArray* array, ArrayItem* const& aValue)
-{
-    ArrayGrowth allocator(array);
-    const uint32_t iindex = BSTArrayBase_AddUninitialized(&array->count, &allocator, array->capacity, sizeof(ArrayItem*));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->entries + iindex) ArrayItem*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Actor_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<Actor*, BSScrapArrayAllocator>::Add(Actor* const&);
 
 // @f4 0x1403d7a30  bscore/BSTArray.inl:602
 namespace ns_BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_Add {
@@ -8444,94 +8398,13 @@ uint32_t TESObjectCELL_RunAnimationsRunAnimationsParams_8_AttachedRefDataArraySc
 }   // namespace ns_BSTArray_Add_TESObjectCELL
 
 // @f4 0x1403d7b20  bscore/BSTArray.inl:602
-namespace ns_BSTArray_Add_BSPointerHandle_TESObjectCELL {
-// Scrap heap allocator block.  src: RTTI (vtable name of the scrap allocator functor)
-class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* allocator;
-    void* dataBlock;
-    uint32_t blockCapacity;
-    uint32_t pad;
-
-    uint32_t* data() { return static_cast<uint32_t*>(dataBlock); }
-    uint32_t getCapacity() { return blockCapacity; }
-};
-
-// 32-bit value array using the scrap allocator.  src: reasoned name (field offsets from the target)
-class ScrapU32Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator(uint32_t* value);
-};
-
-// Append a value, growing the backing block through the scrap allocator.
-uint32_t ScrapU32Array::BSTArray_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator(uint32_t* amValue) {
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(functor, getCapacity(), 4);
-    uint32_t* dst = data() + iindex;
-    if (dst != nullptr)
-        *dst = *amValue;
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSPointerHandle_TESObjectCELL
+template unsigned int BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSScrapArrayAllocator>::Add(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>&&);
 
 // @f4 0x1403d7b80  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add {
-
-
-// BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>
-struct NiNodeNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const NiPointer<NiNode>& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t NiNodeNiPtrArray::Add(const NiPointer<NiNode>& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<NiNode>));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<NiPointer<NiNode>*>(data)[iindex]) NiPointer<NiNode>(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::Add(const NiPointer<NiNode>&);
 
 // @f4 0x1403d7bf0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add {
-// A reference-counted engine object stored by pointer.  Only the reference
-// count is touched here; it sits at 0x28 in the engine's layout.
-struct RefObject {
-    void* vtable;              // 0x00
-    uint8_t unk08[0x20];       // 0x08
-    long refCount;             // 0x28
-};
-
-// An engine array of RefObject pointers: the heap allocator first, then the
-// element count.  src: reasoned from the shared BSTArray base types.
-class RefArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// Appends a reference and takes its own reference on it, returning the new
-// element's index (or -1).  src: reasoned name
-uint32_t BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add(RefArray* array, RefObject* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    uint32_t index = array->AddUninitialized(functor, array->capacity, sizeof(RefObject*));
-    if (index != static_cast<uint32_t>(-1)) {
-        RefObject** slot = reinterpret_cast<RefObject**>(array->data) + index;
-        if (slot) {
-            *slot = aValue;
-            RefObject* object = aValue;
-            if (object) {
-                _InterlockedIncrement(&object->refCount);
-            }
-            *slot = object;
-        }
-    }
-    return index;
-}
-}   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::Add(const NiPointer<TESObjectREFR>&);
 
 // @f4 0x1403d7c60  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Add_TESObjectCELL {
@@ -8809,41 +8682,15 @@ void NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_AddTail(Ni
 }   // namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_AddTail
 
 // @f4 0x1403d8010  bscore/BSTArray.inl:731
-namespace ns_BSTArray_Actor_BSScrapArrayAllocator_AddUninitialized {
-struct Actor;  // Actor
-class ScrapHeap;
-
-// BSTArray<Actor*, BSScrapArrayAllocator>
-struct ActorPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ActorPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Actor*));
-}
-}   // namespace ns_BSTArray_Actor_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<Actor*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1403d8050  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CELLJobs {
-struct CELLJobs_AnimatedRefJobData;  // CELLJobs::AnimatedRefJobData
-
-// BSTArray<CELLJobs::AnimatedRefJobData, BSTArrayHeapAllocator>
-struct CELLJobs_AnimatedRefJobDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct AnimatedRefJobData {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CELLJobs_AnimatedRefJobDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(CELLJobs::AnimatedRefJobData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_CELLJobs
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_CELLJobs::AnimatedRefJobData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1403d8090  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESObjectCELL {
@@ -8865,59 +8712,13 @@ uint32_t TESObjectCELL_RunAnimationsRunAnimationsParams_8_AttachedRefDataArraySc
 }   // namespace ns_BSTArray_AddUninitialized_TESObjectCELL
 
 // @f4 0x1403d80d0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_AddUninitialized {
-struct NiPointerNiNode;  // NiPointer<NiNode>
-
-// BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>
-struct NiPointerNiNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerNiNodeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<NiNode>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1403d8110  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_AddUninitialized {
-struct NiPointerTESObjectREFR;  // NiPointer<TESObjectREFR>
-
-// BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>
-struct NiPointerTESObjectREFRArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerTESObjectREFRArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<TESObjectREFR>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1403d8150  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_AddUninitialized {
-struct NiPoint3;  // NiPoint3
-class ScrapHeap;
-
-// BSTArray<NiPoint3, BSScrapArrayAllocator>
-struct NiPoint3ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPoint3ArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(NiPoint3) */);
-}
-}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<NiPoint3, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1403d8190  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_CollectedObjectData {
@@ -9153,7 +8954,7 @@ StreamIterator BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64::BSTOb
 namespace ns_BSTObjectArena_Begin_BSLeafAnimNode {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -9169,13 +8970,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_BSLeafAnimNode(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_Begin_BSLeafAnimNode
@@ -9184,7 +8985,7 @@ Cursor* BSTObjectArena_Begin_BSLeafAnimNode(Container* container, Cursor* result
 namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_Begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -9200,13 +9001,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_Begin
@@ -9215,7 +9016,7 @@ Cursor* BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_Begin(Co
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_Begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -9231,13 +9032,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_Begin
@@ -9368,88 +9169,10 @@ void bhkWorldM_CheckForMove_NiPoint3(PhysicsObject* object, const Point3& arPos)
 }   // namespace ns_bhkWorldM_CheckForMove_NiPoint3
 
 // @f4 0x1403d89c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Actor_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Actor_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_Actor_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_Actor_BSScrapArrayAllocator_Clear
+template void BSTArray<Actor*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1403d89f0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_bhkNPCollisionObjectBase {
-// Reference-counted collision object: vtable at offset 0, intrusive count at offset 8 // src: PDB 1.10.155
-struct bhkNPCollisionObjectBase
-{
-    virtual void FirstVirtual() {}
-    virtual void ReleaseRef() {}
-    long m_uiRefCount;
-};
-
-// NiPointer<bhkNPCollisionObjectBase> is a raw pointer // src: PDB 1.10.155
-// BSTuple<NiPointer<bhkNPCollisionObjectBase>,unsigned int> is 16 bytes
-struct BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int
-{
-    bhkNPCollisionObjectBase* First;
-    unsigned int Second;
-};
-
-// BSTArray<BSTTuple<NiPointer<bhkNPCollisionObjectBase>,unsigned int>,BSScrapArrayAllocator> // src: PDB 1.10.155
-struct BSTArray
-{
-    void* pScrapHeap;
-    BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int* pBuffer;
-    unsigned __int64 reserved;
-    unsigned int iSize;
-};
-
-// BSScrapArrayAllocator::Deallocate // src: PDB 1.10.155
-void BSScrapArrayAllocator_Deallocate(BSTArray* apArray);
-
-// BSTArray<BSTTuple<NiPointer<bhkNPCollisionObjectBase>,unsigned int>,BSScrapArrayAllocator>::Clear // src: PDB 1.10.155
-void BSTArray_Clear_bhkNPCollisionObjectBase(BSTArray* this_, bool abFreeMemory)
-{
-    BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int* pBuffer = this_->pBuffer;
-    if (pBuffer != nullptr)
-    {
-        if (this_->iSize != 0)
-        {
-            unsigned __int64 i = this_->iSize;
-            do
-            {
-                bhkNPCollisionObjectBase* pObject = pBuffer->First;
-                if (pObject != nullptr)
-                {
-                    long oldCount = _InterlockedDecrement(&pObject->m_uiRefCount);
-                    if (oldCount == 0)
-                        pObject->ReleaseRef();
-                }
-                ++pBuffer;
-            } while (--i != 0);
-        }
-        if (abFreeMemory)
-            BSScrapArrayAllocator_Deallocate(this_);
-        this_->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_bhkNPCollisionObjectBase
+template void BSTArray<BSTTuple<NiPointer<bhkNPCollisionObjectBase>,unsigned int>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1403d8a70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_Clear {
@@ -9492,24 +9215,11 @@ void BSTArray_CELLJobs_AnimatedRefJobData::BSTArray_CELLJobs_AnimatedRefJobData_
 
 // @f4 0x1403d8af0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator_Clear {
-struct LOADED_CELL_DATA_AnimatedRefObject;  // LOADED_CELL_DATA::AnimatedRefObject
-
-// BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>
-struct LOADED_CELL_DATA_AnimatedRefObjectArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct AnimatedRefObject {
+    uint64_t f[1];   // size 0x8
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void LOADED_CELL_DATA_AnimatedRefObjectArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator_Clear::AnimatedRefObject, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1403d8b20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESObjectCELL {
@@ -9538,113 +9248,10 @@ void NiCamera::BSTArray_Clear_TESObjectCELL(bool abFreeMemory)
 }   // namespace ns_BSTArray_Clear_TESObjectCELL
 
 // @f4 0x1403d8b50  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Clear {
-struct NiPointer_NiNode {
-    RefBase* m_pObject;
-};
-struct Elem16 {
-    RefBase* obj;
-    uint64_t unk08;
-};
-
-struct BSTArray_NiPointer_NiNode {
-    NiPointer_NiNode* pBuffer;
-    uint64_t cap;
-    uint32_t iSize;
-
-    void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Clear(bool freeMem);
-};
-
-// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void BSTArray_NiPointer_NiNode::BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    NiPointer_NiNode* p = pBuffer;
-    if (p) {
-        if (iSize) {
-            size_t i = iSize;
-            do {
-                if (p->m_pObject) {
-                    p->m_pObject->DecRefCount();
-                }
-                ++p;
-                --i;
-            } while (i);
-        }
-        if (abFreeMemory) {
-            BSTArrayHeapAllocator_Deallocate();
-        }
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1403d8bd0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Clear {
-// A handle-counted object: the low ten bits of the count at +8 are the references.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	volatile long refCount;
-
-	void DecRef()
-	{
-		if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-			DeleteThis();
-	}
-};
-
-// The object the array points at; its handle-counted base sits at +0x20.
-struct FormBase
-{
-	virtual ~FormBase();
-
-	void* unk08;
-	void* unk10;
-	void* unk18;
-};
-
-struct Reference : FormBase, NiRefObject
-{
-};
-
-// A counted pointer to a reference.
-struct ReferencePtr
-{
-	~ReferencePtr()
-	{
-		if (object)
-			object->DecRef();
-	}
-
-	Reference* object;
-};
-
-// An array of counted pointers (the allocator's block at +0, the count at +0x10).
-struct ReferencePtrArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Clear(bool a_freeMemory);
-};
-
-// Drops every element and empties the array; frees the block too when asked.
-void ReferencePtrArray::BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Clear(bool abFreeMemory)
-{
-	ReferencePtr* items = static_cast<ReferencePtr*>(allocator.data);
-	if (items)
-	{
-		uint32_t count = base.size;
-		for (uint32_t i = 0; i < count; ++i)
-			items[i].~ReferencePtr();
-		if (abFreeMemory)
-			allocator.Deallocate();
-		base.size = 0;
-	}
-}
-}   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1403d8c60  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_Clear {
@@ -10964,40 +10571,7 @@ extern "C" void BSTBTreePolicy_DeleteNode_CollectedObjectData(BSTBTreePolicy_Del
 }   // namespace ns_BSTBTreePolicy_DeleteNode_CollectedObjectData
 
 // @f4 0x1403da060  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_bhkNPCollisionObjectBase {
-struct NiRefObject
-{
-    virtual void unk00();
-    virtual void DeleteThis();
-
-    uint32_t m_uiRefCount;
-    uint32_t unk0c;
-};
-
-struct BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int
-{
-    NiRefObject* First;
-    uint64_t unk08;
-};
-
-struct BSTArray
-{
-    uint64_t pScrapHeap;
-    BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int* pBuffer;
-};
-
-void BSTArray_DestructItems_bhkNPCollisionObjectBase(BSTArray* array, uint32_t aiStartIndex, uint32_t aiCount)
-{
-    BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int* ploc = &array->pBuffer[aiStartIndex];
-    for (uint32_t i = 0; i < aiCount; ++i)
-    {
-        NiRefObject* object = ploc->First;
-        if (object && _InterlockedDecrement((long*)&object->m_uiRefCount) == 0)
-            object->DeleteThis();
-        ++ploc;
-    }
-}
-}   // namespace ns_BSTArray_DestructItems_bhkNPCollisionObjectBase
+template void BSTArray<BSTTuple<NiPointer<bhkNPCollisionObjectBase>,unsigned int>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1403da0b0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_DestructItems {
@@ -11038,65 +10612,10 @@ void BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_DestructItems(BS
 }   // namespace ns_BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1403da120  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_DestructItems {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
-
-void BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_DestructItems(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
-{
-	NiRefObject** ppEntry = *apThis + aiStartIndex;
-	for (unsigned int i = 0; i < aiCount; ++i)
-	{
-		NiRefObject* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
-			pObject->DeleteThis();
-	}
-}
-}   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1403da170  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_DestructItems {
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    uint32_t refCount;
-};
-
-struct TESObjectREFR
-{
-    uint64_t unk00;
-    uint64_t SourceFiles_pArray;
-    uint64_t unk10;
-    uint64_t unk18;
-    BSHandleRefObject handleRefObject;
-};
-
-struct BSTArray_NiPointer_TESObjectREFR
-{
-    TESObjectREFR** pBuffer;
-};
-
-void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_DestructItems(BSTArray_NiPointer_TESObjectREFR* array, uint32_t aiStartIndex, uint32_t aiCount)
-{
-    TESObjectREFR** entry = array->pBuffer + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i)
-    {
-        TESObjectREFR* ref = entry[i];
-        if (ref)
-        {
-            BSHandleRefObject* obj = &ref->handleRefObject;
-            if ((_InterlockedDecrement((long*)&obj->refCount) & 0x3FF) == 0)
-                obj->DeleteThis();
-        }
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1403da640  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_NiPointer_NiNode {
@@ -12377,16 +11896,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_Hash_BGSWaterCollisionManager(Context*
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_Hash_BGSWaterCollisionManager
 
 // @f4 0x1403db5d0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_InitialReserve {
-extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1403db720  gamebryo/corelibs/nimain/NiMatrix3.inl:491
 namespace ns_NiMatrix3_MakeXRotation {
@@ -12437,19 +11947,11 @@ void NiMatrix3::MakeXRotation(float fAngle)
 
 // @f4 0x1403db790  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_LOADED_CELL_DATA {
-struct LOADED_CELL_DATA_AnimatedRefObject;  // LOADED_CELL_DATA::AnimatedRefObject
-
-// BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>
-struct LOADED_CELL_DATA_AnimatedRefObjectArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct AnimatedRefObject {
+    uint64_t f[1];   // size 0x8
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void LOADED_CELL_DATA_AnimatedRefObjectArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(LOADED_CELL_DATA::AnimatedRefObject) */);
-}
 }   // namespace ns_BSTArray_MoveItems_LOADED_CELL_DATA
+template void BSTArray<ns_BSTArray_MoveItems_LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1403db7c0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESObjectCELL {
@@ -12467,20 +11969,7 @@ void BSTArray_MoveItems_TESObjectCELL(char* apThis, uint32_t aiDestIndex, uint32
 }   // namespace ns_BSTArray_MoveItems_TESObjectCELL
 
 // @f4 0x1403db7f0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_MoveItems {
-struct NiPointerTESObjectREFR;  // NiPointer<TESObjectREFR>
-
-// BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>
-struct NiPointerTESObjectREFRArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void NiPointerTESObjectREFRArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<TESObjectREFR>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1403db820  bscore/bstbtree.h:952
 namespace ns_BSTBTreePolicy_MoveToNode_CollectedObjectData {
@@ -12999,24 +12488,11 @@ void BSTScatterTableBase_Rehash_BGSWaterCollisionManager(unsigned char* table)
 
 // @f4 0x1403dc5c0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator_Remove {
-void BSTArray_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (aiHowMany == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
-                                  array->elements.size - aiIndex - aiHowMany, 8);
-        array->elements.size -= aiHowMany;
-    }
-}
+struct AnimatedRefObject {
+    uint64_t f[1];   // size 0x8
+};
 }   // namespace ns_BSTArray_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator_Remove
+template void BSTArray<ns_BSTArray_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator_Remove::AnimatedRefObject, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1403dc620  bscore/BSTArray.inl:1040
 void BSTArray_Remove_TESObjectCELL(void* self, uint32_t index, uint32_t count)
@@ -13402,22 +12878,11 @@ BSTArrayIterator_LOADED_CELL_DATA_AnimatedRefObject PointerArray::BSTArray_Remov
 
 // @f4 0x1403dcb70  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_LOADED_CELL_DATA_AnimatedRefObject_uint {
-struct LOADED_CELL_DATA_AnimatedRefObject;  // LOADED_CELL_DATA::AnimatedRefObject
-
-// BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>
-struct LOADED_CELL_DATA_AnimatedRefObjectArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_LOADED_CELL_DATA_AnimatedRefObject_uint(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+struct AnimatedRefObject {
+    uint64_t f[1];   // size 0x8
 };
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void LOADED_CELL_DATA_AnimatedRefObjectArray::BSTArray_RemoveFast_LOADED_CELL_DATA_AnimatedRefObject_uint(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, 8  /* sizeof(LOADED_CELL_DATA::AnimatedRefObject) */);
-    size -= aiHowMany;
-}
 }   // namespace ns_BSTArray_RemoveFast_LOADED_CELL_DATA_AnimatedRefObject_uint
+template void BSTArray<ns_BSTArray_RemoveFast_LOADED_CELL_DATA_AnimatedRefObject_uint::AnimatedRefObject, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1403dcbd0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_RunAnimationsParams {
@@ -13867,7 +13332,7 @@ void BSTObjectArena_RemoveHeadPage_BSLeafAnimNode(NodeQueue* queue, bool abFreeM
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -13902,7 +13367,7 @@ void BSTObjectArena_RemoveHeadPage_BSTriShape(NodeQueue* queue, bool abFreeMemor
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -14481,22 +13946,11 @@ void* BSTObjectArena_Reserve_TESObjectREFR_64(BSTObjectArena* q) {
 
 // @f4 0x1403dd840  bscore/BSTArray.inl:451
 namespace ns_BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct AnimatedRefJobData {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 24);
-}
 }   // namespace ns_BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_SetAllocSize::AnimatedRefJobData, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1403dd880  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_TESObjectCELL {
@@ -14519,23 +13973,7 @@ void Array::BSTArray_SetAllocSize_TESObjectCELL(uint32_t aiAllocSize)
 }   // namespace ns_BSTArray_SetAllocSize_TESObjectCELL
 
 // @f4 0x1403dd8c0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1403dd940  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiNode_TESObjectREFR_TESObjectCELL_2 {
@@ -14967,77 +14405,7 @@ void BSTScatterTableBase_SetAtImpl_TESObjectCELL_2(HashMap* map, void** aKey, vo
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectCELL_2
 
 // @f4 0x1403de370  bscore/BSTArray.inl:380
-namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_SetSize {
-// src: PC_PDB_2019 (class names)
-template <int Bits, int Age>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
-
-
-// BSTArrayHeapAllocator::Allocate and ::Reallocate (bound in the shared symbol map; not declared in BSTArray.h yet)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* apAllocator, unsigned int auiCount, unsigned int auiItemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* apAllocator, unsigned int auiMinCount, unsigned int auiFrontCount,
-                   unsigned int auiShiftCount, unsigned int auiBackCount, unsigned int auiItemSize);
-
-// src: PC_PDB_2019 (class and member names)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool SetSize(unsigned int aiNewSize);
-
-private:
-    void ConstructItems(unsigned int auiStart, unsigned int auiCount)
-    {
-        T* pItem = static_cast<T*>(this->data) + auiStart;
-        for (unsigned int i = 0; i < auiCount; ++i) {
-            new (pItem) T();
-            ++pItem;
-        }
-    }
-    void DestructItems(unsigned int auiStart, unsigned int auiCount);
-};
-
-// src: PC_PDB_2019 0x1403de370
-template <class T, class Allocator>
-bool BSTArray<T, Allocator>::SetSize(unsigned int aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (this->data) {
-            T* pItem = static_cast<T*>(this->data);
-            const unsigned int uiCount = size;
-            for (unsigned int i = 0; i < uiCount; ++i) {
-                pItem->~T();
-                ++pItem;
-            }
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > this->capacity) {
-        if (this->capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
-        }
-        if (bres) {
-            ConstructItems(size, aiNewSize - size);
-        }
-    } else if (aiNewSize < size) {
-        DestructItems(aiNewSize, size - aiNewSize);
-    } else {
-        ConstructItems(size, aiNewSize - size);
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-
 template bool BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::SetSize(unsigned int);
-}   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x1403de6c0  bscore/bstbtree.h:883
 namespace ns_BSTBTreePolicy_ShiftRight_CollectedObjectData {
@@ -15284,7 +14652,7 @@ CursorPair BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64::BSTObject
 namespace ns_BSTObjectArena_begin_BSLeafAnimNode {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -15300,13 +14668,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_begin_BSLeafAnimNode(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_begin_BSLeafAnimNode
@@ -15315,7 +14683,7 @@ Cursor* BSTObjectArena_begin_BSLeafAnimNode(Container* container, Cursor* result
 namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -15331,13 +14699,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_begin
@@ -15346,7 +14714,7 @@ Cursor* BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_begin(Co
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -15362,13 +14730,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_begin
@@ -15376,7 +14744,7 @@ Cursor* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_begin(Co
 // @f4 0x1403dee80  bscore/BSTObjectArena.h:555
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -15392,13 +14760,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 
@@ -15469,20 +14837,11 @@ void hkSignal2_MemberSlot_call_FOCollisionListener(BoundCallback* callback)
 
 // @f4 0x1403def70  bscore/BSTArray.inl:308
 namespace ns_BSTArray_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator_end {
-extern "C" uint64_t* BSTArray_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+struct AnimatedRefObject {
+    uint64_t f[1];   // size 0x8
+};
 }   // namespace ns_BSTArray_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator_end
+template BSTArrayIterator<ns_BSTArray_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator_end::AnimatedRefObject> BSTArray<ns_BSTArray_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator_end::AnimatedRefObject, BSTArrayHeapAllocator>::end();
 
 // @f4 0x1403defa0  bscore/BSTArray.inl:308
 namespace ns_BSTArray_end_TESObjectCELL {
@@ -15534,48 +14893,10 @@ unsigned long long* BSTArray_end_NavMesh(BSTArray* src, unsigned long long* dst)
 }   // namespace ns_BSTArray_end_NavMesh
 
 // @f4 0x1403df000  bscore/BSTArray.inl:308
-namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_end_TESObjectCELL {
-// Private stand-ins (Q5 debt): the table root pointer lives at +0x00 and its
-// element index at +0x10; the addressed cell (not its value) is written out.
-struct BSTArray_NiPointer_TESObjectREFR {
-    unsigned long long pBuffer;       // 0x00 — qword array pointer
-    unsigned long long f08;        // 0x08
-    unsigned int iSize;            // 0x10
-};
-
-unsigned long long* BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_end_TESObjectCELL(BSTArray_NiPointer_TESObjectREFR* src, unsigned long long* dst)
-{
-    if (src->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    unsigned long long* cells = reinterpret_cast<unsigned long long*>(src->pBuffer);
-    *dst = reinterpret_cast<unsigned long long>(cells + src->iSize);
-    return dst;
-}
-}   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_end_TESObjectCELL
+template BSTArrayIterator<NiPointer<TESObjectREFR>> BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::end();
 
 // @f4 0x1403df030  bscore/BSTArray.inl:297
-namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_end_TESObjectCELL_2 {
-// Private stand-ins (Q5 debt): the table root pointer lives at +0x00 and its
-// element index at +0x10; the addressed cell (not its value) is written out.
-struct BSTArray_NiPointer_TESObjectREFR {
-    unsigned long long pBuffer;       // 0x00 — qword array pointer
-    unsigned long long f08;        // 0x08
-    unsigned int iSize;            // 0x10
-};
-
-unsigned long long* BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_end_TESObjectCELL_2(BSTArray_NiPointer_TESObjectREFR* src, unsigned long long* dst)
-{
-    if (src->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    unsigned long long* cells = reinterpret_cast<unsigned long long*>(src->pBuffer);
-    *dst = reinterpret_cast<unsigned long long>(cells + src->iSize);
-    return dst;
-}
-}   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_end_TESObjectCELL_2
+template BSTArrayConstIterator<NiPointer<TESObjectREFR>> BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::end() const;
 
 // @f4 0x1403df060  bscore/BSTObjectArena.h:551
 namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_end {

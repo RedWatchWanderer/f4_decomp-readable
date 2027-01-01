@@ -151,7 +151,7 @@ Scaleform::GFx::Value BSGFxObject::CreateManagedString(const char* apInputString
     bool bValidUTF8 = true;
     const char* pUTFTest = apInputString;
     if (pUTFTest) {
-        int uinextChar = *pUTFTest;
+        unsigned long uinextChar = *pUTFTest;
         unsigned long uiChar = Scaleform::UTF8Util::DecodeNextChar(&pUTFTest);
         // Q14: the decoded character is tested before the source byte (the game's test order)
         if (!uiChar && uinextChar)

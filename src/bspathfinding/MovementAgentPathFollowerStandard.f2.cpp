@@ -1262,10 +1262,10 @@ public:
     uint8_t unk_1ac[0x2c];              // +0x1ac
     PathFollowerStateTurnToAngle* pCurrentState;  // +0x1d8
 public:
-    uint32_t StartRotateDuringPathState(const PathFollowerStateUpdateData& data);
+    void StartRotateDuringPathState(const PathFollowerStateUpdateData& data);
 };
 
-uint32_t MovementAgentPathFollowerStandard::StartRotateDuringPathState(const PathFollowerStateUpdateData& arUpdateData)
+void MovementAgentPathFollowerStandard::StartRotateDuringPathState(const PathFollowerStateUpdateData& arUpdateData)
 {
     NiPoint3A pathDirection;
     pathDirection.x = NiPoint3_ZERO;
@@ -1291,7 +1291,6 @@ uint32_t MovementAgentPathFollowerStandard::StartRotateDuringPathState(const Pat
     uint32_t nextState = eState != 4 ? 0x11 : 0x10;
     pCurrentState = turnState;
     eState = nextState;
-    return nextState;
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartRotateDuringPathState
 
@@ -1702,10 +1701,10 @@ float MovementAgentPathFollowerStandard::ComputePointOnGoalRadiusParameter() con
   if (spPath && spRequest) {
     float flastParameter = (float)(spPath->GetNumNodes() - 1);
     float fdistFromLastNodeToPointOnRadius = 10.0f;
-    NiPoint3 goalLocation;
+    NiPoint3A goalLocation;
     if (GetGoalLocation(goalLocation, fdistFromLastNodeToPointOnRadius) &&
         fdistFromLastNodeToPointOnRadius > 0.0f) {
-      NiPoint3 ignorePoint3(NiPoint3_ZERO);
+      NiPoint3A ignorePoint3(NiPoint3_ZERO);
       fdistFromLastNodeToPointOnRadius -= 1.0f;
       float fzdelta = 0.0f;
       if (!(spPath->GetLastNode()->ucFlags & 0x10))

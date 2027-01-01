@@ -656,10 +656,10 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundCategorySnapshotBindi
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int init_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundCategorySnapshotBindings()
+void init_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundCategorySnapshotBindings()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_BGSBGSSoundCategorySnapshotBindings, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundCategorySnapshotBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundCategorySnapshotBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundCategorySnapshotBindings
 
@@ -670,10 +670,10 @@ void BSFixedString_ctor_char(FixedString* string, const char* text);
 void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategorySnapshotBindings();
 int atexit_atonexit(void (*cleanup)());
 
-int init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategorySnapshotBindings()
+void init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategorySnapshotBindings()
 {
     BSFixedString_ctor_char(&sEmptyStateNameC_BGSBGSSoundCategorySnapshotBindings, "");
-    return atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategorySnapshotBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategorySnapshotBindings);
 }
 
 // @f4 0x142ad22a0  bsscript/bsscriptconstants.h:45
@@ -685,10 +685,10 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSoundCategorySnapshotBindings
 int atexit_atonexit(void (*function)());
 
 // Builds the global "self" string and schedules its release.  src: STRING "self"
-int init_BSScript_Constants_sSelfVarNameC_BGSBGSSoundCategorySnapshotBindings()
+void init_BSScript_Constants_sSelfVarNameC_BGSBGSSoundCategorySnapshotBindings()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_BGSBGSSoundCategorySnapshotBindings, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSoundCategorySnapshotBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSoundCategorySnapshotBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSSoundCategorySnapshotBindings
 
@@ -700,10 +700,10 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategorySnapshotBinding
 int atexit_atonexit(void (*function)());
 
 // Builds the global "::State" string and schedules its release.  src: STRING "::State"
-int init_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategorySnapshotBindings()
+void init_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategorySnapshotBindings()
 {
     BSFixedString_ctor_char(&sStateVarNameC_BGSBGSSoundCategorySnapshotBindings, "::State");
-    return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategorySnapshotBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategorySnapshotBindings);
 }
 
 // @f4 0x142ad2300  bsscript/bsscriptconstants.h:43

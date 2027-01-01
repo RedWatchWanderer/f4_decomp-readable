@@ -1326,12 +1326,6 @@ extern const float RAD_TO_DEG_Actor_Combat;
 extern const float NiPoint3_ZERO_y;
 extern const float NiPoint3_ZERO_z;
 extern Actor* TESObjectREFR_pPlayerRefr;
-template <class T> class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 extern NiPointer<PlayerCharacter> pPlayer;
 

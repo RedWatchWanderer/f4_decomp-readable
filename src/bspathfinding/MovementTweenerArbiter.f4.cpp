@@ -58,7 +58,7 @@ static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key,
 
 // Dynamic initializer for AutoRegisterMovementArbiterCreator<MovementTweenerArbiter>.
 // src: PC_PDB_2019 0x142b3a100
-int InitMovementTweenerArbiterCreator() {
+void InitMovementTweenerArbiterCreator() {
     {
         if ((S4_MovementTweenerArbiter & 1) == 0) {
             S4_MovementTweenerArbiter |= 1;
@@ -72,5 +72,5 @@ int InitMovementTweenerArbiterCreator() {
         autoRegisterMovementTweenerArbiter = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementArbiterCreator_MovementTweenerArbiter_vftable));
         MovementArbiter::RegisterSaveType(4, typeString_MovementTweenerArbiter);
     }
-    return atexit(atexit_autoRegisterMovementTweenerArbiter);
+    atexit(atexit_autoRegisterMovementTweenerArbiter);
 }

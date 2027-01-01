@@ -856,16 +856,16 @@ struct hknpReintegrateBodyCommand
     void* unk00;
     uint32_t m_bodyId;
     float m_t;
-    void* printCommand(hknpWorld* unused, void* logger);
+    void printCommand(hknpWorld* unused, void* logger);
 };
 
-void* hknpReintegrateBodyCommand::printCommand(hknpWorld* world, void* out)
+void hknpReintegrateBodyCommand::printCommand(hknpWorld* world, void* out)
 {
     uint32_t id = m_bodyId;
     void* result = hkOstream_operator_shl_char_2(out, "reintegrateBody Id=");
     result = hkOstream_operator_shl_uint(result, id);
     result = hkOstream_operator_shl_char_2(result, " t=");
-    return hkOstream_operator_shl_float(result, m_t);
+    hkOstream_operator_shl_float(result, m_t);
 }
 }   // namespace ns_hknpReintegrateBodyCommand_printCommand
 

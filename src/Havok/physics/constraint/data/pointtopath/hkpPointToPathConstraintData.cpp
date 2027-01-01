@@ -299,7 +299,7 @@ struct ConstraintInfo
 };
 
 
-void* hkpPointToPathConstraintData_getConstraintInfo(hkpPointToPathConstraintData* apArg1, ConstraintInfo* info)
+void hkpPointToPathConstraintData_getConstraintInfo(hkpPointToPathConstraintData* apArg1, ConstraintInfo* info)
 {
     info->m_sizeOfAllAtoms = 0x20;
     info->m_maxSizeOfSchema = 0;
@@ -307,7 +307,6 @@ void* hkpPointToPathConstraintData_getConstraintInfo(hkpPointToPathConstraintDat
     info->m_numSolverResults = 8;
     info->m_numSolverElemTemps = 8;
     info->m_atoms = &apArg1->m20;
-    return &apArg1->m20;
 }
 }   // namespace ns_hkpPointToPathConstraintData_getConstraintInfo
 

@@ -9,6 +9,7 @@
 #include "IMovementState.h"
 #include "types/BSPathingFaceTarget.h"
 #include "types/MovementParameters.h"
+#include "NiPoint3A.h"
 
 // @f4 0x142502ca0  bspathfinding/MovementAgentActorState.cpp:237
 namespace ns_MovementAgentActorState_CanIgnoreFaceTarget {
@@ -31,7 +32,7 @@ bool MovementAgentActorState::CanIgnoreFaceTarget() const {
     struct alignas(16) PointOutput : NiPoint3 {};
     PointOutput targetAngle, pathTangent;
 #else
-    NiPoint3 targetAngle,pathTangent;
+    NiPoint3A targetAngle,pathTangent;
 #endif
     CurrentFaceTarget.ComputeTargetAngle(*state,targetAngle);
     float fpathAngle=targetAngle.z;

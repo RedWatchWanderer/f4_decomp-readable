@@ -61,14 +61,14 @@ public:
     void Clear() {
         T* item = static_cast<T*>(this->QBuffer());
         if (item) {
-            DestructItems(item, this->size);
+            ::DestructItems(item, this->size);
             this->size = 0;
         }
     }
     ~BSScrapArray() {
         T* item = static_cast<T*>(this->QBuffer());
         if (item) {
-            DestructItems(item, this->size);
+            ::DestructItems(item, this->size);
             this->Deallocate();
             this->size = 0;
         }
@@ -89,7 +89,7 @@ struct EventQueue : BSTArray<StringPair, BSTArrayHeapAllocator> {
     void Clear() {
         StringPair* item = static_cast<StringPair*>(data);
         if (item) {
-            DestructItems(item, size);
+            ::DestructItems(item, size);
             size = 0;
         }
     }

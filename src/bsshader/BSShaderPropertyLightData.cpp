@@ -1,4 +1,5 @@
 // Functions of bsshader/BSShaderPropertyLightData in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <new>
@@ -8,6 +9,7 @@
 #include "shared/HandleOwner.h"
 #include "NiBound.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class BSLight;
@@ -539,48 +541,10 @@ bool RemoveFirstEqual_BSLight_BSTArrayHeapAllocator_BSLight(PointerArray* arArra
 }   // namespace ns_RemoveFirstEqual_BSLight_BSTArrayHeapAllocator_BSLight
 
 // @f4 0x1428b9fb0  bscore/BSTArray.inl:745
-namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_Insert {
-struct BSTArray_BSLight_BSTArrayHeapAllocator_Insert_Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-// Inserts an 8-byte value at the given index of the heap-allocated array; returns whether room was made.
-bool BSTArray_BSLight_BSTArrayHeapAllocator_Insert(BSTArray_BSLight_BSTArrayHeapAllocator_Insert_Array* array, uint32_t aiIndex, const uint64_t* aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, 8);
-    if (bres) {
-        uint64_t* slot = (uint64_t*)array->allocator.data + aiIndex;
-        if (slot) {
-            *slot = *aValue;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_Insert
+template bool BSTArray<BSLight*, BSTArrayHeapAllocator>::Insert(unsigned int, BSLight* const&);
 
 // @f4 0x1428ba020  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSLight_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_BSLight_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
-}
-}   // namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<BSLight*, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x142b4f930  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderPropertyLightData {

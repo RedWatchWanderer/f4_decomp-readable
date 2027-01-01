@@ -107,7 +107,7 @@ hkcdStaticMeshTreeBase::Edge hkcdStaticMeshTreeBase::Connectivity::link(const Ed
     if (e.isValid()) {
         const int section = static_cast<int>((e.m_key >> 8) & 0x3fffff);
         const uint32_t primitive = (e.m_key >> 1) & 0x7f;
-        const int triangle = static_cast<int>(e.m_key & 1);
+        const unsigned int triangle = e.m_key & 1;
         const SectionHeader& header = m_headers[section];
         const uint8_t* locals = &m_localLinks.m_data[header.m_baseLocal + primitive * 5];
         const uint32_t* globals = &m_globalLinks.m_data[header.m_baseGlobal >> 1];
@@ -147,7 +147,7 @@ hkcdStaticMeshTreeBase::Edge hkcdStaticMeshTreeBase::Connectivity::link(const Ed
             if (lnkKey != 0xffffffffu) {
                 const uint8_t edgeData = static_cast<uint8_t>((locals[4] >> (side * 2)) & 3);
                 if (getPrimitiveType(lnkKey)) {
-                    const uint32_t lnkTriangle = edgeData >> 1;
+                    const int lnkTriangle = edgeData >> 1;
                     const uint32_t lnkIdx = (edgeData & 1) + lnkTriangle;
                     return Edge(lnkKey | lnkTriangle, lnkIdx);
                 }

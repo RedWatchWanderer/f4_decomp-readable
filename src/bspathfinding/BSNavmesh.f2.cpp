@@ -328,38 +328,6 @@ unsigned short BSNavmesh::FindTriangleForLocation(const NiPoint3& arLocation, Fi
 
 // @f4 0x1424b28d0  bspathfinding/BSNavmesh.cpp:1683
 namespace ns_BSNavmesh_FindClosestTriangleForLocation_FindTriangleForLocationFilter {
-class NiPoint3 {
-public:
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-
-    NiPoint3& operator+=(const NiPoint3& point)
-    {
-        x += point.x;
-        y += point.y;
-        z += point.z;
-        return *this;
-    }
-
-    NiPoint3& operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-
-    NiPoint3 operator-(const NiPoint3& point) const
-    {
-        return NiPoint3(x - point.x, y - point.y, z - point.z);
-    }
-
-    float SqrLength() const { return x * x + y * y + z * z; }
-
-    float x;
-    float y;
-    float z;
-};
 
 class BSNavmesh;
 

@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementPathManagerAgentAvoidBox in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include "NiPoint3.h"
@@ -23,6 +24,7 @@
 #include "types/BSPathingDoor.h"
 #include "types/MovementAvoidBoxManager.h"
 #include "shared/IMovementControllerRegisterInterface.h"
+#include "BSFixedString.h"
 
 // @f4 0x14254b210  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:79
 namespace ns_MovementPathManagerAgentAvoidBox_ctor {
@@ -561,11 +563,6 @@ BSContainer::ForEachResult SkipJumpNode::operator()(const BSPathingNode& arNode,
 
 // @f4 0x142b3eb80  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:62
 namespace ns_init_autoRegisterMovementPathManagerAgentAvoidBox {
-class BSFixedString {
-public:
-    const char* pData;
-    BSFixedString(const char* str);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
@@ -607,7 +604,7 @@ static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key,
 
 // Dynamic initializer for AutoRegisterMovementAgentCreator<MovementPathManagerAgentAvoidBox>.
 // src: PC_PDB_2019 0x142b3eb80
-int InitMovementPathManagerAgentAvoidBoxCreator() {
+void InitMovementPathManagerAgentAvoidBoxCreator() {
     {
         if ((S4_MovementPathManagerAgentAvoidBox & 1) == 0) {
             S4_MovementPathManagerAgentAvoidBox |= 1;
@@ -621,7 +618,7 @@ int InitMovementPathManagerAgentAvoidBoxCreator() {
         autoRegisterMovementPathManagerAgentAvoidBox = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_vftable_MovementPathManagerAgentAvoidBox));
         MovementAgent::RegisterSaveType(16, typeString_MovementPathManagerAgentAvoidBox);
     }
-    return atexit(atexit_autoRegisterMovementPathManagerAgentAvoidBox);
+    atexit(atexit_autoRegisterMovementPathManagerAgentAvoidBox);
 }
 }   // namespace ns_init_autoRegisterMovementPathManagerAgentAvoidBox
 

@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/ContainerMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include <intrin.h>
@@ -42,6 +43,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_Stack.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1077,36 +1079,6 @@ int32_t ContainerMenu_lambda_688e2d4c_operator_call(void** owner)
 
 // @f4 0x1412673a0  game/interface/menus/ContainerMenu.cpp:907
 namespace ns_ContainerMenu_lambda_d94bfea7_operator_call {
-struct TESForm
-{
-    uint8_t unk00;
-    uint8_t unk01;
-    uint8_t unk02;
-    uint8_t unk03;
-    uint8_t unk04;
-    uint8_t unk05;
-    uint8_t unk06;
-    uint8_t unk07;
-    uint8_t field08;
-    uint8_t unk09;
-    uint8_t unk0a;
-    uint8_t unk0b;
-    uint8_t unk0c;
-    uint8_t unk0d;
-    uint8_t unk0e;
-    uint8_t unk0f;
-    uint8_t unk10;
-    uint8_t unk11;
-    uint8_t unk12;
-    uint8_t unk13;
-    uint8_t unk14;
-    uint8_t unk15;
-    uint8_t unk16;
-    uint8_t unk17;
-    uint8_t unk18;
-    uint8_t unk19;
-    uint8_t cFormType;
-};
 
 struct BGSKeywordForm
 {
@@ -1156,13 +1128,6 @@ public:
 };
 
 
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 namespace InventoryUserUIUtils
 {
@@ -1215,9 +1180,9 @@ BSContainer::ForEachResult lambda_ddaa98aa32d5d4bf21938e7fed09bc7a::operator()(c
     BSContainer::ForEachResult eResult = BSContainer::Continue;
     *uistackCount += static_cast<int32_t>(arStack.uiCount);
 
-    if (pOwner->bFlag43d && !spdroppedItem->m_pObject)
+    if (pOwner->bFlag43d && !spdroppedItem->getPtr())
     {
-        InventoryUserUIUtils::FindDroppedItemReference(*spcontainer->m_pObject, *arStack.spExtra, *spdroppedItem);
+        InventoryUserUIUtils::FindDroppedItemReference(*spcontainer->getPtr(), *arStack.spExtra, *spdroppedItem);
     }
 
     if (!*paliasextra)
@@ -2932,40 +2897,14 @@ void* IUIMessageData::OpenContainerMenuMessage_scalar_deleting_dtor(unsigned int
 
 // @f4 0x141269990  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_nsContainerMenu {
-struct NsContainerMenu_BatteryCollector_Data;  // nsContainerMenu::BatteryCollector::Data
-
-// BSTArray<nsContainerMenu::BatteryCollector::Data, BSTArrayHeapAllocator>
-struct NsContainerMenu_BatteryCollector_DataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Data {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NsContainerMenu_BatteryCollector_DataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(nsContainerMenu::BatteryCollector::Data) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_nsContainerMenu
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_nsContainerMenu::Data, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1412699d0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_ContainerMenu {
-struct InventoryUserUIInterfaceEntry;  // InventoryUserUIInterfaceEntry
-class ScrapHeap;
-
-// BSTArray<InventoryUserUIInterfaceEntry, BSScrapArrayAllocator>
-struct InventoryUserUIInterfaceEntryArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t InventoryUserUIInterfaceEntryArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(InventoryUserUIInterfaceEntry) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_ContainerMenu
+template unsigned int BSTArray<InventoryUserUIInterfaceEntry, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141269a10  game/interface/menus/ContainerMenu.h:105
 namespace ns_ContainerMenu_CanTransferItem {
@@ -2980,24 +2919,11 @@ bool ContainerMenu_CanTransferItem()
 
 // @f4 0x141269a30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_nsContainerMenu {
-struct NsContainerMenu_BatteryCollector_Data;  // nsContainerMenu::BatteryCollector::Data
-
-// BSTArray<nsContainerMenu::BatteryCollector::Data, BSTArrayHeapAllocator>
-struct NsContainerMenu_BatteryCollector_DataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct Data {
+    uint64_t f[3];   // size 0x18
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NsContainerMenu_BatteryCollector_DataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_nsContainerMenu
+template void BSTArray<ns_BSTArray_Clear_nsContainerMenu::Data, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141269c30  bscore/BSTArray.inl:745
 namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Insert {
@@ -3284,10 +3210,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ContainerMenu {
 extern float fHk2BSScaleSC_ContainerMenu;
 extern float fBS2HkScaleSC_ContainerMenu;
 
-float init_bhkConvert_fBS2HkScaleSC_ContainerMenu()
+void init_bhkConvert_fBS2HkScaleSC_ContainerMenu()
 {
     fBS2HkScaleSC_ContainerMenu = 1.0f / fHk2BSScaleSC_ContainerMenu;
-    return 1.0f / fHk2BSScaleSC_ContainerMenu;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ContainerMenu
 
@@ -3343,14 +3268,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_ContainerMenu_g_pContainerMenuNameA_CreateMenu();
 
-uint64_t init_g_ContainerMenuFactory()
+void init_g_ContainerMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "ContainerMenu", (void*)&TMenuFactory_ContainerMenu_g_pContainerMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "ContainerMenu", (void*)&TMenuFactory_ContainerMenu_g_pContainerMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_ContainerMenuFactory
 

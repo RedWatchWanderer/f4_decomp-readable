@@ -659,7 +659,6 @@ void NiEulerRotKey_FillDerivedVals(int64_t pkKeys)
 
   int64_t *value1;
 
-  int64_t value2;
 
   int64_t index;
 
@@ -671,9 +670,8 @@ void NiEulerRotKey_FillDerivedVals(int64_t pkKeys)
 
   value1 = (int64_t *)(pkKeys + 0x30);
 
-  value2 = 3;
 
-  do {
+  for (int64_t value2 = 3; value2 != 0; --value2) {
 
     if (*value1 != 0) {
 
@@ -686,10 +684,7 @@ void NiEulerRotKey_FillDerivedVals(int64_t pkKeys)
     value1 = value1 + 1;
 
     value4 = value4 + 1;
-
-    value2 = value2 + -1;
-
-  } while (value2 != 0);
+  }
 
   return;
 
@@ -718,8 +713,7 @@ void NiEulerRotKey_CleanUp(SlotTable* table)
 {
     uint32_t* countSlot = table->m_eType;
     void** handleSlot = table->m_apkKeys;
-    uint64_t remaining = 3;
-    while (remaining != 0)
+    for (uint64_t remaining = 3; remaining != 0; --remaining)
     {
         void* handle = *handleSlot;
         if (handle != 0)
@@ -731,7 +725,6 @@ void NiEulerRotKey_CleanUp(SlotTable* table)
         *countSlot = 0;
         ++countSlot;
         ++handleSlot;
-        --remaining;
     }
 }
 
@@ -769,9 +762,8 @@ void NiEulerRotKey_GetActiveTimeRange(BoundsSource* source, float* arBegin, floa
     *arEnd = -3.4028234663852886e+38f;
     uint8_t** arrayPtr = source->m_apkKeys;
     uint32_t* countPtr = source->m_uiNumKeys;
-    uint64_t remaining = 3;
 
-    do
+    for (uint64_t remaining = 3; remaining != 0; --remaining)
     {
         uint32_t channelKeyCount = *countPtr;
         if (channelKeyCount != 0)
@@ -795,8 +787,7 @@ void NiEulerRotKey_GetActiveTimeRange(BoundsSource* source, float* arBegin, floa
         ++countPtr;
         ++arrayPtr;
         ++stridePtr;
-        --remaining;
-    } while (remaining != 0);
+    }
 }
 
 // @f4 0x141c4e310  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:22

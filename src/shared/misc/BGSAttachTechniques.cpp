@@ -1,4 +1,8 @@
 // Functions of shared/misc/BGSAttachTechniques in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <cstring>
@@ -43,6 +47,7 @@
 #include "enums/BSVisit.h"
 #include "types/BGSKeyword.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -234,10 +239,10 @@ void BGSAttachTechniques_InitSDM()
 void BGSMultiTechniqueAttach_Shutdown();
 void* BSAttachTechniques_KillAll();
 
-void* BGSAttachTechniques_KillSDM()
+void BGSAttachTechniques_KillSDM()
 {
     BGSMultiTechniqueAttach_Shutdown();
-    return BSAttachTechniques_KillAll();
+    BSAttachTechniques_KillAll();
 }
 
 // @f4 0x140171550  shared/misc/BGSAttachTechniques.cpp:421
@@ -684,14 +689,6 @@ bool BGSMultiTechniqueAttach::Attach(AttachTechniqueInput* a_args)
 
 // @f4 0x140172270  shared/misc/BGSAttachTechniques.cpp:1178
 namespace ns_BGSMultiTechniqueAttach_Detach {
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -742,13 +739,13 @@ struct AttachObjKernel {
 
   bool GetAt(const NiPointer<NiAVObject> &key, AttachObjArray *&value) {
     unsigned hash;
-    BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(key.m_pObject), 0);
+    BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(key.getPtr()), 0);
     Entry *found = 0;
     if (entries) {
       Entry *e = entries + (hash & (capacity - 1));
       if (e && e->pNext) {
         do {
-          if (e->Key.m_pObject == key.m_pObject) {
+          if (e->Key == key) {
             found = e;
             break;
           }
@@ -793,7 +790,7 @@ bool BGSMultiTechniqueAttach::Detach(const BSAttachTechniques::AttachTechniqueIn
   bool bResult = rPolicy.Process(pattachObjsA, const_cast<RefAttachTechniqueInput &>(static_cast<const RefAttachTechniqueInput &>(arData)));
   if (bResult) {
     unsigned hash;
-    BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(arData.spAttaching.m_pObject), 0);
+    BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(arData.spAttaching.getPtr()), 0);
     AttachObjKernel::AlwaysMatchFunctor kFunctor;
     BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTArray(&kernel, kernel.entries, hash, arData.spAttaching, kFunctor);
   }
@@ -902,21 +899,6 @@ bool BGSAttachTechniques_lambda_e5f51dd1_helper_func_cdecl(void** aHandle)
 // @f4 0x140172780  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_NiPointer_NiAVObject_BSTArrayHeapAllocator {
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_pObject) {
-			m_pObject->DecRefCount();
-		}
-	}
-
-	T* m_pObject;
-};
-
-
 // A BSTArray of NiPointer<NiAVObject>: data, capacity, then the array base holding the size.
 class NiAVObjectNiPtrArray
 {
@@ -934,7 +916,7 @@ public:
 	{
 		unsigned int result = 0xFFFFFFFF;
 		for (unsigned int i = 0; i < m_size && result == 0xFFFFFFFF; ++i) {
-			if (m_allocator.m_data[i].m_pObject == a_object.m_pObject) {
+			if (m_allocator.m_data[i] == a_object) {
 				result = i;
 			}
 		}
@@ -1131,21 +1113,17 @@ struct AttachTechniqueKeywordFinder {
 
 extern "C" void BGSKeywordForm_ForEachKeyword(BGSKeywordForm* self, AttachTechniqueKeywordFinder* arFunc)
 {
-    uint32_t i = 0;
-    if (self->uiNumKeywords > 0) {
-        do {
-            void* item = self->pKeywordsA[i];
-            void* name = (void *)((BGSKeyword *)item)->GetFormEditorID();
-            if (name != nullptr) {
-                if (strncmp(reinterpret_cast<const char*>(name), reinterpret_cast<const char*>(arFunc), arFunc->uiLen) == 0) {
-                    arFunc->pResult = name;
-                    i = self->uiNumKeywords;
-                }
+    for (uint32_t i = 0; i < self->uiNumKeywords; ++i) {
+        void* item = self->pKeywordsA[i];
+        void* name = (void *)((BGSKeyword *)item)->GetFormEditorID();
+        if (name != nullptr) {
+            if (strncmp(reinterpret_cast<const char*>(name), reinterpret_cast<const char*>(arFunc), arFunc->uiLen) == 0) {
+                arFunc->pResult = name;
+                i = self->uiNumKeywords;
             }
-            ++i;
-        } while (i < self->uiNumKeywords);
+        }
     }
-    void* pdef = self->GetDefaultKeyword();
+    BGSKeyword* pdef = self->GetDefaultKeyword();
     if (pdef != nullptr) {
         void** vtbl3 = *reinterpret_cast<void***>(pdef);
         void* name2 = reinterpret_cast<void*(*)(void*)>(vtbl3[0x3a])(pdef);
@@ -1575,32 +1553,10 @@ int BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(TraversalNode* node, Trav
 }
 
 // @f4 0x140173470  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_ctor
+template BSTArray<BSPSysArrayEmitter*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140173490  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_ctor_BGSAttachTechniques {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_ctor_BGSAttachTechniques(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_ctor_BGSAttachTechniques
+template BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140173760  shared/misc/BGSAttachTechniques.cpp:110
 void BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_SetName(void* apThis);
@@ -1613,6 +1569,9 @@ void* BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_ctor(void* apThis)
 
 // @f4 0x140173810
 namespace ns_BGSParticleArrayAttach_CollectEmitterPolicy_ctor {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; };
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
@@ -1644,29 +1603,7 @@ CollectEmitterPolicy::CollectEmitterPolicy()
 }   // namespace ns_BGSParticleArrayAttach_CollectEmitterPolicy_ctor
 
 // @f4 0x1401738c0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_dtor {
-struct BSPSysArrayEmitter;  // BSPSysArrayEmitter
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSPSysArrayEmitter*, BSTArrayHeapAllocator>
-struct BSPSysArrayEmitterPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSPSysArrayEmitterPtrArray::BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_dtor
+template BSTArray<BSPSysArrayEmitter*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140173900  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor {
@@ -2764,49 +2701,10 @@ void* BGSAttachTechniquesUtil_ProcessTechniquesFunctor_scalar_deleting_dtor(Poly
 }   // namespace ns_BGSAttachTechniquesUtil_ProcessTechniquesFunctor_scalar_deleting_dtor
 
 // @f4 0x1401749b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSPSysArrayEmitter*, BSTArrayHeapAllocator>::Add(BSPSysArrayEmitter* const&);
 
 // @f4 0x140174a10  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add {
-
-
-// BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>
-struct NiAVObjectNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const NiPointer<NiAVObject>& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t NiAVObjectNiPtrArray::Add(const NiPointer<NiAVObject>& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<NiAVObject>));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<NiPointer<NiAVObject>*>(data)[iindex]) NiPointer<NiAVObject>(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::Add(const NiPointer<NiAVObject>&);
 
 // @f4 0x140174a80  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSAttachTechniques {
@@ -2854,40 +2752,10 @@ uint32_t ElementArray_Append(ElementArray* self, void* amValue)
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSAttachTechniques
 
 // @f4 0x140174b00  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_AddUninitialized {
-struct BSPSysArrayEmitter;  // BSPSysArrayEmitter
-
-// BSTArray<BSPSysArrayEmitter*, BSTArrayHeapAllocator>
-struct BSPSysArrayEmitterPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPSysArrayEmitterPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPSysArrayEmitter*));
-}
-}   // namespace ns_BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSPSysArrayEmitter*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140174b40  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_AddUninitialized {
-struct NiPointerNiAVObject;  // NiPointer<NiAVObject>
-
-// BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>
-struct NiPointerNiAVObjectArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerNiAVObjectArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<NiAVObject>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140174b80  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_NiAVObject_BSTArray {
@@ -3036,66 +2904,10 @@ void BGSMultiTechniqueAttach_AttachUnmoved(BSTArray_NiPointer_NiAVObject* arAtta
 }   // namespace ns_BGSMultiTechniqueAttach_AttachUnmoved
 
 // @f4 0x140174c40  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_Clear {
-struct BSPSysArrayEmitter;  // BSPSysArrayEmitter
-
-// BSTArray<BSPSysArrayEmitter*, BSTArrayHeapAllocator>
-struct BSPSysArrayEmitterPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPSysArrayEmitterPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSPSysArrayEmitter*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140174c70  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Clear {
-struct NiPointer_NiAVObject {
-    RefBase* m_pObject;
-};
-struct Elem16 {
-    RefBase* obj;
-    uint64_t unk08;
-};
-
-struct BSTArray_NiPointer_NiAVObject {
-    NiPointer_NiAVObject* pBuffer;
-    uint64_t cap;
-    uint32_t iSize;
-
-    void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Clear(bool freeMem);
-};
-
-// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void BSTArray_NiPointer_NiAVObject::BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    NiPointer_NiAVObject* p = pBuffer;
-    if (p) {
-        if (iSize) {
-            size_t i = iSize;
-            do {
-                if (p->m_pObject) {
-                    p->m_pObject->DecRefCount();
-                }
-                ++p;
-                --i;
-            } while (i);
-        }
-        if (abFreeMemory) {
-            BSTArrayHeapAllocator_Deallocate();
-        }
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140174d50  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiAVObject_BSTArray {
@@ -3134,23 +2946,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSAttachTechniques(void*, void* apB
 }
 
 // @f4 0x140174e10  bscore/BSTArray.inl:1452
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long iRefCount;
-};
-
-void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
-{
-	RefCounted** ppEntry = *apThis + aiStartIndex;
-	for (unsigned int i = 0; i < aiCount; ++i)
-	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
-			pObject->DeleteThis();
-	}
-}
+template void BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140174e80  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BGSAttachTechniques_2 {
@@ -4415,13 +4211,13 @@ void atexit_BGSParticleArrayAttach_sParticleArrayAttachExcludeList();
 int atexit_atonexit(void (*callback)());
 
 // src: string sParticleArrayAttachExcludeList; registers the game setting and its exit handler.
-int RegisterSParticleArrayAttachExcludeList() {
+void RegisterSParticleArrayAttachExcludeList() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(BGSParticleArrayAttach_sParticleArrayAttachExcludeList);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_BGSParticleArrayAttach_sParticleArrayAttachExcludeList);
+    atexit_atonexit(atexit_BGSParticleArrayAttach_sParticleArrayAttachExcludeList);
 }
 }   // namespace ns_init_BGSParticleArrayAttach_sParticleArrayAttachExcludeList
 
@@ -4434,10 +4230,10 @@ void atexit_BGSAttachTechniquesUtil_AttachPrefix();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AtT" string and schedules its release.  src: STRING "AtT"
-int init_BGSAttachTechniquesUtil_AttachPrefix()
+void init_BGSAttachTechniquesUtil_AttachPrefix()
 {
     BSFixedString_ctor_char(&AttachPrefix, "AtT");
-    return atexit_atonexit(atexit_BGSAttachTechniquesUtil_AttachPrefix);
+    atexit_atonexit(atexit_BGSAttachTechniquesUtil_AttachPrefix);
 }
 }   // namespace ns_init_BGSAttachTechniquesUtil_AttachPrefix
 
@@ -4446,8 +4242,8 @@ namespace ns_init_BSAttachTechniques_AttachTechniqueM_BGSAttachTechniques {
 extern uint8_t atexit_BSAttachTechniques_AttachTechniqueM_BGSAttachTechniques;
 void* atexit_atonexit(void*);
 
-void* init_BSAttachTechniques_AttachTechniqueM_BGSAttachTechniques(void) {
-    return atexit_atonexit(&atexit_BSAttachTechniques_AttachTechniqueM_BGSAttachTechniques);
+void init_BSAttachTechniques_AttachTechniqueM_BGSAttachTechniques(void) {
+    atexit_atonexit(&atexit_BSAttachTechniques_AttachTechniqueM_BGSAttachTechniques);
 }
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_BGSAttachTechniques
 
@@ -4492,10 +4288,10 @@ void atexit_BGSAttachTechniquesUtil_attachTag();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AttachT" string and schedules its release.  src: STRING "AttachT"
-int init_BGSAttachTechniquesUtil_attachTag()
+void init_BGSAttachTechniquesUtil_attachTag()
 {
     BSFixedString_ctor_char(&attachTag, "AttachT");
-    return atexit_atonexit(atexit_BGSAttachTechniquesUtil_attachTag);
+    atexit_atonexit(atexit_BGSAttachTechniquesUtil_attachTag);
 }
 }   // namespace ns_init_BGSAttachTechniquesUtil_attachTag
 
@@ -4553,10 +4349,10 @@ void atexit_kBGSMultiTechniqueAttachTag();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "MultiTechnique" string and schedules its release.  src: STRING "MultiTechnique"
-int init_kBGSMultiTechniqueAttachTag()
+void init_kBGSMultiTechniqueAttachTag()
 {
     BSFixedString_ctor_char(&kBGSMultiTechniqueAttachTag, "MultiTechnique");
-    return atexit_atonexit(atexit_kBGSMultiTechniqueAttachTag);
+    atexit_atonexit(atexit_kBGSMultiTechniqueAttachTag);
 }
 }   // namespace ns_init_kBGSMultiTechniqueAttachTag
 
@@ -4756,10 +4552,10 @@ void BGSMultiTechniqueAttach_Instantiate_technique();
 int BSAttachTechniques_BSAttachTechnique_dtor(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int atexit_BGSMultiTechniqueAttach_Instantiate_technique()
+void atexit_BGSMultiTechniqueAttach_Instantiate_technique()
 {
     BSTScatterTableBase_dtor_NiAVObject_BSTArray(&technique_at_10);
-    return BSAttachTechniques_BSAttachTechnique_dtor(BGSMultiTechniqueAttach_Instantiate_technique);
+    BSAttachTechniques_BSAttachTechnique_dtor(BGSMultiTechniqueAttach_Instantiate_technique);
 }
 }   // namespace ns_atexit_BGSMultiTechniqueAttach_Instantiate_technique
 

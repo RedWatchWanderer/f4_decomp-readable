@@ -97,7 +97,7 @@ void NiPSysModifier_LoadBinary(NiPSysModifier* self, NiStream& kStream)
 		NiStream_LoadFixedString(&kStream, &self->m_kName);
 	StreamRead(&kStream, &self->m_uiOrder, 4);
 	NiStream_ReadLinkID(&kStream);
-	char bActive;
+	unsigned char bActive;
 	StreamRead(&kStream, &bActive, 1);
 	self->m_bActive = bActive != 0;
 }

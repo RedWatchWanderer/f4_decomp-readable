@@ -40,6 +40,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BSNavmeshObstacleUndoData.h"
 #include "enums/EDGE_EXTRA_INFO_TYPE.h"
+#include "NiPointer.h"
 
 // @f4 0x1424ace00  bspathfinding/BSNavmesh.cpp:629
 namespace ns_BSNavmesh_DoClearNavMesh {
@@ -1700,13 +1701,6 @@ public:
     BSNavmeshObstacleData* spObstacle;   // 0x18
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
 class BSNavmesh
 {
 public:
@@ -1726,7 +1720,7 @@ bool BSNavmesh::RemoveObstacle(const NiPointer<BSNavmeshObstacleData>& apObstacl
     ScopedMemoryContext scope(0x48);
     for (uint32_t i = 0; i < Obstacles_iSize; i++)
     {
-        if (Obstacles_pBuffer[i]->spObstacle == apObstacle.m_pObject)
+        if (Obstacles_pBuffer[i]->spObstacle == apObstacle.getPtr())
         {
             if (i == 0xFFFFFFFF)
                 return false;

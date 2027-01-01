@@ -1,4 +1,8 @@
 // Functions of shared/animation/BGSFootIkRaycastInterfaceDB in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -44,6 +48,7 @@
 #include "types/hknpCollisionQueryType.h"
 #include "layout/BSTSmartPointer_BSAnimationGraphManager.h"
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
+#include "BSTArray.inl"
 
 // @f4 0x140807640  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSFootIkRaycastInterfaceDB_lambda_3917b636_operator_call {
@@ -1359,18 +1364,7 @@ void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hk
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x140808fe0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ctor
+template BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140809020  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_ctor_hkbCharacter {
@@ -3131,35 +3125,7 @@ void BSTScatterTableHeapAllocator_Allocate_hkbCharacter(uint64_t self,uint32_t a
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hkbCharacter
 
 // @f4 0x14080a280  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_Clear {
-struct BSTArray_CachedRaycastData { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
-
-typedef void (*Callback2V)(uint64_t, uint64_t);
-extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
-
-void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_Clear(BSTArray_CachedRaycastData* self,char abFreeMemory)
-{
-  uint64_t *value1;
-  uint64_t value2;
-
-  value1 = (uint64_t *)self->pBuffer;
-  if (value1 != (uint64_t *)0x0) {
-    if (self->iSize != 0) {
-      value2 = (uint64_t)self->iSize;
-      do {
-        ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
-        value1 = value1 + 5;
-        value2 = value2 - 1;
-      } while (value2 != 0);
-    }
-    if (abFreeMemory != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    }
-    self->iSize = 0;
-  }
-  return;
-}
-}   // namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_Clear
+template void BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14080a2f0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ConstructDefaultItems {
@@ -3234,30 +3200,7 @@ void BSTScatterTableHeapAllocator_Deallocate_hkbCharacter(void* apArg1, void* ap
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_hkbCharacter
 
 // @f4 0x14080a3d0  bscore/BSTArray.inl:1452
-struct Element
-{
-    virtual void unk00(int flags) = 0;
-
-    uint64_t unk08;
-    uint64_t pWorld;
-    uint64_t unk18;
-    uint64_t unk20;
-};
-
-struct Owner
-{
-    Element* pBuffer;
-};
-
-void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
-{
-    Element* ploc = &owner->pBuffer[aiStartIndex];
-    for (uint32_t i = 0; i < aiCount; ++i)
-    {
-        ploc->unk00(0);
-        ++ploc;
-    }
-}
+template void BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14080a410  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_hkbCharacter {
@@ -3983,79 +3926,7 @@ void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hk
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2
 
 // @f4 0x14080ac10  bscore/BSTArray.inl:380
-namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize {
-// src: PC_PDB_2019 0x14080ac10
-
-
-// The engine's dynamic array: the heap block of BSTArrayHeapAllocator, the element count of BSTArrayBase.
-template <class T, class Allocator>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t aiNewSize);
-
-private:
-    void ConstructDefaultItems(uint32_t aiStart, uint32_t aiCount);
-    void DestructItems(uint32_t aiStart, uint32_t aiCount);
-};
-
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t aiCount, uint32_t aiItemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t aiMinCount, uint32_t aiFrontCount,
-                   uint32_t aiShiftCount, uint32_t aiBackCount, uint32_t aiItemSize);
-
-// src: PC_PDB_2019 0x14080ac10
-template <class T, class Allocator>
-bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0)
-    {
-        if (data)
-        {
-            if (size)
-            {
-                T* pItem = static_cast<T*>(data);
-                size_t uiCount = size;
-                do
-                {
-                    pItem->~T();
-                    ++pItem;
-                } while (--uiCount);
-            }
-            size = 0;
-        }
-    }
-    else if (aiNewSize == size)
-    {
-        bres = true;
-    }
-    else
-    {
-        if (aiNewSize > capacity)
-        {
-            if (capacity == 0)
-                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
-            else
-                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
-            if (bres)
-                ConstructDefaultItems(size, aiNewSize - size);
-        }
-        else if (aiNewSize < size)
-        {
-            DestructItems(aiNewSize, size - aiNewSize);
-        }
-        else
-        {
-            ConstructDefaultItems(size, aiNewSize - size);
-        }
-    }
-    if (bres)
-        size = aiNewSize;
-    return bres;
-}
-
-template bool BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize);
-}   // namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x14080ad50  shared/animation/BGSFootIkRaycastInterfaceDB.cpp:292
 namespace ns_hknpBSFootIKCollector_addHit {
@@ -4181,7 +4052,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSFootIkRaycastInterfaceDB() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSFootIkRaycastInterfaceDB() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4190,7 +4061,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSFoo
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSFootIkRaycastInterfaceDB);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSFootIkRaycastInterfaceDB);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSFootIkRaycastInterfaceDB
 
@@ -4198,8 +4069,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSFoo
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSFootIkRaycastInterfaceDB(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSFootIkRaycastInterfaceDB(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x142a6c360  bsresource/bsresourcestreamer.h:162
@@ -4207,8 +4078,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB
 
@@ -4217,8 +4088,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFoo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB
 
@@ -4227,8 +4098,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRayca
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB
 
@@ -4281,10 +4152,10 @@ void atexit_FootIKEnabledNameSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "FootIKEnable" string and schedules its release.  src: STRING "FootIKEnable"
-int init_FootIKEnabledNameSC()
+void init_FootIKEnabledNameSC()
 {
     BSFixedString_ctor_char(&FootIKEnabledNameSC, "FootIKEnable");
-    return atexit_atonexit(atexit_FootIKEnabledNameSC);
+    atexit_atonexit(atexit_FootIKEnabledNameSC);
 }
 }   // namespace ns_init_FootIKEnabledNameSC
 
@@ -4297,10 +4168,10 @@ void atexit_IsSyncedNameSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "bIsSynced" string and schedules its release.  src: STRING "bIsSynced"
-int init_IsSyncedNameSC()
+void init_IsSyncedNameSC()
 {
     BSFixedString_ctor_char(&IsSyncedNameSC, "bIsSynced");
-    return atexit_atonexit(atexit_IsSyncedNameSC);
+    atexit_atonexit(atexit_IsSyncedNameSC);
 }
 }   // namespace ns_init_IsSyncedNameSC
 
@@ -4313,10 +4184,10 @@ void atexit_LegCastResultsSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "bLegCastResults" string and schedules its release.  src: STRING "bLegCastResults"
-int init_LegCastResultsSC()
+void init_LegCastResultsSC()
 {
     BSFixedString_ctor_char(&LegCastResultsSC, "bLegCastResults");
-    return atexit_atonexit(atexit_LegCastResultsSC);
+    atexit_atonexit(atexit_LegCastResultsSC);
 }
 }   // namespace ns_init_LegCastResultsSC
 

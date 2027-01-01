@@ -1,4 +1,5 @@
 // Functions of shared/misc/BGSAnimAudioStateManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <intrin.h>
@@ -269,8 +270,8 @@ extern "C" uint64_t ReleaseTagC;
 extern "C" uint8_t BGSAnimSoundStateManager_IsAnimSoundTag(uint64_t* arTag, uint32_t aPayloadLen)
 {
     uint64_t value = *arTag;
-    uint8_t isSoundTag = (value == ReleaseAllTagC);
-    if (isSoundTag != 0 || aPayloadLen == 0) {
+    bool isSoundTag = (value == ReleaseAllTagC);
+    if (isSoundTag || aPayloadLen == 0) {
         return isSoundTag;
     }
     if (value == PlayTagC || value == PlayAtTagC || value == StopTagC || value == ReleaseTagC) {
@@ -813,14 +814,6 @@ namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_AnimSoundEntry {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 inline void HeapFree(void* a_ptr)
 {
@@ -1616,27 +1609,23 @@ extern "C" void BSTScatterTableBase_KillTable_AnimSoundEntry(Cls* self, void (*a
 {
     Entry* pentry = static_cast<Entry*>(self->pTable);
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->unk10 != nullptr) {
-                    aFunctor(pentry, &pentry->unk08);
-                    RefCounted* rbx = static_cast<RefCounted*>(pentry->unk08);
-                    pentry->unk10 = nullptr;
-                    if (rbx != nullptr) {
-                        if (_InterlockedDecrement(&rbx->refCount) == 0) {
-                            BSFixedString_dtor(reinterpret_cast<uint8_t*>(rbx) + 0x10);
-                            if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            }
-                            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->unk10 != nullptr) {
+                aFunctor(pentry, &pentry->unk08);
+                RefCounted* rbx = static_cast<RefCounted*>(pentry->unk08);
+                pentry->unk10 = nullptr;
+                if (rbx != nullptr) {
+                    if (_InterlockedDecrement(&rbx->refCount) == 0) {
+                        BSFixedString_dtor(reinterpret_cast<uint8_t*>(rbx) + 0x10);
+                        if (MemoryManager_Instance_uiinitFence != 2) {
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         }
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
                     }
-                    BSFixedString_dtor(pentry);
                 }
-                pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
-            } while (uisize != 0);
+                BSFixedString_dtor(pentry);
+            }
+            pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
         }
         if (abFreeMemory != 0) {
             void* block = self->pTable;
@@ -2066,12 +2055,6 @@ extern "C" Result* BSTScatterTableEntry_ctor_AnimSoundEntry(Result* self, void* 
 
 // @f4 0x14016f210  shared/misc/BGSAnimAudioStateManager.cpp:51
 namespace ns_AnimSoundEntry_ctor {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString) throw();
-    void* pData;
-};
 
 
 class BSSoundHandle
@@ -3191,10 +3174,6 @@ void BSTScatterTableBase_Rehash_AnimSoundEntry(unsigned char* table)
 
 // @f4 0x140170780  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_AnimSoundEntry_Release {
-struct BSFixedString
-{
-    void* pData;
-};
 
 struct AnimSoundEntry
 {
@@ -3487,9 +3466,6 @@ void BSTScatterTableBase_RemoveAtImpl_BGSAnimAudioStateManager_2(IdMap* map, con
 
 // @f4 0x140170aa0  bscore/BSTScatterTable.h:1442
 namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFixedString_BSTSmartPointer_AnimSoundEntry_BGSAnimAudioStateManager {
-struct BSFixedString {
-    const char* pData;
-};
 
 struct EntryValue;
 struct EntryReference {
@@ -3989,7 +3965,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAnimAudioStateManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAnimAudioStateManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3998,7 +3974,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAni
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAnimAudioStateManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAnimAudioStateManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAnimAudioStateManager
 
@@ -4006,8 +3982,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAni
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAnimAudioStateManager(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAnimAudioStateManager(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429ad130  bsresource/bsresourcestreamer.h:162
@@ -4015,8 +3991,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAn
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimAudioStateManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimAudioStateManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimAudioStateManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimAudioStateManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimAudioStateManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimAudioStateManager
 
@@ -4025,8 +4001,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAni
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimAudioStateManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimAudioStateManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimAudioStateManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimAudioStateManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimAudioStateManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimAudioStateManager
 
@@ -4035,8 +4011,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimAudi
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimAudioStateManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimAudioStateManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimAudioStateManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimAudioStateManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimAudioStateManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimAudioStateManager
 
@@ -4045,8 +4021,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAnimAudioSt
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAnimAudioStateManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAnimAudioStateManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAnimAudioStateManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAnimAudioStateManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAnimAudioStateManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAnimAudioStateManager
 
@@ -4111,10 +4087,10 @@ void atexit_PlayAtTagC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "SoundPlayAt" string and schedules its release.  src: STRING "SoundPlayAt"
-int init_PlayAtTagC()
+void init_PlayAtTagC()
 {
     BSFixedString_ctor_char(&PlayAtTagC, "SoundPlayAt");
-    return atexit_atonexit(atexit_PlayAtTagC);
+    atexit_atonexit(atexit_PlayAtTagC);
 }
 }   // namespace ns_init_PlayAtTagC
 
@@ -4127,10 +4103,10 @@ void atexit_PlayTagC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "SoundPlay" string and schedules its release.  src: STRING "SoundPlay"
-int init_PlayTagC()
+void init_PlayTagC()
 {
     BSFixedString_ctor_char(&PlayTagC, "SoundPlay");
-    return atexit_atonexit(atexit_PlayTagC);
+    atexit_atonexit(atexit_PlayTagC);
 }
 }   // namespace ns_init_PlayTagC
 
@@ -4143,10 +4119,10 @@ void atexit_ReleaseAllTagC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "SoundAnimationEnd" string and schedules its release.  src: STRING "SoundAnimationEnd"
-int init_ReleaseAllTagC()
+void init_ReleaseAllTagC()
 {
     BSFixedString_ctor_char(&ReleaseAllTagC, "SoundAnimationEnd");
-    return atexit_atonexit(atexit_ReleaseAllTagC);
+    atexit_atonexit(atexit_ReleaseAllTagC);
 }
 }   // namespace ns_init_ReleaseAllTagC
 
@@ -4158,10 +4134,10 @@ void atexit_ReleaseTagC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "SoundRelease" string and schedules its release.  src: STRING "SoundRelease"
-int init_ReleaseTagC()
+void init_ReleaseTagC()
 {
     BSFixedString_ctor_char(&ReleaseTagC, "SoundRelease");
-    return atexit_atonexit(atexit_ReleaseTagC);
+    atexit_atonexit(atexit_ReleaseTagC);
 }
 
 // @f4 0x1429ad2a0  shared/misc/BGSAnimAudioStateManager.cpp:77
@@ -4173,10 +4149,10 @@ void atexit_StopTagC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "SoundStop" string and schedules its release.  src: STRING "SoundStop"
-int init_StopTagC()
+void init_StopTagC()
 {
     BSFixedString_ctor_char(&StopTagC, "SoundStop");
-    return atexit_atonexit(atexit_StopTagC);
+    atexit_atonexit(atexit_StopTagC);
 }
 }   // namespace ns_init_StopTagC
 

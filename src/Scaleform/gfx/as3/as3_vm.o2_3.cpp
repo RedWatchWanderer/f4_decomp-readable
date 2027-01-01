@@ -9184,17 +9184,12 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 void Scaleform_GFx_AS3_NamespaceSet_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
 {
   uint64_t value1;
-  uint64_t index;
 
   value1 = *(uint64_t *)(self + 0x30);
-  index = 0;
-  if (value1 != 0) {
-    do {
-      if (*(int64_t *)(*(int64_t *)(self + 0x28) + index * 8) != 0) {
-        (*op)((uint64_t)(prcc), (uint64_t)(*(int64_t *)(self + 0x28) + index * 8));
-      }
-      index = index + 1;
-    } while (index < value1);
+  for (uint64_t index = 0; index < value1; ++index) {
+    if (*(int64_t *)(*(int64_t *)(self + 0x28) + index * 8) != 0) {
+      (*op)((uint64_t)(prcc), (uint64_t)(*(int64_t *)(self + 0x28) + index * 8));
+    }
   }
   return;
 }

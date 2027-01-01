@@ -195,12 +195,6 @@ void DebrisInstanceGroup::Add(DebrisInstanceNode* instance) {
 // @f4 0x142835420  bsshader/DebrisInstanceGroup.cpp:125
 namespace ns_NVFlex_DebrisInstanceGroup_Remove {
 // src: PC_PDB_2019 0x142835420
-template <class T> class NiPointer
-{
-public:
-    T* get() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <class T, class A> class BSTArray : public A, public BSTArrayBase
 {
@@ -210,7 +204,7 @@ public:
         unsigned int uiIndex = (unsigned int)-1;
         for (unsigned int i = 0; i < size && uiIndex == (unsigned int)-1; ++i)
         {
-            if (((T*)this->data)[i].get() == arItem)
+            if (((T*)this->data)[i] == arItem)
                 uiIndex = i;
         }
         return uiIndex;
@@ -540,7 +534,7 @@ uint64_t NVFlex_DebrisInstanceGroupPass_Render_function(uint64_t, uint64_t);
 
 extern unsigned char std_Func_impl_vftable_lambda_fc0b1edd[];
 
-uint64_t NVFlex_DebrisInstanceGroupPass_Render(uint64_t self)
+void NVFlex_DebrisInstanceGroupPass_Render(uint64_t self)
 {
     struct LocalRecord1 {
         uint64_t value0;
@@ -550,8 +544,7 @@ uint64_t NVFlex_DebrisInstanceGroupPass_Render(uint64_t self)
     LocalRecord1 localRecord1;
     localRecord1.value0 = reinterpret_cast<uintptr_t>(std_Func_impl_vftable_lambda_fc0b1edd);
     localRecord1.value18 = reinterpret_cast<uintptr_t>(&localRecord1);
-    const uint64_t callResult311 = NVFlex_DebrisInstanceGroupPass_Render_function(self, reinterpret_cast<uintptr_t>(&localRecord1));
-    return callResult311;
+    NVFlex_DebrisInstanceGroupPass_Render_function(self, reinterpret_cast<uintptr_t>(&localRecord1));
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroupPass_Render
 

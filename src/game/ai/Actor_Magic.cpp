@@ -1,4 +1,5 @@
 // Functions of game/ai/Actor_Magic in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include <intrin.h>
@@ -43,6 +44,8 @@
 #include "layout/Actor.h"
 #include "layout/BGSObjectInstance.h"
 #include "NiPointer.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace SoulsTrapped { struct Event; }
@@ -2348,11 +2351,6 @@ unsigned int Actor_CanCastAllWornEnchantments(unsigned __int64 auiArg0, unsigned
 // @f4 0x140e12740  game/ai/Actor_Magic.cpp:677
 namespace ns_Actor_CheckEquipWornEnchantment {
 class ExtraDataList;
-struct TESForm
-{
-    uint8_t unk00[0x1a];
-    uint8_t cFormType; // 0x1a
-};
 
 class TBO_InstanceData;
 struct BGSObjectInstance
@@ -3125,14 +3123,13 @@ extern "C" void MagicCaster_InterruptCast(void* self, uint8_t flag);
 extern "C" void Actor_InterruptCast(Actor* self, bool abRefund)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x3C8;
-    uint64_t count = 4;
-    do {
+    for (uint64_t count = 4; count != 0; --count) {
         void* obj = *reinterpret_cast<void**>(p);
         if (obj != nullptr) {
             MagicCaster_InterruptCast(obj, abRefund);
         }
         p += 8;
-    } while (--count);
+    }
 }
 }   // namespace ns_Actor_InterruptCast
 
@@ -3826,7 +3823,7 @@ extern "C" void Actor_SetSelectedSpell(Actor* self, int aeWhichHand, MagicItem* 
     }
     void* pequipType = BGSEquipType_GetFormAsEquipType(obj);
     if (pequipType != nullptr) {
-        void* pequipSlot = reinterpret_cast<BGSEquipType*>(pequipType)->GetEquipSlot(0);
+        BGSEquipSlot* pequipSlot = reinterpret_cast<BGSEquipType*>(pequipType)->GetEquipSlot(0);
         if (pequipSlot != nullptr) {
             if ((*(reinterpret_cast<uint8_t*>(pequipSlot) + 0x38) & 1) != 0) {
                 Actor_DoSetSelectedSpell(self, MagicSystem::LEFT_HAND, apSelectedSpell);
@@ -4022,12 +4019,11 @@ struct Actor {
 void NotifyAll(Actor* self, void* arShadowSceneNode)
 {
     void** slot = self->pMagicCastersA;
-    uint64_t remaining = 4;
-    do {
+    for (uint64_t remaining = 4; remaining != 0; --remaining) {
         if (*slot)
             ActorMagicCaster_ReAddLight(*slot, arShadowSceneNode);
         ++slot;
-    } while (--remaining);
+    }
 }
 }   // namespace ns_Actor_ReAddCasterLights
 
@@ -5700,7 +5696,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void Actor::PostReanimate()
 {
-    void* pspell;
+    SpellItem* pspell;
     StackObj40 spellInstance;
     BGSObjectInstance targetInstance;
     BSAnimationGraphManager* removeRagdollFunctor;
@@ -8203,7 +8199,6 @@ namespace ns_Actor_Magic_lambda_794956d3_operator_call {
 struct Object;
 struct EquippedItem;
 struct Type2_0;
-struct TESForm;
 struct Type4_8;
 struct Type5_0;
 class Actor;
@@ -8224,12 +8219,6 @@ struct EquippedItem
 struct Type2_0
 {
 	unsigned char u0;
-};
-
-struct TESForm
-{
-	char pad00[0x1a];
-	unsigned char cFormType;
 };
 
 struct Type4_8
@@ -9153,11 +9142,6 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_29703125(void* arFunctor)
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_794956d3 {
 // addr: 0x140e178d0
 // src: reasoned from PC_PDB_2019 0x140e178d0, BSTArray of EquippedItem ForEach with an equip lambda
-
-struct TESForm {
-    char pad00[0x1a];
-    unsigned char cFormType;
-};
 
 struct EquippedItem {
     TESForm* Item_pObject;
@@ -10665,14 +10649,13 @@ extern "C" void MagicCaster_InterruptCast(void* self, uint8_t value);
 extern "C" void Actor_ForEachMagicCaster_InterruptCastMagicCasterVisitor(void* self, uint8_t* visitor)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x3C8;
-    uint64_t count = 4;
-    do {
+    for (uint64_t count = 4; count != 0; --count) {
         void* obj = *reinterpret_cast<void**>(p);
         if (obj != nullptr) {
             MagicCaster_InterruptCast(obj, *visitor);
         }
         p += 8;
-    } while (--count);
+    }
 }
 }   // namespace ns_Actor_ForEachMagicCaster_InterruptCastMagicCasterVisitor
 
@@ -10774,14 +10757,13 @@ extern "C" void ActorMagicCaster_ReAddLight(void* self, void* arg);
 extern "C" void Actor_ForEachMagicCaster_ReAddCasterLightsVisitor(void* self, void** visitor)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x3C8;
-    uint64_t count = 4;
-    do {
+    for (uint64_t count = 4; count != 0; --count) {
         void* obj = *reinterpret_cast<void**>(p);
         if (obj != nullptr) {
             ActorMagicCaster_ReAddLight(obj, *visitor);
         }
         p += 8;
-    } while (--count);
+    }
 }
 }   // namespace ns_Actor_ForEachMagicCaster_ReAddCasterLightsVisitor
 
@@ -10845,13 +10827,9 @@ void TESSpellList::ForEachSpellItem(void* arVisitor)
         return;
 
     uint32_t uidone = list->uiNumSpells;
-    uint32_t index = 0;
-    if (uidone != 0) {
-        do {
-            int result = CastPermanentMagicFunctor_operator_call(arVisitor, pSpellData->pSpellsA[index]);
-            index = (result != 1) ? uidone : index;
-            ++index;
-        } while (index < uidone);
+    for (uint32_t index = 0; index < uidone; ++index) {
+        int result = CastPermanentMagicFunctor_operator_call(arVisitor, pSpellData->pSpellsA[index]);
+        index = (result != 1) ? uidone : index;
     }
 }
 }   // namespace ns_TESSpellList_ForEachSpellItem_CastPermanentMagicFunctor
@@ -10970,10 +10948,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<FindEquippedExtraFunctor>(FindEquippedExtraFunctor& functor)
 {
     BSContainer::ForEachResult eresult = BSContainer::Continue;
-    Stack* pstack = spStackData;
-    while (eresult == BSContainer::Continue && pstack) {
+    for (Stack* pstack = spStackData; eresult == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
         eresult = functor(*pstack);
-        pstack = pstack->spNextStack;
     }
     return eresult;
 }
@@ -12657,142 +12633,38 @@ void* MagicItemTraversalFunctor::StopStartEquipabilityFunctor_scalar_deleting_dt
 }   // namespace ns_StopStartEquipabilityFunctor_scalar_deleting_dtor
 
 // @f4 0x140e1a1c0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_Add
+namespace SoulsTrapped { struct Event; }
+template unsigned int BSTArray<BSTEventSink<SoulsTrapped::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<SoulsTrapped::Event>* const&);
 
 // @f4 0x140e1a220  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_SpellsLearned_Event_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_SpellsLearned_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_SpellsLearned_Event_BSTArrayHeapAllocator_Add
+namespace SpellsLearned { struct Event; }
+template unsigned int BSTArray<BSTEventSink<SpellsLearned::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<SpellsLearned::Event>* const&);
 
 // @f4 0x140e1a280  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_SoulsTrapped {
-struct BSTEventSinkSoulsTrapped_Event;  // BSTEventSink<SoulsTrapped::Event>
-
-// BSTArray<BSTEventSink<SoulsTrapped::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSoulsTrapped_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkSoulsTrapped_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkSoulsTrapped_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_SoulsTrapped
+namespace SoulsTrapped { struct Event; }
+template unsigned int BSTArray<BSTEventSink<SoulsTrapped::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140e1a2c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_SpellsLearned {
-struct BSTEventSinkSpellsLearned_Event;  // BSTEventSink<SpellsLearned::Event>
-
-// BSTArray<BSTEventSink<SpellsLearned::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSpellsLearned_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkSpellsLearned_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkSpellsLearned_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_SpellsLearned
+namespace SpellsLearned { struct Event; }
+template unsigned int BSTArray<BSTEventSink<SpellsLearned::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140e1a300  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkSoulsTrapped_Event;  // BSTEventSink<SoulsTrapped::Event>
-
-// BSTArray<BSTEventSink<SoulsTrapped::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSoulsTrapped_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkSoulsTrapped_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_Clear
+namespace SoulsTrapped { struct Event; }
+template void BSTArray<BSTEventSink<SoulsTrapped::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140e1a330  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_SpellsLearned_Event_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkSpellsLearned_Event;  // BSTEventSink<SpellsLearned::Event>
-
-// BSTArray<BSTEventSink<SpellsLearned::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSpellsLearned_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkSpellsLearned_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_SpellsLearned_Event_BSTArrayHeapAllocator_Clear
+namespace SpellsLearned { struct Event; }
+template void BSTArray<BSTEventSink<SpellsLearned::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140e1a370  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_SoulsTrapped {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_SoulsTrapped()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_SoulsTrapped
+namespace SoulsTrapped { struct Event; }
+template void BSTArray<BSTEventSink<SoulsTrapped::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140e1a380  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_SpellsLearned()
-{
-}
+namespace SpellsLearned { struct Event; }
+template void BSTArray<BSTEventSink<SpellsLearned::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140e1a390  game/ai/Actor_Magic.cpp:160
 // Reasoned: a node in a tree; its depth counting itself (parent at 0x10).
@@ -12806,7 +12678,7 @@ struct CastPowerItem_GetCount_Node
 
 int32_t CastPowerItem_GetCount_Node::CastPowerItem_GetCount() const
 {
-    int32_t icnt = 1;
+    unsigned int icnt = 1;
     for (const CastPowerItem_GetCount_Node* pcurrent = pNext; pcurrent; pcurrent = pcurrent->pNext)
         ++icnt;
     return icnt;
@@ -12993,36 +12865,12 @@ uint32_t SpellItem_IsPCStartSpell_Object::SpellItem_IsPCStartSpell()
 }
 
 // @f4 0x140e1a410  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkSoulsTrapped_Event;  // BSTEventSink<SoulsTrapped::Event>
-
-// BSTArray<BSTEventSink<SoulsTrapped::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSoulsTrapped_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkSoulsTrapped_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkSoulsTrapped_Event*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_MoveItems
+namespace SoulsTrapped { struct Event; }
+template void BSTArray<BSTEventSink<SoulsTrapped::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140e1a440  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_SpellsLearned {
-struct BSTEventSinkSpellsLearned_Event;  // BSTEventSink<SpellsLearned::Event>
-
-// BSTArray<BSTEventSink<SpellsLearned::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSpellsLearned_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkSpellsLearned_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkSpellsLearned_Event*));
-}
-}   // namespace ns_BSTArray_MoveItems_SpellsLearned
+namespace SpellsLearned { struct Event; }
+template void BSTArray<BSTEventSink<SpellsLearned::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140e1a470  bscore/BSTArray.inl:1478
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
@@ -13744,198 +13592,20 @@ int TESSpellList::QSpellCount() { return pSpellData ? *(int*)(pSpellData + 0x18)
 }   // namespace ns_TESSpellList_QSpellCount
 
 // @f4 0x140e1aef0  bscore/bstevent.h:131
-namespace ns_BSTEventSource_SoulsTrapped_Event_RegisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_SoulsTrapped_Event
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_SoulsTrapped_Event_RegisterSink(BSTEventSource_SoulsTrapped_Event* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pendingRegisters;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    uint32_t index = source->pPendingUnregistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingUnregistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_SoulsTrapped_Event_RegisterSink
+namespace SoulsTrapped { struct Event; }
+template void BSTEventSource<SoulsTrapped::Event>::RegisterSink(BSTEventSink<SoulsTrapped::Event>*);
 
 // @f4 0x140e1b0a0  bscore/bstevent.h:131
-namespace ns_BSTEventSource_SpellsLearned_Event_RegisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_SpellsLearned_Event
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_SpellsLearned_Event_RegisterSink(BSTEventSource_SpellsLearned_Event* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pendingRegisters;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    uint32_t index = source->pPendingUnregistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingUnregistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_SpellsLearned_Event_RegisterSink
+namespace SpellsLearned { struct Event; }
+template void BSTEventSource<SpellsLearned::Event>::RegisterSink(BSTEventSink<SpellsLearned::Event>*);
 
 // @f4 0x140e1b250  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_SoulsTrapped {
-void BSTArray_RemoveFast_SoulsTrapped(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_SoulsTrapped
+namespace SoulsTrapped { struct Event; }
+template void BSTArray<BSTEventSink<SoulsTrapped::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140e1b2b0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_SpellsLearned {
-void BSTArray_RemoveFast_SpellsLearned(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_SpellsLearned
+namespace SpellsLearned { struct Event; }
+template void BSTArray<BSTEventSink<SpellsLearned::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140e1b310  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_RemoveFast {
@@ -14012,208 +13682,12 @@ void CastPowerItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }   // namespace ns_CastPowerItem_SaveGame
 
 // @f4 0x140e1b450  bscore/bstevent.h:166
-namespace ns_BSTEventSource_SoulsTrapped_Event_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_SoulsTrapped(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock              mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t                 cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_SoulsTrapped(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_SoulsTrapped_Event_UnregisterSink
+namespace SoulsTrapped { struct Event; }
+template void BSTEventSource<SoulsTrapped::Event>::UnregisterSink(BSTEventSink<SoulsTrapped::Event>*);
 
 // @f4 0x140e1b5f0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_SpellsLearned_Event_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_SpellsLearned(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock              mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t                 cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_SpellsLearned(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_SpellsLearned_Event_UnregisterSink
+namespace SpellsLearned { struct Event; }
+template void BSTEventSource<SpellsLearned::Event>::UnregisterSink(BSTEventSink<SpellsLearned::Event>*);
 
 // @f4 0x142aa71d0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Magic {
@@ -14222,7 +13696,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Magic() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Magic() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -14231,7 +13705,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Magic);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Magic);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Magic
 
@@ -14376,10 +13850,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_Actor_Magic {
 extern float fHk2BSScaleSC_Actor_Magic;
 extern float fBS2HkScaleSC_Actor_Magic;
 
-float init_bhkConvert_fBS2HkScaleSC_Actor_Magic()
+void init_bhkConvert_fBS2HkScaleSC_Actor_Magic()
 {
     fBS2HkScaleSC_Actor_Magic = 1.0f / fHk2BSScaleSC_Actor_Magic;
-    return 1.0f / fHk2BSScaleSC_Actor_Magic;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Actor_Magic
 

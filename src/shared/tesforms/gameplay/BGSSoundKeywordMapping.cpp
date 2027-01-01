@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSSoundKeywordMapping in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "BaseFormComponent.h"
@@ -45,6 +46,8 @@
 #include "enums/OBJECT_TYPE.h"
 #include "types/BGSSoundKeywordMapping.h"
 #include "layout/BSTScatterTableKernel_unsigned_int_BGSSoundDescriptorForm.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x1402dad70  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:31
 namespace ns_BGSSoundKeywordMapping_ctor {
@@ -722,12 +725,6 @@ int BGSSoundKeywordMapping_lambda_40111c93_operator_call(Owner* owner, TESForm* 
 // @f4 0x1402dbd20  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:173
 namespace ns_BGSSoundKeywordMapping_lambda_5c8ec54b_operator_call {
 class TESFile;
-class TESForm
-{
-public:
-    TESFile* GetFile(int);
-    static void AddCompileIndex(unsigned int&, TESFile*);
-};
 
 namespace BGSAudio
 {
@@ -1568,16 +1565,12 @@ void BSTScatterTableBase_KillTable_BGSSoundKeywordMapping(EntryTable* table, voi
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -2198,8 +2191,7 @@ void BSTScatterTableBase_dtor_uint_BGSSoundDescriptorForm(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_BGSSoundDescriptorForm(entry, &entry->owner);
                 entry->data = 0;
@@ -2249,16 +2241,12 @@ void BSTScatterTableBase_dtor_BGSSoundKeywordMapping(BSTScatterTableBase* contai
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSSoundKeywordMapping(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_BGSSoundKeywordMapping(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2494,23 +2482,7 @@ BGSSoundKeywordMapping* BGSSoundKeywordMapping_scalar_deleting_dtor(BGSSoundKeyw
 }   // namespace ns_BGSSoundKeywordMapping_scalar_deleting_dtor
 
 // @f4 0x1402dd9d0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_uint_BGSKeyword {
-struct BSTTupleUintBGSKeyword;  // BSTTuple<uint,BGSKeyword*>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<uint,BGSKeyword*>, BSScrapArrayAllocator>
-struct BSTTupleUintBGSKeywordArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleUintBGSKeywordArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<uint,BGSKeyword*>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_uint_BGSKeyword
+template unsigned int BSTArray<BSTTuple<unsigned int,BGSKeyword const*>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1402dda10  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSoundDescriptorForm_BSTScatterTableDefaultKVStorage {
@@ -2571,30 +2543,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSSoundKeywordMapping(void*, uint32
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSoundKeywordMapping
 
 // @f4 0x1402ddb30  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_unsigned_int_BGSKeyword_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSTTuple_unsigned_int_BGSKeyword_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSTTuple_unsigned_int_BGSKeyword_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_unsigned_int_BGSKeyword_BSScrapArrayAllocator_Clear
+template void BSTArray<BSTTuple<unsigned int,BGSKeyword const*>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1402ddc00  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSSoundKeywordMapping_148_Create {
@@ -2992,16 +2941,7 @@ unsigned int BSTScatterTableKernel_HashToIndex_BGSKeyword_BSTSetKeyValuePolicy(u
 }
 
 // @f4 0x1402de020  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_BGSSoundKeywordMapping {
-extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_InitialReserve_BGSSoundKeywordMapping(void* self, uint32_t aiReserveSize)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, aiReserveSize, 0x10);
-}
-}   // namespace ns_BSTArray_InitialReserve_BGSSoundKeywordMapping
+template bool BSTArray<BSTTuple<unsigned int,BGSKeyword const*>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1402de0a0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BGSSoundDescriptorForm {
@@ -3274,24 +3214,7 @@ void BSTScatterTableBase_Rehash_BGSSoundKeywordMapping(Table_BSTScatterTableBase
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSSoundKeywordMapping
 
 // @f4 0x1402de420  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BGSKeyword_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BGSKeyword_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<BGSKeyword const*, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1402de470  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator {

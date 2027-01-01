@@ -802,8 +802,8 @@ void DirectX::D3DX_BC6H::SwapIndices(EncodeParams const* pEP,
 {
     unsigned char const* imageBase = lambda_1472f570_operator_call_helper;
     size_t uPartitions = reinterpret_cast<DirectX::ModeInfo const*>(imageBase + 0x3851c90)[pEP->uMode].uPartitions;
-    __int64 uNumIndices = (int)(1u << reinterpret_cast<DirectX::ModeInfo const*>(imageBase + 0x3851c90)[pEP->uMode].uIndexPrec);
-    unsigned __int64 uHighIndexBit = (unsigned __int64)uNumIndices >> 1;
+    unsigned __int64 uNumIndices = (int)(1u << reinterpret_cast<DirectX::ModeInfo const*>(imageBase + 0x3851c90)[pEP->uMode].uIndexPrec);
+    unsigned __int64 uHighIndexBit = uNumIndices >> 1;
 
     for (size_t p = 0; p <= uPartitions; ++p) {
         size_t i = reinterpret_cast<unsigned char const (*)[64][3]>(imageBase + 0x2e3c1a0)[uPartitions][pEP->uShape][p];
@@ -2549,14 +2549,12 @@ extern "C" EncodeParams* DirectX_D3DX_BC6H_EncodeParams_ctor(EncodeParams* self,
     self->aHDRPixels = aOriginal;
     uint8_t* rdi = self->unk610;
     void* rbx = aOriginal;
-    uint64_t ebp = 0x10;
-    do {
+    for (uint64_t ebp = 0x10; ebp != 0; --ebp) {
         uint8_t r8b = self->bSigned;
         DirectX_INTColor_Set(rdi, rbx, r8b);
         rbx = static_cast<uint8_t*>(rbx) + 0x10;
         rdi += 0xC;
-        --ebp;
-    } while (ebp != 0);
+    }
     return self;
 }
 }   // namespace ns_DirectX_D3DX_BC6H_EncodeParams_ctor

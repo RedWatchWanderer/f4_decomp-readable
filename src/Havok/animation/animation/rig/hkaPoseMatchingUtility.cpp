@@ -111,74 +111,20 @@ void hkaPoseMatchingUtility::computeOrientation(const hkQsTransformf* poseModelS
 
 // @f4 0x1418a6030  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack {
-// addr: 0x1418a6030
-// src: reasoned from the exported symbol name and instruction flow
-
-
-struct hkArrayUtilBase {};
-
 struct CandidatePoseInfo
 {
     __m128 m_reference;
     __m128 unk10;
 };
-
-struct hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo
-{
-    CandidatePoseInfo* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack(hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo* array, hkMemoryAllocator& alloc, const CandidatePoseInfo* t)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(alloc, array, 0x20);
-
-    CandidatePoseInfo* slot = array->m_data + array->m_size;
-    if (slot != 0)
-    {
-        slot->m_reference = t->m_reference;
-        slot->unk10 = t->unk10;
-    }
-
-    ++array->m_size;
-}
 }   // namespace ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack::CandidatePoseInfo>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack::CandidatePoseInfo&);
 
 // @f4 0x1418a60a0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkaPoseMatchingUtility {
-// addr: 0x1418a60a0
-// src: reasoned from Havok hkArray pushBack of a 32-byte element
-
 struct CandidatePoseInfo
 {
     __m128 m_reference;
     __m128 unk10;
 };
-
-struct hkArray_hkaPoseMatchingUtility_CandidatePoseInfo
-{
-    CandidatePoseInfo* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern uint8_t hkContainerHeapAllocator_s_alloc[];
-void hkArrayUtil_reserveMore(void*, void*, int);
-
-void hkArray_pushBack_hkaPoseMatchingUtility(hkArray_hkaPoseMatchingUtility_CandidatePoseInfo* array, const CandidatePoseInfo* e)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
-
-    CandidatePoseInfo* slot = array->m_data + array->m_size;
-    if (slot != 0)
-    {
-        slot->m_reference = e->m_reference;
-        slot->unk10 = e->unk10;
-    }
-
-    ++array->m_size;
-}
 }   // namespace ns_hkArray_pushBack_hkaPoseMatchingUtility
+template void hkArray<ns_hkArray_pushBack_hkaPoseMatchingUtility::CandidatePoseInfo, hkContainerHeapAllocator>::pushBack(const ns_hkArray_pushBack_hkaPoseMatchingUtility::CandidatePoseInfo&);

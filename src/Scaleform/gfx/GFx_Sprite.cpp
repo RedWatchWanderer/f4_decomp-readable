@@ -1358,7 +1358,6 @@ void Scaleform_GFx_Sprite_ExecuteImportedInitActions(__int64 value, __int64 psou
     __int64 value4;
     unsigned int value5;
     __int64 value6;
-    unsigned int index2;
     __int64 ptr3;
     unsigned char flag;
     __int64 value7;
@@ -1375,19 +1374,15 @@ void Scaleform_GFx_Sprite_ExecuteImportedInitActions(__int64 value, __int64 psou
             actionsList.first = 0;
             actionsList.second = (unsigned int)0;
             if ((unsigned char)((Callback)*(__int64*)(ptr2 + 0x60))(value6, value4, (int)value5) != 0) {
-                index2 = 0;
-                if ((unsigned int)actionsList.second > index2) {
-                    do {
-                        ptr3 = *(__int64*)((char*)(__int64)actionsList.first + (__int64)index2 * 8);
-                        flag = ((Callback2)*(__int64*)((char*)*(__int64*)ptr3 + 0x28))(ptr3);
-                        value7 = ptr3;
-                        if (flag != 0) {
-                            Scaleform_GFx_GFxInitImportActions_ExecuteInContext(value7, value, psourceMovie, 1);
-                        } else {
-                            ((Callback3)*(__int64*)((char*)*(__int64*)ptr3 + 0x10))(value7, value, 0);
-                        }
-                        ++index2;
-                    } while (index2 < (unsigned int)actionsList.second);
+                for (unsigned int index2 = 0; index2 < (unsigned int)actionsList.second; ++index2) {
+                    ptr3 = *(__int64*)((char*)(__int64)actionsList.first + (__int64)index2 * 8);
+                    flag = ((Callback2)*(__int64*)((char*)*(__int64*)ptr3 + 0x28))(ptr3);
+                    value7 = ptr3;
+                    if (flag != 0) {
+                        Scaleform_GFx_GFxInitImportActions_ExecuteInContext(value7, value, psourceMovie, 1);
+                    } else {
+                        ((Callback3)*(__int64*)((char*)*(__int64*)ptr3 + 0x10))(value7, value, 0);
+                    }
                 }
             }
             ++index;
@@ -1398,6 +1393,18 @@ void Scaleform_GFx_Sprite_ExecuteImportedInitActions(__int64 value, __int64 psou
 
 // @f4 0x14226bd40  Scaleform/gfx/GFx_Sprite.cpp:191
 namespace ns_Scaleform_GFx_Sprite_ForceShutdown {
+namespace Scaleform
+{
+    namespace GFx
+    {
+        struct Sprite
+        {
+            char pad0[0x6D];
+            uint8_t AvmObjOffset; // +0x6D
+        };
+    }
+}
+
 typedef uint64_t (*Callback1R)(uint64_t);
 typedef void (*Callback1V)(uint64_t);
 extern void Scaleform_GFx_InteractiveObject_RemoveFromPlayList(uint64_t);
@@ -1409,7 +1416,7 @@ void Scaleform_GFx_Sprite_ForceShutdown(int64_t self)
   int64_t *value2;
 
   Scaleform_GFx_DisplayObjContainer_ForceShutdown();
-  value1 = *(uint8_t *)(self + 0x6d);
+  value1 = ((Scaleform::GFx::Sprite*)self)->AvmObjOffset;
   if (value1 != 0) {
     value2 = (int64_t *)
              ((Callback1R)(*(uint64_t *)(*(int64_t *)(self + (uint64_t)value1 * 4) + 0x10)))((uint64_t)(self + (uint64_t)value1 * 4));
@@ -1422,6 +1429,18 @@ void Scaleform_GFx_Sprite_ForceShutdown(int64_t self)
 
 // @f4 0x14226bf60  Scaleform/gfx/GFx_Sprite.cpp:224
 namespace ns_Scaleform_GFx_Sprite_GetBytesLoaded {
+namespace Scaleform
+{
+    namespace GFx
+    {
+        struct MovieDefRootNode
+        {
+            char pad0[0x2C];
+            unsigned long BytesLoaded; // +0x2C
+        };
+    }
+}
+
 namespace Scaleform
 {
 namespace GFx
@@ -1443,7 +1462,7 @@ unsigned long Sprite::GetBytesLoaded() const
 {
     const MovieDefRootNode* proot = static_cast<const MovieDefRootNode*>(Scaleform_GFx_DisplayObjContainer_FindRootNode(this));
     if (proot)
-        return *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(proot) + 0x2c);
+        return ((Scaleform::GFx::MovieDefRootNode*)proot)->BytesLoaded;
     return 0;
 }
 

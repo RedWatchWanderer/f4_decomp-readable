@@ -1,4 +1,9 @@
 // Functions of game/ai/ActorEquipManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "BSSpinLock.h"
@@ -47,6 +52,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTArray_BGSEquipSlot.h"
+#include "BSTEventSource.inl"
 
 // @f4 0x140e1b9b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorEquipManager_lambda_3917b636_operator_call {
@@ -1118,7 +1124,7 @@ void ActorEquipManager_RestoreLastOneHandItem(__int64 self, Actor* apEquipper, l
     TESForm* v1058;
     Actor* v1059;
     unsigned int v1060;
-    unsigned int iitemCount;
+    int iitemCount;
     layout::BGSObjectInstance* v1074;
     Actor* v1075;
     unsigned int uistack;
@@ -1159,7 +1165,7 @@ void ActorEquipManager_RestoreLastOneHandItem(__int64 self, Actor* apEquipper, l
                     v1058 = v1009->pObject;
                     v1059 = v1006;
                     v1060 = (unsigned int)(bequipped);
-                    iitemCount = (int)TESObjectREFR_GetInventoryObjectCount((__int64)(v1059), (__int64)(v1058));
+                    iitemCount = TESObjectREFR_GetInventoryObjectCount((__int64)(v1059), (__int64)(v1058));
                     if ((int)(iitemCount) > (int)0) {
                         if ((unsigned char)(v1060) != (unsigned char)0) {
                             if ((int)(iitemCount) <= (int)1) goto LocalL;
@@ -1258,12 +1264,6 @@ int32_t ActorEquipManager_lambda_bcb6ee27_operator_call(ActorEquipManager_lambda
 namespace ns_ActorEquipManager_lambda_3a54c598_operator_call {
 // addr: 0x140e1d4d0
 // src: public symbols PC_PDB_2019 0x140e1d4d0 (lambda operator() taking arEquippedItem)
-
-struct TESForm
-{
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;  // 0x1a
-};
 
 struct BGSObjectInstance
 {
@@ -3537,146 +3537,8 @@ void* BGSObjectInstanceT_TESBoundObject_ctor_TBO_InstanceData(void* apThis)
 }   // namespace ns_BGSObjectInstanceT_TESBoundObject_ctor_TBO_InstanceData
 
 // @f4 0x140e20a60  bscore/bstevent.h:207
-namespace ns_BSTEventSource_ActorEquipManagerEvent_Event_Notify {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent;
-class BSTEventSource_ActorEquipManagerEvent_Event;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink {
-public:
-    virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ActorEquipManagerEvent_Event* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource_ActorEquipManagerEvent_Event {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink*> pSinksA;
-    BSTArray<UnknownSink*> pPendingRegistersA;
-    BSTArray<UnknownSink*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_ActorEquipManagerEvent_Event_Notify(const UnknownEvent* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ActorEquipManagerEvent_Event::BSTEventSource_ActorEquipManagerEvent_Event_Notify(const UnknownEvent* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_ActorEquipManagerEvent_Event_Notify
+namespace ActorEquipManagerEvent { struct Event; }
+template void BSTEventSource<ActorEquipManagerEvent::Event>::Notify(const ActorEquipManagerEvent::Event&);
 
 // @f4 0x142aa7400  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorEquipManager {
@@ -3864,10 +3726,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorEquipManager {
 extern float fHk2BSScaleSC_ActorEquipManager;
 extern float fBS2HkScaleSC_ActorEquipManager;
 
-float init_bhkConvert_fBS2HkScaleSC_ActorEquipManager()
+void init_bhkConvert_fBS2HkScaleSC_ActorEquipManager()
 {
     fBS2HkScaleSC_ActorEquipManager = 1.0f / fHk2BSScaleSC_ActorEquipManager;
-    return 1.0f / fHk2BSScaleSC_ActorEquipManager;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorEquipManager
 

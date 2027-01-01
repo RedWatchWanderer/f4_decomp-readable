@@ -37,16 +37,16 @@ void Scaleform_HeapPT_Starter_Free(void)
 // @f4 0x14241d570  Scaleform/kernel/heappt/HeapPT_Starter.cpp:44
 uint64_t Scaleform_HeapPT_Granulator_VisitMem(uint64_t, uint64_t, uint32_t, uint32_t);
 
-uint64_t Scaleform_HeapPT_Starter_VisitMem(uint64_t self, uint64_t visitor)
+void Scaleform_HeapPT_Starter_VisitMem(uint64_t self, uint64_t visitor)
 {
-    return Scaleform_HeapPT_Granulator_VisitMem(self, visitor, static_cast<uint32_t>(static_cast<uint64_t>(3) - 0x1), Scaleform::Heap::MemVisitor_Category::Cat_StarterFree);
+    Scaleform_HeapPT_Granulator_VisitMem(self, visitor, static_cast<uint32_t>(static_cast<uint64_t>(3) - 0x1), Scaleform::Heap::MemVisitor_Category::Cat_StarterFree);
 }
 
 // @f4 0x14241d580  Scaleform/kernel/heappt/HeapPT_Starter.cpp:51
 void* Scaleform_HeapPT_Granulator_VisitSegments(void* a, void* b, uint32_t c, uint32_t d);
 
 // Reasoned: Scaleform_HeapPT_Granulator_VisitSegments with its fixed arguments (2, 0x82).
-void* Scaleform_HeapPT_Starter_VisitSegments(void* a, void* visitor)
+void Scaleform_HeapPT_Starter_VisitSegments(void* a, void* visitor)
 {
-    return Scaleform_HeapPT_Granulator_VisitSegments(a, visitor, 2, 0x82);
+    Scaleform_HeapPT_Granulator_VisitSegments(a, visitor, 2, 0x82);
 }

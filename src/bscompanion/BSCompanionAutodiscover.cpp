@@ -140,18 +140,17 @@ public:
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
 
-uint64_t BSCompanionAutodiscover_KillSDM()
+void BSCompanionAutodiscover_KillSDM()
 {
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
     *reinterpret_cast<uint8_t*>((value1 + 0x18) + 0x60) = 0;
-    const uint64_t callResult1 = BSCompanionThread_Close((value1 + 0x18));
+    BSCompanionThread_Close((value1 + 0x18));
     const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
     if (value4 == 0) {
-        return callResult1;
+        return;
     }
-    const uint64_t callResult2 = reinterpret_cast<BSCompanionAutodiscover*>(value4)->Invoke(0);
+    reinterpret_cast<BSCompanionAutodiscover*>(value4)->Invoke(0);
     BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover = 0;
-    return callResult2;
 }
 }   // namespace ns_BSCompanionAutodiscover_KillSDM
 
@@ -185,14 +184,14 @@ struct BSCompanionAutodiscover {
     char unk00[0x18];
     char Thread[0x60];  // 18
     bool bShouldRun;       // 78
-    void* Initialize();
+    void Initialize();
 };
 
 // src: a string in the executable ("Auto-discover"); starts the discovery thread. Name unknown.
-void* BSCompanionAutodiscover::Initialize()
+void BSCompanionAutodiscover::Initialize()
 {
     bShouldRun = true;
-    return BSCompanionThread_Start(Thread, BSCompanionAutodiscover_sRun, this, "Auto-discover");
+    BSCompanionThread_Start(Thread, BSCompanionAutodiscover_sRun, this, "Auto-discover");
 }
 }   // namespace ns_BSCompanionAutodiscover_Initialize
 

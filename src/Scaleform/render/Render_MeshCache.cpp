@@ -1068,6 +1068,21 @@ bool Scaleform::Render::MeshStagingBuffer::AllocateBufferSpace(unsigned __int64*
 
 // @f4 0x14243c710  Scaleform/render/Render_MeshCache.cpp:672
 namespace ns_Scaleform_Render_MeshStagingBuffer_AllocateMesh {
+namespace Scaleform
+{
+    namespace Render
+    {
+        struct Mesh
+        {
+            char pad0[0x30];
+            uint64_t StagingBufferOffset; // +0x30
+            uint64_t StagingBufferIndexOffset; // +0x38
+            char pad40[0x8];
+            uint32_t IndexCount; // +0x48
+        };
+    }
+}
+
 extern "C" bool Scaleform_Render_MeshStagingBuffer_AllocateBufferSpace(void* self, void* out, uint64_t size);
 
 struct Cls {
@@ -1096,9 +1111,9 @@ extern "C" bool Scaleform_Render_MeshStagingBuffer_AllocateMesh(Cls* self, Mesh*
     uint64_t rax = out;
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(pmesh) + 0x28) = rbp;
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pmesh) + 0x44) = static_cast<uint32_t>(vertexCount);
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(pmesh) + 0x30) = rax;
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pmesh) + 0x48) = static_cast<uint32_t>(align);
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(pmesh) + 0x38) = rax + rsi;
+    ((Scaleform::Render::Mesh*)pmesh)->StagingBufferOffset = rax;
+    ((Scaleform::Render::Mesh*)pmesh)->IndexCount = static_cast<uint32_t>(align);
+    ((Scaleform::Render::Mesh*)pmesh)->StagingBufferIndexOffset = rax + rsi;
     uint64_t head = *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 0x28);
     Mesh* link = reinterpret_cast<Mesh*>(reinterpret_cast<uint8_t*>(pmesh) + 0x10);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(link) + 0x10) = head;

@@ -29,8 +29,8 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BSMovementDataChangedEvent.h"
 #include "types/BSSubGraphActivationUpdate.h"
+#include "Actor.h"
 
-class Actor;
 class ActorMagicCaster;
 class BGSVoiceType;
 class CombatController;
@@ -217,58 +217,6 @@ class ActorMagicCaster : public MagicCaster
 };
 
 // src: PC_PDB_2019 0x140e13a30
-class Actor
-    : public TESObjectREFR
-    , public MagicTarget
-    , public ActorState
-    , public BSTEventSink<BSMovementDataChangedEvent>
-    , public BSTEventSink<BSTransformDeltaEvent>
-    , public BSTEventSink<BSSubGraphActivationUpdate>
-    , public BSTEventSink<bhkCharacterMoveFinishEvent>
-    , public BSTEventSink<bhkNonSupportContactEvent>
-    , public BSTEventSink<bhkCharacterStateChangeEvent>
-    , public IPostAnimationChannelUpdateFunctor
-    , public BSTEventSource<MovementMessageUpdateRequestImmediate>
-    , public BSTEventSource<PerkValueEvents::PerkValueChangedEvent>
-    , public BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>
-    , public BSTEventSource<ActorCPMEvent>
-{
-public:
-    bool GetCanDualCast();
-
-    unsigned int m_uFlags;
-    float fUpdateTargetTimer;
-    NiPoint3 EditorLocCoord;
-    NiPoint3 EditorLocRot;
-    TESForm* pEditorLocForm;
-    BGSLocation* pEditorLocation;
-    AIProcess* pCurrentProcess;
-    ActorMover* pActorMover;
-    BGSKeyword* pSpeakingAnimArchType;
-    BSTSmartPointer<MovementControllerNPC, ::BSTSmartPointerIntrusiveRefCount> spMovementController;
-    TESPackage* pInitialPackage;
-    CombatController* pCombatController;
-    TESFaction* pVendorFaction;
-    ActorValueStorage AVStorage;
-    BGSDialogueBranch* pExclusiveBranch;
-    ACTOR_CRITICAL_STAGE eCriticalStage;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hDialogueItemTarget;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCurrentCombatTarget;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hMyKiller;
-    float fCheckMyDeadBodyTimer;
-    float fVoiceTimer;
-    float fVoiceLengthTotal;
-    float fUnderWaterTimer;
-    int iThiefCrimeStamp;
-    int iActionValue;
-    float fTimeronAction;
-    AITimeStamp fCalculateVendorFactionTimer;
-    unsigned int iIntimidateBribeDayStamp;
-    float fEquippedWeight;
-    BSTSmallArray<SpellItem*, 1> AddedSpellsA;
-    ActorMagicCaster* pMagicCastersA[4];
-    MagicItem* pSelectedSpell[4];
-};
 
 // src: PC_PDB_2019 0x145aa4388
 class PlayerCharacter : public Actor

@@ -374,13 +374,13 @@ bool ScriptRunner::GetNextLine(
 	if (aeNextExp == FLOW_REFERENCE_FUNCTION)
 	{
 		bool bIsRefVar = false;
-		int uiRefIndex = *reinterpret_cast<short*>(apScript->m_data + auiDataOffset);
+		unsigned int uiRefIndex = *reinterpret_cast<short*>(apScript->m_data + auiDataOffset);
 		auiDataOffset += 2;
 
 		if (!abSkip)
 		{
 			SCRIPT_REFERENCED_OBJECT* pScriptRefObj =
-				apScript->GetReferencedObject(static_cast<unsigned int>(uiRefIndex), m_currentVars);
+				apScript->GetReferencedObject(uiRefIndex, m_currentVars);
 			if (pScriptRefObj)
 			{
 				unsigned int uiFormID = pScriptRefObj->uiVariableID;
@@ -533,7 +533,7 @@ bool ScriptRunner::EndianNextLine(Script* apScript, SCRIPT_OUTPUT& aeNextExp, un
     auiDataOffset += 2;
 
     if (aeNextExp == FLOW_REFERENCE_FUNCTION) {
-        int32_t uiRefIndex = *(const int16_t*)(apScript->m_data + auiDataOffset);
+        unsigned int uiRefIndex = *(const int16_t*)(apScript->m_data + auiDataOffset);
         auiDataOffset += 2;
         SCRIPT_REFERENCED_OBJECT* pScriptRefObj;
         pScriptRefObj = Script_GetReferencedObject(apScript, uiRefIndex, m_currentVars);

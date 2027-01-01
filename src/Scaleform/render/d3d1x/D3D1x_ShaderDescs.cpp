@@ -3059,11 +3059,10 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL10X_FInstancedTexTGTexTGCx
 extern "C" uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_FTexTGTexTGCxformAcInv_size;
 extern "C" uint32_t ShaderDesc_FS_D3D1xFL10X_FInstancedTexTGTexTGCxformAcInv_BinarySize;
 
-uint32_t init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL10X_FInstancedTexTGTexTGCxformAcInv(void)
+void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL10X_FInstancedTexTGTexTGCxformAcInv(void)
 {
     uint32_t eax = Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_FTexTGTexTGCxformAcInv_size;
     ShaderDesc_FS_D3D1xFL10X_FInstancedTexTGTexTGCxformAcInv_BinarySize = eax;
-    return eax;
 }
 
 // @f4 0x142b25860  Scaleform/render/d3d1x/D3D1x_ShaderDescs.cpp:50234

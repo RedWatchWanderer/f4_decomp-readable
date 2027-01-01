@@ -3230,7 +3230,7 @@ void Scaleform_GFx_InteractiveObject_DoMouseDrag(DisplayObjContainer* object, in
 void Scaleform_GFx_DisplayList_PropagateMouseEvent(uint8_t* context, EventId* data);
 void* Scaleform_RefCountNTSImpl_Release(DisplayObjContainer* object);
 
-void* Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(DisplayObjContainer* object, EventId* id)
+void Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(DisplayObjContainer* object, EventId* id)
 {
     if (object)
         ++object->RefCount;
@@ -3256,7 +3256,7 @@ void* Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(DisplayObjContainer*
         }
     }
 
-    return Scaleform_RefCountNTSImpl_Release(object);
+    Scaleform_RefCountNTSImpl_Release(object);
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent
 

@@ -14,6 +14,7 @@
 #include "BSFixedString.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "enums/PTYPE.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14009d540  shared/extradata/ExtraDataList.cpp:12809
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -175,18 +176,6 @@ public:
 typedef BSPointerHandle<TESObjectREFR> ReferenceHandle;
 extern "C" const unsigned BSUntypedPointerHandle_21_5_hNull;                      // the null handle
 
-// The low ten bits of the count word are the references.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    unsigned QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 // A pointer held by a small local object.
 template <class T> struct Held
 {
@@ -2062,7 +2051,7 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             }
             unsigned uisavedID = 0;
             apLoadGameBuffer->LoadFormID(uisavedID);
-            unsigned iactorBaseChangeFlags = 0;
+            int iactorBaseChangeFlags = 0;
             apLoadGameBuffer->LoadData(&iactorBaseChangeFlags);
             const bool btemplatechanged = memcmp(pcurrentTemplateA, ptemplateA, sizeof(pcurrentTemplateA)) != 0;
             if ((pactor && pactor->QProcess() && btemplatechanged) || !pSaveLoadGame->QFlag1())

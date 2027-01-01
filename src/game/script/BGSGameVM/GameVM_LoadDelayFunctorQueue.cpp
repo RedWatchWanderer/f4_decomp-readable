@@ -1,17 +1,13 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include <new>
 #include "shared/BSStorage.h"
+#include "BSFixedString.h"
 
 class GameVM;
-struct BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_dtor(BSFixedString *);
-struct BSFixedString {
-  const char *pData;
-  BSFixedString() { BSFixedString_ctor(this); }
-  ~BSFixedString() { BSFixedString_dtor(this); }
-};
 
 namespace BSScript {
 class ICachedErrorMessage;

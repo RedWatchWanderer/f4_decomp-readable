@@ -458,7 +458,7 @@ void NiCamera_dtor(DispatchObject* self)
 }   // namespace ns_NiCamera_dtor
 
 // @f4 0x141bac520  gamebryo/corelibs/nimain/NiCamera.cpp:55
-uint32_t NiCamera_SetViewFrustum(uint64_t self, uint64_t kFrustum)
+void NiCamera_SetViewFrustum(uint64_t self, uint64_t kFrustum)
 {
     const float value1 = *reinterpret_cast<const float*>(kFrustum + 0x10);
     *reinterpret_cast<float*>(self + 0x170) = value1;
@@ -484,7 +484,6 @@ uint32_t NiCamera_SetViewFrustum(uint64_t self, uint64_t kFrustum)
     *reinterpret_cast<uint32_t*>(self + 0x174) = value991;
     const uint8_t value1081 = *reinterpret_cast<const uint8_t*>(kFrustum + 0x18);
     *reinterpret_cast<uint8_t*>(self + 0x178) = static_cast<uint8_t>(static_cast<uint32_t>(value1081));
-    return static_cast<uint32_t>(value1081);
 }
 
 // @f4 0x141bac5a0  gamebryo/corelibs/nimain/NiCamera.cpp:75

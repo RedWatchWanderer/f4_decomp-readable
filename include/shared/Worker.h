@@ -3,9 +3,9 @@
 
 struct Worker {
     char field_00[0x20];
-    void* field_20;
+    void* m_boneFromSkinMeshTransforms_m_data;
     void* field_28;
-    void* field_30;
+    void* m_transformSubset_m_data;
     int32_t count;
     char field_3c[0xc];
     char field_48[1];

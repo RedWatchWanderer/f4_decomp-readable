@@ -170,7 +170,7 @@ struct Cxform
     int m14; // +0x14
     int m18; // +0x18
     int m1c; // +0x1c
-    int GetAsFloat2x4(Object2* __restrict apArg2);
+    void GetAsFloat2x4(Object2* __restrict apArg2);
 };
 
 struct Object2
@@ -186,7 +186,7 @@ struct Object2
 };
 
 
-int Cxform::GetAsFloat2x4(Object2* __restrict rows)
+void Cxform::GetAsFloat2x4(Object2* __restrict rows)
 {
     rows->m0 = m0;
     rows->m4 = m4;
@@ -196,7 +196,6 @@ int Cxform::GetAsFloat2x4(Object2* __restrict rows)
     rows->m14 = m14;
     rows->m18 = m18;
     rows->m1c = m1c;
-    return (m1c);
 }
 }   // namespace ns_Scaleform_Render_Cxform_GetAsFloat2x4
 
@@ -241,7 +240,7 @@ struct Cxform
     int m14; // +0x14
     int m18; // +0x18
     int m1c; // +0x1c
-    int GetAsFloat2x4Aligned_NonOpt(Object2* __restrict apArg2);
+    void GetAsFloat2x4Aligned_NonOpt(Object2* __restrict apArg2);
 };
 
 struct Object2
@@ -257,7 +256,7 @@ struct Object2
 };
 
 
-int Cxform::GetAsFloat2x4Aligned_NonOpt(Object2* __restrict rows)
+void Cxform::GetAsFloat2x4Aligned_NonOpt(Object2* __restrict rows)
 {
     rows->m0 = m0;
     rows->m4 = m4;
@@ -267,7 +266,6 @@ int Cxform::GetAsFloat2x4Aligned_NonOpt(Object2* __restrict rows)
     rows->m14 = m14;
     rows->m18 = m18;
     rows->m1c = m1c;
-    return (m1c);
 }
 }   // namespace ns_Scaleform_Render_Cxform_GetAsFloat2x4Aligned_NonOpt
 

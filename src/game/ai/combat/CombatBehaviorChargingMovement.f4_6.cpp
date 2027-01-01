@@ -17,6 +17,7 @@
 #include "Actor.h"
 #include "shared/CombatBehaviorStack.h"
 #include "shared/CombatBehaviorEventSink.h"
+#include "NiPointer.h"
 
 // @f4 0x14084dd90  game/ai/combat/CombatBehaviorChargingMovement.cpp:3248
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -29,47 +30,6 @@ class CombatBehaviorContextChargingMovement;
 struct CombatActorHitEvent;
 struct CombatMeleeAttackEvent;
 
-// src: PDB 1.10.155 (members, the constructors, the destructor, the assignment from a pointer, the dereference,
-// getPtr and the conversion; the bodies as the game's own copies of this instance have them)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // Our stand-in for the handle entry (the entry word, its validity test and the counted object's pointer):
 // the PDB's entry is a member type of the handle manager; the layout is unproven beyond the offsets this text uses.
@@ -100,7 +60,7 @@ public:
             const BSPointerHandleEntryStandIn& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             T* pObject = rEntry.pObject ? static_cast<T*>(rEntry.pObject) : (T*)0;
             spSmartPointerOut = pObject;
-            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut.getPtr()->m_uiRefCount >> 11) != uiIndex)
+            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
                 aHandle.iBits = 0;
                 spSmartPointerOut = (T*)0;
@@ -110,7 +70,7 @@ public:
         {
             spSmartPointerOut = (T*)0;
         }
-        return spSmartPointerOut.getPtr() != 0;
+        return spSmartPointerOut != 0;
     }
 
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle,
@@ -123,7 +83,7 @@ public:
             const BSPointerHandleEntryStandIn& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             T* pObject = rEntry.pObject ? static_cast<T*>(rEntry.pObject) : (T*)0;
             spSmartPointerOut = pObject;
-            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut.getPtr()->m_uiRefCount >> 11) != uiIndex)
+            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
                 spSmartPointerOut = (T*)0;
             }
@@ -132,7 +92,7 @@ public:
         {
             spSmartPointerOut = (T*)0;
         }
-        return spSmartPointerOut.getPtr() != 0;
+        return spSmartPointerOut != 0;
     }
 };
 
@@ -185,7 +145,7 @@ public:
         {
             const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& hObject = ref.hObject;
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(hObject, spObject);
-            pObject = spObject.getPtr();
+            pObject = spObject;
         }
         else
         {
@@ -280,12 +240,12 @@ class CombatController
 public:
     CombatHandlePtrProxy<Actor> GetAttacker() const
     {
-        return CombatHandlePtrProxy<Actor>(spCachedAttacker.getPtr(), hAttacker);
+        return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker);
     }
 
     CombatHandlePtrProxy<Actor> GetTarget() const
     {
-        return CombatHandlePtrProxy<Actor>(spCachedTarget.getPtr(), hTarget);
+        return CombatHandlePtrProxy<Actor>(spCachedTarget, hTarget);
     }
 
     uint8_t unknown000[0x68];
@@ -430,7 +390,7 @@ void CombatBehaviorFlipDynamicObject::ProcessEvent(const CombatNonSupportContact
     if (CombatBehaviorAccessors::GetThread()->QContextCopy().GetObjectA<CombatBehaviorContextChargingMovement>())
     {
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sprefToFlip(hRefToFlip);
-        if (sprefToFlip && sprefToFlip.getPtr() == arEvent.QObstacle().getPtr())
+        if (sprefToFlip && sprefToFlip == arEvent.QObstacle())
             bShouldProcess = false;
     }
 
@@ -438,7 +398,7 @@ void CombatBehaviorFlipDynamicObject::ProcessEvent(const CombatNonSupportContact
     {
         CombatController* pCombatController = CombatBehaviorAccessors::GetThread()->pController->pCombatController;  // the combat controller
         BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hAttacker = pCombatController->hAttacker;  // Q14: kept for the bytes (the PDB lists no such local); 393 B with it (exact), 383 B with the handle member read directly in the call instead
-        Actor* pAttacker = pCombatController->spCachedAttacker.getPtr();  // the cached attacker
+        Actor* pAttacker = pCombatController->spCachedAttacker;  // the cached attacker
         CombatHandlePtr<Actor> spattacker(pAttacker, pAttacker ? BSUntypedPointerHandle_21_5_hNull : hAttacker);
         if (spattacker && spPath && ShouldStopForContactEvent(*spattacker))
         {

@@ -694,7 +694,7 @@ struct SysAllocGranulator
 };
 
 
-void* Scaleform_HeapPT_SysAllocGranulator_GetInfo(SysAllocGranulator* apArg1, Info* i)
+void Scaleform_HeapPT_SysAllocGranulator_GetInfo(SysAllocGranulator* apArg1, Info* i)
 {
     i->MinAlign = 0;
     i->MaxAlign = 0;
@@ -703,7 +703,6 @@ void* Scaleform_HeapPT_SysAllocGranulator_GetInfo(SysAllocGranulator* apArg1, In
     void* value = apArg1->MaxHeapGranularity;
     i->HasRealloc = 1;
     i->MaxHeapGranularity = value;
-    return value;
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetInfo
 

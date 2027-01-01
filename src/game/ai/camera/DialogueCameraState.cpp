@@ -1,4 +1,5 @@
 // Functions of game/ai/camera/DialogueCameraState in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include <xmmintrin.h>
@@ -1508,27 +1509,25 @@ skipUnavailableShots:
         }
         if (btryFailSafe) {
             ClearCameraPathFields();
-            if (!defaultPath) {
-                goto rememberShot;
+            if (defaultPath) {
+                TESObjectREFR* target = spDialogueTarget;
+                TESObjectREFR* subject = spDialoguePrimary;
+                btryFailSafe = false;
+                pCameraPath = defaultPath->GetCameraPathToPlay(subject, target);
+                pCameraList = &pCameraPath->ShotList;
+                if (UseNextCamera()) {
+                    pCamera->FreeCamera();
+                    pCameraPath = savedPath;
+                    pCameraList = pholdCameraList;
+                    switched = true;
+                }
+                btryFailSafe = true;
             }
-            TESObjectREFR* target = spDialogueTarget;
-            TESObjectREFR* subject = spDialoguePrimary;
-            btryFailSafe = false;
-            pCameraPath = defaultPath->GetCameraPathToPlay(subject, target);
-            pCameraList = &pCameraPath->ShotList;
-            if (UseNextCamera()) {
-                pCamera->FreeCamera();
-                pCameraPath = savedPath;
-                pCameraList = pholdCameraList;
-                switched = true;
-            }
-            btryFailSafe = true;
         } else {
             ClearCameraPathFields();
         }
     }
 
-rememberShot:
     pLastCameraA[eDialogueNewCameraAction] = pCamera;
     return switched;
 }
@@ -1874,15 +1873,6 @@ template <class T> struct CameraPointer {
       if (previous)
         previous->release();
     }
-  }
-};
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &other) {
-    x = other.x;
-    y = other.y;
-    z = other.z;
-    return *this;
   }
 };
 extern const NiPoint3 NiPoint3_ZERO;
@@ -2599,7 +2589,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dia
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueCameraState() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueCameraState() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2608,7 +2598,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dialog
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueCameraState);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueCameraState);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueCameraState
 
@@ -2652,8 +2642,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DialogueCameraState;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DialogueCameraState(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DialogueCameraState);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DialogueCameraState(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DialogueCameraState);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DialogueCameraState
 

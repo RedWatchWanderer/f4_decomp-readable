@@ -9708,7 +9708,7 @@ struct CombatBehaviorThread {
     uint32_t uiStackPosition;
 };
 
-uint64_t CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorSearchInvestigateFromCover(uint64_t self, CombatBehaviorThread* typed2, uint64_t apLoadGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorSearchInvestigateFromCover(uint64_t self, CombatBehaviorThread* typed2, uint64_t apLoadGameBuffer)
 {
     const uint32_t value151 = typed2->Stack_uiSize;
     CombatBehaviorStack_CheckBuffer(reinterpret_cast<uintptr_t>(typed2), (value151 + 16));
@@ -9734,16 +9734,16 @@ uint64_t CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorSearchInvestiga
             const uint32_t atomicValue1291 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1021)->value));
             if (!(atomicValue1291 != 0)) {
                 const uint64_t value1351 = *reinterpret_cast<const uint64_t*>(value1021);
-                const uint64_t callResult1381 = reinterpret_cast<NiRefObject*>(value1021)->DeleteThis();
-                return callResult1381;
+                reinterpret_cast<NiRefObject*>(value1021)->DeleteThis();
+                return;
             } else {
-                return callResult971;
+                return;
             }
         } else {
-            return callResult971;
+            return;
         }
     } else {
-        return callResult971;
+        return;
     }
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorSearchInvestigateFromCover
@@ -13340,7 +13340,7 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextSearch;
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextSearch;
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextSearch;
     if (witness != 2) {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextSearch, 1, 0);
         if (witness == 1) {

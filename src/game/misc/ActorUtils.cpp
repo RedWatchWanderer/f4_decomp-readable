@@ -1,4 +1,6 @@
 // Functions of game/misc/ActorUtils in the original source (src: PDB 1.10.155).
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <stdint.h>
@@ -57,6 +59,7 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/TESObjectARMO_InstanceData.h"
 #include "layout/TESObjectREFR.h"
+#include "BSTArray.inl"
 
 // @f4 0x140ca5280  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorUtils_lambda_3917b636_operator_call {
@@ -1330,210 +1333,12 @@ bool ActorUtils::ChangeAnimFlavor(Actor &arActor, const BGSKeyword *apKeyword)
 // @f4 0x140ca63f0  game/misc/ActorUtils.cpp:599
 namespace ns_ActorUtils_CanAlterActorValue {
 struct ActorValueInfo;
-struct Actor;
 struct ActorValue;
 
 struct ActorValueInfo
 {
     uint8_t pad0[0x170];
     int eAVType; // +0x170
-};
-
-struct Actor
-{
-    virtual void vf0();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual void GetFormEditorID();
-    virtual void SetFormEditorID();
-    virtual void IsParentForm();
-    virtual void IsParentFormTree();
-    virtual void IsFormTypeChild();
-    virtual void LoopingActivate();
-    virtual void Activate();
-    virtual void SetFormID();
-    virtual void GetObjectTypeName();
-    virtual void QAvailableInGame();
-    virtual void GetObjectTemplate();
-    virtual void GetPreviewTransform();
-    virtual void GetSoundTagComponent();
-    virtual void GetFilledSlots();
-    virtual void GetFilledSlotsImpl();
-    virtual void GetDesirability();
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual void vf76();
-    virtual void vf77();
-    virtual void IsTalking();
-    virtual void ForceEditorLocation();
-    virtual void Update3DPosition();
-    virtual void UpdateSoundCallBack();
-    virtual void SetDialoguewithPlayer();
-    virtual void AddDynamicIdleCRC();
-    virtual void GetPreviousDynamicIdleCRCS();
-    virtual void GetFullLODRef();
-    virtual void SetFullLODRef();
-    virtual void GetSequencer();
-    virtual void QCanUpdateSync();
-    virtual void GetAllowPromoteToPersistent();
-    virtual void DoesFloat();
-    virtual void CheckForCurrentAliasPackage();
-    virtual void GetCurrentScene();
-    virtual void SetCurrentScene();
-    virtual void UpdateInDialogue();
-    virtual void GetExclusiveBranch();
-    virtual void SetExclusiveBranch();
-    virtual void StopCurrentDialogue();
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause();
-    virtual void GetActorCause();
-    virtual void GetActorWidthOrRefDiameter();
-    virtual void GetActorHeightOrRefBound();
-    virtual void GetStartingAngle();
-    virtual void GetStartingLocation();
-    virtual void SetStartingPosition();
-    virtual void UpdateRefLight();
-    virtual void RemoveItem();
-    virtual void AddWornOutfitImpl();
-    virtual void AddWornItem();
-    virtual void vf112();
-    virtual void vf113();
-    virtual void SetEquipStateLocked();
-    virtual void SendContainerChangedEvent();
-    virtual void UnequipArmorFromSlot();
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject();
-    virtual void Set3DUpdateFlag();
-    virtual void ClearAll3DUpdateFlags();
-    virtual void AdjustItemWeight();
-    virtual void AddObjecttoContainer();
-    virtual void GetLookingAtLocation();
-    virtual void GetMagicCaster();
-    virtual void GetMagicTarget();
-    virtual void IsChild();
-    virtual void GetTemplateActorBase();
-    virtual void SetTemplateActorBase();
-    virtual void GetFaceNodeSkinned();
-    virtual void GetFaceNode();
-    virtual void ClampToGround();
-    virtual void DetachHavok();
-    virtual void InitHavok();
-    virtual void Load3D();
-    virtual void Release3DRelatedData();
-    virtual void Set3D();
-    virtual void ShouldBackgroundClone();
-    virtual void IsReadyForAttach();
-    virtual void vf139();
-    virtual void vf140();
-    virtual void GetFullyLoaded3D();
-    virtual void Is3rdPersonVisible();
-    virtual void PopulateGraphProjectsToLoad();
-    virtual void GetTESModel();
-    virtual void GetVisualsRace();
-    virtual void GetPhysicsTransform();
-    virtual void GetBoundMin();
-    virtual void GetBoundMax();
-    virtual void GetBehaviorRootNameOverrides();
-    virtual void GetBehaviorRootNameReplacement();
-    virtual void GetBehaviorRootData();
-    virtual void OnHeadInitialized();
-    virtual void InitNonNPCAnimation();
-    virtual void CheckAndFixSkinAndBoneOrder();
-    virtual void ModifyAnimationUpdateData();
-    virtual void ShouldSaveAnimationOnUnloading();
-    virtual void ShouldSaveAnimationOnSaving();
-    virtual void ShouldPerformRevert();
-    virtual void UpdateAnimation();
-    virtual void CollectPickNodes();
-    virtual void vf161();
-    virtual void vf162();
-    virtual void GetCurrentBiped();
-    virtual void SetBiped();
-    virtual void AttachWeapon();
-    virtual void RemoveWeapon();
-    virtual void CreateInventoryList();
-    virtual void DestroyInventoryList();
-    virtual void SetRunsInLow();
-    virtual void SetObjectReference();
-    virtual void MoveHavok();
-    virtual void GetLinearVelocity();
-    virtual void ApplyMovementDelta();
-    virtual void SetActionComplete();
-    virtual void SetMovementComplete();
-    virtual void Disable();
-    virtual void ResetInventory();
-    virtual void GetCurrent3D();
-    virtual void vf179();
-    virtual void vf180();
-    virtual void vf181();
-    virtual void vf182();
-    virtual void OnAddCellPerformQueueReference();
-    virtual void DoMoveToHigh();
-    virtual void TryMoveToMiddleLow();
-    virtual void TryChangeSkyCellActorsProcessLevel();
-    virtual void SetDisplayGeometry();
-    virtual void TryUpdateActorLastSeenTime();
-    virtual void SaveGameTest();
-    virtual void GetSaveParentCell();
-    virtual void SetParentCell();
-    virtual unsigned char IsDead(unsigned char);
 };
 
 struct ActorValue
@@ -1600,7 +1405,7 @@ struct Match
 extern Actor* TESObjectREFR_pPlayerRefr;
 
 extern "C" ExtraDismemberedLimbs* ExtraDataList_GetDismembermentExtra(const ExtraDataList* list);
-extern "C" bool ExtraDataList_RemoveDismembermentExtra(ExtraDataList* list);
+extern "C" void ExtraDataList_RemoveDismembermentExtra(ExtraDataList* list);
 extern "C" void* Actor_GetBodyPartData(Actor* owner);
 extern "C" Match* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* source, uint8_t limb);
 
@@ -3993,7 +3798,7 @@ InitObject* BSTHashMapBase_ctor_BGSDamageType(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_BGSDamageType;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4097,7 +3902,7 @@ InitObject* BSTScrapHashMap_BGSDamageType_int_ctor(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_BGSDamageType;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4224,16 +4029,12 @@ void BSTScatterTableBase_dtor_BGSDamageType(BSTScatterTableBase* table)
 {
     Entry* entry = table->pTable;
     if (entry) {
-        uint32_t remaining = table->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSDamageType(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_BGSDamageType(entry, &entry->field_08);
+                entry->field_10 = 0;
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
         table->uiSize = 0;
@@ -5176,23 +4977,11 @@ void* BSTObjectArena_Reserve_ActorValueInfo(BSTObjectArena* q) {
 
 // @f4 0x140caa770  bscore/BSTArray.inl:451
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_EquippedItem_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+struct EquippedItem {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_EquippedItem_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 40);
-}
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_EquippedItem_BSScrapArrayAllocator_SetAllocSize::EquippedItem, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140caa7c0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamageType {
@@ -5427,86 +5216,21 @@ bool ArmorRatingVisitorBase::ShouldProcess() const
 }   // namespace ns_ActorUtils_ArmorRatingVisitorBase_ShouldProcess
 
 // @f4 0x140caab00  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_begin {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_BGSKeyword_ptr {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
-};
-
-void* BSTArray_BGSKeyword_BSTArrayHeapAllocator_begin(BSTArray_BGSKeyword_ptr* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_begin
+template BSTArrayIterator<BGSKeyword*> BSTArray<BGSKeyword*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140caab20  bscore/BSTArray.inl:286
-
-extern "C" uint64_t* BSTArray_EquippedItem_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
-{
-    SourceStruct* pSelf = self;
-    uint32_t* pUnk18 = (uint32_t*)((uint8_t*)pSelf + 0x18);
-
-    if (*pUnk18 == 0)
-    {
-        *dest = 0;
-    }
-    else
-    {
-        uint64_t* pUnk08 = (uint64_t*)((uint8_t*)pSelf + 0x8);
-        uint64_t val = *pUnk08;
-        *dest = val;
-    }
-    return dest;
-}
+template BSTArrayIterator<EquippedItem> BSTArray<EquippedItem, BSScrapArrayAllocator>::begin();
 
 // @f4 0x140caab40  bscore/BSTArray.inl:308
-namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_end {
-extern "C" uint64_t* BSTArray_BGSKeyword_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_end
+template BSTArrayIterator<BGSKeyword*> BSTArray<BGSKeyword*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140caab70  bscore/BSTArray.inl:308
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_end {
-struct BSTArray_EquippedItem_BSScrapArrayAllocator {
-    uint64_t pScrapHeap;
-    uint64_t pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unk14;
-    uint32_t iSize;
+struct EquippedItem {
+    uint64_t f[5];   // size 0x28
 };
-
-extern "C" uint64_t* BSTArray_EquippedItem_BSScrapArrayAllocator_end(BSTArray_EquippedItem_BSScrapArrayAllocator* self, uint64_t* dest) {
-    uint32_t count = self->iSize;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t base = self->pBuffer;
-        uint64_t multiplier = static_cast<uint64_t>(count) * 5;
-        *dest = base + (multiplier << 3);
-    }
-
-    return dest;
-}
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_end
+template BSTArrayIterator<ns_BSTArray_EquippedItem_BSScrapArrayAllocator_end::EquippedItem> BSTArray<ns_BSTArray_EquippedItem_BSScrapArrayAllocator_end::EquippedItem, BSScrapArrayAllocator>::end();
 
 // @f4 0x142a9ad90  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils {
@@ -5515,7 +5239,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5524,7 +5248,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorU
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils
 
@@ -5620,10 +5344,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorUtils()
 extern float fHk2BSScaleSC_ActorUtils;
 extern float fBS2HkScaleSC_ActorUtils;
 
-float init_bhkConvert_fBS2HkScaleSC_ActorUtils()
+void init_bhkConvert_fBS2HkScaleSC_ActorUtils()
 {
     fBS2HkScaleSC_ActorUtils = 1.0f / fHk2BSScaleSC_ActorUtils;
-    return 1.0f / fHk2BSScaleSC_ActorUtils;
 }
 
 // @f4 0x142a9ae80  bspathfinding/MovementDefines.h:247

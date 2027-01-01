@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysCollider in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -139,10 +141,10 @@ void NiPSysCollider_LoadBinary(NiPSysCollider* self, NiStream& stream)
 {
 	NiObject_LoadBinary(self, &stream);
 	StreamRead(&stream, &self->m_fBounce, 4);
-	char bSpawnOnCollide;
+	unsigned char bSpawnOnCollide;
 	StreamRead(&stream, &bSpawnOnCollide, 1);
 	self->m_bSpawnOnCollide = bSpawnOnCollide != 0;
-	char bDieOnCollide;
+	unsigned char bDieOnCollide;
 	StreamRead(&stream, &bDieOnCollide, 1);
 	self->m_bDieOnCollide = bDieOnCollide != 0;
 	NiStream_ReadLinkID(&stream);
@@ -165,7 +167,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t NiPSysCollider_LinkObject(uint64_t self, uint64_t kStream)
+void NiPSysCollider_LinkObject(uint64_t self, uint64_t kStream)
 {
     NiObject_LinkObject();
     const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
@@ -175,22 +177,22 @@ uint64_t NiPSysCollider_LinkObject(uint64_t self, uint64_t kStream)
     const uint64_t callResult481 = NiStream_GetObjectFromLinkID(kStream);
     const uint64_t value531 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (value531 == callResult481) {
-        return callResult481;
+        return;
     } else {
         if (!(callResult481 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult481)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x38) = callResult481;
         if (value531 == 0) {
-            return callResult481;
+            return;
         } else {
             const uint32_t atomicValue801 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value531)->value));
             if (atomicValue801 != 0) {
-                return callResult481;
+                return;
             } else {
                 const uint64_t value861 = *reinterpret_cast<const uint64_t*>(value531);
-                const uint64_t callResult891 = reinterpret_cast<NiRefObject*>(value531)->DeleteThis();
-                return callResult891;
+                reinterpret_cast<NiRefObject*>(value531)->DeleteThis();
+                return;
             }
         }
     }
@@ -633,15 +635,6 @@ protected:
     NiObject();
     virtual ~NiObject();
     uint8_t pad08[0x8];
-};
-
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-
-    float x;
-    float y;
-    float z;
 };
 
 struct NiPointer_NiPSysCollider

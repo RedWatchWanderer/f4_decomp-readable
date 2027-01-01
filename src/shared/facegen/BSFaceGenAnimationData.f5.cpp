@@ -84,14 +84,14 @@ void DestroyGameSetting_fBlendInTimeAtStartOfLineGeneratedLips();  // src: symbo
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fBlendInTimeAtStartOfLineGeneratedLips()
+void init_fBlendInTimeAtStartOfLineGeneratedLips()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_GameSettingCollection_InitCollection();
 	SettingT_GameSettingCollection_pCollection->Add(&fBlendInTimeAtStartOfLineGeneratedLips);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyGameSetting_fBlendInTimeAtStartOfLineGeneratedLips);
+	atexit_atonexit(DestroyGameSetting_fBlendInTimeAtStartOfLineGeneratedLips);
 }
 }   // namespace ns_init_fBlendInTimeAtStartOfLineGeneratedLips
 
@@ -114,14 +114,14 @@ void DestroyGameSetting_fBlendOutTimeAtEndOfLine();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fBlendOutTimeAtEndOfLine()
+void init_fBlendOutTimeAtEndOfLine()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_GameSettingCollection_InitCollection();
 	SettingT_GameSettingCollection_pCollection->Add(&fBlendOutTimeAtEndOfLine);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyGameSetting_fBlendOutTimeAtEndOfLine);
+	atexit_atonexit(DestroyGameSetting_fBlendOutTimeAtEndOfLine);
 }
 }   // namespace ns_init_fBlendOutTimeAtEndOfLine
 

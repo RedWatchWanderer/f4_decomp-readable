@@ -52,7 +52,7 @@ extern "C" void __GSHandlerCheckCommon(void* EstablisherFrame, _DISPATCHER_CONTE
     char* CookieFrameBase;
     uintptr_t Cookie;
     UNWIND_INFO_1429376b0* UnwindInfo;
-    uint32_t CookieOffset;
+    long CookieOffset;
 
     CookieFrameBase = (char*)EstablisherFrame;
     CookieOffset = GSHandlerData->u.CookieOffset & ~0x07;

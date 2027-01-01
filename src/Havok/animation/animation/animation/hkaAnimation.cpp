@@ -319,62 +319,7 @@ void* hkaAnnotationTrack_Annotation_ctor_hkaAnimation(hkaAnnotationTrack_Annotat
 }   // namespace ns_hkaAnnotationTrack_Annotation_ctor_hkaAnimation
 
 // @f4 0x141a61bc0  Havok/common/base/types/hkrefptr.inl:73
-namespace ns_hkRefPtr_hkaAnimatedReferenceFrame_operator_assign_hkaAnimation {
-// src: PC_PDB_2019 0x14165cd30 (twin 0x141a61bc0)
-
-struct hkRefObj {
-    void* vftable;
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_refAndFlags;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal, newVal;
-            do {
-                oldVal = m_refAndFlags;
-                newVal = (((oldVal + 1) ^ oldVal) & 0xFFFF) ^ oldVal;
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refAndFlags), newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal, newVal;
-            do {
-                oldVal = m_refAndFlags;
-                newVal = (((oldVal - 1) ^ oldVal) & 0xFFFF) ^ oldVal;
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refAndFlags), newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                typedef void (*DtorFn)(const hkRefObj*);
-                reinterpret_cast<DtorFn*>(vftable)[3](this);
-            }
-        }
-    }
-};
-
-struct hkRefPtr {
-    const hkRefObj* m_pntr;
-
-    void hkRefPtr_hkaAnimatedReferenceFrame_operator_assign(const hkRefPtr& rp) {
-        if (rp.m_pntr) {
-            rp.m_pntr->addReference();
-        }
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = rp.m_pntr;
-    }
-};
-
-void call(hkRefPtr* a, const hkRefPtr& b) {
-    a->hkRefPtr_hkaAnimatedReferenceFrame_operator_assign(b);
-}
-}   // namespace ns_hkRefPtr_hkaAnimatedReferenceFrame_operator_assign_hkaAnimation
+template void hkRefPtr<hkaAnimatedReferenceFrame const>::operator=(const hkRefPtr<hkaAnimatedReferenceFrame const>&);
 
 // @f4 0x141a61c60
 namespace ns_hkaAnnotationTrack_Annotation_operator_assign {
@@ -407,37 +352,11 @@ void* hkaAnnotationTrack_Annotation_operator_assign(hkaAnnotationTrack_Annotatio
 
 // @f4 0x141a61dc0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_reserve {
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
+struct Annotation {
     uint8_t unk00[16];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    hkResult _reserve(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141a61dc0
-template <>
-hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
 }   // namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkaAnnotationTrack_Annotation_reserve::Annotation>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141a61e10  Havok/common/base/container/array/hkarray.inl:76
 struct HashTable

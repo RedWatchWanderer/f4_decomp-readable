@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorMelee in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -14,6 +15,7 @@
 #include "shared/CombatBlackboardKey.h"
 #include "enums/ACTOR_LOS_LOCATION.h"
 #include "Actor.h"
+#include "BSFixedString.h"
 
 // @f4 0x141164e50  game/ai/combat/CombatBehaviorMelee.cpp:324
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -59,13 +61,6 @@ public:
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
   T &operator[](uint32_t auiIndex) { return static_cast<T *>(data)[auiIndex]; }
-};
-
-class BSFixedString {
-public:
-  ~BSFixedString() throw();
-  BSFixedString &operator=(const BSFixedString &aRhs) throw();
-  const char *pData;
 };
 
 class ActorValueInfo;

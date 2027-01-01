@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataList in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "TESForm.h"
@@ -36,6 +37,9 @@
 #include "NiAVObject.h"
 #include "layout/ExtraAttachedArrows3D_DataItem.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "BSTArray.inl"
+#include "AITimeStamp.h"
+#include "shared/BSTTuple.h"
 
 // @f4 0x1400ad5b0  bscore/BSTArray.inl:1707
 namespace ns_BSTArrayIterator_operator_mul_RefrInteraction {
@@ -4160,112 +4164,19 @@ void* VoiceTypeFinder_scalar_deleting_dtor(PolymorphicObject* object, uint32_t f
 }   // namespace ns_VoiceTypeFinder_scalar_deleting_dtor
 
 // @f4 0x1400b08a0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_Add_ExtraDataList {
-struct UInt32Array
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t PushBack(const uint32_t& item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(uint32_t));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<uint32_t*>(allocator.data)[index]) uint32_t(item);
-		return index;
-	}
-};
-
-// Appends one value to the array, growing it through the heap allocator when needed; returns the new index.
-uint32_t BSTArray_unsigned_int_BSTArrayHeapAllocator_Add(UInt32Array* array, const uint32_t* aValue)
-{
-	return array->PushBack(*aValue);
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_Add_ExtraDataList
+template unsigned int BSTArray<unsigned int, BSTArrayHeapAllocator>::Add(const unsigned int&);
 
 // @f4 0x1400b0900  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_Add {
-struct BGSLocationRefType;  // BGSLocationRefType
-
-// BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator>
-struct BGSLocationRefTypePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_Add(BGSLocationRefType* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BGSLocationRefTypePtrArray::BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_Add(BGSLocationRefType* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BGSLocationRefType*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BGSLocationRefType**>(data)[iindex]) BGSLocationRefType*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator>::Add(BGSLocationRefType* const&);
 
 // @f4 0x1400b0960  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_ExtraDataList {
-struct NiAVObject;  // NiAVObject
-
-// BSTArray<NiAVObject*, BSTArrayHeapAllocator>
-struct NiAVObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_ExtraDataList(NiAVObject* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t NiAVObjectPtrArray::BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_ExtraDataList(NiAVObject* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(NiAVObject*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<NiAVObject**>(data)[iindex]) NiAVObject*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_ExtraDataList
+template unsigned int BSTArray<NiAVObject*, BSTArrayHeapAllocator>::Add(NiAVObject* const&);
 
 // @f4 0x1400b09c0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_Add_ExtraDataList {
-struct TESForm;  // TESForm
-
-// BSTArray<TESForm*, BSTArrayHeapAllocator>
-struct TESFormPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_TESForm_BSTArrayHeapAllocator_Add_ExtraDataList(TESForm* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t TESFormPtrArray::BSTArray_TESForm_BSTArrayHeapAllocator_Add_ExtraDataList(TESForm* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(TESForm*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<TESForm**>(data)[iindex]) TESForm*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_Add_ExtraDataList
+template unsigned int BSTArray<TESForm*, BSTArrayHeapAllocator>::Add(TESForm* const&);
 
 // @f4 0x1400b0a20  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_Add_ExtraDataList {
-struct BGSKeyword;  // BGSKeyword
-
-// BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
-struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BGSKeyword_BSTArrayHeapAllocator_Add_ExtraDataList(BGSKeyword* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BGSKeywordPtrArray::BSTArray_BGSKeyword_BSTArrayHeapAllocator_Add_ExtraDataList(BGSKeyword* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BGSKeyword*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BGSKeyword**>(data)[iindex]) BGSKeyword*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_Add_ExtraDataList
+template unsigned int BSTArray<BGSKeyword const*, BSTArrayHeapAllocator>::Add(const BGSKeyword* const&);
 
 // @f4 0x1400b0a80  bscore/BSTArray.inl:584
 namespace ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_Add {
@@ -4756,10 +4667,10 @@ int BSTArray_float_BSTArrayHeapAllocator_AddN(Object* aValue, void* aiHowMany, i
     int value3 = aValue->iAllocSize;
     tmp.m8 = aValue;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    int ipreviousSize;
+    unsigned int ipreviousSize;
     if ((BSTArrayBase_SetAllocSize(&aValue->iSize, &tmp, value3, value2, 4)) == 0)
     {
-        ipreviousSize = -1;
+        ipreviousSize = 0xFFFFFFFF;
     }
     else
     {
@@ -4888,88 +4799,20 @@ void BSSimpleList_ExtraFollowerSwimBreadcrumb_ptr::BSSimpleList_ExtraFollowerSwi
 }   // namespace ns_BSSimpleList_ExtraFollowerSwimBreadcrumb_AddTail
 
 // @f4 0x1400b13b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_AddUninitialized {
 // src: reasoned name
-uint32_t AddUninitializedFourByteItem(BSTArrayHeapAllocator* allocator)
-{
-    const uint32_t capacity = allocator->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(allocator);
-    BSTArrayBase* array = reinterpret_cast<BSTArrayBase*>(allocator + 1);
-    return array->AddUninitialized(functor, capacity, 4);
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<unsigned int, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1400b13f0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSLocationRefType;  // BGSLocationRefType
-
-// BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator>
-struct BGSLocationRefTypePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSLocationRefTypePtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSLocationRefType*));
-}
-}   // namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1400b1430  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_AddUninitialized_ExtraDataList {
-struct NiAVObject;  // NiAVObject
-
-// BSTArray<NiAVObject*, BSTArrayHeapAllocator>
-struct NiAVObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiAVObjectPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiAVObject*));
-}
-}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_AddUninitialized_ExtraDataList
+template unsigned int BSTArray<NiAVObject*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1400b1470  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_AddUninitialized {
-struct TESForm;  // TESForm
-
-// BSTArray<TESForm*, BSTArrayHeapAllocator>
-struct TESFormPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESFormPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESForm*));
-}
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<TESForm*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1400b14b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_AddUninitialized_ExtraDataList {
-struct BGSKeyword;  // BGSKeyword
-
-// BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
-struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSKeywordPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSKeyword*));
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_AddUninitialized_ExtraDataList
+template unsigned int BSTArray<BGSKeyword const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1400b14f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ExtraMissingRefIDs {
@@ -4997,39 +4840,19 @@ uint32_t BSTArray_AddUninitialized_ExtraMissingRefIDs(SmallArray* apThis)
 
 // @f4 0x1400b1530  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_AddUninitialized {
-struct ExtraPowerLinks_Element;  // ExtraPowerLinks::Element
-
-// BSTArray<ExtraPowerLinks::Element, BSTArrayHeapAllocator>
-struct ExtraPowerLinks_ElementArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Element {
+    uint64_t f[1];   // size 0x8
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ExtraPowerLinks_ElementArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(ExtraPowerLinks::Element) */);
-}
 }   // namespace ns_BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_AddUninitialized::Element, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1400b1570  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ExtraFollower {
-struct ExtraFollower_FollowerInfo;  // ExtraFollower::FollowerInfo
-
-// BSTArray<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator>
-struct ExtraFollower_FollowerInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct FollowerInfo {
+    uint64_t f[1];   // size 0x8
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ExtraFollower_FollowerInfoArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(ExtraFollower::FollowerInfo) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_ExtraFollower
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_ExtraFollower::FollowerInfo, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1400b15b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ExtraLinkedRefChildren {
@@ -5164,7 +4987,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSTSetKeyValuePolicy(void*, uint32_t
 namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -5180,245 +5003,54 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Begin
 
 // @f4 0x1400b17b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_float_BSTArrayHeapAllocator_Clear {
-// BSTArray<float, BSTArrayHeapAllocator>
-struct FloatArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void FloatArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_Clear
+template void BSTArray<float, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400b17e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_CellGrassData_BSTArrayHeapAllocator_Clear {
-struct CellGrassData;  // CellGrassData
-
-// BSTArray<CellGrassData*, BSTArrayHeapAllocator>
-struct CellGrassDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CellGrassDataPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_CellGrassData_BSTArrayHeapAllocator_Clear
+struct CellGrassData;
+template void BSTArray<CellGrassData*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400b1810  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_Clear {
-struct Workshop_DeletedItemInfo;  // Workshop::DeletedItemInfo
-
-// BSTArray<Workshop::DeletedItemInfo*, BSTArrayHeapAllocator>
-struct Workshop_DeletedItemInfoPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Workshop_DeletedItemInfoPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_Clear
+namespace Workshop { struct DeletedItemInfo; }
+template void BSTArray<Workshop::DeletedItemInfo*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400b1840  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_Clear {
-struct BGSLocationRefType;  // BGSLocationRefType
-
-// BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator>
-struct BGSLocationRefTypePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSLocationRefTypePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400b1870  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_DECAL_CREATION_DATA_BSTArrayHeapAllocator_Clear {
-struct DECAL_CREATION_DATA;  // DECAL_CREATION_DATA
-
-// BSTArray<DECAL_CREATION_DATA*, BSTArrayHeapAllocator>
-struct DECAL_CREATION_DATAPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void DECAL_CREATION_DATAPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_DECAL_CREATION_DATA_BSTArrayHeapAllocator_Clear
+class DECAL_CREATION_DATA;
+template void BSTArray<DECAL_CREATION_DATA*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400b18a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_DismemberedLimb_BSTArrayHeapAllocator_Clear {
-struct DismemberedLimb;  // DismemberedLimb
-
-// BSTArray<DismemberedLimb*, BSTArrayHeapAllocator>
-struct DismemberedLimbPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void DismemberedLimbPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_DismemberedLimb_BSTArrayHeapAllocator_Clear
+class DismemberedLimb;
+template void BSTArray<DismemberedLimb*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400b18d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_Clear_ExtraDataList {
-struct NiAVObject;  // NiAVObject
-
-// BSTArray<NiAVObject*, BSTArrayHeapAllocator>
-struct NiAVObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiAVObjectPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_Clear_ExtraDataList
+template void BSTArray<NiAVObject*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400b1900  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_Clear {
-struct PowerUtils_PowerGrid;  // PowerUtils::PowerGrid
-
-// BSTArray<PowerUtils::PowerGrid*, BSTArrayHeapAllocator>
-struct PowerUtils_PowerGridPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void PowerUtils_PowerGridPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_Clear
+namespace PowerUtils { class PowerGrid; }
+template void BSTArray<PowerUtils::PowerGrid*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400b1930  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_Clear {
-struct TESForm;  // TESForm
-
-// BSTArray<TESForm*, BSTArrayHeapAllocator>
-struct TESFormPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESFormPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_Clear
+template void BSTArray<TESForm*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400b1960  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_Clear_ExtraDataList {
-struct BGSKeyword;  // BGSKeyword
-
-// BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
-struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSKeywordPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_Clear_ExtraDataList
+template void BSTArray<BGSKeyword const*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400b1990  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_Clear {
-struct BSTTupleBGSKeywordBool;  // BSTTuple<BGSKeyword*,bool>
-
-// BSTArray<BSTTuple<BGSKeyword*,bool>, BSTArrayHeapAllocator>
-struct BSTTupleBGSKeywordBoolArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleBGSKeywordBoolArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTTuple<BGSKeyword const*,bool>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400b19c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTTuple_BSFixedString {
@@ -5489,87 +5121,35 @@ void BSTArray::BSTArray_Clear_ExtraMissingRefIDs(bool abFreeMemory)
 
 // @f4 0x1400b1a80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_Clear {
-struct ExtraPowerLinks_Element;  // ExtraPowerLinks::Element
-
-// BSTArray<ExtraPowerLinks::Element, BSTArrayHeapAllocator>
-struct ExtraPowerLinks_ElementArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct Element {
+    uint64_t f[1];   // size 0x8
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ExtraPowerLinks_ElementArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_Clear::Element, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400b1ab0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Clear {
-struct FACTION_RANK;  // FACTION_RANK
-
-// BSTArray<FACTION_RANK, BSTArrayHeapAllocator>
-struct FACTION_RANKArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct FACTION_RANK {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void FACTION_RANKArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Clear::FACTION_RANK, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400b1ae0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_Clear {
-struct ExtraFollower_FollowerInfo;  // ExtraFollower::FollowerInfo
-
-// BSTArray<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator>
-struct ExtraFollower_FollowerInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct FollowerInfo {
+    uint64_t f[1];   // size 0x8
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ExtraFollower_FollowerInfoArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_Clear::FollowerInfo, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400b1b10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ExtraGuardedRefData_GuardInfo_BSTArrayHeapAllocator_Clear {
-struct ExtraGuardedRefData_GuardInfo;  // ExtraGuardedRefData::GuardInfo
-
-// BSTArray<ExtraGuardedRefData::GuardInfo, BSTArrayHeapAllocator>
-struct ExtraGuardedRefData_GuardInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct GuardInfo {
+    uint64_t f[3];   // size 0x18
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ExtraGuardedRefData_GuardInfoArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_ExtraGuardedRefData_GuardInfo_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_ExtraGuardedRefData_GuardInfo_BSTArrayHeapAllocator_Clear::GuardInfo, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400b1b40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ExtraLinkedRefChildren {
@@ -5750,25 +5330,7 @@ void BSTArray_Clear_RefrInteraction(BSTArray* this_, bool abFreeMemory)
 }   // namespace ns_BSTArray_Clear_RefrInteraction
 
 // @f4 0x1400b1cd0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_Clear {
-struct AITimeStamp;  // AITimeStamp
-
-// BSTArray<AITimeStamp, BSTArrayHeapAllocator>
-struct AITimeStampArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void AITimeStampArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_Clear
+template void BSTArray<AITimeStamp, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400b1d00  bscore/BSTArray.inl:1188
 // BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Clear: empties a heap array of keyed entries: when it has a buffer, releases each entry's counted object
@@ -5895,23 +5457,7 @@ void BSTArray_ExtraAttachedArrows3D_DataItem::BSTArray_ExtraAttachedArrows3D_Dat
 }   // namespace ns_BSTArray_ExtraAttachedArrows3D_DataItem_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1400b1e70  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_bool_BSTArrayHeapAllocator_Clear {
-// BSTArray<bool, BSTArrayHeapAllocator>
-struct BoolArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BoolArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_bool_BSTArrayHeapAllocator_Clear
+template void BSTArray<bool, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400b1ec0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Clear {
@@ -6322,28 +5868,17 @@ bool ExtraActivateText::CompareImpl(const BSExtraData& arCompare) const
 }   // namespace ns_ExtraActivateText_CompareImpl
 
 // @f4 0x1400b24c0  bscore/BSTArray.inl:1313
-namespace ns_BSTArray_DismemberedLimb_BSTArrayHeapAllocator_ConstructDefaultItems {
 // Does nothing (an empty override or callback).
-void BSTArray_DismemberedLimb_BSTArrayHeapAllocator_ConstructDefaultItems()
-{
-}
-}   // namespace ns_BSTArray_DismemberedLimb_BSTArrayHeapAllocator_ConstructDefaultItems
+class DismemberedLimb;
+template void BSTArray<DismemberedLimb*, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 
 // @f4 0x1400b24d0  bscore/BSTArray.inl:1313
-namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ConstructDefaultItems {
 // Does nothing (an empty override or callback).
-void BSTArray_NiAVObject_BSTArrayHeapAllocator_ConstructDefaultItems()
-{
-}
-}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ConstructDefaultItems
+template void BSTArray<NiAVObject*, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 
 // @f4 0x1400b24e0  bscore/BSTArray.inl:1313
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ConstructDefaultItems {
 // Does nothing (an empty override or callback).
-void BSTArray_TESForm_BSTArrayHeapAllocator_ConstructDefaultItems()
-{
-}
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ConstructDefaultItems
+template void BSTArray<TESForm*, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 
 // @f4 0x1400b24f0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_ConstructDefaultItems {
@@ -6389,11 +5924,12 @@ void BSTArray_ConstructDefaultItems_ExtraFollower(BSTArray_ExtraFollower_Followe
 
 // @f4 0x1400b2550  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_ExtraGuardedRefData {
-// Does nothing (an empty override or callback).
-void BSTArray_ConstructDefaultItems_ExtraGuardedRefData()
-{
-}
+struct GuardInfo {
+    uint64_t f[3];   // size 0x18
+};
 }   // namespace ns_BSTArray_ConstructDefaultItems_ExtraGuardedRefData
+// Does nothing (an empty override or callback).
+template void BSTArray<ns_BSTArray_ConstructDefaultItems_ExtraGuardedRefData::GuardInfo, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 
 // @f4 0x1400b2560  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_SubgraphHandle_16 {
@@ -6671,87 +6207,52 @@ void ReleaseOrRecycleEntry(void* owner, void* apNode, bool abFreeMemory)
 }   // namespace ns_BSTBTreePolicy_DeleteNode_BSPointerHandle
 
 // @f4 0x1400b28c0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_float_BSTArrayHeapAllocator_DestructItems {
-void BSTArray_float_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<float, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1400b28d0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_CellGrassData_BSTArrayHeapAllocator_DestructItems()
-{
-}
+struct CellGrassData;
+template void BSTArray<CellGrassData*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1400b28e0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_DestructItems()
-{
-}
+namespace Workshop { struct DeletedItemInfo; }
+template void BSTArray<Workshop::DeletedItemInfo*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1400b28f0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1400b2900  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DECAL_CREATION_DATA_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_DECAL_CREATION_DATA_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_DECAL_CREATION_DATA_BSTArrayHeapAllocator_DestructItems
+class DECAL_CREATION_DATA;
+template void BSTArray<DECAL_CREATION_DATA*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1400b2910  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DismemberedLimb_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_DismemberedLimb_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_DismemberedLimb_BSTArrayHeapAllocator_DestructItems
+class DismemberedLimb;
+template void BSTArray<DismemberedLimb*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1400b2920  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_DestructItems_ExtraDataList {
 // Does nothing (an empty override or callback).
-void BSTArray_NiAVObject_BSTArrayHeapAllocator_DestructItems_ExtraDataList()
-{
-}
-}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_DestructItems_ExtraDataList
+template void BSTArray<NiAVObject*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1400b2930  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_DestructItems
+namespace PowerUtils { class PowerGrid; }
+template void BSTArray<PowerUtils::PowerGrid*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1400b2940  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_TESForm_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<TESForm*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1400b2950  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_DestructItems_ExtraDataList {
 // Does nothing (an empty override or callback).
-void BSTArray_BGSKeyword_BSTArrayHeapAllocator_DestructItems_ExtraDataList()
-{
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_DestructItems_ExtraDataList
+template void BSTArray<BGSKeyword const*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1400b2960  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<BSTTuple<BGSKeyword const*,bool>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1400b2b70  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_RefrInteraction {
@@ -6857,11 +6358,7 @@ void BSTArray_DestructItems_ExtraAttachedArrows3D(BSTArray_ExtraAttachedArrows3D
 }   // namespace ns_BSTArray_DestructItems_ExtraAttachedArrows3D
 
 // @f4 0x1400b2cb0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_bool_BSTArrayHeapAllocator_DestructItems {
-void BSTArray_bool_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_bool_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<bool, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1400b2cc0  bscore/BSTObjectArena.h:535
 namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_End {
@@ -7507,18 +7004,7 @@ void ActorCause::IncRefCount() {
 }   // namespace ns_ActorCause_IncRefCount
 
 // @f4 0x1400b3270  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_InitialReserve {
-extern "C" void BSTArrayBase_InitialReserve(void* base, void* functor, uint32_t cap, uint32_t itemSize);
-extern "C" void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-struct Functor { void* vtbl; void* alloc; };
-void BSTArray_unsigned_int_BSTArrayHeapAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
-{
-    Functor f;
-    f.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    f.alloc = self;
-    BSTArrayBase_InitialReserve((char*)self + 0x10, &f, aiReserveSize, 4);
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<unsigned int, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1400b32d0  game/magic/MagicCaster.h:94
 namespace ns_MagicCaster_InterruptCastImpl {
@@ -7747,100 +7233,37 @@ void BGSLoadGameBuffer_LoadData_short(BGSLoadGameBuffer* apArg1, void* apData, v
 }   // namespace ns_BGSLoadGameBuffer_LoadData_short
 
 // @f4 0x1400b3520  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_MoveItems {
-struct BGSLocationRefType;  // BGSLocationRefType
-
-// BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator>
-struct BGSLocationRefTypePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSLocationRefTypePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSLocationRefType*));
-}
-}   // namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1400b3550  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_MoveItems {
-struct TESForm;  // TESForm
-
-// BSTArray<TESForm*, BSTArrayHeapAllocator>
-struct TESFormPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void TESFormPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(TESForm*));
-}
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<TESForm*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1400b3580  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_MoveItems {
-struct BGSKeyword;  // BGSKeyword
-
-// BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
-struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSKeywordPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSKeyword*));
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSKeyword const*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1400b35b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_MoveItems {
-struct ExtraPowerLinks_Element;  // ExtraPowerLinks::Element
-
-// BSTArray<ExtraPowerLinks::Element, BSTArrayHeapAllocator>
-struct ExtraPowerLinks_ElementArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct Element {
+    uint64_t f[1];   // size 0x8
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void ExtraPowerLinks_ElementArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(ExtraPowerLinks::Element) */);
-}
 }   // namespace ns_BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_MoveItems::Element, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1400b35e0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_MoveItems {
-struct FACTION_RANK;  // FACTION_RANK
-
-// BSTArray<FACTION_RANK, BSTArrayHeapAllocator>
-struct FACTION_RANKArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct FACTION_RANK {
+    uint64_t f[2];   // size 0x10
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void FACTION_RANKArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(FACTION_RANK) */);
-}
 }   // namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_MoveItems::FACTION_RANK, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1400b3610  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_MoveItems {
-struct ExtraFollower_FollowerInfo;  // ExtraFollower::FollowerInfo
-
-// BSTArray<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator>
-struct ExtraFollower_FollowerInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct FollowerInfo {
+    uint64_t f[1];   // size 0x8
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void ExtraFollower_FollowerInfoArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(ExtraFollower::FollowerInfo) */);
-}
 }   // namespace ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_MoveItems::FollowerInfo, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1400b3640  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_ExtraLinkedRefChildren {
@@ -8799,67 +8222,23 @@ void BSSimpleList_Remove(RefHandleList* apList, const BSPointerHandle_TESObjectR
 }   // namespace ns_BSSimpleList_Remove
 
 // @f4 0x1400b4660  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_Remove {
-void BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (aiHowMany == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
-                                  array->elements.size - aiIndex - aiHowMany, 8);
-        array->elements.size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_Remove
+template void BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1400b46c0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_Remove {
-void BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (aiHowMany == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
-                                  array->elements.size - aiIndex - aiHowMany, 8);
-        array->elements.size -= aiHowMany;
-    }
-}
+struct Element {
+    uint64_t f[1];   // size 0x8
+};
 }   // namespace ns_BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_Remove
+template void BSTArray<ns_BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_Remove::Element, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1400b4720  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Remove {
-void BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (aiHowMany == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
-                                  array->elements.size - aiIndex - aiHowMany, 16);
-        array->elements.size -= aiHowMany;
-    }
-}
+struct FACTION_RANK {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Remove
+template void BSTArray<ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Remove::FACTION_RANK, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1400b4780  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_ExtraLinkedRefChildren {
@@ -9343,42 +8722,10 @@ BSTArray<BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>, BST
 }   // namespace ns_BSTArray_RemoveAt_RefrInteraction
 
 // @f4 0x1400b4f40  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_RemoveFast_uint {
-struct TESForm;  // TESForm
-
-// BSTArray<TESForm*, BSTArrayHeapAllocator>
-struct TESFormPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_TESForm_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void TESFormPtrArray::BSTArray_TESForm_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(TESForm*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_RemoveFast_uint
+template void BSTArray<TESForm*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1400b4fa0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_RemoveFast {
-struct BGSKeyword;  // BGSKeyword
-
-// BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
-struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSKeyword_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BGSKeywordPtrArray::BSTArray_BGSKeyword_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BGSKeyword*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_RemoveFast
+template void BSTArray<BGSKeyword const*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1400b5000  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
@@ -9418,22 +8765,11 @@ BSTArrayIterator_ExtraPowerLinks_Element PointerArray::EraseUnordered(BSTArrayIt
 
 // @f4 0x1400b5090  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_RemoveFast_uint {
-struct ExtraPowerLinks_Element;  // ExtraPowerLinks::Element
-
-// BSTArray<ExtraPowerLinks::Element, BSTArrayHeapAllocator>
-struct ExtraPowerLinks_ElementArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+struct Element {
+    uint64_t f[1];   // size 0x8
 };
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void ExtraPowerLinks_ElementArray::BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, 8  /* sizeof(ExtraPowerLinks::Element) */);
-    size -= aiHowMany;
-}
 }   // namespace ns_BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_RemoveFast_uint
+template void BSTArray<ns_BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_RemoveFast_uint::Element, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1400b50f0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
@@ -9477,41 +8813,19 @@ FactionRankIterator FactionRankArray::RemoveFast(FactionRankIterator aWhere)
 
 // @f4 0x1400b5180  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_RemoveFast_uint {
-struct FACTION_RANK;  // FACTION_RANK
-
-// BSTArray<FACTION_RANK, BSTArrayHeapAllocator>
-struct FACTION_RANKArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_FACTION_RANK_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+struct FACTION_RANK {
+    uint64_t f[2];   // size 0x10
 };
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void FACTION_RANKArray::BSTArray_FACTION_RANK_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, 16  /* sizeof(FACTION_RANK) */);
-    size -= aiHowMany;
-}
 }   // namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_RemoveFast_uint
+template void BSTArray<ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_RemoveFast_uint::FACTION_RANK, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1400b51e0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_RemoveFast_uint {
-struct ExtraFollower_FollowerInfo;  // ExtraFollower::FollowerInfo
-
-// BSTArray<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator>
-struct ExtraFollower_FollowerInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+struct FollowerInfo {
+    uint64_t f[1];   // size 0x8
 };
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void ExtraFollower_FollowerInfoArray::BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, 8  /* sizeof(ExtraFollower::FollowerInfo) */);
-    size -= aiHowMany;
-}
 }   // namespace ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_RemoveFast_uint
+template void BSTArray<ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_RemoveFast_uint::FollowerInfo, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1400b5240  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_ExtraLinkedRefChildren_LinkedRefChild_BSTSmallArrayHeapAllocator_16_BSTArrayIterator {
@@ -9988,63 +9302,18 @@ void ExtraEditorID_Set(char* self)
 }   // namespace ns_ExtraEditorID_Set
 
 // @f4 0x1400b58e0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_float_BSTArrayHeapAllocator_SetAllocSize {
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<float, BSTArrayHeapAllocator>
-struct FloatArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void FloatArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 4  /* sizeof(float) */);
-}
-}   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<float, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1400b5920  bscore/BSTArray.inl:451
-namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_SetAllocSize {
-struct NiAVObject;  // NiAVObject
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<NiAVObject*, BSTArrayHeapAllocator>
-struct NiAVObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void NiAVObjectPtrArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, sizeof(NiAVObject*));
-}
-}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<NiAVObject*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1400b5960  bscore/BSTArray.inl:451
 namespace ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_SetAllocSize {
-struct ExtraFollower_FollowerInfo;  // ExtraFollower::FollowerInfo
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator>
-struct ExtraFollower_FollowerInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct FollowerInfo {
+    uint64_t f[1];   // size 0x8
 };
-
-// Grows or shrinks the block to room for newSize items.
-void ExtraFollower_FollowerInfoArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 8  /* sizeof(ExtraFollower::FollowerInfo) */);
-}
 }   // namespace ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_SetAllocSize::FollowerInfo, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1400b59a0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_SetAllocSize {
@@ -10081,20 +9350,4 @@ void SubgraphHandleArraySmall16::SetAllocSize(uint32_t aiAllocSize)
 }   // namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_SetAllocSize
 
 // @f4 0x1400b59e0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_bool_BSTArrayHeapAllocator_SetAllocSize {
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<bool, BSTArrayHeapAllocator>
-struct BoolArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void BoolArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 1  /* sizeof(bool) */);
-}
-}   // namespace ns_BSTArray_bool_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<bool, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);

@@ -246,120 +246,8 @@ LocalHashSlot* hkArrayBase_hkbSharedEventQueue_QueueEntry_reserve(LocalHashTable
 
 // @f4 0x1419b7550  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_setSize {
-
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // (Havok declares these HK_FORCE_INLINE.)
-    template<typename T>
-    static __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-
-    template<typename T>
-    static __forceinline void construct(T* t, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T();
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    // Resizes to n elements, destroying removed ones and default-constructing new ones.
-    // src: PC_PDB_2019 0x1419b7550
-    void _setSize(hkMemoryAllocator& alloc, int n)
-    {
-        _reserve(alloc, n);
-        hkArrayUtil::destruct(m_data + n, m_size - n);
-        hkArrayUtil::construct(m_data + m_size, n - m_size);
-        m_size = n;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*);
-};
-
-// hkContainerHeapAllocator::s_alloc
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-
 class hkbEventPayload;
 class hkbNode;
-
 template<typename T>
 class hkRefPtr
 {
@@ -368,7 +256,6 @@ public:
 
     T* m_pntr;
 };
-
 class hkbEventBase
 {
 public:
@@ -377,7 +264,6 @@ public:
     int                       m_id;
     hkRefPtr<hkbEventPayload> m_payload;
 };
-
 class hkbEvent : public hkbEventBase
 {
 public:
@@ -385,7 +271,6 @@ public:
 
     const hkbNode* m_sender;
 };
-
 class hkbSharedEventQueue
 {
 public:
@@ -396,23 +281,11 @@ public:
         uint64_t unk20;
     };
 };
-
-template void hkArrayBase<hkbSharedEventQueue::QueueEntry>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_setSize
+template void hkArrayBase<ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_setSize::hkbSharedEventQueue::QueueEntry>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x1419b7610  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkbSharedEventQueue_QueueEntry_hkContainerHeapAllocator_setSize {
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
-};
-
 namespace hkbSharedEventQueue
 {
 struct QueueEntry
@@ -426,32 +299,5 @@ struct QueueEntry
     QueueEntry() : m_key(-1), m_time(0), m_data(0) {}
 };
 }
-
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    void setSize(int size);
-};
-
-// src: PC_PDB_2019 0x1419b7610
-template <>
-void hkArray<hkbSharedEventQueue::QueueEntry, hkContainerHeapAllocator>::setSize(int size)
-{
-    int capacity = m_capacityAndFlags & 0x3fffffff;
-    if (capacity < size)
-    {
-        int doubled = capacity + capacity;
-        int newCapacity = (size < doubled) ? doubled : size;
-        hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newCapacity, sizeof(hkbSharedEventQueue::QueueEntry));
-    }
-    int count = size - m_size;
-    hkbSharedEventQueue::QueueEntry* dest = m_data + m_size;
-    for (int i = 0; i < count; ++i)
-    {
-        new (dest + i) hkbSharedEventQueue::QueueEntry();
-    }
-    m_size = size;
-}
 }   // namespace ns_hkArray_hkbSharedEventQueue_QueueEntry_hkContainerHeapAllocator_setSize
+template void hkArray<ns_hkArray_hkbSharedEventQueue_QueueEntry_hkContainerHeapAllocator_setSize::hkbSharedEventQueue::QueueEntry, hkContainerHeapAllocator>::setSize(int);

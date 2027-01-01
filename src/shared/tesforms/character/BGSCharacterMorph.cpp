@@ -971,7 +971,7 @@ void BSTScatterTableKernel_ConstructEntry_TransformMinMax(ChainTarget* target, v
         return;
     BSFixedString_ctor_2(target, key);
     target->unk08 = *link;
-    target->unk10 = payload;
+    target->pNext = payload;
 }
 
 // @f4 0x1402a3ed0  bscore/BSTScatterTable.h:1666

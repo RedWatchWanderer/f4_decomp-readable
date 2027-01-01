@@ -1,4 +1,7 @@
 // Functions of game/ai/custompackages/FleePackage in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSSimpleList.h"
@@ -24,6 +27,7 @@
 #include "enums/DETECTION_PRIORITY.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 // @f4 0x140f53b30  bsmain/BSModelDB.h:365
 TwoPointers* FleePackage_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -589,14 +593,6 @@ inline ObjectRefPointer LookupRef(const ObjectRefHandle& h)
     return ref;
 }
 
-// src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -1512,41 +1508,11 @@ void* ScalarDeletingDestructor(FleePackage* object, unsigned int flags)
 
 // @f4 0x140f56600  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_SetSize {
-struct BSPathingAvoidNode;  // BSPathingAvoidNode
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>
-struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+struct BSPathingAvoidNode {
+    uint32_t f[9];   // size 0x24
 };
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSPathingAvoidNodeArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 36  /* sizeof(BSPathingAvoidNode) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 36  /* sizeof(BSPathingAvoidNode) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_SetSize::BSPathingAvoidNode, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x142ab1d10  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FleePackage {
@@ -1555,7 +1521,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Fle
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FleePackage() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FleePackage() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1564,7 +1530,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FleePa
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FleePackage);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FleePackage);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FleePackage
 

@@ -2845,13 +2845,11 @@ struct OffsetDataMap {
 
     bool GetAt(TESFile* key, OffsetData*& value) const {
         uint32_t index = KeyToHashIndex(key);
-        OffsetDataMapItem* item = m_ppkHashTable[index];
-        while (item) {
+        for (OffsetDataMapItem* item = m_ppkHashTable[index]; item; item = item->next) {
             if (IsKeysEqual(key, item->key)) {
                 value = item->value;
                 return true;
             }
-            item = item->next;
         }
         return false;
     }

@@ -64,6 +64,7 @@
 #include "types/INSTANCE_FILTER.h"
 #include "types/SummonPlacementEffect.h"
 #include "enums/SOUND_LEVEL.h"
+#include "NiPointer.h"
 
 // @f4 0x140c85af0  game/magic/SummonCreatureEffect.cpp:720
 namespace ns_SummonCreatureEffect_DoSummon {
@@ -316,215 +317,6 @@ public:
     EffectSettingData data;         // 0x70
 };
 
-class Actor
-{
-public:
-    virtual void ActorSlot0();
-    virtual void ActorSlot1();
-    virtual void ActorSlot2();
-    virtual void ActorSlot3();
-    virtual void ActorSlot4();
-    virtual void ActorSlot5();
-    virtual void ActorSlot6();
-    virtual void ActorSlot7();
-    virtual void ActorSlot8();
-    virtual void ActorSlot9();
-    virtual void ActorSlot10();
-    virtual void ActorSlot11();
-    virtual void ActorSlot12();
-    virtual void ActorSlot13();
-    virtual void ActorSlot14();
-    virtual void ActorSlot15();
-    virtual void ActorSlot16();
-    virtual void ActorSlot17();
-    virtual void ActorSlot18();
-    virtual void ActorSlot19();
-    virtual void ActorSlot20();
-    virtual void ActorSlot21();
-    virtual void ActorSlot22();
-    virtual void ActorSlot23();
-    virtual void ActorSlot24();
-    virtual void ActorSlot25();
-    virtual void ActorSlot26();
-    virtual void ActorSlot27();
-    virtual void ActorSlot28();
-    virtual void ActorSlot29();
-    virtual void ActorSlot30();
-    virtual void ActorSlot31();
-    virtual void ActorSlot32();
-    virtual void ActorSlot33();
-    virtual void ActorSlot34();
-    virtual void ActorSlot35();
-    virtual void ActorSlot36();
-    virtual void ActorSlot37();
-    virtual void ActorSlot38();
-    virtual void ActorSlot39();
-    virtual void ActorSlot40();
-    virtual void ActorSlot41();
-    virtual void ActorSlot42();
-    virtual void ActorSlot43();
-    virtual void ActorSlot44();
-    virtual void ActorSlot45();
-    virtual void ActorSlot46();
-    virtual void ActorSlot47();
-    virtual void ActorSlot48();
-    virtual void ActorSlot49();
-    virtual void ActorSlot50();
-    virtual void ActorSlot51();
-    virtual void ActorSlot52();
-    virtual void ActorSlot53();
-    virtual void ActorSlot54();
-    virtual void ActorSlot55();
-    virtual void ActorSlot56();
-    virtual void ActorSlot57();
-    virtual void ActorSlot58();
-    virtual void ActorSlot59();
-    virtual void ActorSlot60();
-    virtual void ActorSlot61();
-    virtual void ActorSlot62();
-    virtual void ActorSlot63();
-    virtual void ActorSlot64();
-    virtual void ActorSlot65();
-    virtual void ActorSlot66();
-    virtual void ActorSlot67();
-    virtual void ActorSlot68();
-    virtual void ActorSlot69();
-    virtual void ActorSlot70();
-    virtual void ActorSlot71();
-    virtual void ActorSlot72();
-    virtual void ActorSlot73();
-    virtual void ActorSlot74();
-    virtual void ActorSlot75();
-    virtual void ActorSlot76();
-    virtual void ActorSlot77();
-    virtual void ActorSlot78();
-    virtual void ActorSlot79();
-    virtual void ActorSlot80();
-    virtual void ActorSlot81();
-    virtual void ActorSlot82();
-    virtual void ActorSlot83();
-    virtual void ActorSlot84();
-    virtual void ActorSlot85();
-    virtual void ActorSlot86();
-    virtual void ActorSlot87();
-    virtual void ActorSlot88();
-    virtual void ActorSlot89();
-    virtual void ActorSlot90();
-    virtual void ActorSlot91();
-    virtual void ActorSlot92();
-    virtual void ActorSlot93();
-    virtual void ActorSlot94();
-    virtual void ActorSlot95();
-    virtual void ActorSlot96();
-    virtual void ActorSlot97();
-    virtual void ActorSlot98();
-    virtual void ActorSlot99();
-    virtual void ActorSlot100();
-    virtual void ActorSlot101();
-    virtual void ActorSlot102();
-    virtual void ActorSlot103();
-    virtual void ActorSlot104();
-    virtual void ActorSlot105();
-    virtual void ActorSlot106();
-    virtual void ActorSlot107();
-    virtual void ActorSlot108();
-    virtual void ActorSlot109();
-    virtual void ActorSlot110();
-    virtual void ActorSlot111();
-    virtual void ActorSlot112();
-    virtual void ActorSlot113();
-    virtual void ActorSlot114();
-    virtual void ActorSlot115();
-    virtual void ActorSlot116();
-    virtual void ActorSlot117();
-    virtual void ActorSlot118();
-    virtual void ActorSlot119();
-    virtual void ActorSlot120();
-    virtual void ActorSlot121();
-    virtual void ActorSlot122();
-    virtual void ActorSlot123();
-    virtual void ActorSlot124();
-    virtual void ActorSlot125();
-    virtual void ActorSlot126();
-    virtual void ActorSlot127();
-    virtual void ActorSlot128();
-    virtual void ActorSlot129();
-    virtual void ActorSlot130();
-    virtual void ActorSlot131();
-    virtual void ActorSlot132();
-    virtual void ActorSlot133();
-    virtual void ActorSlot134();
-    virtual void ActorSlot135();
-    virtual void ActorSlot136();
-    virtual void ActorSlot137();
-    virtual void ActorSlot138();
-    virtual void ActorSlot139();
-    virtual void ActorSlot140();
-    virtual void ActorSlot141();
-    virtual void ActorSlot142();
-    virtual void ActorSlot143();
-    virtual void ActorSlot144();
-    virtual void ActorSlot145();
-    virtual void ActorSlot146();
-    virtual void ActorSlot147();
-    virtual void ActorSlot148();
-    virtual void ActorSlot149();
-    virtual void ActorSlot150();
-    virtual void ActorSlot151();
-    virtual void ActorSlot152();
-    virtual void ActorSlot153();
-    virtual void ActorSlot154();
-    virtual void ActorSlot155();
-    virtual void ActorSlot156();
-    virtual void ActorSlot157();
-    virtual void ActorSlot158();
-    virtual void ActorSlot159();
-    virtual void ActorSlot160();
-    virtual void ActorSlot161();
-    virtual void ActorSlot162();
-    virtual void ActorSlot163();
-    virtual void ActorSlot164();
-    virtual void ActorSlot165();
-    virtual void ActorSlot166();
-    virtual void ActorSlot167();
-    virtual void ActorSlot168();
-    virtual void ActorSlot169();
-    virtual void ActorSlot170();
-    virtual void ActorSlot171();
-    virtual void ActorSlot172();
-    virtual void ActorSlot173();
-    virtual void ActorSlot174();
-    virtual void ActorSlot175();
-    virtual void ActorSlot176();
-    virtual void ActorSlot177();
-    virtual void ActorSlot178();
-    virtual void ActorSlot179();
-    virtual void ActorSlot180();
-    virtual void ActorSlot181();
-    virtual void ActorSlot182();
-    virtual void ActorSlot183();
-    virtual void ActorSlot184();
-    virtual void ActorSlot185();
-    virtual void ActorSlot186();
-    virtual void ActorSlot187();
-    virtual void ActorSlot188();
-    virtual void ActorSlot189();
-    virtual void ActorSlot190();
-    virtual void ActorSlot191();
-    virtual void ActorSlot192();
-    virtual void ActorSlot193();
-    virtual void ActorSlot194();
-    virtual void ActorSlot195();
-    virtual void ActorSlot196();
-    virtual void ActorSlot197();
-    virtual void ActorSlot198();
-    virtual float GetHeading() const;   // slot 199
-
-    float GetRadius() const;
-    unsigned char GetTraversalFlags() const;
-};
-
-
 class BSPathingLocation
 {
 public:
@@ -722,49 +514,6 @@ class bhkRigidBody;
 template <class T0, template <class> class T1> class BSTSmartPointer;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 
-// src: PDB 1.10.155 (class template, member, the default and copy constructors, the destructor, the assignment from a pointer, the
-// dereference, getPtr, the comparison with a pointer and the conversion, Acquire and Release); the bodies as the game's own
-// copies of the reference instance have them
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    bool operator!=(TObject* pObject) const { return m_pObject != pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template, its nested class Entry: the members, IsValid, QAge and IsInUse); the bodies as
 // the game's own copies of the 21 / 5 instance have them
@@ -1105,7 +854,7 @@ void SummonCreatureEffect_LoadGame(uint8_t *self,uint8_t *apLoadGameBuffer)
     int64_t *spSummonVisual_m_pObject2;
     uint8_t *this_00;
     int64_t *summonCreatureEffect;
-    char bvisualExists;
+    bool bvisualExists;
 
     MemoryContextScope ctx0(0x5c);
     ((ActiveEffect *)(self))->ActiveEffect::LoadGame((BGSLoadFormBuffer *)(apLoadGameBuffer));

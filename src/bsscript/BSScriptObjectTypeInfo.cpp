@@ -374,12 +374,6 @@ bool BSScript_ObjectTypeInfo_HasVariableRecurse(layout::BSScript_ObjectTypeInfo*
 
 // @f4 0x1426f33d0  bsscript/BSScriptObjectTypeInfo.cpp:944
 namespace ns_BSScript_ObjectTypeInfo_GetVariable {
-struct BSFixedString
-{
-	const void* BSFixedString_QString() const;  // the interned string key
-
-	const char* pData;  // 00
-};
 
 namespace BSScript
 {
@@ -429,7 +423,7 @@ namespace BSScript
 		TypeInfo result;
 		uint32_t state = linkState;
 		if (state == 3 || (!abCheckValid && state == 2)) {
-			const void* key = asName.BSFixedString_QString();
+			const void* key = asName.QString();
 			void** first = pData + firstEntry;
 			uint32_t count = entryCount;
 			NamedTypeEntry* pvar = BSScript_ObjectTypeInfo_BinarySearch_VariableInfo(first, count, key);
@@ -1157,18 +1151,12 @@ bool BSScript::ObjectTypeInfo::StaticFunctionHasUserFlag(BSFixedString const& as
 // @f4 0x1426f3e50  bsscript/BSScriptObjectTypeInfo.cpp:1170
 namespace ns_BSScript_ObjectTypeInfo_HasState {
 struct ObjectTypeInfo;
-struct BSFixedString;
 
 struct ObjectTypeInfo
 {
     uint8_t pad0[0x40];
     int m40; // +0x40
     bool HasState(BSFixedString* apArg2, bool apArg3);
-};
-
-struct BSFixedString
-{
-    void* pData; // +0x0
 };
 
 extern void* sEmptyStateNameC_BSScriptObjectTypeInfo;
@@ -2276,10 +2264,6 @@ void SwapNamedStateInfo(NamedStateInfo& at1, NamedStateInfo& at2) {
 
 // @f4 0x1426f8270  bscore/BSCoreUtils.h:112
 namespace ns_BSSwap_BSScript_ObjectTypeInfo_VariableInfo {
-struct BSFixedString
-{
-    void* pData;
-};
 
 struct VariableInfo
 {
@@ -3524,7 +3508,7 @@ void ObjectTypeInfo::QuickSortRecursive(PropertyInfo* apBase, unsigned auiCount)
             BSSwap_BSScript_ObjectTypeInfo_PropertyInfo(apBase, apBase + 1);
         return;
     }
-    int uimid = static_cast<int>(auiCount / 2);
+    unsigned int uimid = auiCount / 2;
 
     const char* pivot = BSFixedString_QString(&apBase[uimid].name);
     BSSwap_BSScript_ObjectTypeInfo_PropertyInfo(apBase, &apBase[uimid]);

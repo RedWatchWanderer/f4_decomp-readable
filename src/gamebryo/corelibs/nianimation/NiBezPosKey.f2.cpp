@@ -1,8 +1,10 @@
 // Functions of gamebryo/corelibs/nianimation/NiBezPosKey in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include "shared/NiAnimationKey.h"
 #include "types/NiPosKey.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c4bf10  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:125
 namespace ns_NiBezPosKey_ComputeMaxCurvature {
@@ -63,18 +65,6 @@ float MaxBezierTangentRate(const BezierPositionKey* pkKeys, unsigned uiNumKeys) 
 
 // @f4 0x141c4c2e0  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:38
 namespace ns_NiBezPosKey_Equal {
-// src: PDB 1.10.155
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    bool operator==(const NiPoint3 &pnt) const
-    {
-        return x == pnt.x && y == pnt.y && z == pnt.z;
-    }
-};
 
 
 

@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedureUseWeapon in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -75,6 +76,8 @@
 #include "layout/EquippedWeapon.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_EquippedItemData.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
 
 // @f4 0x14070ecc0  bsmain/BSModelDB.h:365
 uint64_t *BGSProcedureUseWeapon_lambda_3763db3e_ctor(uint64_t *destination, uint64_t first,
@@ -2196,15 +2199,15 @@ int BSTArray_Add_NiPointer_BGSAttackData(Object* aP0, Object2* aP1, float apArg1
     StackObj20 tmp;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     tmp.m8 = aP0;
-    int iindex = BSTArrayBase_AddUninitialized(&aP0->m18, &tmp, aP0->uiAllocSize, 0x10);
-    if (iindex != -1)
+    unsigned int iindex = BSTArrayBase_AddUninitialized(&aP0->m18, &tmp, aP0->uiAllocSize, 0x10);
+    if (iindex != 0xFFFFFFFF)
     {
         NiRefObject* value4 = aP1->m0;
         if (value4 != 0)
         {
             _InterlockedIncrement((long*)&value4->m_uiRefCount);
         }
-        Object4* sub = (Object4*)((uint8_t*)aP0->m8 + ((uint64_t)(uint32_t)iindex << 4));
+        Object4* sub = (Object4*)((uint8_t*)aP0->m8 + ((uint64_t)iindex << 4));
         if (sub != 0)
         {
             sub->m0 = value4;
@@ -2278,12 +2281,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6895fb16
 // BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6895fb16: hands each item of an array whose object has the filter's type to BGSProcedureUseWeapon_lambda_c90f35d1_operator_call with the filter's
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
-
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedWeapon
 {
@@ -2396,14 +2393,6 @@ enum ForEachResult : __int32 {
 }
 
 struct LocalAIProcess;
-
-struct TESForm {
-	__int64 pad0;
-	__int64 pad8;
-	__int64 pad10;
-	unsigned __int16 pad18;
-	unsigned char cFormType;
-};
 
 struct EquippedItem {
 	TESForm* pObject;
@@ -3306,23 +3295,7 @@ void* BGSProcedureUseWeaponExecState_scalar_deleting_dtor(BGSProcedureUseWeaponE
 }   // namespace ns_BGSProcedureUseWeaponExecState_scalar_deleting_dtor
 
 // @f4 0x140713a20  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSAttackData {
-struct BSTTupleNiPointerBGSAttackDataFloat;  // BSTTuple<NiPointer<BGSAttackData>,float>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrapArrayAllocator>
-struct BSTTupleNiPointerBGSAttackDataFloatArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleNiPointerBGSAttackDataFloatArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<NiPointer<BGSAttackData>,float>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSAttackData
+template unsigned int BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140713a60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSAttackData {
@@ -3382,31 +3355,7 @@ void BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_Destroy(void*, IProcedur
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x140713ba0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_BGSAttackData {
-extern "C" long _InterlockedDecrement(long volatile* value);
-
-
-
-template <class First, class Second> struct BSTTuple {
-    First first;
-    Second second;
-};
-
-template <class T, class Allocator> class BSTArray;
-template <> class BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>
-    : public BSScrapArrayAllocator, public BSTArrayBase {
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
-
-// src: PC_PDB_2019 0x140713ba0
-void BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
-{
-    typedef BSTTuple<NiPointer<BGSAttackData>, float> Item;
-    Item* item = static_cast<Item*>(data) + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i)
-        item[i].~Item();
-}
-}   // namespace ns_BSTArray_DestructItems_BGSAttackData
+template void BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140713bf0  game/ai/AIProcess.h:1386
 namespace ns_AIProcess_GetEquippedWeapon {
@@ -3564,41 +3513,10 @@ unsigned char BGSProcedureTyped_GetParamRequired_kProcedureUseWeaponParamTypes(v
 }
 
 // @f4 0x140713d00  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_BGSAttackData {
-// BSTArray_InitialReserve_BGSAttackData: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 16-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_InitialReserve_BGSAttackData(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
-};
-
-void Array::BSTArray_InitialReserve_BGSAttackData(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
-}   // namespace ns_BSTArray_InitialReserve_BGSAttackData
+template bool BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140713d40  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BGSAttackData {
-struct Array
-{
-	BSTArrayHeapAllocator kAlloc;
-	BSTArrayBase kBase;
-};
-
-void BSTArray_MoveItems_NiPointer(char* apThis, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-	Array* pArray = reinterpret_cast<Array*>(apThis + 8);
-	pArray->kBase.MoveItems(pArray->kAlloc.data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
-}
-}   // namespace ns_BSTArray_MoveItems_BGSAttackData
+template void BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140713d70  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureUseWeaponParamTypes {
@@ -3754,7 +3672,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseWeapon() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseWeapon() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3763,7 +3681,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseWeapon);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseWeapon);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseWeapon
 
@@ -3831,10 +3749,10 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProc
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseWeapon()
+void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseWeapon()
 {
     BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    return atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseWeapon);
+    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseWeapon);
 }
 }   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseWeapon
 
@@ -3847,10 +3765,10 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSPr
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseWeapon()
+void init_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseWeapon()
 {
     BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes);
-    return atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseWeapon);
+    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseWeapon);
 }
 }   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseWeapon
 
@@ -3863,10 +3781,10 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BG
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSProcedureUseWeapon()
+void init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSProcedureUseWeapon()
 {
     BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes);
-    return atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSProcedureUseWeapon);
+    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSProcedureUseWeapon);
 }
 }   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSProcedureUseWeapon
 
@@ -3879,10 +3797,10 @@ void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeN
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseWeapon()
+void init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseWeapon()
 {
     BSFixedString_ctor(&BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName);
-    return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseWeapon);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseWeapon);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseWeapon
 
@@ -3895,10 +3813,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTravelExecState_BGSProcedureUseWea
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureTravelExecState_BGSProcedureUseWeapon()
+void init_BGSTypedItem_TypeName_BGSProcedureTravelExecState_BGSProcedureUseWeapon()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTravelExecState);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTravelExecState_BGSProcedureUseWeapon);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTravelExecState_BGSProcedureUseWeapon);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTravelExecState_BGSProcedureUseWeapon
 
@@ -3911,10 +3829,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureUseWeapo
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureUseWeapon()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureUseWeapon()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeProcedure);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureUseWeapon);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureUseWeapon);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureUseWeapon
 
@@ -3927,10 +3845,10 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureUseWeapon()
+void init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureUseWeapon()
 {
     BSFixedString_ctor(&BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName);
-    return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureUseWeapon);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureUseWeapon);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureUseWeapon
 
@@ -3943,10 +3861,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureUs
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureUseWeapon()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureUseWeapon()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureUseWeapon);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureUseWeapon);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureUseWeapon
 
@@ -3959,10 +3877,10 @@ void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeNam
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureUseWeapon()
+void init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureUseWeapon()
 {
     BSFixedString_ctor(&BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName);
-    return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureUseWeapon);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureUseWeapon);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureUseWeapon
 
@@ -3975,10 +3893,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedure
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureUseWeapon()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureUseWeapon()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureUseWeapon);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureUseWeapon);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureUseWeapon
 
@@ -3991,10 +3909,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureUseWe
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureUseWeapon()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureUseWeapon()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureUseWeapon);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureUseWeapon);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureUseWeapon
 
@@ -4007,10 +3925,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProce
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureUseWeapon()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureUseWeapon()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureUseWeapon);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureUseWeapon);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureUseWeapon
 
@@ -4023,10 +3941,10 @@ void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureUseWeapon()
+void init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureUseWeapon()
 {
     BSFixedString_ctor(&BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName);
-    return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureUseWeapon);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureUseWeapon);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureUseWeapon
 
@@ -4039,10 +3957,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureU
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureUseWeapon()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureUseWeapon()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureUseWeapon);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureUseWeapon);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureUseWeapon
 
@@ -4055,10 +3973,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureUseWeaponExecState_BGSProcedureUse
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureUseWeaponExecState_BGSProcedureUseWeapon()
+void init_BGSTypedItem_TypeName_BGSProcedureUseWeaponExecState_BGSProcedureUseWeapon()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureUseWeaponExecState);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureUseWeaponExecState_BGSProcedureUseWeapon);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureUseWeaponExecState_BGSProcedureUseWeapon);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureUseWeaponExecState_BGSProcedureUseWeapon
 

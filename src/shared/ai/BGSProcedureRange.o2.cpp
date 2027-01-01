@@ -244,7 +244,7 @@ struct hknpClosestHitCollector
 
 extern __m128 g_vectorfConstants_34_m128_f32_0;
 
-int hknpClosestHitCollector_reset(hknpClosestHitCollector* apArg1)
+void hknpClosestHitCollector_reset(hknpClosestHitCollector* apArg1)
 {
     apArg1->m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
     apArg1->m78 = 0;
@@ -262,7 +262,6 @@ int hknpClosestHitCollector_reset(hknpClosestHitCollector* apArg1)
     apArg1->m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo = 0;
     apArg1->m_hit_m_hitBodyInfo_m_shapeUserData = 0;
     apArg1->m_hasHit = 0;
-    return 0xffff;
 }
 }   // namespace ns_hknpClosestHitCollector_reset
 
@@ -301,7 +300,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureRange() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureRange() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -310,7 +309,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureRange);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureRange);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureRange
 
@@ -318,8 +317,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureRange(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureRange(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429a0ac0  bsresource/bsresourcestreamer.h:162
@@ -328,9 +327,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedur
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureRange()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureRange()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureRange);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureRange);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureRange
 
@@ -340,9 +339,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPr
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureRange()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureRange()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureRange);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureRange);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureRange
 
@@ -352,9 +351,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedure
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureRange()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureRange()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureRange);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureRange);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureRange
 
@@ -364,9 +363,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureRange
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureRange()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureRange()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureRange);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureRange);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureRange
 
@@ -376,9 +375,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureRa
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureRange()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureRange()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureRange);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureRange);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureRange
 
@@ -388,9 +387,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureRange();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureRange()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureRange()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureRange);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureRange);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureRange
 
@@ -506,10 +505,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureRa
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureRange()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureRange()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureRange);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureRange);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureRange
 
@@ -1463,13 +1462,13 @@ void atexit_uRangingCompanionFailsBeforeWarpAttempt();
 int atexit_atonexit(void (*callback)());
 
 // src: string uRangingCompanionFailsBeforeWarpAttempt; registers the game setting and its exit handler.
-int RegisteruRangingCompanionFailsBeforeWarpAttempt() {
+void RegisteruRangingCompanionFailsBeforeWarpAttempt() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uRangingCompanionFailsBeforeWarpAttempt);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uRangingCompanionFailsBeforeWarpAttempt);
+    atexit_atonexit(atexit_uRangingCompanionFailsBeforeWarpAttempt);
 }
 }   // namespace ns_init_uRangingCompanionFailsBeforeWarpAttempt
 

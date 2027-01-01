@@ -100,6 +100,18 @@ void Scaleform_Render_calcMiter_Scaleform_Render_CornerVertex(CornerVertex v0, C
 
 // @f4 0x1424695c0
 namespace ns_Scaleform_Render_TextMeshLayer_ctor {
+namespace Scaleform
+{
+    namespace Render
+    {
+        struct PrimitiveFill
+        {
+            char pad0[0x8];
+            int RefCount; // +0x8
+        };
+    }
+}
+
 extern char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 void Scaleform_RefCountImpl_AddRef(void* p);
 
@@ -150,7 +162,7 @@ TextMeshLayer::TextMeshLayer(TextMeshLayer const& __that)
 
     void* fill = __that.pFill;
     if (fill != 0)
-        ++*(int*)((uint8_t*)fill + 8);
+        ++((Scaleform::Render::PrimitiveFill*)fill)->RefCount;
     pFill = __that.pFill;
 
     SizeScale = __that.SizeScale;
@@ -1014,7 +1026,7 @@ void Scaleform::Render::TextMeshProvider::AddNotifier(TextNotifier* notifier) {
 namespace ns_Scaleform_Render_TextMeshProvider_AddToInUseList {
 struct TextMeshProvider { char pad00[0x18]; layout::Render_GlyphCache* pCache; unsigned int Flags; };   // the members used here
 
-uint64_t Scaleform_Render_TextMeshProvider_AddToInUseList(TextMeshProvider* self)
+void Scaleform_Render_TextMeshProvider_AddToInUseList(TextMeshProvider* self)
 {
     const uint32_t value1 = self->Flags;
     if (!((static_cast<uint8_t>(value1) & 6) != 0)) {
@@ -1026,9 +1038,8 @@ uint64_t Scaleform_Render_TextMeshProvider_AddToInUseList(TextMeshProvider* self
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(&value2->TextInUse);
         *reinterpret_cast<uint64_t*>(value7 + 0x10) = reinterpret_cast<uint64_t>(self);
         *reinterpret_cast<uint64_t*>(&value2->TextInUse) = reinterpret_cast<uint64_t>(self);
-        return value7;
+        return;
     }
-    return static_cast<uint64_t>(value1);
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_AddToInUseList
 
@@ -3247,13 +3258,11 @@ void Scaleform_ArrayBase_Resize_TextMeshEntry(Scaleform_ArrayBase* container, ui
     if (newSize <= oldCount)
         return;
     TextMeshEntry* item = container->Data_Data + oldCount;
-    uint64_t remaining = newSize - oldCount;
-    while (remaining != 0)
+    for (uint64_t remaining = newSize - oldCount; remaining != 0; --remaining)
     {
         if (item)
             item->unknown008 = 0;
         ++item;
-        --remaining;
     }
 }
 }   // namespace ns_Scaleform_ArrayBase_Resize_TextMeshEntry
@@ -3637,18 +3646,13 @@ extern void Scaleform_Render_GlyphQueue_UnpinSlot(uint64_t, uint64_t);
 void Scaleform_Render_TextMeshProvider_UnpinSlots(int64_t self)
 {
   int64_t latestFence;
-  uint64_t index;
 
   latestFence = Scaleform_Render_TextMeshProvider_GetLatestFence();
   if (latestFence != 0) {
     *(short *)(latestFence + 8) = *(short *)(latestFence + 8) + 1;
   }
-  index = 0;
-  if (*(uint64_t *)(self + 0x30) > 0) {
-    do {
-      Scaleform_Render_GlyphQueue_UnpinSlot((uint64_t)(*(uint64_t *)(*(int64_t *)(*(int64_t *)(self + 0x28) + index * 8) + 0x18)), (uint64_t)(latestFence));
-      index = index + 1;
-    } while (index < *(uint64_t *)(self + 0x30));
+  for (uint64_t index = 0; index < *(uint64_t *)(self + 0x30); ++index) {
+    Scaleform_Render_GlyphQueue_UnpinSlot((uint64_t)(*(uint64_t *)(*(int64_t *)(*(int64_t *)(self + 0x28) + index * 8) + 0x18)), (uint64_t)(latestFence));
   }
   if (latestFence != 0) {
     Scaleform_Render_Fence_Release((uint64_t)(latestFence));

@@ -204,7 +204,7 @@ public:
     virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiTCBFloatKey_SaveBinary(uint64_t stream, uint64_t pkKey)
+void NiTCBFloatKey_SaveBinary(uint64_t stream, uint64_t pkKey)
 {
     NiFloatKey_SaveBinary();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
@@ -216,7 +216,6 @@ uint64_t NiTCBFloatKey_SaveBinary(uint64_t stream, uint64_t pkKey)
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_6d*>(value10)->DoWrite(pkKey + 0x10, 4);
     *reinterpret_cast<uint64_t*>(value10 + 0x8) = (*reinterpret_cast<const uint64_t*>(value10 + 0x8) + callResult4);
-    return callResult4;
 }
 }   // namespace ns_NiTCBFloatKey_SaveBinary
 

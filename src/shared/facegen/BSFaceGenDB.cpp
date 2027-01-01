@@ -1,4 +1,5 @@
 // Functions of shared/facegen/BSFaceGenDB in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -49,6 +50,7 @@
 #include "types/BSSafeSleep.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
+#include "BSTArray.inl"
 
 // @f4 0x14066b440  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
@@ -7010,7 +7012,7 @@ struct BSSafeSleep
 
 void BSResource_REntryCache_AcquireReadCtrl_CoordData(Ctrl* apCtrl, BSSafeSleep& arSleeper)
 {
-	long oldCount = apCtrl->iValue & 0x7fffffff;
+	unsigned int oldCount = apCtrl->iValue & 0x7fffffff;
 	long iOld;
 	while ((iOld = apCtrl->CompareExchange(oldCount, oldCount + 1)) != oldCount)
 	{
@@ -7048,7 +7050,7 @@ struct BSSafeSleep
 
 void BSResource_REntryCache_AcquireReadCtrl_TRI(Ctrl* apCtrl, BSSafeSleep& arSleeper)
 {
-	long oldCount = apCtrl->iValue & 0x7fffffff;
+	unsigned int oldCount = apCtrl->iValue & 0x7fffffff;
 	long iOld;
 	while ((iOld = apCtrl->CompareExchange(oldCount, oldCount + 1)) != oldCount)
 	{
@@ -7247,7 +7249,7 @@ struct ItemRing
 // Adds an item, waiting while the ring is full.
 void BSTLocklessQueue_PtrMultiProdCons_Add_CoordData(ItemRing* ring, QueueItem* apElement)
 {
-    long i = ring->reserveIndex;
+    unsigned int i = ring->reserveIndex;
     for (;;)
     {
         long next = i + 1;
@@ -7267,7 +7269,7 @@ void BSTLocklessQueue_PtrMultiProdCons_Add_CoordData(ItemRing* ring, QueueItem* 
     }
     ring->slots[i & 0x3ff] = apElement;
 
-    long j = ring->commitIndex;
+    unsigned int j = ring->commitIndex;
     while (ring->slots[j & 0x3ff] && ring->commitIndex != ring->reserveIndex &&
            _InterlockedCompareExchange(&ring->commitIndex, j + 1, j) == j)
         j = ring->commitIndex;
@@ -7305,7 +7307,7 @@ uint32_t Array::BSTArray_AddUninitialized_BSFaceGenDB()
 namespace ns_BSTObjectArena_Begin_CoordData {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x400;
         if (begin >= limit) {
@@ -7321,13 +7323,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_BSFaceGenDB(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_Begin_CoordData
@@ -7626,23 +7628,7 @@ void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_CancelLoads(Object* apArg1)
 }   // namespace ns_BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_CancelLoads
 
 // @f4 0x140672510  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_short_BSTArrayHeapAllocator_Clear {
-// BSTArray<short, BSTArrayHeapAllocator>
-struct ShortArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ShortArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_short_BSTArrayHeapAllocator_Clear
+template void BSTArray<short, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140672540  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear {
@@ -8527,10 +8513,6 @@ uint32_t BSResource_EntryDBBase_DemandEntry_CoordData(void* context, const char*
 
 // @f4 0x140673570  bsresource/BSResourceEntryDB.h:723
 namespace ns_BSResource_EntryDBBase_DemandEntry_TRI {
-// Handle string used as a local; its constructor and destructor are engine functions.
-struct BSFixedString {
-    uint64_t handle;
-};
 
 // Reference-counted object (count word at +0xc, release through slot 0).
 struct RefCountedObject {
@@ -9396,7 +9378,7 @@ struct Ring
 // Takes the next item out of the ring, then advances the reclaim cursor over emptied slots.
 void* Ring::BSTLocklessQueue_PtrMultiProdCons_Next_CoordData()
 {
-    long i;
+    unsigned int i;
     for (;;)
     {
         i = readIndex;
@@ -9405,10 +9387,10 @@ void* Ring::BSTLocklessQueue_PtrMultiProdCons_Next_CoordData()
         if (_InterlockedCompareExchange(&readIndex, i + 1, i) == i)
             break;
     }
-    void* pelement = slots[(uint32_t)i & 0x3ff];
-    slots[(uint32_t)i & 0x3ff] = 0;
+    void* pelement = slots[i & 0x3ff];
+    slots[i & 0x3ff] = 0;
 
-    long j = reclaimIndex;
+    unsigned int j = reclaimIndex;
     while (slots[(uint32_t)reclaimIndex & 0x3ff] == 0 && reclaimIndex != readIndex)
     {
         if (_InterlockedCompareExchange(&reclaimIndex, j + 1, j) != j)
@@ -12332,7 +12314,7 @@ void BSResource_EntryDBBase_ForceLoadEntry_CoordData(void* database, Rec* rec, O
 int BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_WaitFor(Owner* self, Rec** arHandle, bool abFlush, int auiMaxPriority)
 {
     Rec* rec = *arHandle;
-    int eresult = BSResource::EC_NOT_EXIST;
+    BSResource::ErrorCode eresult = BSResource::EC_NOT_EXIST;
     if (rec != 0) {
         if (!BSResource_EntryDBBaseUtil_WaitForEntry(rec, abFlush, auiMaxPriority, self))
             BSResource_EntryDBBase_ForceLoadEntry_CoordData((char*)self + 0x100, rec, self);
@@ -12364,7 +12346,7 @@ struct Owner
 
 int BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_WaitFor(Owner* owner, RefHolder* arHandle, bool abFlush, uint32_t auiMaxPriority)
 {
-    int eresult = BSResource::EC_NOT_EXIST;
+    BSResource::ErrorCode eresult = BSResource::EC_NOT_EXIST;
     void* pentry = arHandle->ref;
     if (pentry)
     {

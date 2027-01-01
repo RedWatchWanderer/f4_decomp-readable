@@ -793,7 +793,7 @@ public:
 uint64_t SWFToCodeFunctionHandler_UnregisterCodeObject(uint64_t, uint64_t);
 uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
 
-uint32_t IMenu_ReleaseMenu(uint64_t self)
+void IMenu_ReleaseMenu(uint64_t self)
 {
     reinterpret_cast<IMenu*>(self)->OnMenuDisplayStateChanged();
     SWFToCodeFunctionHandler_UnregisterCodeObject(self, self + 0x20);
@@ -804,10 +804,9 @@ uint32_t IMenu_ReleaseMenu(uint64_t self)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value6, self + 0x20, value5);
         *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint32_t*>(self + 0x28) = 0;
-        return 0;
+        return;
     }
     *reinterpret_cast<uint32_t*>(self + 0x28) = 0;
-    return 0;
 }
 }   // namespace ns_IMenu_ReleaseMenu
 
@@ -909,11 +908,10 @@ public:
     virtual uint64_t CacheShaderFXQuadsForRenderer_Impl() = 0;
 };
 
-uint64_t IMenu_CacheShaderFXQuadsForRenderer(uint64_t self)
+void IMenu_CacheShaderFXQuadsForRenderer(uint64_t self)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->CacheShaderFXQuadsForRenderer_Impl();
     *reinterpret_cast<uint8_t*>(self + 0x62) = static_cast<uint8_t>(callResult1);
-    return callResult1;
 }
 
 // @f4 0x14210f9f0  bsmenu/IMenu.cpp:299

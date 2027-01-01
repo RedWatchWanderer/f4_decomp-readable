@@ -282,7 +282,7 @@ void TESEscortPackageData_LoadGame(TESEscortPackageData* data, BGSLoadGameBuffer
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->iFollowPackRadius, 4, 4);
 
-    uint8_t bhasLocation = 0;
+    bool bhasLocation = false;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLocation, 1, 1);
     if (bhasLocation)
     {

@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPathEventManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -20,6 +21,7 @@
 #include "shared/TableEntry.h"
 #include "shared/BSPathingRequest.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 // @f4 0x1425329c0  bspathfinding/BSPathEventManager.cpp:30
 namespace ns_BSPathEventManager_ctor {
@@ -726,8 +728,7 @@ void BSTScatterTableBase_dtor_BSPathingRequest_BSTArray(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSPathingRequest_BSTArray(entry, &entry->owner);
                 entry->data = 0;
@@ -863,25 +864,8 @@ void* BSTScatterTableHeapAllocator_Allocate_BSPathingRequest_BSTArray(ArrayAlloc
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSPathingRequest_BSTArray
 
 // @f4 0x142533b70  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkBSPathEvent;  // BSTEventSink<BSPathEvent>
-
-// BSTArray<BSTEventSink<BSPathEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSPathEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSPathEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_Clear
+struct BSPathEvent;
+template void BSTArray<BSTEventSink<BSPathEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x142533bc0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSPathingRequest_BSTArray {

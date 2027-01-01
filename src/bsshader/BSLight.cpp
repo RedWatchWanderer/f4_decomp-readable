@@ -1,4 +1,5 @@
 // Functions of bsshader/BSLight in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -26,6 +27,7 @@
 #include <stdlib.h>
 #include <windows.h>
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class BSMultiBoundNode;
@@ -1201,20 +1203,7 @@ void BSShaderManager::GarbageCollectorAdd(NiAVObject* apObject)
 }   // namespace ns_BSShaderManager_GarbageCollectorAdd
 
 // @f4 0x14285f1a0  bscore/BSTArray.inl:481
-namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_GetAt {
-// BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_GetAt: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct BSTArray_BSMultiBoundNode_ptr {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
-};
-
-uint64_t* BSTArray_BSMultiBoundNode_ptr::BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex)
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_GetAt
+template BSMultiBoundNode* const& BSTArray<BSMultiBoundNode*, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 
 // @f4 0x14285f1b0  gamebryo/corelibs/nimain/nitlistbase.inl:48
 namespace ns_NiTListBase_GetHeadPos {
@@ -1262,7 +1251,7 @@ ListPayload* NiTPointerListBase_GetNext(void* unused, ListEntry** kPos)
 }   // namespace ns_NiTPointerListBase_GetNext
 
 // @f4 0x14285f1e0  bsshader/BSLight.h:462
-__m128 BSLight_GetProjection(uint64_t self, uint64_t arg2, uint64_t aProjection)
+void BSLight_GetProjection(uint64_t self, uint64_t arg2, uint64_t aProjection)
 {
     const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(self + 0x20));
     const __m128 value2 = _mm_load_ps(reinterpret_cast<const float*>(self + 0x30));
@@ -1272,24 +1261,11 @@ __m128 BSLight_GetProjection(uint64_t self, uint64_t arg2, uint64_t aProjection)
     _mm_store_ps(reinterpret_cast<float*>(aProjection + 0x10), value2);
     _mm_store_ps(reinterpret_cast<float*>(aProjection + 0x20), value3);
     _mm_store_ps(reinterpret_cast<float*>(aProjection + 0x30), value4);
-    return value1;
 }
 
 // @f4 0x14285f210  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_MoveItems {
-struct BSLight;  // BSLight
-
-// BSTArray<BSLight*, BSTArrayHeapAllocator>
-struct BSLightPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSLightPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSLight*));
-}
-}   // namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_MoveItems
+class BSLight;
+template void BSTArray<BSLight*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14285f240  gamebryo/corelibs/nimain/nitlistbase.inl:148
 namespace ns_NiTListBase_MoveToBefore {
@@ -1429,23 +1405,8 @@ uint32_t* CopyDwordACTo0AndB0To4AndB4To8(const uint32_t* src, uint32_t* dest) {
 }
 
 // @f4 0x14285f340  bscore/BSTArray.inl:1040
-void BSTArray_BSLight_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+class BSLight;
+template void BSTArray<BSLight*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x14285f5a0  gamebryo/corelibs/nimain/nitpointerlistbase.inl:16
 namespace ns_NiTPointerListBase_RemoveAll_BSFadeNode {
@@ -1498,64 +1459,15 @@ void NiTPointerListBase_RemoveAll_BSFadeNode(NiTPointerListBase* list)
 }   // namespace ns_NiTPointerListBase_RemoveAll_BSFadeNode
 
 // @f4 0x14285f610  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_RemoveFast {
-// Stand-in (Q5 flagged until include/ has the class): data at 0, base at +0x10.
-class BSTArray_BSLight_ptr {
-public:
-    void* pBuffer;                  // +0x00 data block
-    char pad1[8];               // Q4 debt (0x08-0x0f)
-    BSTArrayBase f10;           // +0x10 (size field at +0x10)
-
-    void BSTArray_BSLight_BSTArrayHeapAllocator_RemoveFast(uint32_t idx, uint32_t num);
-};
-
-void BSTArray_BSLight_ptr::BSTArray_BSLight_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t sz = f10.size;
-    uint32_t avail = sz - aiIndex - aiHowMany;
-    uint32_t n = avail < aiHowMany ? avail : aiHowMany;
-    f10.MoveItems(pBuffer, aiIndex, sz - n, n, 8);
-    f10.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_RemoveFast
+class BSLight;
+template void BSTArray<BSLight*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14285f670  bscore/BSTArray.inl:1146
-void BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<BSMultiBoundNode*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14285f6d0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_RemoveFast {
-struct PointerArray
-{
-    void** entries;
-    uint32_t capacity;
-    uint32_t growth;
-    uint32_t count;
-};
-
-void BSTArrayBase_MoveItems(uint32_t* count, void** entries, uint32_t start,
-                   uint32_t source, uint32_t length, uint32_t elementSize);
-
-void BSTArray_BSPortal_BSTArrayHeapAllocator_RemoveFast(PointerArray* array, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t available = array->count - aiIndex - aiHowMany;
-    uint32_t moveCount = available < aiHowMany ? available : aiHowMany;
-    BSTArrayBase_MoveItems(&array->count, array->entries, aiIndex, array->count - moveCount,
-                  moveCount, sizeof(*array->entries));
-    array->count -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_RemoveFast
+class BSPortal;
+template void BSTArray<BSPortal*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14285f860  gamebryo/corelibs/nimain/nitpointerlistbase.inl:148
 // src: PC_PDB_2019 0x14285f860 (declaration types; members are read and written at byte offsets)

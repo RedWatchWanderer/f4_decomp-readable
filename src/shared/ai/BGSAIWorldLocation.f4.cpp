@@ -1,9 +1,11 @@
 // Functions of shared/ai/BGSAIWorldLocation in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "shared/BSAnimationDBData.h"
 #include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
+#include "BSFixedString.h"
 
 // @f4 0x140003b90  bsresource/bsresourcestreamer.h:380
 namespace ns_BSResource_Streamer_ConsumeToSchedule_BSStaticTriShapeDB {
@@ -272,13 +274,6 @@ void TransferCachedRecord(void *owner, const void *apEntry) {
 
 // @f4 0x140004930  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSStaticTriShapeDB {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -483,13 +478,6 @@ bool BSResource::EntryDBBase<
 
 // @f4 0x140004ab0  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BShkbHkxDB {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {

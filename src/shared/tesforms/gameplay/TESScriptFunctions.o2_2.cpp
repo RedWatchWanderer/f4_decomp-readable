@@ -1,4 +1,9 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -37,6 +42,8 @@
 #include "enums/BSContainer.h"
 #include "types/BSPathingDoor.h"
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x140513be0  shared/tesforms/world/TESObjectREFR.h:1015
 namespace ns_TESScriptFunctions_lambda_79ff84d7_operator_call {
@@ -1409,82 +1416,15 @@ void BSAnimationGraphManager::BSAnimationGraphManager_VisitActiveGraph_RequestId
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_RequestIdleFunctor
 
 // @f4 0x140515270  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_BGSHeadPart_ctor_TESScriptFunctions {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSScrapArray_BGSHeadPart_ptr {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSScrapArray_BGSHeadPart_ptr* BSScrapArray_BGSHeadPart_ctor_TESScriptFunctions();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSScrapArray_BGSHeadPart_ptr* BSScrapArray_BGSHeadPart_ptr::BSScrapArray_BGSHeadPart_ctor_TESScriptFunctions()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSScrapArray_BGSHeadPart_ctor_TESScriptFunctions
+class BGSHeadPart;
+template BSScrapArray<BGSHeadPart*>::BSScrapArray();
 
 // @f4 0x1405152a0  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_TESNPC_ctor {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSScrapArray_TESNPC_ptr {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSScrapArray_TESNPC_ptr* BSScrapArray_TESNPC_ctor();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSScrapArray_TESNPC_ptr* BSScrapArray_TESNPC_ptr::BSScrapArray_TESNPC_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSScrapArray_TESNPC_ctor
+template BSScrapArray<TESNPC*>::BSScrapArray();
 
 // @f4 0x1405152d0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_ctor_TESScriptFunctions {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSTArray_BGSHeadPart_ptr_BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSTArray_BGSHeadPart_ptr_BSScrapArrayAllocator* BSTArray_BGSHeadPart_BSScrapArrayAllocator_ctor();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSTArray_BGSHeadPart_ptr_BSScrapArrayAllocator* BSTArray_BGSHeadPart_ptr_BSScrapArrayAllocator::BSTArray_BGSHeadPart_BSScrapArrayAllocator_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_ctor_TESScriptFunctions
+class BGSHeadPart;
+template BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x140515300  bscore/BSTArray.inl:43
 namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_ctor_TESScriptFunctions {
@@ -1499,60 +1439,10 @@ void* BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_ctor_TESScriptFunction
 }   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_ctor_TESScriptFunctions
 
 // @f4 0x140515330  bscore/BSTArray.inl:56
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ctor_uint {
-
-struct BSTArrayCount
-{
-    uint32_t iSize;
-};
-
-
-struct PointerArray : BSTArrayHeapAllocator
-{
-    BSTArrayCount count;
-    PointerArray* BSTArray_TESForm_BSTArrayHeapAllocator_ctor_uint(uint32_t capacity);
-};
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayCount* count);
-bool BSTArrayBase_InitialReserve(BSTArrayCount* count, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>* reserve,
-                   uint32_t capacity, uint32_t elementSize);
-
-PointerArray* PointerArray::BSTArray_TESForm_BSTArrayHeapAllocator_ctor_uint(uint32_t aiReserveSize)
-{
-    BSTArrayHeapAllocator_ctor(this);
-    BSTArrayBase_ctor(&count);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(this);
-    BSTArrayBase_InitialReserve(&count, &reserve, aiReserveSize, sizeof(void*));
-    return this;
-}
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<TESForm*, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140515390  bscore/BSTArray.inl:43
-namespace ns_BSTArray_TESNPC_BSScrapArrayAllocator_ctor {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSTArray_TESNPC_ptr_BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSTArray_TESNPC_ptr_BSScrapArrayAllocator* BSTArray_TESNPC_BSScrapArrayAllocator_ctor();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSTArray_TESNPC_ptr_BSScrapArrayAllocator* BSTArray_TESNPC_ptr_BSScrapArrayAllocator::BSTArray_TESNPC_BSScrapArrayAllocator_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSTArray_TESNPC_BSScrapArrayAllocator_ctor
+template BSTArray<TESNPC*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x140515420  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_TESFaction_128_ctor_TESScriptFunctions {
@@ -1646,78 +1536,15 @@ extern "C" void BSNavmeshInfoPathBase_BSScrapArrayAllocator_dtor(BSNavmeshInfoPa
 }   // namespace ns_BSNavmeshInfoPathBase_BSScrapArrayAllocator_dtor
 
 // @f4 0x1405156a0
-namespace ns_BSScrapArray_BGSHeadPart_dtor {
-struct BGSHeadPart;  // BGSHeadPart
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BGSHeadPart*, BSScrapArrayAllocator>
-struct BGSHeadPartPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BGSHeadPart_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BGSHeadPartPtrArrayScrap::BSScrapArray_BGSHeadPart_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BGSHeadPart_dtor
+class BGSHeadPart;
+template BSScrapArray<BGSHeadPart*>::~BSScrapArray();
 
 // @f4 0x1405156d0
-namespace ns_BSScrapArray_TESNPC_dtor {
-struct TESNPC;  // TESNPC
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<TESNPC*, BSScrapArrayAllocator>
-struct TESNPCPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_TESNPC_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void TESNPCPtrArrayScrap::BSScrapArray_TESNPC_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_TESNPC_dtor
+template BSScrapArray<TESNPC*>::~BSScrapArray();
 
 // @f4 0x140515700  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_dtor {
-struct BSTArray_BGSHeadPart_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BGSHeadPart_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BGSHeadPart_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BGSHeadPart_ptr_BSScrapArrayAllocator::BSTArray_BGSHeadPart_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_dtor
+class BGSHeadPart;
+template BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140515730  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_dtor {
@@ -1746,56 +1573,11 @@ void BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_dtor(BSTArray_TESFactio
 }   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_dtor
 
 // @f4 0x140515770  bscore/BSTArray.inl:155
-namespace ns_BSTArray_TESNPC_BSScrapArrayAllocator_dtor {
-struct BSTArray_TESNPC_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_TESNPC_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_TESNPC_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_TESNPC_ptr_BSScrapArrayAllocator::BSTArray_TESNPC_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_TESNPC_BSScrapArrayAllocator_dtor
+template BSTArray<TESNPC*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x1405157a0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_dtor_TESScriptFunctions {
-struct BSTArray_BSNavmeshInfo_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_dtor_TESScriptFunctions();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BSNavmeshInfo_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BSNavmeshInfo_ptr_BSScrapArrayAllocator::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_dtor_TESScriptFunctions()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_dtor_TESScriptFunctions
+class BSNavmeshInfo;
+template BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x1405157d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTSmartPointer_BSPathingDoor {
@@ -2212,57 +1994,6 @@ VisitResult AddToContainerFunctor_operator_call(InventoryVisitor* visitor, ItemF
 
 // @f4 0x140515e30  shared/tesforms/gameplay/TESScriptFunctions.cpp:944
 namespace ns_AddToRemoveAFunctor_operator_call {
-// src: modding community (TESForm; only the virtual table up to slot 0x2e is modelled)
-class TESForm {
-public:
-    virtual void Unk00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual bool IsBoundObject() const;  // slot 0x2e (reasoned name: the visitor keeps the forms it accepts)
-};
 
 // src: reasoned name. A BSTArray of form pointers on the engine heap.
 class FormArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2572,30 +2303,8 @@ void* GraphVarTypeQuery_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_GraphVarTypeQuery_scalar_deleting_dtor
 
 // @f4 0x140516940  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BGSHeadPart_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BGSHeadPart_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_Clear
+class BGSHeadPart;
+template void BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140516970  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear {
@@ -2627,56 +2336,11 @@ extern "C" void BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear(BSTArr
 }   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear
 
 // @f4 0x1405169b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESNPC_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_TESNPC_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_TESNPC_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESNPC_BSScrapArrayAllocator_Clear
+template void BSTArray<TESNPC*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1405169e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Clear_TESScriptFunctions {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Clear_TESScriptFunctions(bool enable);
-};
-
-void NiCamera::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Clear_TESScriptFunctions(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Clear_TESScriptFunctions
+class BSNavmeshInfo;
+template void BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140516a10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTSmartPointer_BSPathingDoor {
@@ -2851,16 +2515,7 @@ NamedEntry* NamedEntryOwner::SettingCollectionList_Setting_GetPtr(const char* ap
 }
 
 // @f4 0x140516e20  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_InitialReserve {
-extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_TESForm_BSTArrayHeapAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<TESForm*, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140516f50  shared/ai/ActorValue.h:222
 namespace ns_ActorValue_QIGNORE_CRIPPLED_LIMBS {
@@ -2947,7 +2602,7 @@ int GraphVarTypeQuery_Visit(GraphVarTypeQuery* obj, __int64 apNode)
 {
     __int64 ptr;
     __int64 ptr2;
-    unsigned int i;
+    int i;
     __int64 index;
     __int64 cursor2;
     if (apNode != 0) {
@@ -2956,7 +2611,7 @@ int GraphVarTypeQuery_Visit(GraphVarTypeQuery* obj, __int64 apNode)
             ptr2 = *(__int64*)(ptr + 0x68);
             if (ptr2 != 0) {
                 i = 0;
-                if (*(int*)(ptr2 + 0x38) > (int)i) {
+                if (*(int*)(ptr2 + 0x38) > i) {
                     index = i;
                     cursor2 = i;
                     again:
@@ -2967,7 +2622,7 @@ int GraphVarTypeQuery_Visit(GraphVarTypeQuery* obj, __int64 apNode)
                         ++i;
                         cursor2 += 8;
                         index += 6;
-                        if ((int)i < *(int*)(ptr2 + 0x38)) goto again;
+                        if (i < *(int*)(ptr2 + 0x38)) goto again;
                     }
                     return BSAnimGraphVisit::Stop;
                 }

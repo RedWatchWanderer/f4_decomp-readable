@@ -1,4 +1,5 @@
 // Functions of game/ai/camera/FreeCameraState in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include <stdint.h>
@@ -463,22 +464,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
 {
 };
 
-// src: PDB 1.10.155 (members, the copy assignment it declares, with its parameter)
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (members, the copy assignment it declares, with its parameter)
 template <class T>

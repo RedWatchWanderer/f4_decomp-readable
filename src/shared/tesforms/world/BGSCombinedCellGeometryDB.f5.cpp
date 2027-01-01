@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "types/BSDynamicTriShape.h"
+#include "NiPointer.h"
 
 // @f4 0x14036cc50  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1100
 namespace ns_BGSCombinedCellGeometryDB_LoadTask_ProcessTriShape {
@@ -180,37 +181,6 @@ class BSPackedCombinedGeomDataExtra : public NiExtraData {
     void BuildMergeInstancedTriShapeData(BSMergeInstancedTriShape &, BSFadeNode *) const;
     void BuildTriShapeData(BSTriShape &, BSFadeNode *) const;
 };
-template <class T> class NiPointer {
-  public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T *p) : m_pObject(p) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer &other) : m_pObject(other.m_pObject) {
-        T *p = other.m_pObject;
-        if (p)
-            p->IncRefCount();
-        m_pObject = p;
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer &operator=(const NiPointer &other) { return *this = other.m_pObject; }
-    NiPointer &operator=(T *p) {
-        T *old = m_pObject;
-        if (old != p) {
-            if (p)
-                p->IncRefCount();
-            m_pObject = p;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T *m_pObject;
-};
 extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
     unsigned previous;
@@ -361,7 +331,7 @@ void BGSCombinedCellGeometryDB::LoadTask::ProcessTriShape(BSTriShape *apTriShape
             leafAnimParams[0] = extra->fExtraLeafAnimDatas[0];
             leafAnimParams[1] = extra->fExtraLeafAnimDatas[1];
         }
-        BSLeafAnimNode *leaf = static_cast<BSLeafAnimNode *>(fade.m_pObject);
+        BSLeafAnimNode *leaf = static_cast<BSLeafAnimNode *>(fade.getPtr());
         leaf->fLeafAnimParams[0] = leafAnimParams[0];
         leaf->fLeafAnimParams[1] = leafAnimParams[1];
     } else {
@@ -369,7 +339,7 @@ void BGSCombinedCellGeometryDB::LoadTask::ProcessTriShape(BSTriShape *apTriShape
         fade = node;
     }
     if (!bDataAvailableForPicking)
-        fade.m_pObject->m_uFlags |= 1ULL << 44;
+        fade->m_uFlags |= 1ULL << 44;
     NiPointer<BSTriShape> pShape;
     if (extra) {
         if (bAllowMergeInstancing_uValue_str && (bMergeInstancingOnAllCombinedMeshes_uValue_str || extra->ShouldUseMergeInstancing())) {
@@ -382,24 +352,24 @@ void BGSCombinedCellGeometryDB::LoadTask::ProcessTriShape(BSTriShape *apTriShape
             }
             pShape = mergedShape;
             extra->BuildMergeInstancedTriShapeData(
-                *static_cast<BSMergeInstancedTriShape *>(pShape.m_pObject), fade.m_pObject);
+                *static_cast<BSMergeInstancedTriShape *>(pShape.getPtr()), fade);
         } else {
             pShape = static_cast<BSTriShape *>(apTriShape->Clone());
-            extra->BuildTriShapeData(*pShape.m_pObject, fade.m_pObject);
+            extra->BuildTriShapeData(*pShape, fade);
         }
     } else {
         pShape = static_cast<BSTriShape *>(apTriShape->Clone());
     }
-    fade.m_pObject->AttachChild(pShape.m_pObject, true);
-    if (pShape.m_pObject->GetFlag(12))
-        fade.m_pObject->m_uFlags |= 0x1000;
+    fade->AttachChild(pShape, true);
+    if (pShape->GetFlag(12))
+        fade->m_uFlags |= 0x1000;
     else
-        fade.m_pObject->m_uFlags &= ~0x1000ULL;
-    if (fade.m_pObject->m_kWorldBound.m_fRadius > HALF_CELL_WIDTH_FLOAT)
-        fade.m_pObject->SetLODMultType(CombinedLOD);
-    ConfigureFadeNodeRange(*fade.m_pObject, static_cast<float>(uGridsToLoad_uValue_str), false);
+        fade->m_uFlags &= ~0x1000ULL;
+    if (fade->m_kWorldBound.m_fRadius > HALF_CELL_WIDTH_FLOAT)
+        fade->SetLODMultType(CombinedLOD);
+    ConfigureFadeNodeRange(*fade, static_cast<float>(uGridsToLoad_uValue_str), false);
     BGSCombinedCellGeometryDB_LoadTask_StoreClone(this, apTriShape, fade);
     apTriShape->m_uFlags &= ~0x200ULL;
-    PostBuildTriShape(pShape.m_pObject, apTriShape, fade.m_pObject);
+    PostBuildTriShape(pShape, apTriShape, fade);
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_ProcessTriShape

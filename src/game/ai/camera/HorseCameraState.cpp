@@ -1,4 +1,5 @@
 // Functions of game/ai/camera/HorseCameraState in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -16,6 +17,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x141247560  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HorseCameraState_lambda_3917b636_operator_call {
@@ -1012,14 +1014,6 @@ public:
     long refCount;  // 0x08
 };
 
-// Interned engine string.
-struct BSFixedString
-{
-    const char* pData;
-
-    ~BSFixedString() { BSFixedString_dtor(this); }
-    static void BSFixedString_dtor(BSFixedString* string) throw();
-};
 
 // Receives input events.
 class BSInputEventUser
@@ -1077,7 +1071,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hor
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HorseCameraState() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HorseCameraState() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1086,7 +1080,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HorseC
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HorseCameraState);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HorseCameraState);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HorseCameraState
 
@@ -1167,10 +1161,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_HorseCameraState {
 extern float fHk2BSScaleSC_HorseCameraState;
 extern float fBS2HkScaleSC_HorseCameraState;
 
-float init_bhkConvert_fBS2HkScaleSC_HorseCameraState()
+void init_bhkConvert_fBS2HkScaleSC_HorseCameraState()
 {
     fBS2HkScaleSC_HorseCameraState = 1.0f / fHk2BSScaleSC_HorseCameraState;
-    return 1.0f / fHk2BSScaleSC_HorseCameraState;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HorseCameraState
 

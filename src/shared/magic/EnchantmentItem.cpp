@@ -1,4 +1,5 @@
 // Functions of shared/magic/EnchantmentItem in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <stddef.h>
@@ -16,6 +17,7 @@
 #include "types/EffectSetting.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "BSTArray.inl"
 
 // @f4 0x140073520  shared/magic/EnchantmentItem.cpp:51
 namespace ns_EnchantmentItem_dtor {
@@ -94,15 +96,6 @@ void Object::EnchantmentItem_InitItemImpl(){if(IsDeleted())return;MagicItem_Init
 
 // @f4 0x1400736c0  shared/magic/EnchantmentItem.cpp:130
 namespace ns_EnchantmentItem_IsValidEnchantForObject {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unk08[0x1a - 0x08];
-    uint8_t cFormType;  // 1a
-    uint8_t unk1b[0x20 - 0x1b];
-};
 
 class TESObject : public TESForm
 {
@@ -1469,64 +1462,16 @@ EnchantmentItem* EnchantmentItem_ScalarDeletingDestructor(EnchantmentItem* objec
 }   // namespace ns_EnchantmentItem_scalar_deleting_dtor
 
 // @f4 0x1400749b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Add {
-struct EnchantmentItem;  // EnchantmentItem
-
-// BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>
-struct EnchantmentItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Add(EnchantmentItem* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t EnchantmentItemPtrArray::BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Add(EnchantmentItem* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(EnchantmentItem*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<EnchantmentItem**>(data)[iindex]) EnchantmentItem*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Add
+class EnchantmentItem;
+template unsigned int BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>::Add(EnchantmentItem* const&);
 
 // @f4 0x140074a10  bscore/BSTArray.inl:731
-namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_AddUninitialized {
-struct EnchantmentItem;  // EnchantmentItem
-
-// BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>
-struct EnchantmentItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t EnchantmentItemPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(EnchantmentItem*));
-}
-}   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_AddUninitialized
+class EnchantmentItem;
+template unsigned int BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140074a50  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Clear {
-struct EnchantmentItem;  // EnchantmentItem
-
-// BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>
-struct EnchantmentItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void EnchantmentItemPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Clear
+class EnchantmentItem;
+template void BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140074a80  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_EnchantmentItem_24_Create {
@@ -2098,20 +2043,8 @@ void MagicItem_LoadMagicItemChunk()
 }
 
 // @f4 0x140074cf0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_MoveItems {
-struct EnchantmentItem;  // EnchantmentItem
-
-// BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>
-struct EnchantmentItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void EnchantmentItemPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(EnchantmentItem*));
-}
-}   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_MoveItems
+class EnchantmentItem;
+template void BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140074d90  shared/ai/ActorValue.h:214
 namespace ns_ActorValue_QENCHANTING {
@@ -2126,23 +2059,8 @@ void* ActorValue_QENCHANTING() { void* p = BSTSingletonImplicit_ActorValue_QInst
 }   // namespace ns_ActorValue_QENCHANTING
 
 // @f4 0x140074e10  bscore/BSTArray.inl:1040
-void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+class EnchantmentItem;
+template void BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140074e70  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_RemoveAt {
@@ -2198,9 +2116,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Enchantment
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnchantmentItem()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnchantmentItem()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnchantmentItem);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnchantmentItem);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnchantmentItem
 
@@ -2210,9 +2128,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnchantmentItem();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnchantmentItem()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnchantmentItem()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnchantmentItem);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnchantmentItem);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnchantmentItem
 

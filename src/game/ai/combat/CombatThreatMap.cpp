@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatThreatMap in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -53,6 +55,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/NiPointer_CombatThreat.h"
+#include "BSTArray.inl"
 
 // @f4 0x1410a6260  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatThreatMap_lambda_3917b636_operator_call {
@@ -3088,17 +3091,6 @@ public:
     ActorHandle hTarget;      // 0x58
 };
 
-// src: PC_PDB_2019 (NiPointer: the object)
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 
 // src: PC_PDB_2019 (BSTArray over the scrap allocator: data at 8, size at 0x18)
@@ -3177,7 +3169,7 @@ public:
 // src: PC_PDB_2019 0x1410a99e0
 BSContainer::ForEachResult lambda_9c04280e47993e33d810220192b6c744::operator()(unsigned int, const NiPointer<CombatThreat>& arspThreat) const
 {
-    CombatThreat* pThreat = arspThreat.get();
+    CombatThreat* pThreat = arspThreat.getPtr();
     if (pThreat != rpIgnoredThreat)
     {
         if (pThreat->ThreatensActor(rpActor->GetActorHandle())
@@ -3258,17 +3250,6 @@ public:
     ActorHandle hTarget;      // 0x58
 };
 
-// src: PC_PDB_2019 (NiPointer: the object)
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 
 // src: PC_PDB_2019 (BSTArray over the scrap allocator: data at 8, size at 0x18)
@@ -3346,7 +3327,7 @@ public:
 // src: PC_PDB_2019 0x1410a9b90
 BSContainer::ForEachResult lambda_d01f0cae6567f8c47dea01d1ea997392::operator()(unsigned int, const NiPointer<CombatThreat>& arspThreat) const
 {
-    CombatThreat* pThreat = arspThreat.get();
+    CombatThreat* pThreat = arspThreat.getPtr();
     if (pThreat != rpIgnoredThreat
         && pThreat->ThreatensActor(rhActor)
         && !(pThreat->fStartTime - AITimer_fTimer > rfEndTime)
@@ -3389,13 +3370,6 @@ using CombatMathUtilities::GenericShape;
 typedef bool (*CollisionTest)(const Shape&, const Shape&);
 extern CollisionTest** CombatMathUtilities_pCheckIntersectionFunctionArray;
 extern float AITimer_fTimer;
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // The source and target are serialized as reference handles.
 template<unsigned int IndexBits, unsigned int AgeBits>
@@ -3462,7 +3436,7 @@ BSContainer::ForEachResult lambda_42492db2c56243c15d783fe48a92317a::operator()(
     const unsigned int& __formal, const NiPointer<CombatThreat>& arspThreat) const
 {
     const BSPointerHandle<Actor> actor = actorHandle;
-    const CombatThreat& threat = *arspThreat.m_pObject;
+    const CombatThreat& threat = *arspThreat.getPtr();
     if (threat.hOwner != actor
         && (!threat.hTarget || threat.hTarget == actor)
         && !(threat.fStartTimeStamp.fTimeStamp - AITimer_fTimer > end)
@@ -3577,16 +3551,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
 // src: PC_PDB_2019 (BSPathingAvoidNode: a sphere to keep away from)
 struct BSPathingAvoidNode
 {
@@ -3630,7 +3594,7 @@ BSContainer::ForEachResult lambda_6945c082a0351eb8eb2746ffe9620434::operator()(u
     if (arspThreat->GetObjectType() == CombatThreatExplosion::GetClassType())
     {
         CombatPathingRequest* pRequest = apRequest;
-        CombatThreat* pThreat = arspThreat.get();
+        CombatThreat* pThreat = arspThreat.getPtr();
         if (pThreat->ThreatensActor(pRequest->hActor)
             && !(pThreat->fStartTime - AITimer_fTimer > fCombatThreatSetupPathEndTime.uValue.f)
             && pThreat->fEndTime - AITimer_fTimer >= fCombatThreatSetupPathStartTime.uValue.f)
@@ -3929,20 +3893,6 @@ bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry_unsigned_int_NiPoint
 namespace ns_CombatMathUtilities_CreateGenericMovingShape_Capsule {
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    float SqrLength() const {
-        return x * x + y * y + z * z;
-    }
-};
-
 namespace CombatMathUtilities {
 
 class Shape {
@@ -4032,20 +3982,6 @@ GenericShape CreateGenericMovingShape<SweptShape<Capsule>>(
 // @f4 0x1410aa710  game/ai/combat/CombatMathUtilities.h:508
 namespace ns_CombatMathUtilities_CreateGenericMovingShape_Cone {
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    float SqrLength() const {
-        return x * x + y * y + z * z;
-    }
-};
 
 namespace CombatMathUtilities {
 
@@ -4137,20 +4073,6 @@ GenericShape CreateGenericMovingShape<SweptShape<Cone>>(
 namespace ns_CombatMathUtilities_CreateGenericMovingShape_CombatMathUtilities_Capsule {
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Capsule;
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    float SqrLength() const {
-        return x * x + y * y + z * z;
-    }
-};
-
 namespace CombatMathUtilities {
 
 class Shape {
@@ -4241,20 +4163,6 @@ GenericShape CreateGenericMovingShape<Capsule>(
 namespace ns_CombatMathUtilities_CreateGenericMovingShape_CombatMathUtilities_Cone {
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone;
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    float SqrLength() const {
-        return x * x + y * y + z * z;
-    }
-};
-
 namespace CombatMathUtilities {
 
 class Shape {
@@ -4344,20 +4252,6 @@ GenericShape CreateGenericMovingShape<Cone>(
 // @f4 0x1410aac80  game/ai/combat/CombatMathUtilities.h:508
 namespace ns_CombatMathUtilities_CreateGenericMovingShape_CombatMathUtilities_Sphere {
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Sphere;
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    float SqrLength() const {
-        return x * x + y * y + z * z;
-    }
-};
 
 namespace CombatMathUtilities {
 
@@ -4642,7 +4536,7 @@ class EntryTable { public:
     uint32_t flag; uint32_t count; uint64_t reserved08; uint64_t reserved10; uint64_t reserved18; ListEntry* entries; };
 struct Iter { ListEntry* cur; ListEntry* end;
   bool atEmpty() const { return cur < end && cur->owner == 0; } };
-int BSTScatterTableBase_ForEachImpl_lambda_6945c082(EntryTable* table, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_6945c082(EntryTable* table, void* aFunctor)
 {
     ListEntry* it = 0; ListEntry* end = 0;
     if (table->entries) {
@@ -4663,7 +4557,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_6945c082(EntryTable* table, void* aFu
             ++it;
         } while (it < end && it->owner == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_6945c082
 
@@ -4675,7 +4568,7 @@ class EntryTable { public:
     uint32_t flag; uint32_t count; uint64_t reserved08; uint64_t reserved10; uint64_t reserved18; ListEntry* entries; };
 struct Iter { ListEntry* cur; ListEntry* end;
   bool atEmpty() const { return cur < end && cur->owner == 0; } };
-int BSTScatterTableBase_ForEachImpl_lambda_9c04280e(EntryTable* table, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_9c04280e(EntryTable* table, void* aFunctor)
 {
     ListEntry* it = 0; ListEntry* end = 0;
     if (table->entries) {
@@ -4696,7 +4589,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_9c04280e(EntryTable* table, void* aFu
             ++it;
         } while (it < end && it->owner == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_9c04280e
 
@@ -5296,9 +5188,9 @@ extern "C" void BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Insert(voi
 extern "C" int32_t SortedInsert_CombatThreat(void* arArray, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t uiindex = FindFirstGreaterEqualSorted_NiPointer_CombatThreat_SortThreatFunctor_BSScrapArrayAllocator_bool(arArray, arValue, arFunctor, &local);
-    if (uiindex != -1) {
-        BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Insert(arArray, (uint32_t)uiindex, arValue);
+    unsigned int uiindex = FindFirstGreaterEqualSorted_NiPointer_CombatThreat_SortThreatFunctor_BSScrapArrayAllocator_bool(arArray, arValue, arFunctor, &local);
+    if (uiindex != 0xFFFFFFFF) {
+        BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Insert(arArray, uiindex, arValue);
     }
     return uiindex;
 }
@@ -8113,26 +8005,7 @@ bool BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>::Insert(
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Insert
 
 // @f4 0x1410ad930  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_InsertUninitialized_CombatThreat {
-uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_t, uint32_t);
-extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_InsertUninitialized_CombatThreat(char* self, uint32_t aiIndex)
-{
-    struct Local30 {
-        char* f0;
-        char* f8;
-    };
-    Local30 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x10));
-    char* value2 = *reinterpret_cast<char**>((self + 0x8));
-    out1.f8 = self;
-    out1.f0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, value2, value1, aiIndex, 0x8);
-    return result3;
-}
-}   // namespace ns_BSTArray_InsertUninitialized_CombatThreat
+template bool BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1410ad970  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatThreat {
@@ -8652,7 +8525,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatThreatMap() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatThreatMap() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -8661,7 +8534,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatThreatMap);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatThreatMap);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatThreatMap
 
@@ -8810,10 +8683,10 @@ void atexit_registerCombatThreatExplosion();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatThreatExplosion()
+void init_registerCombatThreatExplosion()
 {
     AutoRegisterCombatObject_CombatThreatExplosion_ctor(&registerCombatThreatExplosion);
-    return atexit_atonexit(atexit_registerCombatThreatExplosion);
+    atexit_atonexit(atexit_registerCombatThreatExplosion);
 }
 }   // namespace ns_init_registerCombatThreatExplosion
 
@@ -8825,10 +8698,10 @@ void atexit_registerCombatThreatLOF();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatThreatLOF()
+void init_registerCombatThreatLOF()
 {
     AutoRegisterCombatObject_CombatThreatLOF_ctor(&registerCombatThreatLOF);
-    return atexit_atonexit(atexit_registerCombatThreatLOF);
+    atexit_atonexit(atexit_registerCombatThreatLOF);
 }
 
 // @f4 0x142abb200  game/ai/combat/CombatThreatMap.cpp:72
@@ -8840,10 +8713,10 @@ void atexit_registerCombatThreatMelee();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatThreatMelee()
+void init_registerCombatThreatMelee()
 {
     AutoRegisterCombatObject_CombatThreatMelee_ctor(&registerCombatThreatMelee);
-    return atexit_atonexit(atexit_registerCombatThreatMelee);
+    atexit_atonexit(atexit_registerCombatThreatMelee);
 }
 }   // namespace ns_init_registerCombatThreatMelee
 
@@ -8856,10 +8729,10 @@ void atexit_registerCombatThreatProjectile();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatThreatProjectile()
+void init_registerCombatThreatProjectile()
 {
     AutoRegisterCombatObject_CombatThreatProjectile_ctor(&registerCombatThreatProjectile);
-    return atexit_atonexit(atexit_registerCombatThreatProjectile);
+    atexit_atonexit(atexit_registerCombatThreatProjectile);
 }
 }   // namespace ns_init_registerCombatThreatProjectile
 

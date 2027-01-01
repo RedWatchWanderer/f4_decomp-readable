@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/TerminalMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSExtraData.h"
@@ -29,6 +30,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "shared/BGSLocalizedString.h"
 #include "BSSoundHandle.h"
+#include "NiPointer.h"
 
 // @f4 0x140bc6dd0  game/interface/menus/TerminalMenu.cpp:1326
 namespace ns_TerminalMenu_ctor {
@@ -64,16 +66,6 @@ public:
         BSTArrayHeapAllocator_ctor(&static_cast<BSTArrayHeapAllocator&>(*this));
         BSTArrayBase_ctor(&size);
     }
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* string);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& rhs);
-
-    const char* pData;
 };
 
 namespace InterfaceStrings
@@ -596,17 +588,6 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (class NiPointer: the member, the conversion and operator->)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-protected:
-    T* m_pObject;
-};
 
 
 

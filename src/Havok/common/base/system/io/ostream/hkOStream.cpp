@@ -1587,20 +1587,7 @@ hkTransformd_getRotation::hkTransformd_getRotation()
 }
 
 // @f4 0x14174e040  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_unsigned_char_getSize {
-// src: PC_PDB_2019 0x14174e040  int hkArrayBase<unsigned char*>::getSize() const
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    int getSize() const;
-};
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
-}   // namespace ns_hkArrayBase_unsigned_char_getSize
+template int hkArrayBase<unsigned char*>::getSize() const;
 
 // @f4 0x14174e050  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:45
 namespace ns_hkMemoryTrack_getSize {
@@ -1794,19 +1781,7 @@ int hkMemoryTrackStreamWriter_tell(const hkMemoryTrackStreamWriter* object)
 }
 
 // @f4 0x14174e160  Havok/common/base/types/hkrefptr.inl:127
-namespace ns_hkRefPtr_hkStreamWriter_val {
-// src: PC_PDB_2019 0x14174e160  hkRefPtr<hkStreamWriter>::val
-struct hkRefPtr
-{
-    void* m_pntr;                // 0x00
-    void* val() const;
-};
-
-void* hkRefPtr::val() const
-{
-    return m_pntr;
-}
-}   // namespace ns_hkRefPtr_hkStreamWriter_val
+template hkStreamWriter*hkRefPtr<hkStreamWriter>::val() const;
 
 // @f4 0x142ae19c0  Havok/common/base/system/io/ostream/hkOstream.cpp:24
 extern unsigned char hkOstreamClass[];

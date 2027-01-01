@@ -33,30 +33,30 @@ BSCombinedNode* BSCombinedNode_ctor(BSCombinedNode* apThis)
 void* BSVisit_TraverseScenegraphGeometries_lambda_92e46936(void* object, Scratch* scratch, void* argument);
 
 // Calls BSVisit_TraverseScenegraphGeometries_lambda_92e46936 with a scratch output it does not read back.
-void* BSCombinedNode_UpdateDownwardPass(void* object, void* unused, void* argument)
+void BSCombinedNode_UpdateDownwardPass(void* object, void* unused, void* argument)
 {
     Scratch scratch;
-    return BSVisit_TraverseScenegraphGeometries_lambda_92e46936(object, &scratch, argument);
+    BSVisit_TraverseScenegraphGeometries_lambda_92e46936(object, &scratch, argument);
 }
 
 // @f4 0x1428a2520  bsshader/BSCombinedNode.cpp:48
 void* BSVisit_TraverseScenegraphGeometries_lambda_47e35658(void* object, Scratch* scratch, void* argument);
 
 // Calls BSVisit_TraverseScenegraphGeometries_lambda_47e35658 with a scratch output it does not read back.
-void* BSCombinedNode_UpdateSelectedDownwardPass(void* object, void* unused, void* argument)
+void BSCombinedNode_UpdateSelectedDownwardPass(void* object, void* unused, void* argument)
 {
     Scratch scratch;
-    return BSVisit_TraverseScenegraphGeometries_lambda_47e35658(object, &scratch, argument);
+    BSVisit_TraverseScenegraphGeometries_lambda_47e35658(object, &scratch, argument);
 }
 
 // @f4 0x1428a2540  bsshader/BSCombinedNode.cpp:61
 void* BSVisit_TraverseScenegraphGeometries_lambda_aa06b2d0(void* object, Scratch* scratch, void* argument);
 
 // Calls BSVisit_TraverseScenegraphGeometries_lambda_aa06b2d0 with a scratch output it does not read back.
-void* BSCombinedNode_UpdateRigidDownwardPass(void* object, void* unused, void* argument)
+void BSCombinedNode_UpdateRigidDownwardPass(void* object, void* unused, void* argument)
 {
     Scratch scratch;
-    return BSVisit_TraverseScenegraphGeometries_lambda_aa06b2d0(object, &scratch, argument);
+    BSVisit_TraverseScenegraphGeometries_lambda_aa06b2d0(object, &scratch, argument);
 }
 
 // @f4 0x1428a2560  bsshader/BSCombinedNode.cpp:37

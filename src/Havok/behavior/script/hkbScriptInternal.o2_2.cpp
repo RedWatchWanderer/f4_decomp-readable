@@ -1909,11 +1909,9 @@ int hkbInternal_hks_io_lines_file(lua_State* s)
     *top = *base;
     s->top = top + 1;
     hkbInternal_HksObject* end = s->base + 1;
-    hkbInternal_HksObject* o = top + 1;
-    while (o < end)
+    for (hkbInternal_HksObject* o = top + 1; o < end; ++o)
     {
         o->t = 0;
-        o = o + 1;
     }
     end->v.f = 0.0f;
     end->t = 3;
@@ -4242,11 +4240,9 @@ int hkbInternal_hks_os_difftime(lua_State* s)
     int64_t startTime = hkbInternal_luaL_checkinteger((EvalContext*)s, 2);
 
     HksObject* usedEnd = s->m_apistack_base;
-    HksObject* cursor = s->m_apistack_top;
-    while (cursor < usedEnd)
+    for (HksObject* cursor = s->m_apistack_top; cursor < usedEnd; ++cursor)
     {
         cursor->t = 0;
-        ++cursor;
     }
     s->m_apistack_top = usedEnd;
 
@@ -5739,13 +5735,12 @@ struct Object
 };
 
 
-int hkbInternal_hks_bitmap_clear(Object* m)
+void hkbInternal_hks_bitmap_clear(Object* m)
 {
     m->m0 = 0;
     m->m8 = 0;
     m->m10 = 0;
     m->m18 = 0;
-    return 0;
 }
 }   // namespace ns_hkbInternal_hks_bitmap_clear
 
@@ -7363,12 +7358,8 @@ int string_reverse(HksLuaState* s)
     HksLuaBuffer b;
     const char* str = hkbInternal_luaL_checklstring(s, 1, &len);
     hkbInternal_luaL_buffinit(s, &b);
-    const char* p = str + len - 1;
-    if (p >= str) {
-        do {
-            hkbInternal_luaL_addchar(&b, *p);
-            --p;
-        } while (p >= str);
+    for (const char* p = str + len - 1; p >= str; --p) {
+        hkbInternal_luaL_addchar(&b, *p);
     }
     hkbInternal_luaL_pushresult(&b);
     return 1;
@@ -23464,7 +23455,7 @@ struct lua_State {
     HksObject* m_apistack_top;
 };
 
-HksObject* hkbInternal_hks_S_API_STACK_PUSH3(lua_State* s, HksObject* obj1, HksObject* obj2, HksObject* obj3)
+void hkbInternal_hks_S_API_STACK_PUSH3(lua_State* s, HksObject* obj1, HksObject* obj2, HksObject* obj3)
 {
     HksObject* out = s->m_apistack_top;
 
@@ -23477,7 +23468,6 @@ HksObject* hkbInternal_hks_S_API_STACK_PUSH3(lua_State* s, HksObject* obj1, HksO
     out[2] = vc;
 
     s->m_apistack_top = out + 3;
-    return out + 3;
 }
 }   // namespace ns_hkbInternal_hks_S_API_STACK_PUSH3
 
@@ -23493,7 +23483,7 @@ struct lua_State {
     HksObject* m_apistack_top;
 };
 
-HksObject* hkbInternal_hks_S_API_STACK_PUSH(lua_State* s, HksObject* obj1, HksObject* obj2, HksObject* obj3)
+void hkbInternal_hks_S_API_STACK_PUSH(lua_State* s, HksObject* obj1, HksObject* obj2, HksObject* obj3)
 {
     HksObject* out = s->m_apistack_top;
 
@@ -23506,7 +23496,6 @@ HksObject* hkbInternal_hks_S_API_STACK_PUSH(lua_State* s, HksObject* obj1, HksOb
     out[2] = vc;
 
     s->m_apistack_top = out + 3;
-    return out + 3;
 }
 }   // namespace ns_hkbInternal_hks_S_API_STACK_PUSH
 
@@ -25609,8 +25598,7 @@ struct NodeB
 void NodeB::destroy(lua_State* s)
 {
     void** slot = m_children;
-    uint64_t count = 14;
-    do
+    for (uint64_t count = 14; count != 0; --count)
     {
         void* node = *slot;
         if (node != NULL)
@@ -25620,7 +25608,7 @@ void NodeB::destroy(lua_State* s)
             *slot = NULL;
         }
         ++slot;
-    } while (--count != 0);
+    }
 }
 }   // namespace ns_hkbInternal_hks_GettableProfiler_NodeB_destroy
 

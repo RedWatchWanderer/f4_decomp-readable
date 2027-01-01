@@ -136,6 +136,7 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/ContainerObject.h"
+#include "Actor.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1033,12 +1034,6 @@ class bhkNPCollisionObject
 {
 public:
 	static bhkNPCollisionObject* GetbhkNPCollisionObject(NiAVObject* apObject);
-};
-
-class Actor : public TESObjectREFR
-{
-public:
-	bhkCharacterController* GetCharController() const;
 };
 
 class BGSHavokSaveData
@@ -2643,7 +2638,7 @@ extern void ShadowSceneNode_RemoveLight_NiLight(void *manager, void *resource);
 uint32_t ProcessOptionalVirtualResource(void *context, void *apObj) {
   (void)context;
   if (apObj) {
-    void *ptestLight = ((NiAVObject *)apObj)->IsLight();
+    NiLight *ptestLight = ((NiAVObject *)apObj)->IsLight();
     if (ptestLight)
       ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, ptestLight);
   }
@@ -3934,9 +3929,9 @@ extern "C" void BSGeometrySegmentData_EnableAllSegments(void* self);
 
 extern "C" int TESObjectREFR_lambda_d3abe230_operator_call(void* self, void* obj)
 {
-    void* ptri = ((NiAVObject *)obj)->IsGeometry();
+    BSGeometry* ptri = ((NiAVObject *)obj)->IsGeometry();
     if (ptri != nullptr) {
-        void* pseg = ((BSGeometry *)ptri)->GetSegmentData();
+        BSGeometrySegmentData* pseg = ptri->GetSegmentData();
         if (pseg != nullptr) {
             BSGeometrySegmentData_EnableAllSegments(pseg);
         }
@@ -7836,7 +7831,7 @@ struct BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32 {
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32* arObjectArena, void* const* arValue)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     void** current = it.current;
@@ -11887,7 +11882,7 @@ extern bool DoAttachedModsHavePhysicsRec(Condition* condition, uint8_t mode);
 
 uint32_t NiNode_ForEachChild_lambda_c3ffef73(const NiNode* conditions, const ConditionVisit* aFunctor) {
     uint32_t uicurChild = 0;
-    uint32_t econtinue = BSContainer::Continue;
+    BSContainer::ForEachResult econtinue = BSContainer::Continue;
     do {
         if (uicurChild >= conditions->m_kChildren_m_usSize)
             break;
@@ -12213,8 +12208,7 @@ static bool HasNext(void* node, uint32_t index)
 
 int NiNode_ForEachChild_lambda_d3abe230(void* node)
 {
-    uint32_t uicurChild = 0;
-    while (HasNext(node, uicurChild))
+    for (uint32_t uicurChild = 0; HasNext(node, uicurChild); ++uicurChild)
     {
         void** children = *(void** *)&((fields::NiNode *)node)->m_kChildren_m_pBase;
         void* pchild = children[uicurChild];
@@ -12230,7 +12224,6 @@ int NiNode_ForEachChild_lambda_d3abe230(void* node)
                 }
             }
         }
-        ++uicurChild;
     }
     return BSContainer::Continue;
 }
@@ -17605,10 +17598,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_e49b2a42<FindRefStackE49b2a42>(FindRefStackE49b2a42& functor)
 {
     BSContainer::ForEachResult eresult = BSContainer::Continue;
-    Stack* pstack = spStackData;
-    while (eresult == BSContainer::Continue && pstack) {
+    for (Stack* pstack = spStackData; eresult == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
         eresult = functor(*pstack);
-        pstack = pstack->spNextStack;
     }
     return eresult;
 }
@@ -17711,10 +17702,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<CountInventoryFunctor>(CountInventoryFunctor& functor)
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
-    Stack* pstack = spStackData;
-    while (result == BSContainer::Continue && pstack) {
+    for (Stack* pstack = spStackData; result == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
         result = functor(*pstack);
-        pstack = pstack->spNextStack;
     }
     return result;
 }
@@ -18418,8 +18407,7 @@ int BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry(BSTScatte
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
     {
-        uint32_t uisize = self->uiSize;
-        while (uisize--)
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;)
         {
             if (pentry->pNext != 0)
             {

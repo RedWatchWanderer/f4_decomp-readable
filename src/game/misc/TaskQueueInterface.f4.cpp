@@ -47,6 +47,7 @@
 #include "enums/MODEL_STATE.h"
 #include "types/ActiveEffect.h"
 #include "shared/NiColorA.h"
+#include "NiPointer.h"
 
 // @f4 0x140d586f0  game/misc/TaskQueueInterface.cpp:360
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -84,61 +85,6 @@ public:
     MEM_CONTEXT iOldMemContext;
 };
 
-// src: PDB 1.10.155 (class template NiPointer: the constructors, the destructor, the assignments, the conversions and getPtr)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject) { m_pObject = Acquire(arOther.m_pObject); }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject);
-    NiPointer& operator=(const NiPointer& arOther)
-    {
-        if (m_pObject != arOther.m_pObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(arOther.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    bool operator==(const NiPointer& arOther) const { return m_pObject == arOther.m_pObject; }
-    bool operator==(T* apObject) const { return m_pObject == apObject; }
-    bool operator!=(const NiPointer& arOther) const { return m_pObject != arOther.m_pObject; }
-    bool operator!=(T* apObject) const { return m_pObject != apObject; }
-
-    T* getPtr() const { return m_pObject; }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 
 class NiNode;

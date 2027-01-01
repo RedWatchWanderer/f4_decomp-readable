@@ -352,7 +352,6 @@ NavMeshObstacleManager::~NavMeshObstacleManager()
 
 // @f4 0x140756d80  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:380
 namespace ns_NavMeshObstacleManager_ClearAllObstacles {
-template <class T> struct NiPointer;
 class BSNavmeshObstacleData;
 class NavMeshObstacleManager;
 class ObstacleTaskData;
@@ -375,13 +374,6 @@ extern unsigned __declspec(thread) etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 class BSNavmeshObstacleData : public NiRefObject {};
-template <class T> struct NiPointer {
-  T *ptr;
-  ~NiPointer() throw() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-};
 typedef const bhkNPCollisionObject *CollisionPtr;
 struct ClearObstaclesFtor {
   void operator()(unsigned key,
@@ -391,7 +383,7 @@ struct ClearObstaclesFtor {
 };
 template <class T, class Entry>
 static inline void ClearSlot(NiPointer<T> &p, Entry &entry) {
-  T *object = p.ptr;
+  T *object = p;
   entry.next = 0;
   if (object)
     object->DecRefCount();
@@ -418,8 +410,7 @@ public:
   __forceinline void Clear(F &visitor, bool freeMemory = true) throw() {
     Entry *entry = entries;
     if (entry) {
-      unsigned left = capacity;
-      while (left--) {
+      for (unsigned left = capacity; left-- != 0;) {
         if (entry->next) {
           visitor(entry->key, entry->value);
           ClearSlot(entry->value, *entry);
@@ -1291,29 +1282,6 @@ bool NavMeshObstacleManager::AddObstaclesForReference(TESObjectREFR* apRef, NiPo
 namespace ns_NavMeshObstacleManager_AddObstaclesFor3D {
 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -1407,7 +1375,7 @@ bool NavMeshObstacleManager::AddObstaclesFor3D(NiAVObject* ap3D, NiPointer<BSNav
                 spObstacle->spUnknown18 = 0;
                 spObstacle->iUnknown118 = -1;
                 spObstacle->fUnknown11C = 1.0f;
-                UpdateObstacleData(spObstacle.m_pObject);
+                UpdateObstacleData(spObstacle);
                 BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->AddObstacleToUpdateList(spObstacle->pCollisionObject);
             }
         }
@@ -3302,15 +3270,6 @@ class NiNode;
 class NiTimeController;
 struct NiRTTI;
 
-// src: RTTI for the scene graph smart pointer.
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject {
 public:
@@ -3924,14 +3883,6 @@ public:
     BSDynamicTriShape* sp3DNode;
 };
 
-// src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The obstacles placed by one reference.  src: PC_PDB_2019 BSNavmeshReferenceObstacleArray
 class BSNavmeshReferenceObstacleArray : public NiRefObject {
@@ -3988,7 +3939,7 @@ NavMeshObstacleManager::Unknown_Result NavMeshObstacleManager::Unknown_Lambda::N
             __this->GetTaskForNavMesh(pNavInfo)->AddOperation(spObstacle, OBSTACLE_TASK_LEAVE_NAVMESH);
         }
         spObstacle->Navmeshes.Free();
-        UpdateObstacleData(spObstacle.m_pObject);
+        UpdateObstacleData(spObstacle);
         GetNavMeshListForObstacle(spObstacle, *navmeshesA);
         for (auto& spNavMesh : *navmeshesA) {
             __this->GetTaskForNavMesh(spNavMesh->navmesh.QNavmeshInfo())->AddOperation(spObstacle, OBSTACLE_TASK_ENTER_NAVMESH);
@@ -4372,20 +4323,6 @@ int32_t NavMeshObstacleManager_lambda_8bb11850_operator_call(void* self, void* a
 // @f4 0x14075e9c0  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator {
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_pObject) {
-			m_pObject->DecRefCount();
-		}
-	}
-
-	T* m_pObject;
-};
-
 class BSNavmeshObstacleData;
 
 // A BSTArray of NiPointer<BSNavmeshObstacleData>: data, capacity, then the array base holding the size.
@@ -4405,7 +4342,7 @@ public:
 	{
 		unsigned int result = 0xFFFFFFFF;
 		for (unsigned int i = 0; i < m_size && result == 0xFFFFFFFF; ++i) {
-			if (m_allocator.m_data[i].m_pObject == a_object.m_pObject) {
+			if (m_allocator.m_data[i] == a_object) {
 				result = i;
 			}
 		}
@@ -5133,14 +5070,6 @@ struct ArrayElementDeleter {
 
 // The collision object of a scene-graph object.  src: RTTI
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return ptr; }
-
-    T* ptr;
-};
 
 // An object in the scene graph.  src: RTTI; layout src: modding community (CommonLibF4 NiAVObject)
 class NiAVObject {
@@ -5207,7 +5136,7 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_7346a7c8<GatherObs
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
-        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].get();
+        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild];
         if (pchild) {
             result = aFunctor(pchild);
         }
@@ -5260,14 +5189,6 @@ struct ArrayElementDeleter {
 
 // The collision object of a scene-graph object.  src: RTTI
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return ptr; }
-
-    T* ptr;
-};
 
 // An object in the scene graph.  src: RTTI; layout src: modding community (CommonLibF4 NiAVObject)
 class NiAVObject {
@@ -5334,7 +5255,7 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_8bb11850<GatherObs
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
-        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].get();
+        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild];
         if (pchild) {
             result = aFunctor(pchild);
         }
@@ -5939,7 +5860,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
 {
     unsigned char flag2;
     __int64 value;
-    unsigned char isExternallyControlled;
+    bool isExternallyControlled;
     __int64 value2;
     unsigned char flag4;
     __int64 value3;
@@ -5957,17 +5878,17 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
         if (reinterpret_cast<IKeywordFormBase*>(obj + 80)->HasKeyword(reinterpret_cast<const BGSKeyword *>(PowerArmor_GetFurnitureKeyword()), 0) == 0) {
             if (reinterpret_cast<IKeywordFormBase*>(obj + 80)->HasKeyword(reinterpret_cast<const BGSKeyword *>(InteractionUtils_GetCutNavmeshWhenLandedKeyword()), 0) == 0) {
                 if (TESForm_IsCreated(obj) == 0) {
-                    isExternallyControlled = 0;
+                    isExternallyControlled = false;
                     goto done;
                 }
             }
         }
     }
-    isExternallyControlled = 1;
+    isExternallyControlled = true;
     done:
     value2 = (__int64)((TESObjectREFR *)obj)->Get3D();
     if (value2 != 0) {
-        if (isExternallyControlled != 0) {
+        if (isExternallyControlled) {
             if (HasNavmmeshObstacleCollider_Recursive_NiAVObject(value2) == 0) {
                 flag4 = 1;
                 goto done2;
@@ -6037,7 +5958,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
 {
     unsigned char flag2;
     __int64 value;
-    unsigned char isExternallyControlled;
+    bool isExternallyControlled;
     __int64 value2;
     unsigned char flag4;
     __int64 value3;
@@ -6055,17 +5976,17 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
         if (reinterpret_cast<IKeywordFormBase*>(obj + 80)->HasKeyword(reinterpret_cast<const BGSKeyword *>(PowerArmor_GetFurnitureKeyword()), 0) == 0) {
             if (reinterpret_cast<IKeywordFormBase*>(obj + 80)->HasKeyword(reinterpret_cast<const BGSKeyword *>(InteractionUtils_GetCutNavmeshWhenLandedKeyword()), 0) == 0) {
                 if (TESForm_IsCreated(obj) == 0) {
-                    isExternallyControlled = 0;
+                    isExternallyControlled = false;
                     goto done;
                 }
             }
         }
     }
-    isExternallyControlled = 1;
+    isExternallyControlled = true;
     done:
     value2 = (__int64)((TESObjectREFR *)obj)->Get3D();
     if (value2 != 0) {
-        if (isExternallyControlled != 0) {
+        if (isExternallyControlled) {
             if (HasNavmmeshObstacleCollider_Recursive_NiAVObject(value2) == 0) {
                 flag4 = 1;
                 goto done2;
@@ -6629,16 +6550,12 @@ void BSTScatterTableBase_KillTable_bhkNPCollisionObject_BSTSetKeyValuePolicy(Ent
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -6786,7 +6703,7 @@ void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t self,uint64_t aFun
     int64_t *v1;
     int64_t *v2;
     uint8_t *v3;
-    int uisize;
+    unsigned int uisize;
     uint32_t *v5;
 
     v5 = *(uint32_t **)(self + 0x20);
@@ -8243,22 +8160,17 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_bhkNPCollisionObject_BSNavmes
 	Entry* entry = pTable;
 	if (entry)
 	{
-		uint32_t n = uiSize;
-		if (n)
+		for (uint32_t n = uiSize; n-- != 0;)
 		{
-			do
+			if (entry->next)
 			{
-				--n;
-				if (entry->next)
-				{
-					BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSNavmeshObstacleData(entry, &entry->value);
-					NiRefObject* v = entry->value;
-					entry->next = 0;
-					if (v && AtomicDecrement(&v->refCount) == 0)
-						v->DeleteThis();
-				}
-				++entry;
-			} while (n);
+				BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSNavmeshObstacleData(entry, &entry->value);
+				NiRefObject* v = entry->value;
+				entry->next = 0;
+				if (v && AtomicDecrement(&v->refCount) == 0)
+					v->DeleteThis();
+			}
+			++entry;
 		}
 		Entry* storage = pTable;
 		if (MemoryManager_Instance_uiinitFence != 2)
@@ -11693,13 +11605,13 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
 
 extern "C" int hkSignal2_MemberSlot_matchMethod_hknpEventHandlerInput_NavMeshObstacleManager(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t sizeMatch = (methodLength == 0x10);
+    bool sizeMatch = (methodLength == 0x10);
     uint64_t value = methodData->unk00;
-    uint8_t addrMatch;
+    bool addrMatch;
     if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
-        addrMatch = 1;
+        addrMatch = true;
     } else {
-        addrMatch = 0;
+        addrMatch = false;
     }
     if (sizeMatch && addrMatch) {
         return 1;
@@ -11726,13 +11638,13 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
 
 extern "C" int hkSignal2_MemberSlot_matchMethod_hknpBodyId_NavMeshObstacleManager(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t sizeMatch = (methodLength == 0x10);
+    bool sizeMatch = (methodLength == 0x10);
     uint64_t value = methodData->unk00;
-    uint8_t addrMatch;
+    bool addrMatch;
     if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
-        addrMatch = 1;
+        addrMatch = true;
     } else {
-        addrMatch = 0;
+        addrMatch = false;
     }
     if (sizeMatch && addrMatch) {
         return 1;

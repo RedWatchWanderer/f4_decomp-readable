@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataList in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -58,6 +59,7 @@
 #include "enums/OBJECT_ACTION.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "BSFixedString.h"
 
 // @f4 0x140080160  shared/extradata/ExtraDataList.cpp:413
 namespace ns_BaseExtraList_RemoveAll {
@@ -5115,21 +5117,6 @@ protected:
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
-
 // NiPoint3::ZERO
 extern const NiPoint3 NiPoint3_ZERO;
 
@@ -6808,7 +6795,7 @@ public:
 void ExtraDataList::ClearAction(OBJECT_ACTION aeType) {
     ExtraAction* action = static_cast<ExtraAction*>(GetExtraData(kAction));
     if (action) {
-        int newAction = action->eAction & ~aeType;
+        unsigned int newAction = action->eAction & ~aeType;
         if (newAction == 1 && !action->pActionRef) {
             BSAutoWriteLock guard(&ExtraRWLock);
             BSExtraData* extra = ExtraData.UnlinkExtra(action->cEtype);
@@ -6926,7 +6913,7 @@ void ExtraDataList::SetActionAndRef(OBJECT_ACTION aeType, TESObjectREFR* apRefIn
     ExtraAction* pExtra = static_cast<ExtraAction*>(ExtraDataList_GetExtraData(ExtraAction::EXTRATYPE));
     if (pExtra)
     {
-        int newAction = pExtra->eAction | aeType;
+        unsigned int newAction = pExtra->eAction | aeType;
         if (newAction == OBJECT_ACTION_USE_DEFAULT && !apRefIn)
         {
             BSAutoWriteLock locker(&ExtraRWLock);
@@ -8853,16 +8840,6 @@ public:
 
 struct NiPoint4 { float x, y, z, w; };   // field names are guesses
 struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
-
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -10815,11 +10792,6 @@ class BSTSmallArrayHeapAllocatorCore;
 extern void BSTArrayBase_dtor(BSTArrayBase* self);
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocatorCore* self);
 
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 class BSTSmallArrayHeapAllocatorCore {
     unsigned uiAllocSize : 31;
     unsigned uiUsingInternalBuffer : 1;

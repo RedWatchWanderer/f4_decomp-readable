@@ -773,36 +773,6 @@ namespace ns_CombatTunnelPathController_Update {
 extern const unsigned BSUntypedPointerHandle_21_5_hNull;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  explicit NiPointer(T *object) : m_pObject(object) {
-    if (object)
-      object->IncRefCount();
-  }
-  NiPointer(const NiPointer &rhs) : m_pObject(rhs.m_pObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    if (m_pObject != apObject) {
-      T *pOld = m_pObject;
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *m_pObject;
-};
-
 template <int I, int J> class BSUntypedPointerHandle {
 public:
   BSUntypedPointerHandle() : iBits(BSUntypedPointerHandle_21_5_hNull) {}
@@ -841,17 +811,17 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const unsigned int iAge = iBits & 0x3e00000;
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry &rEntry =
         BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
+    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.getPtr());
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
+        (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
       aHandle.iBits = 0;
       spSmartPointerOut = 0;
     }
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.m_pObject != 0;
+  return spSmartPointerOut != 0;
 }
 class Actor;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
@@ -975,7 +945,7 @@ public:
   CombatHandlePtr(ActorHandle handle) {
     BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(
         handle, spObject);
-    pObject = spObject.m_pObject;
+    pObject = spObject;
   }
   operator T *() const { return pObject; }
   T *operator->() const { return pObject; }
@@ -1226,34 +1196,6 @@ namespace BSRandom
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-template<class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOldObject = m_pObject;
-        if (pOldObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
-
 class HandleManager;
 struct HandleEntry
 {
@@ -1282,7 +1224,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pUnknown08);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiUnknown00 & uiInUseBit) || (rEntry.uiUnknown00 & uiAgeMask) != uiAge
-                || (aspObject.m_pObject->NiRefObject::GetRefCount() >> 11) != uiIndex)
+                || (aspObject->NiRefObject::GetRefCount() >> 11) != uiIndex)
             {
                 ahHandle.iBits = 0;
                 aspObject = 0;
@@ -1292,7 +1234,7 @@ public:
         {
             aspObject = 0;
         }
-        return aspObject.m_pObject != 0;
+        return aspObject != 0;
     }
 };
 
@@ -1303,7 +1245,7 @@ public:
     explicit CombatHandlePtr(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > aHandle)
     {
         BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(aHandle, spObject);
-        pObject = spObject.m_pObject;
+        pObject = spObject;
     }
 
     NiPointer<T> spObject;  // meaning unknown

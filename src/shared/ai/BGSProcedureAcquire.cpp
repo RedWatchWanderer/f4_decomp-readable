@@ -146,7 +146,7 @@ public:
 uint64_t BGSProcessContext_SetNodeFailed(uint64_t);
 uint64_t BGSProcedureAcquire_ProcessHigh(uint64_t, uint64_t, uint64_t);
 
-uint64_t BGSProcedureAcquire_Process(uint64_t self, uint64_t arContext)
+void BGSProcedureAcquire_Process(uint64_t self, uint64_t arContext)
 {
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
     reinterpret_cast<BGSProcedureAcquire*>(self)->InitExecState();
@@ -156,12 +156,12 @@ uint64_t BGSProcedureAcquire_Process(uint64_t self, uint64_t arContext)
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + 0x300);
         if (!(value7 == 0)) {
-            return BGSProcedureAcquire_ProcessHigh(self, arContext, value6);
+            BGSProcedureAcquire_ProcessHigh(self, arContext, value6);
+            return;
         }
-        return value5;
+        return;
     }
-    const uint64_t callResult2 = BGSProcessContext_SetNodeFailed(arContext);
-    return callResult2;
+    BGSProcessContext_SetNodeFailed(arContext);
 }
 }   // namespace ns_BGSProcedureAcquire_Process
 
@@ -1057,7 +1057,7 @@ struct BGSProcedureAcquireExecState {
 
 extern "C" void BGSProcedureAcquireExecState_InitLoadGame(BGSProcedureAcquireExecState* self)
 {
-    void* ppackTarget = self->TargetWrapper_Pointer;
+    PackageTarget* ppackTarget = self->TargetWrapper_Pointer;
     PackageTarget_SetTargType(ppackTarget, PTT_REFERENCE);
     uint32_t value = self->hAcquireRef;
     PackageTarget_SetTargReference_BSPointerHandle(ppackTarget, &value);
@@ -2008,7 +2008,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureAcquire() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureAcquire() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2017,7 +2017,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureAcquire);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureAcquire);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureAcquire
 
@@ -2025,16 +2025,16 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureAcquire(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureAcquire(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x142a57d50  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureAcquire;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureAcquire(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureAcquire);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureAcquire(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureAcquire);
 }
 
 // @f4 0x142a57d60  bsresource/bsresourcestreamer.h:162
@@ -2042,8 +2042,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPro
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureAcquire;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureAcquire(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureAcquire);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureAcquire(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureAcquire);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureAcquire
 
@@ -2052,8 +2052,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedur
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureAcquire;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureAcquire(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureAcquire);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureAcquire(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureAcquire);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureAcquire
 
@@ -2062,8 +2062,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureAc
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureAcquire;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureAcquire(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureAcquire);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureAcquire(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureAcquire);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureAcquire
 
@@ -2281,10 +2281,10 @@ void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName
 int atexit_atonexit(void (*fn)());
 
 // Constructs a global string and registers its exit-time destructor.
-int init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureAcquire()
+void init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureAcquire()
 {
     BSFixedString_ctor(BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName);
-    return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureAcquire);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureAcquire);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureAcquire
 
@@ -2341,10 +2341,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureAcquire {
 extern float fHk2BSScaleSC_BGSProcedureAcquire;
 extern float fBS2HkScaleSC_BGSProcedureAcquire;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSProcedureAcquire()
+void init_bhkConvert_fBS2HkScaleSC_BGSProcedureAcquire()
 {
     fBS2HkScaleSC_BGSProcedureAcquire = 1.0f / fHk2BSScaleSC_BGSProcedureAcquire;
-    return 1.0f / fHk2BSScaleSC_BGSProcedureAcquire;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureAcquire
 

@@ -1,4 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorFlight in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
@@ -75,6 +78,7 @@
 #include "layout/CombatBehaviorThread.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_CombatPath.h"
+#include "BSTArray.inl"
 
 // @f4 0x14114e930  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2766,15 +2770,6 @@ namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorFlyingAttack {
 // the new record and constructs it in place (no pointers, the point from the global NiPoint3_ZERO, both limits at
 // the lowest float). Real names unknown.
 
-// src: modding community (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 
@@ -8417,22 +8412,11 @@ uint32_t Array::BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_AddUninitialized(
 
 // @f4 0x1411596a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_AddUninitialized {
-struct BSPathingGoal;  // BSPathingGoal
-class ScrapHeap;
-
-// BSTArray<BSPathingGoal, BSScrapArrayAllocator>
-struct BSPathingGoalArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSPathingGoal {
+    uint64_t f[10];   // size 0x50
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPathingGoalArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 80  /* sizeof(BSPathingGoal) */);
-}
 }   // namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_AddUninitialized::BSPathingGoal, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1411596e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_Clear {
@@ -9087,14 +9071,6 @@ struct CombatTime {
     float time;
 };
 
-// A point in 3D space.  src: modding community (Buffout 4 PDB)
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // The zero point.  src: reasoned (.data, copied into new behaviors)
 extern NiPoint3 NiPoint3_ZERO;
@@ -12216,7 +12192,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlight() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlight() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -12225,7 +12201,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlight);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlight);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlight
 
@@ -12426,10 +12402,10 @@ void atexit_registerDiveBombPathController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerDiveBombPathController()
+void init_registerDiveBombPathController()
 {
     AutoRegisterCombatObject_DiveBombPathController_ctor(&registerDiveBombPathController);
-    return atexit_atonexit(atexit_registerDiveBombPathController);
+    atexit_atonexit(atexit_registerDiveBombPathController);
 }
 }   // namespace ns_init_registerDiveBombPathController
 

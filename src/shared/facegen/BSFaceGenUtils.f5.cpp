@@ -42,14 +42,14 @@ void DestroyINISetting_fGeneticBlendFactorFacialBoneRegions_Facegen();  // src: 
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_BSFaceGenUtils_fGeneticBlendFactorFacialBoneRegions()
+void init_BSFaceGenUtils_fGeneticBlendFactorFacialBoneRegions()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&BSFaceGenUtils_fGeneticBlendFactorFacialBoneRegions);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fGeneticBlendFactorFacialBoneRegions_Facegen);
+	atexit_atonexit(DestroyINISetting_fGeneticBlendFactorFacialBoneRegions_Facegen);
 }
 }   // namespace ns_init_BSFaceGenUtils_fGeneticBlendFactorFacialBoneRegions
 
@@ -129,13 +129,13 @@ void DestroyINISetting_fGeneticBlendFactorWeight_Facegen();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_BSFaceGenUtils_fGeneticBlendFactorWeight()
+void init_BSFaceGenUtils_fGeneticBlendFactorWeight()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&BSFaceGenUtils_fGeneticBlendFactorWeight);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fGeneticBlendFactorWeight_Facegen);
+	atexit_atonexit(DestroyINISetting_fGeneticBlendFactorWeight_Facegen);
 }
 }   // namespace ns_init_BSFaceGenUtils_fGeneticBlendFactorWeight

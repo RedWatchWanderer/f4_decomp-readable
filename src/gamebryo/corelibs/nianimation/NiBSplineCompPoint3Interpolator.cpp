@@ -24,8 +24,7 @@ struct NiBSplineCompPoint3Interpolator
 struct Arg1
 {
 	char pad00[0x40];
-	unsigned int u40;
-	unsigned int u44;
+	unsigned int m_afCompScalars[2]; // +0x40
 };
 
 void NiBSplinePoint3Interpolator_CopyMembers();
@@ -33,9 +32,9 @@ void NiBSplinePoint3Interpolator_CopyMembers();
 void NiBSplineCompPoint3Interpolator::CopyMembers(Arg1* pkDest)
 {
 	NiBSplinePoint3Interpolator_CopyMembers();
-	pkDest->u40 = u40;
+	pkDest->m_afCompScalars[0] = u40;
 	unsigned int u442 = u44;
-	pkDest->u44 = u442;
+	pkDest->m_afCompScalars[1] = u442;
 }
 }   // namespace ns_NiBSplineCompPoint3Interpolator_CopyMembers
 

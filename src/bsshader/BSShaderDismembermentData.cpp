@@ -1,4 +1,5 @@
 // Functions of bsshader/BSShaderDismembermentData in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <xutility>
@@ -10,6 +11,7 @@
 #include <intrin.h>
 #include "NiAVObject.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
 
 // @f4 0x14283a430  bsshader/BSShaderDismembermentData.cpp:29
 namespace ns_BSDismember_BSShaderDismembermentExtraData_ctor_Blade {
@@ -366,42 +368,19 @@ uint32_t InsertHeapArrayValueOfSizeE0(uint8_t* fields, const void* aValue) {
 
 // @f4 0x14283aac0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSDismember_Blade_BSTArrayHeapAllocator_AddUninitialized {
-struct BSDismember_Blade;  // BSDismember::Blade
-
-// BSTArray<BSDismember::Blade, BSTArrayHeapAllocator>
-struct BSDismember_BladeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Blade {
+    uint64_t f[28];   // size 0xe0
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSDismember_BladeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 224  /* sizeof(BSDismember::Blade) */);
-}
 }   // namespace ns_BSTArray_BSDismember_Blade_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSDismember_Blade_BSTArrayHeapAllocator_AddUninitialized::Blade, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14283ab00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSDismember_Blade_BSTArrayHeapAllocator_Clear {
-struct BSDismember_Blade;  // BSDismember::Blade
-
-// BSTArray<BSDismember::Blade, BSTArrayHeapAllocator>
-struct BSDismember_BladeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct Blade {
+    uint64_t f[28];   // size 0xe0
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSDismember_BladeArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSDismember_Blade_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSDismember_Blade_BSTArrayHeapAllocator_Clear::Blade, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14283ab40  bsshader/BSShaderDismembermentData.h:56
 namespace ns_BSDismember_BSShaderDismembermentExtraData_GetRTTI {

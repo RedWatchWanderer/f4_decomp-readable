@@ -5792,7 +5792,7 @@ extern void BSResource_EntryDBBase_OnWaitForEntry_BSTextureDB(uint64_t, uint64_t
 uint32_t BSResource_EntryDB_BSTextureDB_DBTraits_WaitFor(int64_t argument1, layout::BSResource_RHandleType_Entry_NiTexture* arHandle, uint64_t abFlush, uint64_t auiMaxPriority)
 {
   int64_t pentry;
-  uint32_t eresult;
+  BSResource::ErrorCode eresult;
 
   pentry = reinterpret_cast<int64_t>(arHandle->pEntry);
   eresult = BSResource::EC_NOT_EXIST;

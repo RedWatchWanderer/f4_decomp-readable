@@ -568,13 +568,9 @@ void BSTScatterTableBase_KillTable_MovementAgent(BSTScatterTableBase* self, void
     BSTScatterTableBase* s = self;
     BSTScatterTableEntry* pentry = s->pTable;
     if (pentry) {
-        uint32_t uisize = s->uiSize;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->pNext) { aFunctor(pentry->Key, pentry->Value); pentry->pNext = nullptr; pentry->Key.~BSFixedString(); }
-                pentry = (BSTScatterTableEntry*)((uint8_t*)pentry + 0x18);
-            } while (uisize);
+        for (uint32_t uisize = s->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) { aFunctor(pentry->Key, pentry->Value); pentry->pNext = nullptr; pentry->Key.~BSFixedString(); }
+            pentry = (BSTScatterTableEntry*)((uint8_t*)pentry + 0x18);
         }
         if (abFreeMemory) { s->uiSize = 0; s->pTable = nullptr; }
     } else { s->uiSize = 0; }
@@ -1421,7 +1417,7 @@ void BSTScatterTableKernel_ConstructEntry_MovementAgent(ChainTarget* apEntry, vo
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_MovementAgent
 

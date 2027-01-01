@@ -1,4 +1,6 @@
 // Functions of game/ai/PowerArmor in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -25,6 +27,7 @@
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "enums/INPUT_DEVICE_LIGHT_STATE.h"
 #include "enums/RESET_3D_FLAGS.h"
+#include "BSFixedString.h"
 
 // @f4 0x1409ccfd0  game/ai/PowerArmor.cpp:3221
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -121,15 +124,6 @@ struct BSAutoWriteLock {
             pLock->UnlockWrite();
         }
     }
-};
-
-class BSFixedString {
-public:
-    BSFixedString() : pData(0) {}
-    BSFixedString(const char* apStr);
-    ~BSFixedString();
-
-    void* pData;
 };
 
 template <int V0, int V1>
@@ -675,16 +669,6 @@ struct NiMatrix3 {
     NiPoint4 entry[3];
 };
 
-// The transform's translation: three floats that are assigned member by member.
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-};
 
 struct NiTransform {
     NiTransform() : m_fScale(1.0f) {}

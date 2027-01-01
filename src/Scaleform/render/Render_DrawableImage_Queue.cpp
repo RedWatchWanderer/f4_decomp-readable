@@ -716,11 +716,9 @@ void DICommandQueue::DiscardCommands()
     {
         DIQueuePage* page = cmdSet.QueueList.GetFirst();
         page->RemoveNode();
-        DICommand* cmd = page->getFirst();
-        while (cmd)
+        for (DICommand* cmd = page->getFirst(); cmd; cmd = page->destroyAndGetNext(cmd))
         {
             cmd->ExecuteDiscard();
-            cmd = page->destroyAndGetNext(cmd);
         }
         delete page;
     }

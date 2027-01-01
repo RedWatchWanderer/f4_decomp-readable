@@ -1,4 +1,7 @@
 // Functions of shared/havok/LoadedAreaBound in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
@@ -43,6 +46,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/hknpBodyId.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
 
 // @f4 0x1406364b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LoadedAreaBound_lambda_3917b636_operator_call {
@@ -214,14 +219,10 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void LoadedAreaBound_Clear(int64_t self)
 
 {
-  uint32_t i;
-
   *(uint64_t *)&((fields::LoadedAreaBound *)self)->pCurrentCell = 0;
-  i = 0;
-  do {
+  for (uint32_t i = 0; i < 6; ++i) {
     LoadedAreaBound_ClearBound((uint64_t)(self),(uint32_t)(i));
-    i = i + 1;
-  } while (i < 6);
+  }
   LoadedAreaBound_MaxExtent = NiPoint3_ZERO;
   LoadedAreaBound_MaxExtent_y = NiPoint3_ZERO_y;
   LoadedAreaBound_MaxExtent_z = NiPoint3_ZERO_z;
@@ -1358,16 +1359,12 @@ void BSTScatterTableBase_KillTable_hknpBodyId_BSTSetKeyValuePolicy(EntryTable* t
 {
     BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -1541,29 +1538,7 @@ void** std_find_if_bhkNPCollisionObject_lambda_87f288ee(void** _First, void** _L
 }   // namespace ns_std_find_if_bhkNPCollisionObject_lambda_87f288ee
 
 // @f4 0x140639f00  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator_dtor {
-struct BSTTupleHknpBodyIdHknpBodyId;  // BSTTuple<hknpBodyId,hknpBodyId>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTTuple<hknpBodyId,hknpBodyId>, BSTArrayHeapAllocator>
-struct BSTTupleHknpBodyIdHknpBodyIdArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTTupleHknpBodyIdHknpBodyIdArray::BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator_dtor
+template BSTArray<BSTTuple<hknpBodyId,hknpBodyId>, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140639f50  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_hknpBodyId_BSTSetKeyValuePolicy {
@@ -1592,16 +1567,12 @@ void BSTScatterTableBase_dtor_hknpBodyId_BSTSetKeyValuePolicy(BSTScatterTableBas
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_hknpBodyId_BSTSetKeyValuePolicy(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_hknpBodyId_BSTSetKeyValuePolicy(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1811,25 +1782,7 @@ void* BSTScatterTableHeapAllocator_Allocate_hknpBodyId_BSTSetKeyValuePolicy(Arra
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hknpBodyId_BSTSetKeyValuePolicy
 
 // @f4 0x14063a470  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator_Clear {
-struct BSTTupleHknpBodyIdHknpBodyId;  // BSTTuple<hknpBodyId,hknpBodyId>
-
-// BSTArray<BSTTuple<hknpBodyId,hknpBodyId>, BSTArrayHeapAllocator>
-struct BSTTupleHknpBodyIdHknpBodyIdArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleHknpBodyIdHknpBodyIdArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTTuple<hknpBodyId,hknpBodyId>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14063a4f0  bscore/BSTScatterTable.h:1666
 class MemoryManager;
@@ -1849,12 +1802,8 @@ void BSTScatterTableHeapAllocator_Deallocate_hknpBodyId_BSTSetKeyValuePolicy(voi
 }
 
 // @f4 0x14063a540  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_hknpBodyId {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_hknpBodyId()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_hknpBodyId
+template void BSTArray<BSTTuple<hknpBodyId,hknpBodyId>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14063a550  bscore/BSTScatterTable.h:1340
 namespace ns_BSTScatterTableBase_EndImpl_hknpBodyId {
@@ -2216,82 +2165,10 @@ void BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTab
 }
 
 // @f4 0x14063aa90  Havok/common/base/container/array/hkarray.inl:406
-namespace ns_hkArrayBase_hknpBodyId_append {
-// src: PDB 1.10.155
-
-
-
-
-
-template <class T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    __forceinline int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    __forceinline void _reserve(hkMemoryAllocator& alloc, int n) {
-        int cap = getCapacity();
-        if (cap < n) {
-            int cap2 = 2 * cap;
-            int req = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, req, sizeof(T));
-        }
-    }
-    void append(hkMemoryAllocator& alloc, const T* t, int numtoinsert);
-};
-
-template <>
-void hkArrayBase<hknpBodyId>::append(hkMemoryAllocator& alloc, const hknpBodyId* a, int numtoinsert) {
-    int newsize = m_size + numtoinsert;
-    if (newsize > getCapacity()) {
-        _reserve(alloc, newsize);
-    }
-    hknpBodyId* dst = m_data + m_size;
-    for (int i = 0; i < numtoinsert; ++i) {
-        ::new (dst + i) hknpBodyId(a[i]);
-    }
-    m_size = newsize;
-}
-}   // namespace ns_hkArrayBase_hknpBodyId_append
+template void hkArrayBase<hknpBodyId>::_append(hkMemoryAllocator&, const hknpBodyId*, int);
 
 // @f4 0x14063ab30  Havok/common/base/container/array/hkarray.inl:76
-namespace ns_hkArrayBase_hknpBodyId_reserve {
-struct ArrayAllocator;
-
-struct hkResult
-{
-    int32_t m_enum;
-};
-
-struct hkArrayBase_hknpBodyId
-{
-    int32_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-hkResult* hkArrayUtil_reserve(hkResult* result, ArrayAllocator* allocator,
-                           hkArrayBase_hknpBodyId* array, int32_t capacity, int32_t elementSize);
-
-hkResult* hkArrayBase_hknpBodyId_reserve(hkArrayBase_hknpBodyId* array, hkResult* result,
-                            ArrayAllocator* alloc, int32_t n)
-{
-    const int32_t capacity = array->m_capacityAndFlags & 0x3fffffffu;
-    if (capacity < n)
-    {
-        const int32_t cap2 = capacity * 2;
-        const int32_t grown = n < cap2 ? cap2 : n;
-        hkArrayUtil_reserve(result, alloc, array, grown, sizeof(*array->m_data));
-    }
-    else
-    {
-        result->m_enum = 0;
-    }
-    return result;
-}
-}   // namespace ns_hkArrayBase_hknpBodyId_reserve
+template hkResult hkArrayBase<hknpBodyId>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x14063ab90  Havok/physics/physics/dynamics/world/hknpWorld.inl:137
 namespace ns_hknpWorld_accessBody {
@@ -2393,8 +2270,8 @@ namespace ns_init_LoadedAreaBound_BroadphaseExitSet {
 extern uint8_t atexit_LoadedAreaBound_BroadphaseExitSet;
 void* atexit_atonexit(void*);
 
-void* init_LoadedAreaBound_BroadphaseExitSet(void) {
-    return atexit_atonexit(&atexit_LoadedAreaBound_BroadphaseExitSet);
+void init_LoadedAreaBound_BroadphaseExitSet(void) {
+    atexit_atonexit(&atexit_LoadedAreaBound_BroadphaseExitSet);
 }
 }   // namespace ns_init_LoadedAreaBound_BroadphaseExitSet
 
@@ -2405,7 +2282,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Loa
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadedAreaBound() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadedAreaBound() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2414,7 +2291,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Loaded
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadedAreaBound);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadedAreaBound);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadedAreaBound
 
@@ -2422,8 +2299,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Loaded
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_LoadedAreaBound(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_LoadedAreaBound(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429d97c0  shared/havok/LoadedAreaBound.cpp:77
@@ -2477,8 +2354,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Loade
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadedAreaBound;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadedAreaBound(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadedAreaBound);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadedAreaBound(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadedAreaBound);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadedAreaBound
 
@@ -2487,8 +2364,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LoadedAreaBound;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LoadedAreaBound(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LoadedAreaBound);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LoadedAreaBound(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LoadedAreaBound);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LoadedAreaBound
 
@@ -2497,8 +2374,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Loaded
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadedAreaBound;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadedAreaBound(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadedAreaBound);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadedAreaBound(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadedAreaBound);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadedAreaBound
 
@@ -2506,8 +2383,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadedAreaBou
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LoadedAreaBound;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LoadedAreaBound(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LoadedAreaBound);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LoadedAreaBound(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LoadedAreaBound);
 }
 
 // @f4 0x1429d98a0  bsresource/bsresourcestreamer.h:162
@@ -2515,8 +2392,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LoadedAreaBoun
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LoadedAreaBound;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LoadedAreaBound(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LoadedAreaBound);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LoadedAreaBound(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LoadedAreaBound);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LoadedAreaBound
 
@@ -2584,10 +2461,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_LoadedAreaBound {
 extern float fHk2BSScaleSC_LoadedAreaBound;
 extern float fBS2HkScaleSC_LoadedAreaBound;
 
-float init_bhkConvert_fBS2HkScaleSC_LoadedAreaBound()
+void init_bhkConvert_fBS2HkScaleSC_LoadedAreaBound()
 {
     fBS2HkScaleSC_LoadedAreaBound = 1.0f / fHk2BSScaleSC_LoadedAreaBound;
-    return 1.0f / fHk2BSScaleSC_LoadedAreaBound;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_LoadedAreaBound
 

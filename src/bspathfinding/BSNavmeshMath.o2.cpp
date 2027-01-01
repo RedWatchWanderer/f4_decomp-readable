@@ -525,20 +525,6 @@ void BSNavmeshMath_ClosestPointOnSegmentToLine(const NavPoint2& aSegmentStart, c
 // @f4 0x1424c7fb0  bspathfinding/BSNavmeshMath.cpp:1717
 namespace ns_BSNavmeshMath_CheckSegmentsOverlap_float {
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3 operator-(const NiPoint3& rhs) const { return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z); }
-    float SqrLength() const { return x * x + y * y + z * z; }
-    float Dot(const NiPoint3& rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
-};
-
 class BSNavmeshMath
 {
 public:

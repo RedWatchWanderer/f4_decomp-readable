@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/WorkshopMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
@@ -62,6 +63,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_TESForm.h"
+#include "BSTArray.inl"
 
 // @f4 0x140beddf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WorkshopMenu_lambda_3917b636_operator_call {
@@ -272,10 +274,6 @@ struct WorkshopAutoLock {
     }
 };
 
-// src: reasoned layout from this function: the event (its source first)
-struct BSFixedString {
-    void* pData;   // 00
-};
 
 // src: RTTI (.?AVWorkshopMenu@@); fields from this function
 struct WorkshopMenu {
@@ -1275,13 +1273,13 @@ uint32_t WorkshopMenu_lambda_60567912_operator_call(void* apArg1, Form* apForm)
         }
         else
         {
-            int i = 0;
+            unsigned int i = 0;
             uint32_t found = -1;
             do
             {
-                if ((uint32_t)i >= 7)
+                if (i >= 7)
                     break;
-                const char* s = BSGameDataSystemUtility_GetDLCMasterFile((uint32_t)i);
+                const char* s = BSGameDataSystemUtility_GetDLCMasterFile(i);
                 if (_stricmp(name, s) == 0)
                     found = i + 1;
                 i++;
@@ -1553,8 +1551,7 @@ struct BSScrapArray_BGSPerk_ptr {
 };
 
 void nsWorkshopMenu_CollectPerksFromRecipe(const BGSConstructibleObject& arRecipe, BSScrapArray_BGSPerk_ptr* arOutA) {
-    TESConditionItem* pitem = arRecipe.Conditions;
-    while (pitem) {
+    for (TESConditionItem* pitem = arRecipe.Conditions; pitem; pitem = pitem->pNext) {
         if (static_cast<uint32_t>(pitem->Data_FunctionData_iFunction) + 0x1000u == 0x11C0u) {
             void* pperk = pitem->m_o20;
             if (pperk) {
@@ -1571,7 +1568,6 @@ void nsWorkshopMenu_CollectPerksFromRecipe(const BGSConstructibleObject& arRecip
                 }
             }
         }
-        pitem = pitem->pNext;
     }
 }
 }   // namespace ns_nsWorkshopMenu_CollectPerksFromRecipe
@@ -7558,37 +7554,7 @@ extern "C" void* BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Acqu
 }   // namespace ns_BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Acquire_TESForm
 
 // @f4 0x140bff8c0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSPerk_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BGSPerk_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSPerk_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<BGSPerk*, BSScrapArrayAllocator>::Add(BGSPerk* const&);
 
 // @f4 0x140bff9f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask {
@@ -7654,23 +7620,7 @@ unsigned int BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask(Obje
 }   // namespace ns_BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask
 
 // @f4 0x140bffa80  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSPerk_BSScrapArrayAllocator_AddUninitialized {
-struct BGSPerk;  // BGSPerk
-class ScrapHeap;
-
-// BSTArray<BGSPerk*, BSScrapArrayAllocator>
-struct BGSPerkPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSPerkPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSPerk*));
-}
-}   // namespace ns_BSTArray_BGSPerk_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BGSPerk*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140bffac0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_DisplayItemModel {
@@ -7726,30 +7676,7 @@ void WorkshopMenuGeometry_BackgroundTaskFinishedLoading_Owner::WorkshopMenuGeome
 }
 
 // @f4 0x140bffb60  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSPerk_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BGSPerk_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BGSPerk_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSPerk_BSScrapArrayAllocator_Clear
+template void BSTArray<BGSPerk*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140bffb90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_DisplayItemModel {
@@ -8481,7 +8408,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Wor
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorkshopMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorkshopMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -8490,7 +8417,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Worksh
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorkshopMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorkshopMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorkshopMenu
 
@@ -8665,14 +8592,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_WorkshopMenu_g_pWorkshopMenuNameA_CreateMenu();
 
-uint64_t init_g_WorkshopMenuFactory()
+void init_g_WorkshopMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "WorkshopMenu", (void*)&TMenuFactory_WorkshopMenu_g_pWorkshopMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "WorkshopMenu", (void*)&TMenuFactory_WorkshopMenu_g_pWorkshopMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_WorkshopMenuFactory
 
@@ -8728,10 +8655,10 @@ void atexit_nsWorkshopMenu_strUpdateButtons();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "Update Buttons" string and schedules its release.  src: STRING "Update Buttons"
-int init_nsWorkshopMenu_strUpdateButtons()
+void init_nsWorkshopMenu_strUpdateButtons()
 {
     BSFixedString_ctor_char(&strUpdateButtons, "Update Buttons");
-    return atexit_atonexit(atexit_nsWorkshopMenu_strUpdateButtons);
+    atexit_atonexit(atexit_nsWorkshopMenu_strUpdateButtons);
 }
 }   // namespace ns_init_nsWorkshopMenu_strUpdateButtons
 

@@ -6965,7 +6965,7 @@ void** Scaleform_GFx_TextureGlyphData_TextureGlyphVisitor_scalar_deleting_dtor(v
 // @f4 0x142308ea0  Scaleform/kernel/sf_hash.h:1300
 uint64_t Scaleform_HashSetBase_add_ushort(uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint64_t Scaleform_Hash_Add_ushort(uint64_t self, uint64_t key, uint64_t value)
+void Scaleform_Hash_Add_ushort(uint64_t self, uint64_t key, uint64_t value)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -6975,8 +6975,7 @@ uint64_t Scaleform_Hash_Add_ushort(uint64_t self, uint64_t key, uint64_t value)
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(key);
     localState1.value2 = value;
     localState1.value1 = key;
-    const uint64_t callResult1 = Scaleform_HashSetBase_add_ushort(self, self, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(value1));
-    return callResult1;
+    Scaleform_HashSetBase_add_ushort(self, self, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(value1));
 }
 
 // @f4 0x142308ed0  Scaleform/kernel/sf_hash.h:1300
@@ -7045,7 +7044,7 @@ struct ResourceHandle {
     uint64_t pResource;
 };
 
-uint64_t Scaleform_GFx_TextureGlyphData_AddTexture_ResourceHandle(uint64_t self, uint64_t textureId, const ResourceHandle* rh)
+void Scaleform_GFx_TextureGlyphData_AddTexture_ResourceHandle(uint64_t self, uint64_t textureId, const ResourceHandle* rh)
 {
     struct LocalHelperState1 {
         uint32_t value1;
@@ -7079,17 +7078,17 @@ uint64_t Scaleform_GFx_TextureGlyphData_AddTexture_ResourceHandle(uint64_t self,
     pres.value2 = value911;
     localState2.value1 = textureId;
     localState2.value2 = reinterpret_cast<uintptr_t>(&pres);
-    const uint64_t callResult1181 = Scaleform_HashSetBase_Set_ResourcePtr(self + 0x38, self + 0x38, reinterpret_cast<uintptr_t>(&localState2));
+    Scaleform_HashSetBase_Set_ResourcePtr(self + 0x38, self + 0x38, reinterpret_cast<uintptr_t>(&localState2));
     const uint32_t value13 = pres.value1;
     if (value13 != 0) {
-        return callResult1181;
+        return;
     } else {
         const uint64_t value23 = pres.value2;
         if (value23 == 0) {
-            return callResult1181;
+            return;
         } else {
-            const uint64_t callResult1401 = Scaleform_GFx_Resource_Release(value23);
-            return callResult1401;
+            Scaleform_GFx_Resource_Release(value23);
+            return;
         }
     }
 }
@@ -7100,7 +7099,7 @@ uint64_t Scaleform_HashSetBase_Set_ResourcePtr(uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_GFx_Resource_Release(uint64_t);
 uint64_t Scaleform_GFx_Resource_AddRef(uint64_t);
 
-uint64_t Scaleform_GFx_TextureGlyphData_AddTexture_ImageResource(uint64_t self, uint64_t textureId, uint64_t pimageRes)
+void Scaleform_GFx_TextureGlyphData_AddTexture_ImageResource(uint64_t self, uint64_t textureId, uint64_t pimageRes)
 {
     struct LocalHelperState1 {
         uint32_t value1;
@@ -7119,17 +7118,17 @@ uint64_t Scaleform_GFx_TextureGlyphData_AddTexture_ImageResource(uint64_t self, 
     }
     localState2.value1 = textureId;
     localState2.value2 = reinterpret_cast<uintptr_t>(&localState1);
-    const uint64_t callResult691 = Scaleform_HashSetBase_Set_ResourcePtr(self + 0x38, self + 0x38, reinterpret_cast<uintptr_t>(&localState2));
+    Scaleform_HashSetBase_Set_ResourcePtr(self + 0x38, self + 0x38, reinterpret_cast<uintptr_t>(&localState2));
     const uint32_t value12 = localState1.value1;
     if (value12 != 0) {
-        return callResult691;
+        return;
     } else {
         const uint64_t value22 = localState1.value2;
         if (value22 == 0) {
-            return callResult691;
+            return;
         } else {
-            const uint64_t callResult911 = Scaleform_GFx_Resource_Release(value22);
-            return callResult911;
+            Scaleform_GFx_Resource_Release(value22);
+            return;
         }
     }
 }

@@ -889,7 +889,6 @@ public:
     unsigned int uiFlags;             // 0x43c
 };
 
-template <class T> class NiPointer { public: T* m_pObject; };
 extern NiPointer<PlayerCharacter> pPlayer;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -898,7 +897,7 @@ extern "C" float Calendar_GetHour(Calendar* apCalendar);
 unsigned int* AIProcess_GetCurrentFurnitureHandle(void* apProcess, unsigned int* apOutHandle);
 
 void Actor::SetPlayerTeammate(bool abValue, bool abCanDoFavor, bool abGivePlayerXP) {
-    if ((void*)this == pPlayer.m_pObject) {
+    if ((void*)this == pPlayer) {
         return;
     }
 
@@ -918,9 +917,9 @@ void Actor::SetPlayerTeammate(bool abValue, bool abCanDoFavor, bool abGivePlayer
     }
 
     if (abValue && !IsPlayerTeammate()) {
-        pPlayer.m_pObject->iTeammateCount++;
+        pPlayer->iTeammateCount++;
     } else if (!abValue && IsPlayerTeammate()) {
-        pPlayer.m_pObject->iTeammateCount--;
+        pPlayer->iTeammateCount--;
     }
 
     m_uFlags.SetBit(abValue, 0x4000000u);
@@ -953,7 +952,7 @@ void Actor::SetPlayerTeammate(bool abValue, bool abCanDoFavor, bool abGivePlayer
         return;
     }
     if (this == TESObjectREFR_pPlayerRefr) {
-        if (!pPlayer.m_pObject->GetUnderAIControl()) {
+        if (!pPlayer->GetUnderAIControl()) {
             return;
         }
         if (pCurrentProcess) {
@@ -1308,11 +1307,11 @@ void Actor::SetLastSeenTime(unsigned int updateTime)
 
     if (TESObjectREFR_HasLocationRefType(this, 0))
     {
-        int32_t uilastSeenTime = iLastSeenTime;
+        unsigned int uilastSeenTime = iLastSeenTime;
         BGSEncounterZone* pzone = TESObjectREFR_GetEncounterZone(this);
         if ((pzone && (pzone->Data_cFlags & 1)) || !TESObjectREFR_GetRefRespawns(this))
         {
-            uilastSeenTime = -1;
+            uilastSeenTime = 0xFFFFFFFF;
         }
         BGSLocation_SetRefMetaDataSeenTime(iFormID, uilastSeenTime);
     }
@@ -5916,9 +5915,9 @@ void* Actor_GetCurrentActorMover(void* owner, void* arg, float a, float b);
 void* ActorMover_SetLookAtTarget_NiPoint3(void* owner, void* arg, float a, float b, float c);
 
 // Prepares and then writes a description of the owner, threading the third value through unchanged.
-void* Actor_SetLookAtTarget_NiPoint3(Actor* owner, void* arPoint, float afAngleTolerance, float afNormalizedRotationSpeed, float afNormalizedRotationAcceleration)
+void Actor_SetLookAtTarget_NiPoint3(Actor* owner, void* arPoint, float afAngleTolerance, float afNormalizedRotationSpeed, float afNormalizedRotationAcceleration)
 {
-    return ActorMover_SetLookAtTarget_NiPoint3(Actor_GetCurrentActorMover(owner, arPoint, afAngleTolerance, afNormalizedRotationSpeed), arPoint, afAngleTolerance, afNormalizedRotationSpeed, afNormalizedRotationAcceleration);
+    ActorMover_SetLookAtTarget_NiPoint3(Actor_GetCurrentActorMover(owner, arPoint, afAngleTolerance, afNormalizedRotationSpeed), arPoint, afAngleTolerance, afNormalizedRotationSpeed, afNormalizedRotationAcceleration);
 }
 }   // namespace ns_Actor_SetLookAtTarget_NiPoint3
 
@@ -6123,7 +6122,8 @@ public:
 
     char pad00[0x128];
     IMovementState positionSource;
-    char pad148[0x1f0];
+    char pad148[0x1E8];
+    CombatController* spMovementController; // +0x318
     char pad318[8];
     CombatController* pCombatController;
 };
@@ -6133,7 +6133,7 @@ extern NiPoint3& CombatUtilities_CalculateHeadingVector(float heading, NiPoint3&
 // src: PC_PDB_2019 0x140dafcc0
 bool Actor::GetLookAtVector(NiPoint3& arVector) const
 {
-    CombatController* link = *(CombatController**)((uint8_t*)this + 0x318);
+    CombatController* link = this->spMovementController;
     bool result = false;
     if (link) {
         IMovementQueryState* pqueryState = link->GetInterface(IMovementQueryState_TypeString);
@@ -15791,14 +15791,14 @@ extern "C" void Actor_WornArmorChanged(Actor* self, layout::BGSObjectInstance* a
 uint64_t TESObjectREFR_SendContainerChangedEvent_uint(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint16_t);
 uint64_t CombatController_SetInventoryDirty(CombatController*, uint8_t);
 
-uint64_t Actor_SendContainerChangedEvent(Actor* self, uint64_t apOldContainer, uint64_t apNewContainer, uint64_t apBaseObject, uint64_t aiCount, uint64_t auiReferenceFormID, uint64_t ausUniqueID)
+void Actor_SendContainerChangedEvent(Actor* self, uint64_t apOldContainer, uint64_t apNewContainer, uint64_t apBaseObject, uint64_t aiCount, uint64_t auiReferenceFormID, uint64_t ausUniqueID)
 {
-    const uint64_t callResult1 = TESObjectREFR_SendContainerChangedEvent_uint(reinterpret_cast<uint64_t>(self), apOldContainer, apNewContainer, apBaseObject, static_cast<uint32_t>(aiCount), static_cast<uint32_t>(auiReferenceFormID), static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausUniqueID))));
+    TESObjectREFR_SendContainerChangedEvent_uint(reinterpret_cast<uint64_t>(self), apOldContainer, apNewContainer, apBaseObject, static_cast<uint32_t>(aiCount), static_cast<uint32_t>(auiReferenceFormID), static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausUniqueID))));
     CombatController* value2 = self->pCombatController;
     if (value2 == 0) {
-        return callResult1;
+        return;
     }
-    return CombatController_SetInventoryDirty(value2, 1);
+    CombatController_SetInventoryDirty(value2, 1);
 }
 
 // @f4 0x140dc1320  game/ai/Actor.cpp:18079
@@ -16236,13 +16236,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
 {
@@ -16313,14 +16306,14 @@ bool Actor::ShouldRespondToActorCollision(const MovementMessageActorCollision&,
         goto fail;
     if (((::Actor *)this)->IsInCombat())
         goto fail;
-    if (!aspOtherActor.m_pObject)
+    if (!aspOtherActor.getPtr())
         goto fail;
     if (!(pCurrentProcess->GetFollowTarget() == hPlayer
         || !pRace || pRace->Data_eRaceSize < 2
         || (void *)((::Actor *)this)->GetVisualsRace() == PowerArmor::GetPowerArmorRace()))
         goto fail;
     {
-        const char* pState = (const char*)aspOtherActor.m_pObject + 0x128;
+        const char* pState = (const char*)aspOtherActor.getPtr() + 0x128;
         if (((ActorState *)pState)->DoGetSprinting())
             return true;
         if (!GetMoving())
@@ -18882,15 +18875,8 @@ void CachedUtils_SetCachedRadius(const Actor& arOwner, float afRadius)
 // @f4 0x140dc5d40  game/ai/Actor.cpp:477
 namespace ns_CachedUtils_SetCachedWidth {
 
-struct Actor;
 struct AIProcess;
 struct Type2_58;
-
-struct Actor
-{
-	char pad00[0x300];
-	AIProcess* pCurrentProcess;
-};
 
 struct AIProcess
 {
@@ -18921,15 +18907,8 @@ void CachedUtils_SetCachedWidth(const Actor& arOwner, float afWidth)
 // @f4 0x140dc5d70  game/ai/Actor.cpp:483
 namespace ns_CachedUtils_SetCachedLength {
 
-struct Actor;
 struct AIProcess;
 struct Type2_58;
-
-struct Actor
-{
-	char pad00[0x300];
-	AIProcess* pCurrentProcess;
-};
 
 struct AIProcess
 {
@@ -18960,15 +18939,8 @@ void CachedUtils_SetCachedLength(const Actor& arOwner, float afLength)
 // @f4 0x140dc5da0  game/ai/Actor.cpp:489
 namespace ns_CachedUtils_SetCachedForwardLength {
 
-struct Actor;
 struct AIProcess;
 struct Type2_58;
-
-struct Actor
-{
-	char pad00[0x300];
-	AIProcess* pCurrentProcess;
-};
 
 struct AIProcess
 {
@@ -18999,15 +18971,8 @@ void CachedUtils_SetCachedForwardLength(const Actor& arOwner, float afLength)
 // @f4 0x140dc5dd0  game/ai/Actor.cpp:495
 namespace ns_CachedUtils_SetCachedEyeLevel {
 
-struct Actor;
 struct AIProcess;
 struct Type2_58;
-
-struct Actor
-{
-	char pad00[0x300];
-	AIProcess* pCurrentProcess;
-};
 
 struct AIProcess
 {
@@ -20543,7 +20508,6 @@ int32_t Handler::Actor_lambda_a33f43eb_operator_call(EquippedWeapon* arEquippedW
 // @f4 0x140dc76e0  game/ai/Actor.cpp:11564
 namespace ns_Actor_lambda_aaae007d_operator_call {
 struct EquippedItem;
-struct TESForm;
 struct BGSObjectInstance;
 struct Object;
 class TBO_InstanceData;
@@ -20553,12 +20517,6 @@ struct EquippedItem
 	TESForm* Item_pObject;
 	char pad08[0x8];
 	unsigned __int64 pEquipSlot;
-};
-
-struct TESForm
-{
-	char pad00[0x1a];
-	unsigned char cFormType;
 };
 
 struct BGSObjectInstance
@@ -20917,13 +20875,6 @@ struct TESObjectCELL {
     uint8_t cCellState;   // +0x44
 };
 
-// The object whose position is looked up: the float pair at +0xd0.
-// src: reasoned name
-struct Actor {
-    char pad00[0xd0];
-    float m_fX;   // +0xd0
-    float data_Location_y;   // +0xd4
-};
 
 // Resolves the lookup source for the object.  src: reasoned name
 extern "C" LookupSource* TESObjectREFR_GetWorldSpace(void* pObject);
@@ -20941,7 +20892,7 @@ bool Actor_lambda_4e2f16ef_operator_call(void* unused, Actor* apRider)
     if (pworld == NULL)
         return false;
 
-    TESObjectCELL* pnewCell = TESWorldSpace_GetCellFromWorldCoord(pworld, &apRider->m_fX);
+    TESObjectCELL* pnewCell = TESWorldSpace_GetCellFromWorldCoord(pworld, &apRider->data.Location.x);
     if (pnewCell != NULL && pnewCell->cCellState == 8) return true;
     return false;
 }
@@ -20959,13 +20910,6 @@ struct TESObjectCELL {
 // Lookup source returned by TESObjectREFR_GetWorldSpace.
 struct LookupSource;
 
-// Owner of the position tested by the lookup; the position sits at +0xD0.
-// src: reasoned (staging file, no RTTI available)
-struct Actor {
-    uint8_t unknown_00[0xD0];
-    float   data_Location_x;   // +0xD0
-    float   data_Location_y;   // +0xD4
-};
 
 LookupSource* TESObjectREFR_GetWorldSpace(Actor* owner);
 TESObjectCELL* TESWorldSpace_GetCellFromWorldCoord(LookupSource* source, float* position);
@@ -20975,7 +20919,7 @@ bool Actor_lambda_4e2f16ef_helper_func_cdecl(Actor* apRider)
     if (apRider != 0) {
         LookupSource* source = TESObjectREFR_GetWorldSpace(apRider);
         if (source != 0) {
-            TESObjectCELL* record = TESWorldSpace_GetCellFromWorldCoord(source, &apRider->data_Location_x);
+            TESObjectCELL* record = TESWorldSpace_GetCellFromWorldCoord(source, &apRider->data.Location.x);
             if (record != 0 && record->cCellState == 8)
                 return true;
         }

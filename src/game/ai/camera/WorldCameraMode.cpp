@@ -1138,35 +1138,30 @@ void WorldCameraMode::ReturnWorldToNormal()
         {
             do
             {
-                uint32_t column = 0;
-                if (((GridCellArray*)grid)->iDimension != 0)
+                for (uint32_t column = 0; column < ((GridCellArray*)grid)->iDimension; ++column)
                 {
-                    do
+                    void** entry = GridCellArray_Get(grid, row, column);
+                    void* gridCell = *entry;
+                    if (gridCell != 0 && ((TESObjectCELL*)gridCell)->cCellState == 8)
                     {
-                        void** entry = GridCellArray_Get(grid, row, column);
-                        void* gridCell = *entry;
-                        if (gridCell != 0 && ((TESObjectCELL*)gridCell)->cCellState == 8)
+                        uint32_t* indices = &WorldCameraMode_CulledCellNodes;
+                        uint64_t count = cullCount;
+                        do
                         {
-                            uint32_t* indices = &WorldCameraMode_CulledCellNodes;
-                            uint64_t count = cullCount;
-                            do
+                            uint32_t index = *indices;
+                            void* node3D = TESObjectCELL_Get3D(gridCell);
+                            if (node3D != 0 && index < *(uint16_t*)((uint8_t*)node3D + 0x132))
                             {
-                                uint32_t index = *indices;
-                                void* node3D = TESObjectCELL_Get3D(gridCell);
-                                if (node3D != 0 && index < *(uint16_t*)((uint8_t*)node3D + 0x132))
+                                void* nodes = *(void**)((uint8_t*)node3D + 0x128);
+                                void* node = *(void**)((uint8_t*)nodes + (uintptr_t)index * 8);
+                                if (node != 0)
                                 {
-                                    void* nodes = *(void**)((uint8_t*)node3D + 0x128);
-                                    void* node = *(void**)((uint8_t*)nodes + (uintptr_t)index * 8);
-                                    if (node != 0)
-                                    {
-                                        CullNode(node);
-                                    }
+                                    CullNode(node);
                                 }
-                                ++indices;
-                            } while (--count != 0);
-                        }
-                        ++column;
-                    } while (column < ((GridCellArray*)grid)->iDimension);
+                            }
+                            ++indices;
+                        } while (--count != 0);
+                    }
                 }
                 ++row;
             } while (row < ((GridCellArray*)grid)->iDimension);
@@ -1707,7 +1702,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Wor
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorldCameraMode() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorldCameraMode() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1716,7 +1711,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorldC
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorldCameraMode);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorldCameraMode);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorldCameraMode
 

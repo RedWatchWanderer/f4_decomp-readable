@@ -695,9 +695,9 @@ class BSNavmesh;
 void* BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2(void* object, uint16_t from, uint16_t to, void* first, void* second);
 
 // Calls BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2 with the same 16-bit id as both its start and end ids.
-void* BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge(void* apNavmesh, uint16_t ausCoverEdgeIndex, void* arLeftVertex, void* arRightVertex)
+void BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge(void* apNavmesh, uint16_t ausCoverEdgeIndex, void* arLeftVertex, void* arRightVertex)
 {
-    return BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2(apNavmesh, ausCoverEdgeIndex, ausCoverEdgeIndex, arLeftVertex, arRightVertex);
+    BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2(apNavmesh, ausCoverEdgeIndex, ausCoverEdgeIndex, arLeftVertex, arRightVertex);
 }
 }   // namespace ns_BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge
 

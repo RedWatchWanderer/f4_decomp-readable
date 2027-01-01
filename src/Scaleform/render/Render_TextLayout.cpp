@@ -1244,22 +1244,14 @@ extern "C" void Scaleform_Render_TextLayout_Clear(TextLayout* self)
         } while (i < self->FontCount);
     }
 
-    i = 0;
-    if (self->ImageCount > 0) {
-        do {
-            void* p = self->pImages[i];
-            void** vtbl = *reinterpret_cast<void***>(p);
-            reinterpret_cast<Scaleform::Render::Image*>(p)->Release();
-            ++i;
-        } while (i < self->ImageCount);
+    for (i = 0; i < self->ImageCount; ++i) {
+        void* p = self->pImages[i];
+        void** vtbl = *reinterpret_cast<void***>(p);
+        reinterpret_cast<Scaleform::Render::Image*>(p)->Release();
     }
 
-    i = 0;
-    if (self->RefCntCount > 0) {
-        do {
-            Scaleform_RefCountImpl_Release(self->pRefCntData[i]);
-            ++i;
-        } while (i < self->RefCntCount);
+    for (i = 0; i < self->RefCntCount; ++i) {
+        Scaleform_RefCountImpl_Release(self->pRefCntData[i]);
     }
 
     if (self->Data_Data_Size > 0 && (self->Data_Data_Policy & ~1ULL) > 0) {

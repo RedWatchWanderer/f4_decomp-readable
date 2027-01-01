@@ -1169,14 +1169,6 @@ bool BSTBinaryHeap_AdjustPriorityHelper_NiPointer(BSTBinaryHeap_NiPointer_ActorK
 // @f4 0x140f61610  bscore/bstbinaryheap.inl:270
 namespace ns_BSTBinaryHeap_AdjustPriorityImpl_NiPointer {
 // A pointer that keeps the object it holds alive.  src: RTTI
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject; // 0x00
-
-    T* operator->() const { return m_pObject; }
-};
 
 
 
@@ -1211,7 +1203,7 @@ bool BSTBinaryHeap<NiPointer<ActorKnowledge>, ActorKnowledgeCompare, BSTArrayHea
     uint32_t uiIndex = (uint32_t)-1;
     for (uint32_t i = 0; i < uiHeapSize && uiIndex == (uint32_t)-1; i++)
     {
-        if (HeapArray[i].m_pObject == arElement.m_pObject)
+        if (HeapArray[i].getPtr() == arElement.getPtr())
             uiIndex = i;
     }
 
@@ -1993,7 +1985,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Det
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2002,7 +1994,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Detect
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionManager
 

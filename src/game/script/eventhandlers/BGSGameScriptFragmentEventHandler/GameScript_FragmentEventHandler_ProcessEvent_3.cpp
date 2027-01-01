@@ -1,23 +1,15 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <functional>
 #include "BSHandleRefObject.h"
 #include "BSTSingletonSDM.h"
+#include "BSFixedString.h"
 
 class ScrapHeap
 {
 public:
     void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arRhs);
-
-    void* pData;
 };
 
 template <class T>

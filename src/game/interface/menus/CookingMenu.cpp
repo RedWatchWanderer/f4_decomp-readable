@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/CookingMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <memory>
 #include "BSTArray.h"
@@ -37,6 +38,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0, class T1> struct BSTTuple;
@@ -2045,82 +2048,13 @@ void* WorkbenchMenuBase_ModChoiceData_scalar_deleting_dtor(void* apArg1, int apA
 }   // namespace ns_WorkbenchMenuBase_ModChoiceData_scalar_deleting_dtor
 
 // @f4 0x140b13fd0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<TutorialEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<TutorialEvent>* const&);
 
 // @f4 0x140b14030  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BGSConstructibleObject*, BSTArrayHeapAllocator>::Add(BGSConstructibleObject* const&);
 
 // @f4 0x140b14090  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Add_CookingMenu {
-// BSTTuple<NiAVObject*,BGSKeyword*>
-struct BSTTupleNiAVObjectBGSKeyword {
-    BSTTupleNiAVObjectBGSKeyword(const BSTTupleNiAVObjectBGSKeyword& other)
-    {
-        value0 = other.value0;
-        value1 = other.value1;
-    }
-
-    uint64_t value0;
-    uint64_t value1;
-};
-
-// BSTArray<BSTTuple<NiAVObject*,BGSKeyword*>, BSTArrayHeapAllocator>
-struct BSTTupleNiAVObjectBGSKeywordArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BSTTupleNiAVObjectBGSKeyword& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleNiAVObjectBGSKeywordArray::Add(const BSTTupleNiAVObjectBGSKeyword& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleNiAVObjectBGSKeyword));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTTupleNiAVObjectBGSKeyword*>(data)[iindex]) BSTTupleNiAVObjectBGSKeyword(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Add_CookingMenu
+template unsigned int BSTArray<BSTTuple<NiAVObject*,BGSKeyword const*>, BSTArrayHeapAllocator>::Add(const BSTTuple<NiAVObject*,BGSKeyword const*>&);
 
 // @f4 0x140b14100  bscore/BSTArray.inl:584
 namespace ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Add {
@@ -2158,139 +2092,30 @@ uint32_t BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Add(BSTA
 }   // namespace ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Add
 
 // @f4 0x140b14180  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_TutorialEvent {
-struct BSTEventSinkTutorialEvent;  // BSTEventSink<TutorialEvent>
-
-// BSTArray<BSTEventSink<TutorialEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTutorialEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkTutorialEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTutorialEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_TutorialEvent
+template unsigned int BSTArray<BSTEventSink<TutorialEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b141c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSConstructibleObject;  // BGSConstructibleObject
-
-// BSTArray<BGSConstructibleObject*, BSTArrayHeapAllocator>
-struct BGSConstructibleObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSConstructibleObjectPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSConstructibleObject*));
-}
-}   // namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BGSConstructibleObject*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b14200  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_NiAVObject_BGSKeyword {
-struct BSTTupleNiAVObjectBGSKeyword;  // BSTTuple<NiAVObject*,BGSKeyword*>
-
-// BSTArray<BSTTuple<NiAVObject*,BGSKeyword*>, BSTArrayHeapAllocator>
-struct BSTTupleNiAVObjectBGSKeywordArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleNiAVObjectBGSKeywordArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<NiAVObject*,BGSKeyword*>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_NiAVObject_BGSKeyword
+template unsigned int BSTArray<BSTTuple<NiAVObject*,BGSKeyword const*>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b14240  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_WorkbenchMenuBase {
-struct WorkbenchMenuBase_ModChoiceData;  // WorkbenchMenuBase::ModChoiceData
-
-// BSTArray<WorkbenchMenuBase::ModChoiceData, BSTArrayHeapAllocator>
-struct WorkbenchMenuBase_ModChoiceDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ModChoiceData {
+    uint64_t f[7];   // size 0x38
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t WorkbenchMenuBase_ModChoiceDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 56  /* sizeof(WorkbenchMenuBase::ModChoiceData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_WorkbenchMenuBase
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_WorkbenchMenuBase::ModChoiceData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b14280  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkTutorialEvent;  // BSTEventSink<TutorialEvent>
-
-// BSTArray<BSTEventSink<TutorialEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTutorialEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTutorialEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<TutorialEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140b142b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_Clear {
-struct BGSConstructibleObject;  // BGSConstructibleObject
-
-// BSTArray<BGSConstructibleObject*, BSTArrayHeapAllocator>
-struct BGSConstructibleObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSConstructibleObjectPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSConstructibleObject*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140b142e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Clear {
-struct BSTTupleNiAVObjectBGSKeyword;  // BSTTuple<NiAVObject*,BGSKeyword*>
-
-// BSTArray<BSTTuple<NiAVObject*,BGSKeyword*>, BSTArrayHeapAllocator>
-struct BSTTupleNiAVObjectBGSKeywordArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleNiAVObjectBGSKeywordArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTTuple<NiAVObject*,BGSKeyword const*>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140b14310  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Clear {
@@ -2398,17 +2223,7 @@ void WorkbenchMenuBase_HandleEvent_MouseMoveEvent(WorkbenchMenuBase* self) { sel
 }   // namespace ns_WorkbenchMenuBase_HandleEvent_MouseMoveEvent
 
 // @f4 0x140b144e0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSTEventSink<TutorialEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140b14510  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TutorialEvent_Notify {
@@ -2581,19 +2396,7 @@ void SetByteAt558To1(uint8_t* fields) {
 }
 
 // @f4 0x140b14850  bscore/BSTArray.inl:1146
-void BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<BSTEventSink<TutorialEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140b148e0  game/interface/menus/ExamineMenu.h:269
 namespace ns_ExamineMenu_ShouldInitToFirstMod {
@@ -2695,7 +2498,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Coo
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CookingMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CookingMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2704,7 +2507,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Cookin
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CookingMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CookingMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CookingMenu
 

@@ -1,4 +1,7 @@
 // Functions of game/ai/combat/CombatArea in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "AITimer.h"
 #include "NiPoint2.h"
@@ -426,21 +429,6 @@ bool CombatAreaShape::CheckLocation(const BSPathingLocation& arPathingLocation, 
 
 // @f4 0x140ffb6b0  game/ai/combat/CombatArea.cpp:180
 namespace ns_CombatAreaShape_CheckStraightLine {
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3& operator=(const NiPoint3& arRhs) { x = arRhs.x; y = arRhs.y; z = arRhs.z; return *this; }
-    NiPoint3 operator+(const NiPoint3& arRhs) const { return NiPoint3(x + arRhs.x, y + arRhs.y, z + arRhs.z); }
-    NiPoint3 operator-(const NiPoint3& arRhs) const { return NiPoint3(x - arRhs.x, y - arRhs.y, z - arRhs.z); }
-    NiPoint3 operator*(float fScale) const { return NiPoint3(x * fScale, y * fScale, z * fScale); }
-    float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 
 class CombatController;
@@ -1279,7 +1267,7 @@ static __forceinline void Help_1(BGSSaveGameBuffer*& apArg2, int& value22, int& 
     value23 = value20;
 }
 
-void* CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGameBuffer* apSaveGameBuffer)
+void CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     __declspec(align(16)) NiPointer_TESObjectREFR tmp;
 
@@ -1343,7 +1331,6 @@ void* CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGam
     void* __restrict value24 = apSaveGameBuffer->Buffer;
     (*(int*)((uint8_t*)apSaveGameBuffer->Buffer + ((unsigned int)apSaveGameBuffer->iBufferPosition))) = value23;
     apSaveGameBuffer->iBufferPosition = value22;
-    return value24;
 }
 }   // namespace ns_CombatAreaHoldPosition_SaveGame
 
@@ -6019,7 +6006,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatArea() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatArea() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -6028,7 +6015,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatArea);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatArea);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatArea
 
@@ -6268,10 +6255,10 @@ void atexit_registerCombatAreaHoldPosition();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatAreaHoldPosition()
+void init_registerCombatAreaHoldPosition()
 {
     AutoRegisterCombatObject_CombatAreaHoldPosition_ctor(&registerCombatAreaHoldPosition);
-    return atexit_atonexit(atexit_registerCombatAreaHoldPosition);
+    atexit_atonexit(atexit_registerCombatAreaHoldPosition);
 }
 }   // namespace ns_init_registerCombatAreaHoldPosition
 
@@ -6284,10 +6271,10 @@ void atexit_registerCombatAreaReference();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatAreaReference()
+void init_registerCombatAreaReference()
 {
     AutoRegisterCombatObject_CombatAreaReference_ctor(&registerCombatAreaReference);
-    return atexit_atonexit(atexit_registerCombatAreaReference);
+    atexit_atonexit(atexit_registerCombatAreaReference);
 }
 }   // namespace ns_init_registerCombatAreaReference
 
@@ -6300,10 +6287,10 @@ void atexit_registerCombatAreaShape();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatAreaShape()
+void init_registerCombatAreaShape()
 {
     AutoRegisterCombatObject_CombatAreaShape_ctor(&registerCombatAreaShape);
-    return atexit_atonexit(atexit_registerCombatAreaShape);
+    atexit_atonexit(atexit_registerCombatAreaShape);
 }
 }   // namespace ns_init_registerCombatAreaShape
 
@@ -6316,10 +6303,10 @@ void atexit_registerCombatAreaStandard();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatAreaStandard()
+void init_registerCombatAreaStandard()
 {
     AutoRegisterCombatObject_CombatAreaStandard_ctor(&registerCombatAreaStandard);
-    return atexit_atonexit(atexit_registerCombatAreaStandard);
+    atexit_atonexit(atexit_registerCombatAreaStandard);
 }
 }   // namespace ns_init_registerCombatAreaStandard
 

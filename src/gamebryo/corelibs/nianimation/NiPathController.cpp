@@ -545,7 +545,7 @@ public:
     virtual uint64_t SaveLinkID(uint64_t) = 0;
 };
 
-uint64_t NiPathController_SaveBinary(NiPathController* self, NiStream* kStream)
+void NiPathController_SaveBinary(NiPathController* self, NiStream* kStream)
 {
     NiTimeController_SaveBinary();
     kStream->m_pkOstr->Write(&self->m_uFlags, 2);
@@ -556,7 +556,7 @@ uint64_t NiPathController_SaveBinary(NiPathController* self, NiStream* kStream)
     NiPosData* value23 = self->m_spPathData.m_pObject;
     reinterpret_cast<DispatchInterface141c407e0_bd*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value23));
     NiFloatData* value26 = self->m_spPctData.m_pObject;
-    return reinterpret_cast<DispatchInterface141c407e0_d9*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value26));
+    reinterpret_cast<DispatchInterface141c407e0_d9*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value26));
 }
 }   // namespace ns_NiPathController_SaveBinary
 
@@ -1322,13 +1322,6 @@ public:
     unsigned char keySize;
 };
 
-template<class T> class NiPointer
-{
-public:
-    T* ptr;
-};
-
-
 class NiPathController : public NiTimeController
 {
 protected:
@@ -1350,11 +1343,11 @@ NiPoint3 NiPathController::GenPathInterp(int iI1, int iI2, float fNormTime)
     int type;
     unsigned char ucSize;
     const NiPosKey* pkPathKeys;
-    if (m_spPathData.ptr)
+    if (m_spPathData)
     {
-        type = m_spPathData.ptr->interpolationType;
-        ucSize = m_spPathData.ptr->keySize;
-        pkPathKeys = m_spPathData.ptr->keys;
+        type = m_spPathData->interpolationType;
+        ucSize = m_spPathData->keySize;
+        pkPathKeys = m_spPathData->keys;
     }
     else
     {

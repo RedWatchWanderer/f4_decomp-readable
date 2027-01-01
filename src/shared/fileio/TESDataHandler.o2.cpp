@@ -1,4 +1,5 @@
 // Functions of shared/fileio/TESDataHandler in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -43,6 +44,8 @@
 #include "layout/BSTScatterTableKernel_unsigned_int_bool.h"
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/BSTSmartPointer_Stack.h"
+#include "BSScrapArray.h"
+#include "BSTArray.inl"
 
 // @f4 0x140128760  bsresource/BSResourceEntryDB.h:966
 namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BShkbHkxDB {
@@ -1382,9 +1385,9 @@ struct StreamBase
 
 long StreamBase::IncRef()
 {
-    long uiwitness = uiFlags;
+    unsigned int uiwitness = uiFlags;
     long comparand;
-    long uinewval;
+    unsigned int uinewval;
     long result;
     do
     {
@@ -1434,72 +1437,16 @@ void BSTSingletonSDMBase_InitSDM_Calendar()
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_Calendar
 
 // @f4 0x1401295a0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_TESFile_BSScrapArrayAllocator_InitialReserve {
-extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_TESFile_BSScrapArrayAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_TESFile_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<TESFile*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1401295e0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_InitialReserve {
-extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_BSFixedString_BSTArrayHeapAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<BSFixedString, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1401296a0  bscore/BSTArray.inl:745
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_Insert {
-// Array object: the allocator (block pointer and capacity) followed by the element count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_TESForm_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (bres) {
-        void** element = static_cast<void**>(array->allocator.data) + aiIndex;
-        if (element != nullptr) {
-            *element = *aValue;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_Insert
+template bool BSTArray<TESForm*, BSTArrayHeapAllocator>::Insert(unsigned int, TESForm* const&);
 
 // @f4 0x140129710  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_TESForm_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_TESForm_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
-}
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<TESForm*, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1401297b0  bscore/BSSimpleList.inl:46
 struct Pair {
@@ -1730,79 +1677,18 @@ bool TESForm_Load(const BGSStoryManagerTreeForm*)
 }
 
 // @f4 0x140129ae0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BGSHotloadCompletedEvent {
-struct BSTEventSinkBGSHotloadCompletedEvent;  // BSTEventSink<BGSHotloadCompletedEvent>
-
-// BSTArray<BSTEventSink<BGSHotloadCompletedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSHotloadCompletedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSHotloadCompletedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSHotloadCompletedEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BGSHotloadCompletedEvent
+template void BSTArray<BSTEventSink<BGSHotloadCompletedEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140129b10  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_TESDataHandlerPostBuildFileListEvent {
-struct BSTEventSinkTESDataHandlerPostBuildFileListEvent;  // BSTEventSink<TESDataHandlerPostBuildFileListEvent>
-
-// BSTArray<BSTEventSink<TESDataHandlerPostBuildFileListEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTESDataHandlerPostBuildFileListEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESDataHandlerPostBuildFileListEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESDataHandlerPostBuildFileListEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_TESDataHandlerPostBuildFileListEvent
+struct TESDataHandlerPostBuildFileListEvent;
+template void BSTArray<BSTEventSink<TESDataHandlerPostBuildFileListEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140129b40  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_NavMesh_BSScrapArrayAllocator_MoveItems {
-extern "C" {
-    void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
-}
-
-void BSTArray_NavMesh_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    void* param_rax = self;
-    void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
-
-    uint32_t stack_28 = 8;
-    uint32_t stack_20 = aiCount;
-    uint32_t arg_r8 = aiSrcIndex;
-    uint32_t arg_rdx = aiDestIndex;
-
-    BSTArrayBase_MoveItems(
-        (BSTArrayBase*)((uint8_t*)self + 0x18),
-        param_rdx_deref,
-        arg_rdx,
-        arg_r8,
-        stack_20,
-        stack_28
-    );
-}
-}   // namespace ns_BSTArray_NavMesh_BSScrapArrayAllocator_MoveItems
+class NavMesh;
+template void BSTArray<NavMesh*, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140129b70  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_TESFile_BSTArrayHeapAllocator_MoveItems {
-struct TESFile;  // TESFile
-
-// BSTArray<TESFile*, BSTArrayHeapAllocator>
-struct TESFilePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void TESFilePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(TESFile*));
-}
-}   // namespace ns_BSTArray_TESFile_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<TESFile*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140129ba0  gamebryo/corelibs/nimain/nitpointerlistbase.inl:43
 namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_NewItem {
@@ -2917,7 +2803,7 @@ extern "C" NavMeshObstacleCoverManager BSTSingletonImplicit_NavMeshObstacleCover
 // src: PDB 1.10.155 BSTSingletonImplicit<NavMeshObstacleCoverManager>::QInstance
 extern "C" NavMeshObstacleCoverManager* BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance()
 {
-    long witness = BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance_initBarrier;
+    unsigned int witness = BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance_initBarrier;
     if (witness != 2)
     {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance_initBarrier, 1, 0);
@@ -3624,44 +3510,10 @@ void BSSimpleList_TESFile_Remove(BSSimpleList_TESFile_ptr* list, void* const* it
 }   // namespace ns_BSSimpleList_TESFile_Remove
 
 // @f4 0x14012b8a0  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_TESFile_BSTArrayHeapAllocator_Remove {
-void BSTArray_TESFile_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (aiHowMany == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
-                                  array->elements.size - aiIndex - aiHowMany, 8);
-        array->elements.size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_TESFile_BSTArrayHeapAllocator_Remove
+template void BSTArray<TESFile*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x14012b900  bscore/BSTArray.inl:1040
-void BSTArray_TESForm_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<TESForm*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x14012b960  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_TESFile_RemoveAll {
@@ -4000,81 +3852,25 @@ int BSTScatterTableBase_RemoveAtImpl_BSFixedString_BSTSmartPointer_BSResource_TE
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFixedString_BSTSmartPointer_BSResource_TESDataHandler_2
 
 // @f4 0x14012be70  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BGSHotloadCompletedEvent {
-struct BSTEventSinkBGSHotloadCompletedEvent;  // BSTEventSink<BGSHotloadCompletedEvent>
-
-// BSTArray<BSTEventSink<BGSHotloadCompletedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSHotloadCompletedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_BGSHotloadCompletedEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSHotloadCompletedEventPtrArray::BSTArray_RemoveFast_BGSHotloadCompletedEvent(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBGSHotloadCompletedEvent*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BGSHotloadCompletedEvent
+template void BSTArray<BSTEventSink<BGSHotloadCompletedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14012bed0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_TESDataHandlerPostBuildFileListEvent {
-struct BSTEventSinkTESDataHandlerPostBuildFileListEvent;  // BSTEventSink<TESDataHandlerPostBuildFileListEvent>
-
-// BSTArray<BSTEventSink<TESDataHandlerPostBuildFileListEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTESDataHandlerPostBuildFileListEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESDataHandlerPostBuildFileListEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESDataHandlerPostBuildFileListEventPtrArray::BSTArray_RemoveFast_TESDataHandlerPostBuildFileListEvent(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESDataHandlerPostBuildFileListEvent*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_TESDataHandlerPostBuildFileListEvent
+struct TESDataHandlerPostBuildFileListEvent;
+template void BSTArray<BSTEventSink<TESDataHandlerPostBuildFileListEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14012bf30  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_NavMesh_BSScrapArrayAllocator_RemoveFast {
-struct ScrapHeap;
-struct ArrayEntry;
-
-struct ScrapPointerArray
-{
-    ScrapHeap* heap;
-    ArrayEntry** entries;
-    uint32_t capacity;
-    uint32_t allocatorFlags;
-    uint32_t count;
-
-    void BSTArray_NavMesh_BSScrapArrayAllocator_RemoveFast(uint32_t first, uint32_t removed);
-};
-
-void BSTArrayBase_MoveItems(uint32_t* size, ArrayEntry** entries, uint32_t destination,
-    uint32_t source, uint32_t moveCount, uint32_t elementSize);
-
-void ScrapPointerArray::BSTArray_NavMesh_BSScrapArrayAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    const uint32_t trailingCount = count - aiIndex - aiHowMany;
-    const uint32_t moveCount = trailingCount < aiHowMany ? trailingCount : aiHowMany;
-    BSTArrayBase_MoveItems(&count, entries, aiIndex, count - moveCount, moveCount, sizeof(ArrayEntry*));
-    count -= aiHowMany;
-}
-}   // namespace ns_BSTArray_NavMesh_BSScrapArrayAllocator_RemoveFast
+class NavMesh;
+template void BSTArray<NavMesh*, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14012bf90  shared/fileio/TESFile.h:746
 namespace ns_TESFileCollection_RemoveFile {
 extern bool RemoveFirstEqual_TESFile_BSTArrayHeapAllocator_TESFile(void *collection, void **value);
 
 // src: reasoned attempt to process a value in either of two collections.
-bool TryProcessInEitherCollection(void *owner, void *apFile) {
+void TryProcessInEitherCollection(void *owner, void *apFile) {
   bool processed = RemoveFirstEqual_TESFile_BSTArrayHeapAllocator_TESFile(owner, &apFile);
   if (!processed)
     processed = RemoveFirstEqual_TESFile_BSTArrayHeapAllocator_TESFile(static_cast<uint8_t *>(owner) + 0x18, &apFile);
-  return processed;
 }
 }   // namespace ns_TESFileCollection_RemoveFile
 
@@ -4862,7 +4658,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESDataHandler() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESDataHandler() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4871,7 +4667,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESDat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESDataHandler);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESDataHandler);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESDataHandler
 
@@ -4880,8 +4676,8 @@ namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManag
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESDataHandler(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESDataHandler(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESDataHandler
 
@@ -4890,8 +4686,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESDa
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESDataHandler;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESDataHandler(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESDataHandler);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESDataHandler(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESDataHandler);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESDataHandler
 
@@ -4900,8 +4696,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESDataHandler;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESDataHandler(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESDataHandler);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESDataHandler(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESDataHandler);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESDataHandler
 
@@ -4910,8 +4706,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESDat
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESDataHandler;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESDataHandler(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESDataHandler);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESDataHandler(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESDataHandler);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESDataHandler
 
@@ -4920,8 +4716,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryD
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESDataHandler;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESDataHandler(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESDataHandler);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESDataHandler(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESDataHandler);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESDataHandler
 
@@ -4930,8 +4726,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESDataHand
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESDataHandler;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESDataHandler(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESDataHandler);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESDataHandler(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESDataHandler);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESDataHandler
 
@@ -4939,8 +4735,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESDataHandler(voi
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESDataHandler;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESDataHandler(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESDataHandler);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESDataHandler(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESDataHandler);
 }
 
 // @f4 0x1429a9950  bsresource/bsresourcestreamer.h:162
@@ -4948,8 +4744,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESDataH
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESDataHandler;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESDataHandler(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESDataHandler);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESDataHandler(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESDataHandler);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESDataHandler
 
@@ -4958,8 +4754,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESDataHandler
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESDataHandler;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESDataHandler(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESDataHandler);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESDataHandler(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESDataHandler);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESDataHandler
 
@@ -4968,8 +4764,8 @@ namespace ns_init_TESDataHandler_spBarterContainer {
 extern uint8_t atexit_TESDataHandler_spBarterContainer;
 void* atexit_atonexit(void*);
 
-void* init_TESDataHandler_spBarterContainer(void) {
-    return atexit_atonexit(&atexit_TESDataHandler_spBarterContainer);
+void init_TESDataHandler_spBarterContainer(void) {
+    atexit_atonexit(&atexit_TESDataHandler_spBarterContainer);
 }
 }   // namespace ns_init_TESDataHandler_spBarterContainer
 
@@ -5077,8 +4873,8 @@ namespace ns_init_RegisteredPluginArchiveLock {
 extern uint8_t atexit_RegisteredPluginArchiveLock;
 void* atexit_atonexit(void*);
 
-void* init_RegisteredPluginArchiveLock(void) {
-    return atexit_atonexit(&atexit_RegisteredPluginArchiveLock);
+void init_RegisteredPluginArchiveLock(void) {
+    atexit_atonexit(&atexit_RegisteredPluginArchiveLock);
 }
 }   // namespace ns_init_RegisteredPluginArchiveLock
 
@@ -5101,9 +4897,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object RegistryClearListener is statically initialised with the `anonymous namespace'::ArchiveClearRegistrationListener vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::ArchiveClearRegistrationListener object.
-int RegisterExitDestructor_ArchiveClearRegistrationListener()
+void RegisterExitDestructor_ArchiveClearRegistrationListener()
 {
-    return atexit_atonexit(atexit_RegistryClearListener);
+    atexit_atonexit(atexit_RegistryClearListener);
 }
 }   // namespace ns_init_RegistryClearListener
 
@@ -5269,10 +5065,10 @@ void atexit_BSScript_Constants_sBaseObjectNameC_TESDataHandler();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int init_BSScript_Constants_sBaseObjectNameC_TESDataHandler()
+void init_BSScript_Constants_sBaseObjectNameC_TESDataHandler()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_TESDataHandler, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_TESDataHandler);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_TESDataHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_TESDataHandler
 
@@ -5298,10 +5094,10 @@ void atexit_BSScript_Constants_sSelfVarNameC_TESDataHandler();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "self" string and schedules its release.  src: STRING "self"
-int init_BSScript_Constants_sSelfVarNameC_TESDataHandler()
+void init_BSScript_Constants_sSelfVarNameC_TESDataHandler()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_TESDataHandler, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_TESDataHandler);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_TESDataHandler);
 }
 
 // @f4 0x1429aa470  bsscript/bsscriptconstants.h:44
@@ -5313,10 +5109,10 @@ void atexit_BSScript_Constants_sStateVarNameC_TESDataHandler();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "::State" string and schedules its release.  src: STRING "::State"
-int init_BSScript_Constants_sStateVarNameC_TESDataHandler()
+void init_BSScript_Constants_sStateVarNameC_TESDataHandler()
 {
     BSFixedString_ctor_char(&sStateVarNameC_TESDataHandler, "::State");
-    return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_TESDataHandler);
+    atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_TESDataHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_TESDataHandler
 

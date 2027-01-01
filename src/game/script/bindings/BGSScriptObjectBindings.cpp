@@ -2014,7 +2014,7 @@ void mem_ScriptObject_UnregisterForLOS(IVirtualMachine *apVM, unsigned int auiSt
     unsigned int stackID = auiStackID;
     LOSEventHandler *instance;
     unsigned __int64 targetHandle;
-    __int64 viewerHandle;
+    unsigned __int64 viewerHandle;
     IObjectHandlePolicy *policy;
     BSScriptObject *pPtr;
     CachedErrorMessage errorMessage;
@@ -6614,7 +6614,7 @@ void BGSScriptObjectBindings_lambda_9581e4b0_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_GetErrorMsg(MessageObject* object, void* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_GetErrorMsg(MessageObject* object, void* destination)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6624,7 +6624,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSScriptObjectBindings_lambda_9581e4b0_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(destination, &object->name);
+    BSFixedString_operator_assign(destination, &object->name);
 }
 
 // @f4 0x1413e3330  bsscript/BSScriptErrorLogger.h:164
@@ -6647,7 +6647,7 @@ int atexit_atonexit(void (*cleanup)());
 void BGSScriptObjectBindings_lambda_ef55d7a0_operator_call(ErrorSource* source, BSFixedString* message);
 BSFixedString* BSFixedString_operator_assign(BSFixedString* destination, const BSFixedString* source);
 
-BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_ef55d7a0_GetErrorMsg(CachedErrorMessage* error, BSFixedString* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_ef55d7a0_GetErrorMsg(CachedErrorMessage* error, BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
@@ -6658,7 +6658,7 @@ BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_ef55d7a0_GetError
 
     if (error->sCachedValue.pData == BSFixedString_QEmptyString_empty.pData)
         BGSScriptObjectBindings_lambda_ef55d7a0_operator_call(error->Functor, &error->sCachedValue);
-    return BSFixedString_operator_assign(arMessage, &error->sCachedValue);
+    BSFixedString_operator_assign(arMessage, &error->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ef55d7a0_GetErrorMsg
 
@@ -7278,7 +7278,7 @@ uint64_t BSScript_NativeFunction1_StubHandler_CallStub_BSTSmartPointer(void* fir
 
 uint64_t BSScript_NativeFunction1_MarshallAndDispatch_BSTSmartPointer(BSScript_NativeFunction1* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     BSFixedString* p1;
     if (arStackFrame->uiSize > 0) {
         p1 = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint)));
@@ -7335,7 +7335,7 @@ uint64_t BSScript_NativeFunction1_StubHandler_CallStub_Object_BSFixedString_0(vo
 
 uint64_t BSScript_NativeFunction1_MarshallAndDispatch_Object_BSFixedString(BSScript_NativeFunction1_BSScript_Object_void_BSFixedString_ptr* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     BSFixedString* p1;
     if (arStackFrame->uiSize > 0) {
         p1 = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint)));
@@ -7616,7 +7616,7 @@ uint64_t BSScript_NativeFunction1_StubHandler_CallStub_Object_bool_BSFixedString
 
 uint64_t BSScript_NativeFunction1_MarshallAndDispatch_Object_bool(BSScript_NativeFunction1_BSScript_Object_bool_BSFixedString_ptr* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     BSFixedString* p1;
     if (arStackFrame->uiSize > 0) {
         p1 = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint)));
@@ -7700,7 +7700,7 @@ uint64_t BSScript_NativeFunction2_MarshallAndDispatch_Object_int(BSScript_Native
         }
     }
 
-    uint32_t p2;
+    int p2;
     if (arStackFrame->uiSize > 1) {
         Result* result = reinterpret_cast<Result*>(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, reinterpret_cast<LocalContext*>(arStackFrame), 1, uipageHint));
         if (BSScript_TypeInfo_GetRawType(result) == BSScript::TypeInfo_RawType::INT) {

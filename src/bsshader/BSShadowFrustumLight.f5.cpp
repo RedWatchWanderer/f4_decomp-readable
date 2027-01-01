@@ -25,6 +25,7 @@
 #include "types/BSPortalGraph.h"
 #include "types/NiTimeController.h"
 #include "types/ShadowSceneNode.h"
+#include "NiPointer.h"
 
 // @f4 0x1428d9820  bsshader/BSShadowFrustumLight.cpp:192
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -56,22 +57,6 @@ struct FrustumPlanes {
     CullingPlane planes[6];
     unsigned int activePlanes;
     unsigned int pad64[3];
-};
-template <class T> class NiPointer {
-  public:
-    NiPointer() : m_pObject(0) {}
-    void operator=(T* value) {
-        T* old = m_pObject;
-        if (old != value) {
-            if (value)
-                value->IncRefCount();
-            m_pObject = value;
-            if (old)
-                old->DecRefCount();
-        }
-    }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
 };
 
 class NiNode;
@@ -341,7 +326,7 @@ void BSShadowFrustumLight::UpdateCameraFocused(const NiPoint3& aLightDirection, 
     for (unsigned row = 0; row < 3; ++row)
         copyRow(rotation.m_pEntry[row], pcamera->world.m_Rotate.m_pEntry[row]);
 
-    if (!shadowMapData->spAccumulator.m_pObject) {
+    if (!shadowMapData->spAccumulator) {
         ShadowMemoryContext memory;
         void* storage = MemoryManager::Instance().Allocate(0x590, 0, false);
         shadowMapData->spAccumulator = storage ? new (storage) BSShaderAccumulator(BRCM_NORMAL) : 0;

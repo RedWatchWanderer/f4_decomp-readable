@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESClimate in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "BaseFormComponent.h"
@@ -23,6 +24,7 @@
 #include "types/TESWeather.h"
 #include "types/TESModel.h"
 #include "types/TESFullName.h"
+#include "BSFixedString.h"
 
 // @f4 0x140398880  shared/tesforms/world/TESClimate.cpp:69
 namespace ns_TESClimate_ctor {
@@ -117,13 +119,6 @@ static inline MemoryManager &GetMemoryManager() {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Instance_cbuffer;
 }
-
-class BSFixedString {
-    const char *pData;
-
-  public:
-    BSFixedString &operator=(const char *);
-};
 
 class TESForm;
 class TESFileArray;

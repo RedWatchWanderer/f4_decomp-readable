@@ -898,7 +898,7 @@ struct BGSCellNumericIDArrayMap {
     uint64_t unk08;
 };
 
-int BSTScatterTableBase_KillTable_BGSCellNumericIDArrayMap_BSContainer(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BGSCellNumericIDArrayMap_BSContainer(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
 {
     BSTScatterTableEntry_unsigned_int_BGSCellNumericIDArrayMap_ptr* pentry = self->pTable;
     if (pentry != nullptr)
@@ -941,7 +941,6 @@ int BSTScatterTableBase_KillTable_BGSCellNumericIDArrayMap_BSContainer(BSTScatte
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSCellNumericIDArrayMap_BSContainer
 
@@ -1188,8 +1187,7 @@ void BSTScatterTableBase_dtor_uint_BSTArray(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_BSTArray(entry, &entry->owner);
                 entry->data = 0;
@@ -1241,8 +1239,7 @@ void BSTScatterTableBase_dtor_BGSCellNumericIDArrayMap(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSCellNumericIDArrayMap(entry, &entry->owner);
                 entry->data = 0;

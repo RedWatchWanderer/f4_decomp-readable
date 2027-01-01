@@ -9370,7 +9370,7 @@ struct BSSafeSleep
 
 void BSResource_REntryCache_AcquireReadCtrl_Data(Ctrl* apCtrl, BSSafeSleep& arSleeper)
 {
-	long oldCount = apCtrl->iValue & 0x7fffffff;
+	unsigned int oldCount = apCtrl->iValue & 0x7fffffff;
 	long iOld;
 	while ((iOld = apCtrl->CompareExchange(oldCount, oldCount + 1)) != oldCount)
 	{
@@ -9408,7 +9408,7 @@ struct BSSafeSleep
 
 void BSResource_REntryCache_AcquireReadCtrl_ModelDB(Ctrl* apCtrl, BSSafeSleep& arSleeper)
 {
-	long oldCount = apCtrl->iValue & 0x7fffffff;
+	unsigned int oldCount = apCtrl->iValue & 0x7fffffff;
 	long iOld;
 	while ((iOld = apCtrl->CompareExchange(oldCount, oldCount + 1)) != oldCount)
 	{
@@ -9699,7 +9699,7 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_PreloadTask(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = writeHead; ; i = writeHead) {
         if (((readTail ^ (i + 1)) & 0x7ff) == 0) {
             Sleep(0);
@@ -9708,7 +9708,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_PreloadTask(void* apEl
         }
     }
     items[i & 0x7ff] = apElement;
-    long j = writeTail;
+    unsigned int j = writeTail;
     if (items[j & 0x7ff]) {
         do {
             if (writeTail == writeHead) {
@@ -9747,10 +9747,10 @@ struct WorkQueue
 
 void BSTLocklessQueue_PtrMultiProdCons_Add_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384(WorkQueue* queue, QueueEntry* apElement)
 {
-    long i = queue->reservedWrite.position;
+    unsigned int i = queue->reservedWrite.position;
     for (;;)
     {
-        const long nextWrite = static_cast<long>(static_cast<uint32_t>(i) + 1);
+        const long nextWrite = static_cast<long>(i + 1);
         if (((queue->committedRead.position ^ nextWrite) & WorkQueue::indexMask) == 0)
             Sleep(0);
         else if (_InterlockedCompareExchange(&queue->reservedWrite.position, nextWrite, i) == i)
@@ -9759,11 +9759,11 @@ void BSTLocklessQueue_PtrMultiProdCons_Add_BGSCombinedCellGeometryDB_ModelDB_Sto
     }
 
     queue->entries[i & WorkQueue::indexMask] = apElement;
-    long j = queue->committedWrite.position;
+    unsigned int j = queue->committedWrite.position;
     while (queue->entries[j & WorkQueue::indexMask] &&
            queue->committedWrite.position != queue->reservedWrite.position &&
            _InterlockedCompareExchange(&queue->committedWrite.position,
-               static_cast<long>(static_cast<uint32_t>(j) + 1), j) == j)
+               static_cast<long>(j + 1), j) == j)
     {
         j = queue->committedWrite.position;
     }
@@ -9845,7 +9845,7 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_Data(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = writeHead; ; i = writeHead) {
         if (((readTail ^ (i + 1)) & 0x3) == 0) {
             Sleep(0);
@@ -9854,7 +9854,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_Data(void* apElement) 
         }
     }
     items[i & 0x3] = apElement;
-    long j = writeTail;
+    unsigned int j = writeTail;
     if (items[j & 0x3]) {
         do {
             if (writeTail == writeHead) {
@@ -10316,7 +10316,7 @@ Cursor SegmentedStorage::BSTObjectArena_Begin_Data() const
 namespace ns_BSTObjectArena_Begin_ModelDB {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x400;
         if (begin >= limit) {
@@ -10332,13 +10332,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_ModelDB(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_Begin_ModelDB
@@ -15160,21 +15160,21 @@ struct PointerRingQueue {
 void* PopPointerRingQueue(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
-    long i = queue->readClaimed.sequence;
+    unsigned int i = queue->readClaimed.sequence;
     while (i != queue->writeCompleted.sequence) {
-        const long next = static_cast<long>(static_cast<uint32_t>(i) + 1);
+        const long next = static_cast<long>(i + 1);
         if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, i) == i) {
-            const uint32_t index = static_cast<uint32_t>(i) & slotMask;
+            const uint32_t index = i & slotMask;
             void*& slot = queue->slots[index];
             void* pelement = slot;
             slot = nullptr;
 
-            long j = queue->readCompleted.sequence;
+            unsigned int j = queue->readCompleted.sequence;
             while (!queue->slots[static_cast<uint32_t>(queue->readCompleted.sequence) & slotMask]) {
                 if (queue->readCompleted.sequence == queue->readClaimed.sequence) {
                     break;
                 }
-                const long nextCompleted = static_cast<long>(static_cast<uint32_t>(j) + 1);
+                const long nextCompleted = static_cast<long>(j + 1);
                 if (_InterlockedCompareExchange(&queue->readCompleted.sequence, nextCompleted, j) != j) {
                     break;
                 }
@@ -15236,14 +15236,14 @@ struct LockFreeQueue {
 // src: reasoned name
 void* LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Next_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384() {
     for (;;) {
-        long i = readHead;
+        unsigned int i = readHead;
         if (i == writeHead) {
             return nullptr;
         }
         if (_InterlockedCompareExchange(&readHead, i + 1, i) == i) {
             void* pelement = items[i & 0x3fff];
             items[i & 0x3fff] = nullptr;
-            long j = readTail;
+            unsigned int j = readTail;
             if (!items[readTail & 0x3fff]) {
                 do {
                     if (readTail == readHead) {
@@ -15275,7 +15275,7 @@ struct ConcurrentQueue
 
 QueueEntry* BSTLocklessQueue_PtrMultiProdCons_Next_Data(ConcurrentQueue* queue)
 {
-    long i = queue->readIndex;
+    unsigned int i = queue->readIndex;
     while (i != queue->publishIndex)
     {
         if (_InterlockedCompareExchange(&queue->readIndex, static_cast<long>(static_cast<unsigned long>(i) + 1), i) == i)
@@ -15284,7 +15284,7 @@ QueueEntry* BSTLocklessQueue_PtrMultiProdCons_Next_Data(ConcurrentQueue* queue)
             QueueEntry* pelement = queue->entries[slot];
             queue->entries[slot] = 0;
 
-            long j = queue->retireIndex;
+            unsigned int j = queue->retireIndex;
             while (!queue->entries[static_cast<unsigned long>(queue->retireIndex) & 3])
             {
                 if (queue->retireIndex == queue->readIndex)
@@ -16848,7 +16848,7 @@ template <>
 // src: PC_PDB_2019 0x14036d3e0
 BSTextureDB::TextureIDs& BSTSingletonImplicit<BSTextureDB::TextureIDs>::QInstance()
 {
-    long witness = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance_initBarrier;
+    unsigned int witness = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance_initBarrier;
     if (witness != 2) {
         const long initializing = 1;
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance_initBarrier, initializing, 0);

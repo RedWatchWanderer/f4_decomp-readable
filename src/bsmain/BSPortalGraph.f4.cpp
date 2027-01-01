@@ -253,19 +253,6 @@ BSPortalGraph::BSPortalGraph()
 
 // @f4 0x141cbcf00  bsmain/BSPortalGraph.cpp:440
 namespace ns_BSPortalGraph_ProcessQueue {
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -364,8 +351,8 @@ void BSPortalGraph::ProcessQueue()
         BSTArray<NiPointer<NiAVObject> >::iterator& rit = it;   // Q14: the loop runs through a reference to the iterator, which keeps it in its stack slot as in the game
         for (BSTArray<NiPointer<NiAVObject> >::iterator itEnd = kAttachAlwaysRenderQueue.end(); rit != itEnd; ++rit)
         {
-            if ((*rit).m_pObject)
-                AttachSafeQAlwaysRenderChild((*rit).m_pObject);
+            if ((*rit))
+                AttachSafeQAlwaysRenderChild((*rit));
         }
     }
     kAttachAlwaysRenderQueue.Clear();
@@ -374,8 +361,8 @@ void BSPortalGraph::ProcessQueue()
         BSTArray<NiPointer<NiAVObject> >::iterator& rit = it;   // Q14: the loop runs through a reference to the iterator, which keeps it in its stack slot as in the game
         for (BSTArray<NiPointer<NiAVObject> >::iterator itEnd = kDetachAlwaysRenderQueue.end(); rit != itEnd; ++rit)
         {
-            if ((*rit).m_pObject)
-                DetachSafeQAlwaysRenderChild((*rit).m_pObject);
+            if ((*rit))
+                DetachSafeQAlwaysRenderChild((*rit));
         }
     }
     kDetachAlwaysRenderQueue.Clear();

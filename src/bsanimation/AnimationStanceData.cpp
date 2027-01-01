@@ -1,4 +1,5 @@
 // Functions of bsanimation/AnimationStanceData in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -303,14 +304,6 @@ namespace ns_BSTArray_Add_AnimationStanceNodeLocationData_AnimationBoneTransform
 // src: PC_PDB_2019 0x1416ae5c0
 
 
-// Translation with the engine's user-written member-wise copy constructor (12 bytes).
-// Stand-in for NiPoint3, whose kit header does not declare its copy constructor yet.  src: PC_PDB_2019 (NiPoint3)
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-    float x, y, z;
-};
 
 // One bone's rotation and position (28 bytes).  src: PC_PDB_2019 (AnimationBoneTransform)
 struct AnimationBoneTransform {
@@ -437,15 +430,6 @@ public:
     }
 };
 
-
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& aOther)
-        : x(aOther.x), y(aOther.y), z(aOther.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 struct AnimationBoneTransform {
     NiQuaternion Rotation;
@@ -2456,7 +2440,7 @@ void BSTScatterTableKernel_ConstructEntry_IAnimationStanceData(ChainTarget* apEn
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_IAnimationStanceData
 
@@ -3626,14 +3610,13 @@ struct CountingRecordStream {
 // src: reasoned transfer of three consecutive 28-byte records.
 void TransferThreeRecords(void *records, CountingRecordStream *arStream) {
   uint8_t *record = static_cast<uint8_t *>(records);
-  uint64_t remaining = 3;
-  do {
+  for (uint64_t remaining = 3; remaining != 0; --remaining) {
     typedef uint64_t (*Transfer)(CountingRecordStream *, void *, uint64_t);
     uint64_t transferred =
         reinterpret_cast<Transfer>(arStream->vtable[5])(arStream, record, 0x1C);
     record += 0x1C;
     arStream->m_uiAbsoluteCurrentPos += transferred;
-  } while (--remaining);
+  }
 }
 
 // @f4 0x1416b23f0  bsanimation/AnimationStanceData.cpp:148
@@ -3653,12 +3636,11 @@ struct NiBinaryStream {
 // Reads three twelve-byte records into the destination.
 void AnimationStanceNodeLocationData_NiPoint3_LoadBinary(char* dest, NiBinaryStream* arStream)
 {
-    int64_t count = 3;
-    do {
+    for (int64_t count = 3; count != 0; --count) {
         size_t size = arStream->vtable->DoRead(arStream, dest, 12);
         dest += 12;
         arStream->m_uiAbsoluteCurrentPos += size;
-    } while (--count != 0);
+    }
 }
 }   // namespace ns_AnimationStanceNodeLocationData_NiPoint3_LoadBinary
 

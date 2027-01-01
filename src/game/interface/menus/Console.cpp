@@ -1,6 +1,7 @@
 // Functions of game/interface/menus/Console in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "shared/loaded_cells.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -52,6 +53,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 #include "layout/ButtonEvent.h"
+#include "BSTArray.inl"
 
 template <class T0, class T1> class BSPointerHandle;
 template <int V0, int V1> class BSUntypedPointerHandle;
@@ -1170,72 +1172,6 @@ namespace ns_Console_lambda_02321fea_operator_call {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 
-class TESForm {
-public:
-    virtual void v00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void v05();
-    virtual void v06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void v32();
-    virtual void v33();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual const char* GetFormEditorID();
-
-    uint8_t unk08[0xc];
-    uint32_t iFormID;
-};
-
 struct NameList;
 void BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(NameList* list, const char* text);
 
@@ -1878,18 +1814,18 @@ public:
 unsigned int Find_ConsoleHotkey_lambda_e1b042e3_BSTArrayHeapAllocator_char(const BSTArray<ConsoleHotkey>& arArray, const char* const& arValue, uint32_t aiStartIndex)
 {
     uint32_t isize = arArray.size;
-    int iretIndex = -1;
+    unsigned int iretIndex = 0xFFFFFFFF;
     uint32_t i = aiStartIndex;
 
     if (i < isize) {
         const ConsoleHotkey* pBuffer;
         do {
-            if (iretIndex != -1)
+            if (iretIndex != 0xFFFFFFFF)
                 break;
             pBuffer = static_cast<const ConsoleHotkey*>(arArray.data);
             const char* pValue = arValue;
             if (_stricmp(pBuffer[i].Hotkey.pString ? pBuffer[i].Hotkey.pString : "", pValue) == 0)
-                iretIndex = (int)i;
+                iretIndex = i;
             ++i;
         } while (i < isize);
     }
@@ -2356,76 +2292,10 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
 
 // @f4 0x141260870  shared/fileio/TES.h:728
 namespace ns_TES_ForEachLoadedReference_lambda_059ee313 {
-struct GridDistantArray;
-struct NiDirectionalLight;
-class lambda_059ee31355b11eccdb860613ab8860e8;
-typedef lambda_059ee31355b11eccdb860613ab8860e8 LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-using BSContainer::ForEachResult;
-class TESObjectCELL;
-class GridCellArray {
-public:
-    ForEachResult GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(const ForEachReferenceFunc<LoadedRefFunc>& func);
-};
-
-
-class TESObjectCELL : public TESForm, public TESFullName {
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    ForEachResult TESObjectCELL_ForEachReference_lambda_059ee313(const lambda_059ee31355b11eccdb860613ab8860e8& func);
-};
-
-namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-
-class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
-public:
-    GridDistantArray* pGridDistantA;
-    GridCellArray* pGridCellA;
-    NiNode* pObjRoot;
-    NiNode* pLODLandRoot;
-    NiNode* pObjLODWaterRoot;
-    NiDirectionalLight* pObjLight;
-    NiFogProperty* pObjFog;
-    int iCurrentGridX;
-    int iCurrentGridY;
-    int iCurrentQueuedX;
-    int iCurrentQueuedY;
-    TESObjectCELL* pInteriorCell;
-
-    TESObjectCELL* GetSkyCell() const;
-    template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
-};
-
-extern TES* tes;
-
 // src: PC_PDB_2019 0x141260870
-template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
-{
-    ForEachResult result;
-    TESObjectCELL* interior = tes->pInteriorCell;
-    {
-        ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
-        if (interior)
-            goto visitInterior;
-        result = pGridCellA->GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(func);
-    }
-    if (result == BSContainer::Continue) {
-        TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
-            result = sky->TESObjectCELL_ForEachReference_lambda_059ee313(arFunc);
-    }
-    goto done;
-
-visitInterior:
-    result = interior->TESObjectCELL_ForEachReference_lambda_059ee313(arFunc);
-done:
-    return result;
-}
+class lambda_059ee31355b11eccdb860613ab8860e8;
 }   // namespace ns_TES_ForEachLoadedReference_lambda_059ee313
+template BSContainer::ForEachResult loaded_cells::TES::ForEachLoadedReference(const ns_TES_ForEachLoadedReference_lambda_059ee313::lambda_059ee31355b11eccdb860613ab8860e8& arFunc, loaded_cells::TESObjectCELL* apStartCell) const;
 
 // @f4 0x141260900  shared/extradata/ExtraDataObjects.h:2650
 namespace ns_ExtraPromotedRef_ForEachOwner_lambda_02321fea {
@@ -3543,23 +3413,7 @@ uint32_t ConsoleMacroArray::Add()
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Add
 
 // @f4 0x141262000  bscore/BSTArray.inl:731
-uint32_t BSTArrayBase_AddUninitialized(char*, void*, uint32_t, uint32_t);
-extern char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_ConsoleCommand_BSTArrayHeapAllocator_AddUninitialized(char* self)
-{
-    struct Local20 {
-        char* f0;
-        char* f8;
-    };
-    Local20 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
-    out1.f8 = self;
-    out1.f0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, value1, 0x100);
-    return result2;
-}
+template unsigned int BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141262040  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_AddUninitialized {
@@ -4265,10 +4119,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_Console {
 extern float fHk2BSScaleSC_Console;
 extern float fBS2HkScaleSC_Console;
 
-float init_bhkConvert_fBS2HkScaleSC_Console()
+void init_bhkConvert_fBS2HkScaleSC_Console()
 {
     fBS2HkScaleSC_Console = 1.0f / fHk2BSScaleSC_Console;
-    return 1.0f / fHk2BSScaleSC_Console;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Console
 
@@ -4324,14 +4177,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_Console_g_pConsoleNameA_CreateMenu();
 
-uint64_t init_g_ConsoleFactory()
+void init_g_ConsoleFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "Console", (void*)&TMenuFactory_Console_g_pConsoleNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "Console", (void*)&TMenuFactory_Console_g_pConsoleNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_ConsoleFactory
 
@@ -4401,7 +4254,7 @@ void SettingT_INISettingCollection_InitCollection();
 void atexit_iConsoleSizeScreenPercent();
 int atexit_atonexit(void (*cleanup)());
 
-int init_iConsoleSizeScreenPercent()
+void init_iConsoleSizeScreenPercent()
 {
     int32_t* context = &etMemContextS;
     int32_t previous = etMemContextS;
@@ -4410,7 +4263,7 @@ int init_iConsoleSizeScreenPercent()
     SettingT_INISettingCollection_pCollection->Add(&iConsoleSizeScreenPercent);
     *context = previous;
 
-    return atexit_atonexit(atexit_iConsoleSizeScreenPercent);
+    atexit_atonexit(atexit_iConsoleSizeScreenPercent);
 }
 }   // namespace ns_init_iConsoleSizeScreenPercent
 

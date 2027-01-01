@@ -1,23 +1,16 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <utility>
 #include <new>
 #include "types/ScrapHeap.h"
+#include "BSFixedString.h"
 
 
 namespace BSStringPool
 {
     class Entry;
 }
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 // the allocator: the thread's scrap heap
 template <class T>

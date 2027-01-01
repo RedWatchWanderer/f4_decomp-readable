@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/character/TESTopicInfo in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
@@ -65,6 +67,7 @@
 #include "enums/DIALOGUE_TYPE.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x14061ef80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTopicInfo_lambda_3917b636_operator_call {
@@ -5482,11 +5485,9 @@ void ResponseListWrapper_CopyResponseList(void*, void*);
 
 void* TESTopicInfo_GetResponseList(TESTopicInfo* object, ResponseListWrapper* apList)
 {
-    TESTopicInfo* next = object->pDataInfo;
-    while (next != NULL)
+    for (TESTopicInfo* next = object->pDataInfo; next != NULL; next = next->pDataInfo)
     {
         object = next;
-        next = next->pDataInfo;
     }
     if (apList != NULL)
     {
@@ -8953,8 +8954,7 @@ void BSTScatterTableBase_dtor_TESTopicInfo_uint(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESTopicInfo_uint(entry, &entry->owner);
                 entry->data = 0;
@@ -9006,8 +9006,7 @@ void BSTScatterTableBase_dtor_TESTopicInfo_BSTScatterTableHeapAllocator(Collecti
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESTopicInfo_BSTScatterTableHeapAllocator(entry, &entry->owner);
                 entry->data = 0;
@@ -9059,8 +9058,7 @@ void BSTScatterTableBase_dtor_TESTopicInfo_BSTArray(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESTopicInfo_BSTArray(entry, &entry->owner);
                 entry->data = 0;
@@ -9112,8 +9110,7 @@ void BSTScatterTableBase_dtor_BGSSoundOutput(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSSoundOutput(entry, &entry->owner);
                 entry->data = 0;
@@ -9165,8 +9162,7 @@ void BSTScatterTableBase_dtor_TESActorBase(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESActorBase(entry, &entry->owner);
                 entry->data = 0;
@@ -9218,8 +9214,7 @@ void BSTScatterTableBase_dtor_TOPIC_INFO_QUESTSTAGEDATA(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TOPIC_INFO_QUESTSTAGEDATA(entry, &entry->owner);
                 entry->data = 0;
@@ -9374,14 +9369,6 @@ namespace ns_BSTScatterTableBase_dtor_TESTopicInfo_BSFixedString {
 // left with no entries and no capacity. The table is a private stand-in of BSTScatterTable (field names after
 // CommonLibF4 BSTHashMap.h); BSFixedString's destructor and MemoryManager::Deallocate are bound by name.
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    uint8_t unknown000[0x8];
-};
-
 extern MemoryManager MemoryManager_Instance_cbuffer;   // the main heap
 extern int32_t MemoryManager_Instance_uiinitFence;         // its initialization state
 void MemoryManager_UpdateInitState(MemoryManager* heap, int32_t* state);   // initializes the heap
@@ -9479,8 +9466,7 @@ void BSTScatterTableBase_dtor_CHARISMA_CHALLENGE_DIFFICULTY(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_CHARISMA_CHALLENGE_DIFFICULTY(entry, &entry->owner);
                 entry->data = 0;
@@ -9532,8 +9518,7 @@ void BSTScatterTableBase_dtor_CHARISMA_CHALLENGE_SUCCESS(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_CHARISMA_CHALLENGE_SUCCESS(entry, &entry->owner);
                 entry->data = 0;
@@ -12135,25 +12120,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESTopicInfo_Hash(Context* context, Ke
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_TESTopicInfo_Hash
 
 // @f4 0x14062bc00  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSFixedStringCS_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_BSFixedStringCS_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_BSFixedStringCS_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BSFixedStringCS_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<BSFixedStringCS, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14062bdb0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESTopicInfo_uint {

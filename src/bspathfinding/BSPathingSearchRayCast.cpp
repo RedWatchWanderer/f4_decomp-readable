@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPathingSearchRayCast in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -17,6 +18,7 @@
 #include "types/BSPathingRequest.h"
 #include "types/BSPathingSearchRayCast.h"
 #include "layout/BSPrecisionTimer.h"
+#include "BSTArray.inl"
 #include "types/BSPathingCell.h"
 
 // @f4 0x142555620  bspathfinding/BSPathingSearchRayCast.cpp:53
@@ -1278,19 +1280,11 @@ void SmallElementArray::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_De
 
 // @f4 0x142557910  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_MoveItems {
-struct BSNavmeshEdgeLocation;  // BSNavmeshEdgeLocation
-
-// BSTArray<BSNavmeshEdgeLocation, BSTArrayHeapAllocator>
-struct BSNavmeshEdgeLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshEdgeLocation {
+    uint64_t f[5];   // size 0x28
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSNavmeshEdgeLocationArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 40  /* sizeof(BSNavmeshEdgeLocation) */);
-}
 }   // namespace ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_MoveItems::BSNavmeshEdgeLocation, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x142557990  bscore/BSTArray.h:844
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate {

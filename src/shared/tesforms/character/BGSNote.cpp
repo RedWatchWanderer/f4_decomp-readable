@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSNote in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -17,6 +18,7 @@
 #include "enums/NOTE_TYPE.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x14056e290  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSNote_lambda_3917b636_operator_call {
@@ -175,14 +177,6 @@ enum NOTE_TYPE
     NT_VOICE = 1,
     NT_PROGRAM = 2,
     NT_TERMINAL = 3
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
-
-    const char* pData;
 };
 
 extern __declspec(thread) unsigned int etMemContextS;

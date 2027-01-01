@@ -7,6 +7,7 @@
 #include "shared/HandleManager.h"
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
+#include "NiPointer.h"
 
 class PlayerCharacter;
 
@@ -22,34 +23,6 @@ enum SIT_SLEEP_STATE
     SIT_SLEEP_STATE_WANT_TO_SIT = 3
 };
 
-// src: PC_PDB_2019 (NiPointer)
-template <class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (SyncQueueObj)
 class SyncQueueObj
@@ -123,9 +96,9 @@ bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(BSPointerHandle<T, B
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        arSmartPointer = static_cast<T*>(rEntry.spPointer.m_pObject);
+        arSmartPointer = static_cast<T*>(rEntry.spPointer.getPtr());
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-            (arSmartPointer.m_pObject->m_uiRefCount >> 11) != iIndex)
+            (arSmartPointer->m_uiRefCount >> 11) != iIndex)
         {
             arHandle.iBits = 0;
             arSmartPointer = 0;
@@ -135,7 +108,7 @@ bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(BSPointerHandle<T, B
     {
         arSmartPointer = 0;
     }
-    return arSmartPointer.m_pObject != 0;
+    return arSmartPointer != 0;
 }
 
 // src: PC_PDB_2019 (AIProcess)

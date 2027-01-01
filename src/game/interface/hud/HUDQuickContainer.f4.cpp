@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDQuickContainer in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -14,6 +15,7 @@
 #include "types/BSGFxFunctionBase.h"
 #include "types/ApplyColorUpdateEvent.h"
 #include "Scaleform_GFx_Value.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a8a090  game/interface/hud/HUDQuickContainer.cpp:40
 #pragma push_macro("SF_INLINE")
@@ -389,12 +391,6 @@ HUDQuickContainer::HUDQuickContainer(const Scaleform::GFx::Value& arFlashObject,
 
 // @f4 0x140a8a670  game/interface/hud/HUDQuickContainer.cpp:65
 namespace ns_HUDQuickContainer_UpdateDisplayObject {
-class BSFixedString {
-public:
-    ~BSFixedString();
-private:
-    const char* data;
-};
 
 class BSFixedStringCS {
 public:
@@ -535,13 +531,6 @@ void HUDQuickContainer::UpdateDisplayObject() {
 
 // @f4 0x140a8a830  game/interface/hud/HUDQuickContainer.cpp:137
 namespace ns_HUDQuickContainer_SetColor {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-private:
-    const char* data;
-};
 
 class BSFixedStringCS {
 public:

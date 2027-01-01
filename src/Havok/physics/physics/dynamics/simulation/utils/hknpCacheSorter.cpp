@@ -806,8 +806,7 @@ inline const hknpBody& hkl_getBody(hknpWorld* world, hknpBodyId bodyId)
 
 void hknpCacheSorter_putCacheInfosIntoArrayForSorting(const hknpSimulationThreadContext& tl, hkArray<CacheInfo, hkContainerHeapAllocator>& cacheInfos, hkBlockStream<hknpCollisionCache>::Reader& reader)
 {
-    const hknpCollisionCache* cache = reader.access();
-    while (cache)
+    for (const hknpCollisionCache* cache = reader.access(); cache; cache = reader.advanceAndAccessNext(cache))
     {
         CacheInfo& cacheInfo = *cacheInfos.expandByUnchecked(1);
         hknpBodyId bodyIdA = cache->m_bodyA;
@@ -823,8 +822,6 @@ void hknpCacheSorter_putCacheInfosIntoArrayForSorting(const hknpSimulationThread
             cacheInfo.m_linkIndex = (int)bodyA.m_indexIntoActiveListOrDeactivatedIslandId;
         else
             cacheInfo.m_linkIndex = (int)bodyB.m_indexIntoActiveListOrDeactivatedIslandId;
-
-        cache = reader.advanceAndAccessNext(cache);
     }
 }
 }   // namespace ns_hknpCacheSorter_putCacheInfosIntoArrayForSorting
@@ -1482,34 +1479,11 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 
 // @f4 0x1418eeb70  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_CacheInfo_hkContainerHeapAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x1400653a0 (twin 0x1418eeb70)
-
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct CacheInfo {
     uint64_t f[3];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_CacheInfo_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<ns_hkArray_CacheInfo_hkContainerHeapAllocator_clearAndDeallocate::CacheInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418eec40  Havok/common/base/container/blockstream/hkBlockStreamBaseRange.inl:70
 namespace ns_hkBlockStreamBase_Range_setEndPointExclusive {

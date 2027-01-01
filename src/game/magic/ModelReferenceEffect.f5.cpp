@@ -1,4 +1,5 @@
 // Functions of game/magic/ModelReferenceEffect in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -20,6 +21,7 @@
 #include "types/NiControllerSequence.h"
 #include "types/BGSLoadGameSubBuffer.h"
 #include "TESObjectREFR.h"
+#include "BSFixedString.h"
 
 // @f4 0x140c75f20  game/magic/ModelReferenceEffect.cpp:172
 namespace ns_ModelReferenceEffect_CheckArtReady {
@@ -111,17 +113,6 @@ namespace BSUtilities
 }
 
 namespace BSStringPool { class Entry; }
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
-
-
 
 class NiControllerManager
 {

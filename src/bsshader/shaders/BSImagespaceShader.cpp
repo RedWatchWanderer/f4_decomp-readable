@@ -1010,10 +1010,10 @@ void atexit_BSImagespaceShader_DefaultParam();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BSImagespaceShader_DefaultParam()
+void init_BSImagespaceShader_DefaultParam()
 {
     ImageSpaceShaderParam_ctor(&BSImagespaceShader_DefaultParam);
-    return atexit_atonexit(atexit_BSImagespaceShader_DefaultParam);
+    atexit_atonexit(atexit_BSImagespaceShader_DefaultParam);
 }
 
 // @f4 0x142c0b880

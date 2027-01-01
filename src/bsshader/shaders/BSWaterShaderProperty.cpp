@@ -1125,13 +1125,12 @@ extern int BSWaterShaderProperty_WaterColorMult_g;
 extern int BSWaterShaderProperty_WaterColorMult_b;
 extern int BSWaterShaderProperty_WaterColorMult_a;
 
-int init_BSWaterShaderProperty_WaterColorMult()
+void init_BSWaterShaderProperty_WaterColorMult()
 {
     BSWaterShaderProperty_WaterColorMult = NiColorA_WHITE;
     BSWaterShaderProperty_WaterColorMult_g = NiColorA_WHITE_g;
     BSWaterShaderProperty_WaterColorMult_b = NiColorA_WHITE_b;
     BSWaterShaderProperty_WaterColorMult_a = NiColorA_WHITE_a;
-    return NiColorA_WHITE_a;
 }
 
 // @f4 0x142b4bc20  bsshader/shaders/BSWaterShaderProperty.cpp:23

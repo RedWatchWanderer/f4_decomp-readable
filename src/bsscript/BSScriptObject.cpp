@@ -496,10 +496,10 @@ unsigned int BSScript::Object::DecRef()
         }
         else
         {
-            long uiresult = uioldValue - 1;
+            unsigned int uiresult = uioldValue - 1;
             if (_InterlockedCompareExchange(&uiRefCountAndHandleLock, uiresult, uioldValue) == uioldValue)
             {
-                return static_cast<unsigned int>(uiresult);
+                return uiresult;
             }
         }
     }
@@ -969,7 +969,7 @@ struct Walker {
 
 int BSScript_Object_CountRefsToRef(Walker* self, void* auiRef, void* arCountedRefs, uint32_t auiRecursionLeft)
 {
-    int uirefsToRef = 0;
+    unsigned int uirefsToRef = 0;
     if ((self->enabled & 1) && auiRecursionLeft != 0) {
         if (self == auiRef || self->tag == BSScript_Object_pHandlePolicy->EmptyHandle()) {
             int n = BSScript_ObjectTypeInfo_GetVariableCount(self->source);
@@ -1275,6 +1275,15 @@ bool BSScriptObject_lambda_aa508c04_operator_call(void* self, void* aObjToTest) 
 
 // @f4 0x1426edb30  bsscript/BSScriptObject.cpp:766
 namespace ns_BSScriptObject_lambda_c4dfd8b8_operator_call {
+namespace BSScript
+{
+    struct Object
+    {
+        char pad0[0x8];
+        void* pType; // +0x8
+    };
+}
+
 struct Arg1 {
     void* __this;
     uint32_t curVar;
@@ -1313,7 +1322,7 @@ void BSScriptObject_lambda_c4dfd8b8_operator_call(Arg1* apArg1, BSFixedString* a
     typedef void(*Fn)(void*, uint64_t, void*);
     ((Fn)((void**)vtbl)[0x78 / 8])(BSScript_Object_pHandlePolicy, handle, &name);
     const char* result3 = BSFixedString_QString(&name);
-    const char* result4 = BSFixedString_QString((BSFixedString*)((uint8_t*)*(void**)((uint8_t*)object + 8) + 0x10));
+    const char* result4 = BSFixedString_QString((BSFixedString*)((uint8_t*)((BSScript::Object*)object)->pType + 0x10));
     BSsprintf_char_uint64(pselfName, 0x400, "[%s <%s>]", result4, result3);
     BSFixedString_dtor(&name);
     BSFixedString_ctor(&varName);

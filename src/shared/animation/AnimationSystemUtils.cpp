@@ -1,4 +1,5 @@
 // Functions of shared/animation/AnimationSystemUtils in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -47,6 +48,7 @@
 #include "enums/BSContainer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
+#include "BSTArray.inl"
 
 // @f4 0x1407ff740  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationSystemUtils_lambda_3917b636_operator_call {
@@ -2906,29 +2908,24 @@ Object* BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_AnimationSyst
         last = (uint8_t*)src + (uint64_t)count * 8;
     }
 
-    if (first != last)
+    for (void* cur = first; cur != last; cur = (uint8_t*)cur + 8)
     {
-        void* cur = first;
-        do
+        uint32_t newCount = aCopy->m0 & 0x7fffffff;
+        functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;
+        functor.allocator = aCopy;
+        uint32_t index = BSTArrayBase_AddUninitialized(&aCopy->iSize, *(BSTArrayBase::IAllocatorFunctor*)&functor, newCount, 8);
+        functor.vtable = &BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != 0xffffffff)
         {
-            uint32_t newCount = aCopy->m0 & 0x7fffffff;
-            functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;
-            functor.allocator = aCopy;
-            uint32_t index = BSTArrayBase_AddUninitialized(&aCopy->iSize, *(BSTArrayBase::IAllocatorFunctor*)&functor, newCount, 8);
-            functor.vtable = &BSTArrayBase_IAllocatorFunctor_vftable;
-            if (index != 0xffffffff)
-            {
-                void* destBase;
-                if ((aCopy->m0 & 0x80000000) != 0)
-                    destBase = (uint8_t*)aCopy + 8;
-                else
-                    destBase = *(void**)((uint8_t*)aCopy + 8);
-                void* dest = (uint8_t*)destBase + (uint64_t)index * 8;
-                if (dest != 0)
-                    *(void**)dest = *(void**)cur;
-            }
-            cur = (uint8_t*)cur + 8;
-        } while (cur != last);
+            void* destBase;
+            if ((aCopy->m0 & 0x80000000) != 0)
+                destBase = (uint8_t*)aCopy + 8;
+            else
+                destBase = *(void**)((uint8_t*)aCopy + 8);
+            void* dest = (uint8_t*)destBase + (uint64_t)index * 8;
+            if (dest != 0)
+                *(void**)dest = *(void**)cur;
+        }
     }
     return aCopy;
 }
@@ -3483,11 +3480,6 @@ namespace BShkbUtils
     bool IsGraphInTransition(const hkbCharacter& arCharacter);
 }
 
-struct BSFixedString
-{
-    void* pData;
-};
-
 class BShkbAnimationGraph
 {
 public:
@@ -3973,19 +3965,11 @@ void* AnimationGraphData_WeightedClipData_scalar_deleting_dtor(WeightedClipData*
 
 // @f4 0x140806200  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AnimationSystemUtils {
-// A BSTArray of 0x20-byte items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapArray20 : public BSScrapArrayAllocator, public BSTArrayBase {
+struct UtilsClipData {
+    uint64_t f[4];   // size 0x20
 };
-
-// src: reasoned name (BSScrapArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x20-byte item through the scrap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_AnimationSystemUtils(ScrapArray20* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x20);
-}
 }   // namespace ns_BSTArray_AddUninitialized_AnimationSystemUtils
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_AnimationSystemUtils::UtilsClipData, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140806240  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_AddUninitialized {
@@ -5213,8 +5197,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Anima
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils
 
@@ -5223,8 +5207,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Animat
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils
 
@@ -5233,8 +5217,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSyste
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils
 
@@ -5553,10 +5537,10 @@ void atexit_SyncPointEventNames();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_SyncPointEventNames()
+void init_SyncPointEventNames()
 {
     BSTArrayBase_ctor(&SyncPointEventNames_iSize);
-    return atexit_atonexit(atexit_SyncPointEventNames);
+    atexit_atonexit(atexit_SyncPointEventNames);
 }
 }   // namespace ns_init_SyncPointEventNames
 
@@ -5643,8 +5627,8 @@ namespace ns_init_spQueuedAnimationTextData {
 extern uint8_t atexit_spQueuedAnimationTextData;
 void* atexit_atonexit(void*);
 
-void* init_spQueuedAnimationTextData(void) {
-    return atexit_atonexit(&atexit_spQueuedAnimationTextData);
+void init_spQueuedAnimationTextData(void) {
+    atexit_atonexit(&atexit_spQueuedAnimationTextData);
 }
 }   // namespace ns_init_spQueuedAnimationTextData
 
@@ -5951,10 +5935,10 @@ void AnimationSystemUtils_QAllowRotationEvent_helper();
 int BSFixedString_dtor(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int atexit_AnimationSystemUtils_QAllowRotationEvent_allowRotationEventSC()
+void atexit_AnimationSystemUtils_QAllowRotationEvent_allowRotationEventSC()
 {
     BSFixedString_dtor(&allowRotationEventSC_PayloadC_pData);
-    return BSFixedString_dtor(AnimationSystemUtils_QAllowRotationEvent_helper);
+    BSFixedString_dtor(AnimationSystemUtils_QAllowRotationEvent_helper);
 }
 }   // namespace ns_atexit_AnimationSystemUtils_QAllowRotationEvent_allowRotationEventSC
 
@@ -5967,10 +5951,10 @@ void AnimationSystemUtils_QAnimationDrivenEvent_helper();
 int BSFixedString_dtor(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int atexit_AnimationSystemUtils_QAnimationDrivenEvent_animationDrivenEventSC()
+void atexit_AnimationSystemUtils_QAnimationDrivenEvent_animationDrivenEventSC()
 {
     BSFixedString_dtor(&animationDrivenEventSC_PayloadC_pData);
-    return BSFixedString_dtor(AnimationSystemUtils_QAnimationDrivenEvent_helper);
+    BSFixedString_dtor(AnimationSystemUtils_QAnimationDrivenEvent_helper);
 }
 }   // namespace ns_atexit_AnimationSystemUtils_QAnimationDrivenEvent_animationDrivenEventSC
 
@@ -6041,10 +6025,10 @@ void AnimationSystemUtils_QMotionDrivenEvent_helper();
 int BSFixedString_dtor(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int atexit_AnimationSystemUtils_QMotionDrivenEvent_motionDrivenEventSC()
+void atexit_AnimationSystemUtils_QMotionDrivenEvent_motionDrivenEventSC()
 {
     BSFixedString_dtor(&motionDrivenEventSC_PayloadC_pData);
-    return BSFixedString_dtor(AnimationSystemUtils_QMotionDrivenEvent_helper);
+    BSFixedString_dtor(AnimationSystemUtils_QMotionDrivenEvent_helper);
 }
 }   // namespace ns_atexit_AnimationSystemUtils_QMotionDrivenEvent_motionDrivenEventSC
 

@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementControllerAI in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -28,6 +29,7 @@
 #include "types/IMovementControllerDataTracker.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BSPathingStreamWrite.h"
+#include "NiPoint3.h"
 
 // @f4 0x1424ec480  bspathfinding/MovementControllerAI.cpp:178
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -127,18 +129,6 @@ MovementControllerAI::MovementControllerAI(unsigned int aMyID)
 
 // @f4 0x1424ec5a0  bspathfinding/MovementControllerAI.cpp:281
 namespace ns_MovementControllerAI_UpdateSmallDelta {
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 class __declspec(align(16)) NiPoint3A {
 public:

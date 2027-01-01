@@ -455,7 +455,7 @@ extern "C" void BGSProcedureHover_Process(BGSProcedureHover* self, BGSProcessCon
 {
     Actor* ractor = *arContext->rParams;
     Holder* rexecState = arContext->rExecState;
-    void* pproc = ractor->pCurrentProcess;
+    AIProcess* pproc = ractor->pCurrentProcess;
     Helper* helper = rexecState->helper;
     if (helper == 0 || !((HelperTest)helper->vtable[19])(helper))
         ((SelfSlot)self->vtable[9])(self, arContext);
@@ -1040,7 +1040,7 @@ void Actor::UpdateActorSpeed()
     if (pproc)
     {
         ActorPackage* pactorPackC = AIProcess_GetActorPackageThatIsRunning(pproc);
-        const uint32_t emoveModeC = pactorPackC && pactorPackC->HasActiveSlot()
+        const int emoveModeC = pactorPackC && pactorPackC->HasActiveSlot()
             ? ActorState_GetMoveModeForMaxSpeed(reinterpret_cast<AnimationState*>(animationState), pactorPackC->ucPreferredSpeed)
             : 0x41;
         AIProcess_SetActorsAnimation(pproc, this, emoveModeC, true);
@@ -1882,7 +1882,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureHover() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureHover() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1891,7 +1891,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureHover);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureHover);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureHover
 
@@ -1899,8 +1899,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureHover(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureHover(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x142a5cbb0  bsresource/bsresourcestreamer.h:162
@@ -1908,8 +1908,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPr
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureHover;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureHover(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureHover);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureHover(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureHover);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureHover
 
@@ -1918,8 +1918,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPro
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureHover;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureHover(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureHover);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureHover(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureHover);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureHover
 
@@ -1939,8 +1939,8 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureHover()
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHover;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHover(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHover);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHover(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHover);
 }
 
 // @f4 0x142a5cbf0  shared/ai/BGSProcedure.h:361
@@ -2173,10 +2173,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureHover {
 extern float fHk2BSScaleSC_BGSProcedureHover;
 extern float fBS2HkScaleSC_BGSProcedureHover;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSProcedureHover()
+void init_bhkConvert_fBS2HkScaleSC_BGSProcedureHover()
 {
     fBS2HkScaleSC_BGSProcedureHover = 1.0f / fHk2BSScaleSC_BGSProcedureHover;
-    return 1.0f / fHk2BSScaleSC_BGSProcedureHover;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureHover
 
@@ -2241,7 +2240,7 @@ void* atexit_atonexit(void (*)());
 void atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat();
 void atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation();
 
-void* init_kProcedureHoverParamTypes()
+void init_kProcedureHoverParamTypes()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation & 1) == 0)
     {
@@ -2260,7 +2259,6 @@ void* init_kProcedureHoverParamTypes()
     }
     kProcedureHoverParamTypes_1_bRequired = 1;
     kProcedureHoverParamTypes_1_pTypeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    return &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
 }
 }   // namespace ns_init_kProcedureHoverParamTypes
 

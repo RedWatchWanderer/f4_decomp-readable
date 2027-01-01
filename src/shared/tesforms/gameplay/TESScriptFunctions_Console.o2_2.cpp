@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions_Console in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
@@ -54,6 +56,8 @@
 #include "layout/NiPointer_NiTexture.h"
 #include "layout/ProcessLists.h"
 #include "layout/TESObjectTREE.h"
+#include "NiPointer.h"
+#include "BSTArray.inl"
 
 // @f4 0x140549c10
 namespace ns_BSScrapArray_BSScript_Variable_dtor {
@@ -119,7 +123,7 @@ void BSSimpleList_TESQuestStageItem_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_TESQuestStageItem_dtor
 
@@ -398,16 +402,10 @@ void BSTScatterTableBase_dtor_NiObjectNET(ResourceTable* table)
     BSTScatterTableEntry* entry = table->entries;
     if (entry)
     {
-        uint32_t remaining = table->capacity;
-        if (remaining)
+        for (uint32_t remaining = table->capacity; remaining-- != 0;)
         {
-            do
-            {
-                --remaining;
-                entry->Clear();
-                ++entry;
-            }
-            while (remaining);
+            entry->Clear();
+            ++entry;
         }
 
         BSTScatterTableEntry* storage = table->entries;
@@ -453,18 +451,14 @@ extern "C" void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(BSTS
 {
     void* rbx = self->pTable;
     if (rbx != nullptr) {
-        uint32_t edi = self->uiSize;
-        if (edi != 0) {
-            do {
-                --edi;
-                Elem* elem = static_cast<Elem*>(rbx);
-                if (elem->unk08 != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy(elem, elem);
-                    elem->unk08 = nullptr;
-                    BSFixedString_dtor(elem);
-                }
-                rbx = reinterpret_cast<uint8_t*>(rbx) + 0x10;
-            } while (edi != 0);
+        for (uint32_t edi = self->uiSize; edi-- != 0;) {
+            Elem* elem = static_cast<Elem*>(rbx);
+            if (elem->unk08 != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy(elem, elem);
+                elem->unk08 = nullptr;
+                BSFixedString_dtor(elem);
+            }
+            rbx = reinterpret_cast<uint8_t*>(rbx) + 0x10;
         }
         void* blk = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2U) {
@@ -2246,16 +2240,6 @@ struct Entry
 };
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
-
-
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
 
 namespace BSContainer
@@ -2284,10 +2268,10 @@ BSContainer::ForEachResult anonymous_namespace::OutputFaceGenModelsToFile::opera
     BSContainer::ForEachResult eResult = BSContainer::Stop;
     if (pFile)
     {
-        if (aspEntry.m_pObject)
+        if (aspEntry)
         {
             const char* name = aName.QString();
-            FormatTextBuffer(cOutputBuffer, sizeof(cOutputBuffer), "\t%3u\t%s\r\n", aspEntry.m_pObject->spModel->m_uiRefCount - 1, name);
+            FormatTextBuffer(cOutputBuffer, sizeof(cOutputBuffer), "\t%3u\t%s\r\n", aspEntry->spModel->m_uiRefCount - 1, name);
             pFile->PutS(cOutputBuffer);
         }
         eResult = BSContainer::Continue;
@@ -4203,40 +4187,7 @@ void* BSTSmartPointerIntrusiveRefCount_BSScript_Object_Acquire(void* apPtr)
 }
 
 // @f4 0x14054d890  bscore/BSTArray.inl:602
-namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_Add_TESScriptFunctions_Console {
-struct Object;
-struct Arg1;
-struct Elem2_8;
-
-struct Object
-{
-	BSScrapArrayAllocator k0;
-	BSTArrayBase k18;
-};
-
-struct Arg1
-{
-	unsigned __int64 u0;
-};
-
-struct Elem2_8
-{
-	unsigned __int64 u0;
-};
-
-unsigned int BSTArray_BSTriShape_BSScrapArrayAllocator_Add(Object* apThis, Arg1* amValue)
-{
-	unsigned int capacity2 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
-	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
-	if (v1)
-	{
-	v1->u0 = amValue->u0;
-	}
-	return iindex;
-}
-}   // namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_Add_TESScriptFunctions_Console
+template unsigned int BSTArray<BSTriShape*, BSScrapArrayAllocator>::Add(BSTriShape*&&);
 
 // @f4 0x14054d8f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Add {
@@ -4486,23 +4437,7 @@ uint32_t BSTArray_BSScript_Variable_BSScrapArrayAllocator_Add(BSTArray_BSScript_
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_Add
 
 // @f4 0x14054dba0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_AddUninitialized {
-struct BSTriShape;  // BSTriShape
-class ScrapHeap;
-
-// BSTArray<BSTriShape*, BSScrapArrayAllocator>
-struct BSTriShapePtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTriShapePtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTriShape*));
-}
-}   // namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BSTriShape*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14054dbe0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_AddUninitialized {
@@ -4609,22 +4544,11 @@ uint32_t Array::BSTArray_AddUninitialized_UIMessage()
 
 // @f4 0x14054dd20  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_AddUninitialized {
-struct BSScript_Variable;  // BSScript::Variable
-class ScrapHeap;
-
-// BSTArray<BSScript::Variable, BSScrapArrayAllocator>
-struct BSScript_VariableArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Variable {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSScript_VariableArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSScript::Variable) */);
-}
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_AddUninitialized::Variable, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14054dd60  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_BSTSetKeyValuePolicy {
@@ -4648,30 +4572,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSFixedString_BSTSetKeyValuePolicy(A
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x14054df20  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSTriShape_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSTriShape_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_Clear
+template void BSTArray<BSTriShape*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14054df50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear {
@@ -5231,12 +5132,6 @@ extern "C" void BSResource_REntryCache_Destroy_NiTexture(void* self, BSResource_
 
 // @f4 0x14054e8a0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BShkbHkxDB_2 {
-class BSFixedString {
-public:
-    void* pData;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 
 namespace BShkbHkxDB {
@@ -5710,11 +5605,9 @@ extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases_bool(void*
     if (abFullQueue) {
         uint8_t* base = reinterpret_cast<uint8_t*>(self) + 0x100;
         uint8_t* p = base + 0x22600;
-        uint64_t count = 0x40;
-        do {
+        for (uint64_t count = 0x40; count != 0; --count) {
             BSResource_EntryBucketQueue_Process_lambda_f0b46634(p, &base);
-            --count;
-        } while (count != 0);
+        }
     } else {
         uint8_t* base = reinterpret_cast<uint8_t*>(self) + 0x100;
         BSResource_EntryBucketQueue_Process_lambda_f0b46634(base + 0x22600, &base);
@@ -6273,25 +6166,7 @@ void VatsEffectTarget_HighlightPart_TESScriptFunctions_Console(EventRegistration
 }
 
 // @f4 0x14054f3c0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_BSTriShape_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_BSTriShape_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<BSTriShape*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14054f400  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_InitialReserve {
@@ -6361,15 +6236,11 @@ void BSTArray_InitialReserve_BSPointerHandleSmartPointer(void* self, uint32_t ai
 
 // @f4 0x14054f500  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_InitialReserve {
-extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_BSScript_Variable_BSScrapArrayAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, aiReserveSize, 0x10);
-}
+struct Variable {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_InitialReserve::Variable, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14054f5e0  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_InitialSetup {
@@ -8606,7 +8477,7 @@ struct OutputInfoStream
 // src: reasoned name
 void OutputInfoStream::Seek(int64_t aiNumBytes)
 {
-    int64_t ulscratch;
+    unsigned __int64 ulscratch;
     int result = BSSystemFile_DoSeek(&File_uiFlags, aiNumBytes, BSSystemFile::SM_CUR, &ulscratch);
     File_uiFlags = (File_uiFlags & 0x80000000) | result;
 }
@@ -8764,25 +8635,11 @@ bool BSStringT<char, 1024, FixedLengthMemoryManagementPol>::Set(const char* apSt
 
 // @f4 0x140550e30  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetAllocSize {
-struct BSScript_Variable;  // BSScript::Variable
-class ScrapHeap;
-
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BSScript::Variable, BSScrapArrayAllocator>
-struct BSScript_VariableArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct Variable {
+    uint64_t f[2];   // size 0x10
 };
-
-// Grows or shrinks the block to room for newSize items.
-void BSScript_VariableArrayScrap::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 16  /* sizeof(BSScript::Variable) */);
-}
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetAllocSize::Variable, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140550e70  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {

@@ -100,7 +100,7 @@ hkImage* hkTgaImageDecoder::load(hkIstream& s) {
                 unsigned short count = (PacketInfo & 127) + 1;
                 if (PacketInfo & 128) {
                     s.read(bgr, 3);
-                    unsigned char a = 0;
+                    char a = 0;
                     if (hasAlpha) s.read(&a, 1);
                     while (count--) {
                         data[offset++] = bgr[2];
@@ -116,7 +116,7 @@ hkImage* hkTgaImageDecoder::load(hkIstream& s) {
                         data[offset++] = bgr[1];
                         data[offset++] = bgr[0];
                         if (hasAlpha) {
-                            unsigned char a;
+                            char a;
                             s.read(&a, 1);
                             data[offset++] = a;
                         }
@@ -129,7 +129,7 @@ hkImage* hkTgaImageDecoder::load(hkIstream& s) {
                 data[offset++] = bgr[1];
                 data[offset++] = bgr[0];
                 if (hasAlpha) {
-                    unsigned char a;
+                    char a;
                     s.read(&a, 1);
                     data[offset++] = a;
                 }

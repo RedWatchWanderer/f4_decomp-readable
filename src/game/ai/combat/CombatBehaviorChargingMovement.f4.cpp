@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include "BSIntrusiveRefCounted.h"
@@ -1218,33 +1219,6 @@ struct BSHandleEntry {
 extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* ptr) {
-        if (m_pObject != ptr) {
-            if (ptr) {
-                ptr->IncRefCount();
-            }
-            T* old = m_pObject;
-            m_pObject = ptr;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
-
-template <class T>
 struct CombatHandlePtrProxy {
     T* pObject;
     ActorHandle handle;
@@ -1268,13 +1242,13 @@ public:
             out = ptr;
             uint32_t entryBits = entry.handle;
             if ((entryBits & 0x4000000) == 0 || (entryBits & 0x3e00000) != gen ||
-                (static_cast<uint32_t>(out.m_pObject->uiRefCount) >> 11) != index) {
+                (static_cast<uint32_t>(out->uiRefCount) >> 11) != index) {
                 out = 0;
             }
         } else {
             out = 0;
         }
-        return out.m_pObject != 0;
+        return out != 0;
     }
 };
 
@@ -1289,7 +1263,7 @@ public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& proxy) : spObject() {
         if (proxy.handle.IsValid()) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(proxy.handle, spObject);
-            pObject = spObject.m_pObject;
+            pObject = spObject;
         } else {
             pObject = proxy.pObject;
         }
@@ -1800,36 +1774,6 @@ public:
     unsigned int QHandleIndex() const { return m_uiRefCount >> 11; }
 };
 
-// src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 NiPoint3A  (gamebryo/corelibs/nimain/nipoint3.h)
 class __declspec(align(16)) NiPoint3A : public NiPoint3
@@ -2240,7 +2184,7 @@ void CombatBehaviorChargePast::Update()
         pThread->SetFailed(true);
         pThread->Ascend();
     } else {
-        const CombatPath* __restrict pPath = spPath.m_pObject;
+        const CombatPath* __restrict pPath = spPath;
         if (static_cast<unsigned int>(pPath->eState) - CombatPath::kFirstActiveState <=
                 CombatPath::kLastActiveState - CombatPath::kFirstActiveState &&
             CombatBehaviorAccessors::GetContext<CombatBehaviorContextChargingMovement>()->CheckMoveTarget()) {
@@ -2724,52 +2668,7 @@ class TESObjectREFR;
 
 // src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
 // references, which the game's own copy of DecRefCount (0x14000aa20) tests, the bits from 11 up the object's handle entry
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
-
-// src: PDB 1.10.155 (member, the constructor, the destructor, operator= and its parameter, the conversion and
-// operator->)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    // takes a reference to the new object before it lets go of the old one
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (member, IsBitwiseNull, SetBitwiseNull, QIndex, QAge): the index in the low bits, the age above it
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -2823,7 +2722,7 @@ public:
             unsigned int uiIndex = aHandle.QIndex();
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-            spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+            spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
             if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
             {
                 aHandle.SetBitwiseNull();
@@ -5141,12 +5040,6 @@ class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy { public:
 class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {};
 class CombatObject : public NiRefObject {};
 class CombatTargetLocationSearch : public CombatObject {};
-template<class T> class NiPointer {
-public:
- T* pObject;
- NiPointer():pObject(0) {}
- ~NiPointer() { T* object=pObject;if(object) object->DecRefCount(); }
-};
 class CombatPathingGoalPolicyFindTargetLocation : public CombatPathingGoalPolicyStandard {
 public:
  NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;
@@ -5605,15 +5498,6 @@ public:
     BSScrapArrayAllocator allocator;
     BSTArrayBaseOwner base;
 };
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    void* pData;
-};
-
 
 class BGSActionData : public ActionInput
 {
@@ -9444,36 +9328,6 @@ bool CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyWithdr
 // @f4 0x140881840  game/ai/combat/CombatSharedPath.inl:489
 namespace ns_CombatSharedPathT_CombatCoveredPath_UpdatePath {
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  explicit NiPointer(T *object) : m_pObject(object) {
-    if (object)
-      object->IncRefCount();
-  }
-  NiPointer(const NiPointer &rhs) : m_pObject(rhs.m_pObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    if (m_pObject != apObject) {
-      T *pOld = m_pObject;
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *m_pObject;
-};
-
 template <int I, int J> class BSUntypedPointerHandle {
 public:
   BSUntypedPointerHandle();
@@ -9501,7 +9355,7 @@ public:
   CombatHandlePtr(ActorHandle ahObject) {
     BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(
         ahObject, spObject);
-    pObject = spObject.m_pObject;
+    pObject = spObject;
   }
   void clear() {
     pObject = 0;
@@ -9656,35 +9510,6 @@ template <> void CombatSharedPathT<CombatCoveredPath>::UpdatePath() {
 
 // @f4 0x140881b10  game/ai/combat/CombatSharedPath.inl:489
 namespace ns_CombatSharedPathT_CombatPath_UpdatePath {
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  explicit NiPointer(T *object) : m_pObject(object) {
-    if (object)
-      object->IncRefCount();
-  }
-  NiPointer(const NiPointer &rhs) : m_pObject(rhs.m_pObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    if (m_pObject != apObject) {
-      T *pOld = m_pObject;
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *m_pObject;
-};
 
 template <int I, int J> class BSUntypedPointerHandle {
 public:
@@ -9713,7 +9538,7 @@ public:
   CombatHandlePtr(ActorHandle ahObject) {
     BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(
         ahObject, spObject);
-    pObject = spObject.m_pObject;
+    pObject = spObject;
   }
   void clear() {
     pObject = 0;

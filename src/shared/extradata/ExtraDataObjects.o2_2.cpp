@@ -1,4 +1,7 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "NiRefObject.h"
@@ -96,6 +99,8 @@
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 #include "layout/BSTSmartPointer_BSInputEnableLayer.h"
 #include "layout/BSTSmartPointer_SoundData.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x1400b9d40  shared/extradata/ExtraDataObjects.cpp:2042
 namespace ns_ExtraLocationRefType_ctor {
@@ -1142,7 +1147,7 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSVoiceType_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t ExtraVoiceType_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void ExtraVoiceType_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     uint32_t outputValue1;
     outputValue1 = 0;
@@ -1151,7 +1156,6 @@ uint64_t ExtraVoiceType_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     const uint64_t callResult2 = TESForm_GetFormByNumericID(value3);
     const uint64_t callResult3 = RTDynamicCast(callResult2, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSVoiceType_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x18) = callResult3;
-    return callResult3;
 }
 }   // namespace ns_ExtraVoiceType_LoadGame
 
@@ -3704,15 +3708,8 @@ void BSTArray_ConstructItems_BSStaticStringT(BSTArray_BSStaticStringT_260_BSScra
 
 // @f4 0x1400ccf70  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_ExtraDataObjects {
-struct BSFixedString;
 void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* source) throw();
 
-// A pooled, shared string.  src: modding community
-struct BSFixedString {
-    BSFixedString(const BSFixedString& other) throw() { BSFixedString_ctor_2(this, &other); }
-
-    void* pData;
-};
 
 // Two strings that belong together.
 struct BSTTuple_BSFixedString_BSFixedString {
@@ -4730,22 +4727,17 @@ int BSTArray::BSTArray_ForEach_BSMagicShaderParticles(const Functor& functor)
         end = base + (uint64_t)iSize * 8;
     }
 
-    if (begin != end)
+    for (uint8_t* current = begin; current != end; current += 8)
     {
-        uint8_t* current = begin;
-        do
+        void* particle = *(void**)current;
+        if (particle != 0)
         {
-            void* particle = *(void**)current;
-            if (particle != 0)
-            {
-                BSMagicShaderParticles_Remove(particle);
-                BSMagicShaderParticles_dtor(particle);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, particle, false);
-            }
-            current += 8;
-        } while (current != end);
+            BSMagicShaderParticles_Remove(particle);
+            BSMagicShaderParticles_dtor(particle);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, particle, false);
+        }
     }
     return BSContainer::Continue;
 }
@@ -5653,17 +5645,13 @@ void BSTScatterTableBase_KillTable_BSFixedString_BGSActionData(BSTScatterTableBa
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -8373,21 +8361,6 @@ hkLocalArray_hknpBodyId* hkLocalArray_hknpBodyId_ctor(hkLocalArray_hknpBodyId* a
 
 // @f4 0x1400d23e0  bspathfinding/BSPathingSpline.h:161
 namespace ns_BSPathingSpline_ctor {
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 extern const NiPoint3 NiPoint3_ZERO;  // origin point (0, 0, 0)
 
@@ -8695,7 +8668,7 @@ void BSSimpleList_SayOnceTopicInfos_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_SayOnceTopicInfos_dtor
 
@@ -9422,8 +9395,7 @@ void BSTScatterTableBase_dtor_BSMagicShaderParticles(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSMagicShaderParticles(entry, &entry->owner);
                 entry->data = 0;
@@ -9488,8 +9460,7 @@ void BSTScatterTableBase_dtor_BGSActionData(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -9774,16 +9745,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_hknpBodyId_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_hknpBodyId_hkContainerHeapAllocator_dtor
 
@@ -10361,7 +10332,7 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 // src: reasoned name from the reference count update and zero-count cleanup.
 void** AssignIntrusiveReference(layout::BSTSmartPointer_BSInputEnableLayer* reference, void* apRhs)
 {
-    void* ptmp = reference->pPtr;
+    BSInputEnableLayer* ptmp = reference->pPtr;
     if (apRhs != ptmp) {
         if (apRhs) {
             _InterlockedIncrement(reinterpret_cast<long*>(
@@ -14057,28 +14028,7 @@ void* RagDollData_scalar_deleting_dtor(void* object, unsigned int flags)
 }   // namespace ns_RagDollData_scalar_deleting_dtor
 
 // @f4 0x1400d7cd0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_float_BSTArrayHeapAllocator_Add {
-struct UInt32Array
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t PushBack(const uint32_t& item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(uint32_t));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<uint32_t*>(allocator.data)[index]) uint32_t(item);
-		return index;
-	}
-};
-
-// Appends one value to the array, growing it through the heap allocator when needed; returns the new index.
-uint32_t BSTArray_float_BSTArrayHeapAllocator_Add(UInt32Array* array, const uint32_t* aValue)
-{
-	return array->PushBack(*aValue);
-}
-}   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<float, BSTArrayHeapAllocator>::Add(const float&);
 
 // @f4 0x1400d7d30  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSMagicShaderParticles_BSTSmallArrayHeapAllocator_40_Add {
@@ -14118,158 +14068,24 @@ uint32_t PointerSmallArray::PushBack(void* const& aValue)
 }   // namespace ns_BSTArray_BSMagicShaderParticles_BSTSmallArrayHeapAllocator_40_Add
 
 // @f4 0x1400d7db0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_DismemberedLimb_BSTArrayHeapAllocator_Add {
-struct DismemberedLimb;  // DismemberedLimb
-
-// BSTArray<DismemberedLimb*, BSTArrayHeapAllocator>
-struct DismemberedLimbPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_DismemberedLimb_BSTArrayHeapAllocator_Add(DismemberedLimb* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t DismemberedLimbPtrArray::BSTArray_DismemberedLimb_BSTArrayHeapAllocator_Add(DismemberedLimb* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(DismemberedLimb*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<DismemberedLimb**>(data)[iindex]) DismemberedLimb*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_DismemberedLimb_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<DismemberedLimb*, BSTArrayHeapAllocator>::Add(DismemberedLimb* const&);
 
 // @f4 0x1400d7e10  bscore/BSTArray.inl:584
-namespace ns_BSTArray_bhkNPCollisionObject_BSScrapArrayAllocator_Add {
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_bhkNPCollisionObject_BSScrapArrayAllocator_Add(ScrapArray* array, void** aValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_bhkNPCollisionObject_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<bhkNPCollisionObject*, BSScrapArrayAllocator>::Add(bhkNPCollisionObject* const&);
 
 // @f4 0x1400d7e70  bscore/BSTArray.inl:602
-namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_ExtraDataObjects {
-// Vtable of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>.  // src: PDB 1.10.155
-extern "C" const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-struct ScrapHeap;  // src: PDB 1.10.155
-
-
-// BSTArray<IKeywordFormBase const *, BSScrapArrayAllocator>  // src: PDB 1.10.155
-struct KeywordFormArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// The allocator callback value passed to AddUninitialized.  // src: PDB 1.10.155
-struct AllocatorFunctorStorage
-{
-    const void* vftable;
-    KeywordFormArray* allocator;
-};
-
-// BSTArray<IKeywordFormBase const *,BSScrapArrayAllocator>::Add  // src: PDB 1.10.155
-uint32_t BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_ExtraDataObjects(KeywordFormArray* this_, const IKeywordFormBase** amValue)
-{
-    AllocatorFunctorStorage arFunctor;
-    arFunctor.vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    arFunctor.allocator = this_;
-    uint32_t capacity = this_->capacity;
-    uint32_t iindex = this_->AddUninitialized(
-        reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(arFunctor), capacity, 8);
-
-    IKeywordFormBase const** slot =
-        reinterpret_cast<IKeywordFormBase const**>(this_->data) + iindex;
-    if (slot != nullptr)
-        *slot = *amValue;
-    return iindex;
-}
-}   // namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_ExtraDataObjects
+template unsigned int BSTArray<IKeywordFormBase const*, BSScrapArrayAllocator>::Add(const IKeywordFormBase*&&);
 
 // @f4 0x1400d7ed0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_Add {
-// BSTTuple<BGSKeyword*,bool>
-struct BSTTuple_BGSKeyword_ptr_bool {
-    BSTTuple_BGSKeyword_ptr_bool(const BSTTuple_BGSKeyword_ptr_bool& other)
-    {
-        First = other.First;
-        Second = other.Second;
-    }
-
-    uint64_t First;
-    uint8_t Second;
-};
-
-// BSTArray<BSTTuple<BGSKeyword*,bool>, BSTArrayHeapAllocator>
-struct BSTTupleBGSKeywordBoolArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BSTTuple_BGSKeyword_ptr_bool& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleBGSKeywordBoolArray::Add(const BSTTuple_BGSKeyword_ptr_bool& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple_BGSKeyword_ptr_bool));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTTuple_BGSKeyword_ptr_bool*>(data)[iindex]) BSTTuple_BGSKeyword_ptr_bool(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTTuple<BGSKeyword const*,bool>, BSTArrayHeapAllocator>::Add(const BSTTuple<BGSKeyword const*,bool>&);
 
 // @f4 0x1400d7fe0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Add {
 struct ActiveFX {
-    uint64_t pBreakableParticles;
-    uint64_t pMaterialType;
-    uint64_t ullExpireTime;
-    uint64_t ullStopTime;
-    uint64_t e;
+    uint64_t f[5];   // size 0x28
 };
-
-struct Functor {
-    void* vt;
-    void* alloc;
-};
-
-extern uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-uint32_t BSTArrayBase_AddUninitialized(void* base, Functor* f, uint32_t capacity, uint32_t itemSize);
-
-class BSTArray_BreakableFXManager_ActiveFX {
-public:
-    void* pBuffer;
-    uint32_t iAllocSize;
-    uint8_t padc[0x4];
-    uint32_t iSize;
-    uint32_t BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Add(const ActiveFX* src);
-};
-
-uint32_t BSTArray_BreakableFXManager_ActiveFX::BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Add(const ActiveFX* amValue)
-{
-    Functor functor;
-    ((void**)&functor)[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    functor.alloc = this;
-    uint32_t iindex = BSTArrayBase_AddUninitialized((uint8_t*)this + 0x10, &functor, iAllocSize, 0x28);
-    ActiveFX* ploc = (ActiveFX*)((uint8_t*)pBuffer + (uint64_t)iindex * 0x28);
-    if (ploc) {
-        *ploc = *amValue;
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Add::ActiveFX, BSTArrayHeapAllocator>::Add(ns_BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Add::ActiveFX&&);
 
 // @f4 0x1400d8060  bscore/BSTArray.inl:584
 namespace ns_BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_Add {
@@ -14307,55 +14123,19 @@ uint32_t BSTTupleUintUintArray::BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAll
 
 // @f4 0x1400d80d0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add {
-// One element of the array: two words.  src: reasoned name
-
-// BSTArray<PairEntry, BSTArrayHeapAllocator>
-struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
-{
+struct FACTION_RANK {
+    uint64_t f[2];   // size 0x10
 };
-
-// Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add(PairEntryArray* array, const FACTION_RANK& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-        ::new (static_cast<FACTION_RANK*>(array->data) + iindex) FACTION_RANK(aValue);
-    return iindex;
-}
 }   // namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add::FACTION_RANK, BSTArrayHeapAllocator>::Add(const ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add::FACTION_RANK&);
 
 // @f4 0x1400d8140  bscore/BSTArray.inl:616
 namespace ns_BSTArray_ExtraGuardedRefData_GuardInfo_BSTArrayHeapAllocator_Add {
-// BSTArray_ExtraGuardedRefData_GuardInfo_BSTArrayHeapAllocator_Add: makes room for one more element at the end of a heap array of 24-byte elements and returns its
-// index (-1 when the array cannot grow). The array uses include/ BSTArray.h; the element is a private stand-in.
-
-struct Element
-{
-    uint8_t unknown00[0x18];
+struct GuardInfo {
+    uint64_t f[3];   // size 0x18
 };
-
-template <class T>
-struct HeapArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t BSTArray_ExtraGuardedRefData_GuardInfo_BSTArrayHeapAllocator_Add();
-
-    // Adds room for elements through this array's own allocator.
-    uint32_t AddUninitialized(uint32_t capacity, uint32_t itemSize)
-    {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        return BSTArrayBase::AddUninitialized(functor, capacity, itemSize);
-    }
-};
-
-template <class T>
-uint32_t HeapArray<T>::BSTArray_ExtraGuardedRefData_GuardInfo_BSTArrayHeapAllocator_Add()
-{
-    return AddUninitialized(capacity, sizeof(T));
-}
-
-template uint32_t HeapArray<Element>::BSTArray_ExtraGuardedRefData_GuardInfo_BSTArrayHeapAllocator_Add();
 }   // namespace ns_BSTArray_ExtraGuardedRefData_GuardInfo_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_ExtraGuardedRefData_GuardInfo_BSTArrayHeapAllocator_Add::GuardInfo, BSTArrayHeapAllocator>::Add();
 
 // @f4 0x1400d8180  bscore/BSTArray.inl:584
 namespace ns_BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112_Add {
@@ -14431,45 +14211,12 @@ uint32_t BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_8_Add(SmallPointerAr
 }   // namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_8_Add
 
 // @f4 0x1400d8290  bscore/BSTArray.inl:602
-namespace ns_BSTArray_Add_ExtraDataObjects {
-class Array : public BSTArrayHeapAllocator
-{
-public:
-    uint32_t BSTArray_Add_ExtraDataObjects(const uint32_t* item);
-
-    BSTArrayBase base;
-};
-
-uint32_t Array::BSTArray_Add_ExtraDataObjects(const uint32_t* amValue)
-{
-    uint32_t cap = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    uint32_t iindex = base.AddUninitialized(functor, cap, sizeof(uint32_t));
-    new ((uint32_t*)data + iindex) uint32_t(*amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_ExtraDataObjects
+template unsigned int BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Add(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>&&);
 
 // @f4 0x1400d82f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_Add {
-struct UInt32Array
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t PushBack(const uint32_t& item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(uint32_t));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<uint32_t*>(allocator.data)[index]) uint32_t(item);
-		return index;
-	}
+struct AITimeStamp {
+    uint32_t f[1];   // size 0x4
 };
-
-// Appends one value to the array, growing it through the heap allocator when needed; returns the new index.
-uint32_t BSTArray_AITimeStamp_BSTArrayHeapAllocator_Add(UInt32Array* array, const uint32_t* aValue)
-{
-	return array->PushBack(*aValue);
-}
 }   // namespace ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_Add::AITimeStamp, BSTArrayHeapAllocator>::Add(const ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_Add::AITimeStamp&);

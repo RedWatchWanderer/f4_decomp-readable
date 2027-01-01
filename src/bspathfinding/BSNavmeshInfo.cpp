@@ -1,4 +1,6 @@
 // Functions of bspathfinding/BSNavmeshInfo in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -16,6 +18,7 @@
 #include "shared/BSPathingStreamRead.h"
 #include "types/BSNavmeshInfo.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor.h"
+#include "NiPoint3.h"
 
 // @f4 0x14250e270  bspathfinding/BSNavmeshInfo.cpp:49
 namespace ns_BSNavmeshInfo_ctor {
@@ -38,16 +41,6 @@ public:
         BSTArrayHeapAllocator_ctor(this);
         BSTArrayBase_ctor(this);
     }
-};
-
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-
-    float x;
-    float y;
-    float z;
 };
 
 extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
@@ -605,13 +598,9 @@ extern "C" bool BSPathingStreamRead_ReadNumericIDArray_BSScrapArrayAllocator(BSP
     uint32_t isize;
     reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(self->vtable[4])(self, &isize);
     BSTArray_unsigned_int_BSScrapArrayAllocator_SetSize(arRetArray, isize);
-    uint32_t i = 0;
-    if (isize > 0) {
-        do {
-            uint32_t* elem = arRetArray->pBuffer + i;
-            reinterpret_cast< ::BSPathingStreamRead*>(self)->DoReadNumericID(*reinterpret_cast<unsigned int*>(elem));
-            ++i;
-        } while (i < isize);
+    for (uint32_t i = 0; i < isize; ++i) {
+        uint32_t* elem = arRetArray->pBuffer + i;
+        reinterpret_cast< ::BSPathingStreamRead*>(self)->DoReadNumericID(*reinterpret_cast<unsigned int*>(elem));
     }
     return true;
 }
@@ -1057,13 +1046,9 @@ extern "C" bool BSPathingStream_Trait_Read_BSPathingDoor(BSPathingStreamRead* se
     uint32_t isize;
     self->DoRead(isize);
     BSTArray_SetSize_BSPathingDoor(arRetVal, isize);
-    uint32_t i = 0;
-    if (isize > 0) {
-        do {
-            void** data = arRetVal->pBuffer;
-            BSTPathingFactoryManager_Read_BSPathingDoor(self, &data[i]);
-            ++i;
-        } while (i < isize);
+    for (uint32_t i = 0; i < isize; ++i) {
+        void** data = arRetVal->pBuffer;
+        BSTPathingFactoryManager_Read_BSPathingDoor(self, &data[i]);
     }
     return true;
 }

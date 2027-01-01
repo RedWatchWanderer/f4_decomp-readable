@@ -818,11 +818,11 @@ void BSTArrayHeapAllocator_ctor(__int64);    // BSTArrayHeapAllocator::BSTArrayH
 __int64 atexit_atonexit(__int64); // register an atexit callback
 void atexit_SmallMotorContinuousA();           // dynamic atexit destructor for 'SmallMotorContinuousA'  // src: PDB 1.10.155
 
-__int64 init_SmallMotorContinuousA()
+void init_SmallMotorContinuousA()
 {
     BSTArrayHeapAllocator_ctor((__int64)SmallMotorContinuousA);
     BSTArrayBase_ctor((__int64)SmallMotorContinuousA_iSize);
-    return atexit_atonexit((__int64)atexit_SmallMotorContinuousA);
+    atexit_atonexit((__int64)atexit_SmallMotorContinuousA);
 }
 
 // @f4 0x142aed130  bsdevices/BSRumble.cpp:64

@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatTacticalUtilities in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include <stdint.h>
@@ -47,6 +48,8 @@
 #include "BSHandleRefObject.h"
 #include "layout/CombatFlagsT_int.h"
 #include "layout/CombatSuppressiveFireBehavior.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x1409b5490  game/ai/combat/CombatTacticalUtilities.cpp:182
 uint64_t CombatObjectT_LoadGame_CombatSharedObject();
@@ -55,7 +58,7 @@ uint64_t BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(uint64_t
 uint64_t CombatFlagsT_int_LoadGame(uint64_t, uint64_t);
 uint64_t AITimer_LoadGame(uint64_t, uint64_t);
 
-uint64_t CombatSuppressiveFireBehavior_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatSuppressiveFireBehavior_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatSharedObject();
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x10, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
@@ -63,7 +66,7 @@ uint64_t CombatSuppressiveFireBehavior_LoadGame(uint64_t self, uint64_t apLoadGa
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self + 0x20);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x2c, 4, 4);
     CombatFlagsT_int_LoadGame(self + 0x30, apLoadGameBuffer);
-    return AITimer_LoadGame(self + 0x24, apLoadGameBuffer);
+    AITimer_LoadGame(self + 0x24, apLoadGameBuffer);
 }
 
 // @f4 0x1409b5510  game/ai/combat/CombatTacticalUtilities.cpp:69
@@ -3456,56 +3459,11 @@ CombatSuppressiveFireBehavior* CombatSuppressiveFireBehavior::CombatSuppressiveF
 }   // namespace ns_CombatSuppressiveFireBehavior_scalar_deleting_dtor
 
 // @f4 0x1409b8f10  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_Clear
+class BGSExplosion;
+template void BSTArray<BSTTuple<BGSExplosion*,float>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1409b8f40  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTTuple_BSPointerHandle_Actor {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_BSTTuple_BSPointerHandle_Actor(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_BSTTuple_BSPointerHandle_Actor(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTTuple_BSPointerHandle_Actor
+template void BSTArray<BSTTuple<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>,float>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1409b8f70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Create {
@@ -3664,15 +3622,12 @@ void CombatBlackboardMember_DestroyObject_CombatSuppressiveFireBehavior()
 
 // @f4 0x1409b9040  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_DestructItems()
-{
-}
+class BGSExplosion;
+template void BSTArray<BSTTuple<BGSExplosion*,float>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1409b9050  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BSTTuple_BSPointerHandle_Actor()
-{
-}
+template void BSTArray<BSTTuple<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>,float>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1409b9060  game/ai/combat/CombatTacticalUtilities.h:66
 namespace ns_CombatSuppressiveFireBehavior_GetClassType {
@@ -3709,72 +3664,10 @@ unsigned Actor::GetSearchingInCombat() { return (m_uFlags >> 14) & 1; }
 }   // namespace ns_Actor_GetSearchingInCombat
 
 // @f4 0x1409b90d0  bscore/BSTArray.inl:745
-namespace ns_BSTArray_Insert_Actor {
-// addr: 0x1409b90d0
-// src: PC_PDB_2019 0x1409b90d0
-// src: public symbol name BSTArray<BSTTuple<BSPointerHandle<Actor>,float>, BSScrapArrayAllocator>::Insert
-
-
-// BSTArrayBase::InsertUninitialized
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* self, const BSTArrayBase::IAllocatorFunctor& allocator, void* items, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-struct ActorHandle
-{
-    ActorHandle(const ActorHandle& rhs) { handle = rhs.handle; }
-    uint32_t handle;
-};
-
-struct HandleFloat
-{
-    ActorHandle First;
-    float Second;
-};
-
-// inline forwarder for the uninitialized-slot insert
-inline bool InsertUninit(BSTArrayBase* self, const BSTArrayBase::IAllocatorFunctor& f, void* d, uint32_t c, uint32_t i, uint32_t sz)
-{
-    return BSTArrayBase_InsertUninitialized(self, f, d, c, i, sz);
-}
-
-struct BSTArray
-{
-    bool BSTArray_Insert_Actor(uint32_t aiIndex, const HandleFloat& aValue);
-
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t pad14;
-    BSTArrayBase base;
-};
-
-bool BSTArray::BSTArray_Insert_Actor(uint32_t aiIndex, const HandleFloat& aValue)
-{
-    bool bres = InsertUninit(&base, BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(reinterpret_cast<BSScrapArrayAllocator*>(this)), pBuffer, uiAllocSize, aiIndex, sizeof(HandleFloat));
-    if (bres)
-        new (&static_cast<HandleFloat*>(pBuffer)[aiIndex]) HandleFloat(aValue);
-    return bres;
-}
-}   // namespace ns_BSTArray_Insert_Actor
+template bool BSTArray<BSTTuple<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>,float>, BSScrapArrayAllocator>::Insert(unsigned int, const BSTTuple<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>,float>&);
 
 // @f4 0x1409b9150  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_InsertUninitialized_Actor {
-// A BSTArray on the scrap heap (allocator first, then the count).
-struct ScrapArrayForResize : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, void* data,
-                   uint32_t capacity, uint32_t count, uint32_t itemSize);  // sets the item count, growing the block
-
-// src: reasoned name (BSScrapArray<T>::resize, one instance of the template). Sets the count to the given number of
-// 0x8-byte items, passing the current block and capacity with a scrap-allocator functor.
-void BSTArray_InsertUninitialized_Actor(ScrapArrayForResize* array, uint32_t aiIndex)
-{
-    uint32_t capacity = array->capacity;
-    void* data = array->data;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InsertUninitialized(&(*array), allocator, data, capacity, aiIndex, 0x8);
-}
-}   // namespace ns_BSTArray_InsertUninitialized_Actor
+template bool BSTArray<BSTTuple<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>,float>, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1409b9190  game/ai/combat/CombatBlackboard.inl:488
 void* CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(void* object);  // what the object gives
@@ -3957,23 +3850,7 @@ void CombatBlackboardMember_SaveObject_CombatSuppressiveFireBehavior(void* owner
 }
 
 // @f4 0x1409b9290  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_Actor {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_Actor(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_Actor(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 4);
-}
-}   // namespace ns_BSTArray_SetAllocSize_Actor
+template bool BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1409b92f0  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_BSTTuple_float_CombatController_BSTArrayHeapAllocator_Swap {
@@ -4021,7 +3898,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTacticalUtilities() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTacticalUtilities() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4030,7 +3907,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTacticalUtilities);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTacticalUtilities);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTacticalUtilities
 
@@ -4179,10 +4056,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatTacticalUtilities {
 extern float fHk2BSScaleSC_CombatTacticalUtilities;
 extern float fBS2HkScaleSC_CombatTacticalUtilities;
 
-float init_bhkConvert_fBS2HkScaleSC_CombatTacticalUtilities()
+void init_bhkConvert_fBS2HkScaleSC_CombatTacticalUtilities()
 {
     fBS2HkScaleSC_CombatTacticalUtilities = 1.0f / fHk2BSScaleSC_CombatTacticalUtilities;
-    return 1.0f / fHk2BSScaleSC_CombatTacticalUtilities;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatTacticalUtilities
 

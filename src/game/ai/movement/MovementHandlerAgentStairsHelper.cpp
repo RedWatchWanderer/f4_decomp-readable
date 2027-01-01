@@ -965,7 +965,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mov
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -974,7 +974,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moveme
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper
 
@@ -1056,10 +1056,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementHandlerAgentStairsHelper {
 extern float fHk2BSScaleSC_MovementHandlerAgentStairsHelper;
 extern float fBS2HkScaleSC_MovementHandlerAgentStairsHelper;
 
-float init_bhkConvert_fBS2HkScaleSC_MovementHandlerAgentStairsHelper()
+void init_bhkConvert_fBS2HkScaleSC_MovementHandlerAgentStairsHelper()
 {
     fBS2HkScaleSC_MovementHandlerAgentStairsHelper = 1.0f / fHk2BSScaleSC_MovementHandlerAgentStairsHelper;
-    return 1.0f / fHk2BSScaleSC_MovementHandlerAgentStairsHelper;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementHandlerAgentStairsHelper
 

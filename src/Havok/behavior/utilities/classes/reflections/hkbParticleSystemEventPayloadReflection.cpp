@@ -175,10 +175,9 @@ class hkClassEnum;
 extern hkClassEnum* hkbParticleSystemEventPayloadSystemTypeEnum;
 extern void* hkbParticleSystemEventPayloadClass_Members_0_m_enum;
 
-void* init_hkbParticleSystemEventPayloadClass_Members()
+void init_hkbParticleSystemEventPayloadClass_Members()
 {
     hkbParticleSystemEventPayloadClass_Members_0_m_enum = hkbParticleSystemEventPayloadSystemTypeEnum;
-    return hkbParticleSystemEventPayloadSystemTypeEnum;
 }
 
 // @f4 0x142b04d70  Havok/behavior/utilities/classes/reflections/hkbParticleSystemEventPayloadReflection.cpp:220

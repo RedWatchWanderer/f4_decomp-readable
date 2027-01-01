@@ -1,4 +1,8 @@
 // Functions of game/interface/hud/HUDModes in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -10,6 +14,7 @@
 #include "shared/PointerEntry.h"
 #include "shared/StringHandle.h"
 #include "types/HUDModeType.h"
+#include "BSTArray.inl"
 
 // @f4 0x140a4ede0  game/interface/hud/HUDModes.cpp:512
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
@@ -1438,42 +1443,10 @@ void* HUDMode_QInvalid()
 }   // namespace ns_HUDMode_QInvalid
 
 // @f4 0x140a509f0  bscore/BSTArray.inl:56
-namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_uint {
-// BSTArray<PointerEntry, BSTArrayHeapAllocator>
-struct PointerEntryArray : BSTArrayHeapAllocator
-{
-    BSTArrayBase count;
-};
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* count);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFunctor* reserve,
-                   uint32_t capacity, uint32_t elementSize);
-
-// Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t aiReserveSize)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor(&array->count);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
-    return array;
-}
-}   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<HUDModeType, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140a50a50  bscore/BSTArray.inl:43
-namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_HUDModes {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_HUDModes(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_HUDModes
+template BSTArray<HUDModeType, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140a50a80  game/interface/hud/HUDModes.h:33
 namespace ns_HUDModeType_ctor_HUDModes {
@@ -1498,60 +1471,13 @@ void* HUDModeType_ctor_char(void* apArg1)
 }   // namespace ns_HUDModeType_ctor_char
 
 // @f4 0x140a50b40  bscore/BSTArray.inl:731
-namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_AddUninitialized {
-struct HUDModeType;  // HUDModeType
-
-// BSTArray<HUDModeType, BSTArrayHeapAllocator>
-struct HUDModeTypeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t HUDModeTypeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(HUDModeType) */);
-}
-}   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<HUDModeType, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a50b90  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_InitialReserve {
-// A BSTArray on the engine heap, seen as its allocator and base parts.
-struct HeapArrayParts {
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;                // 10
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
-                   uint32_t itemSize);  // reserves room for count items
-
-// src: reasoned name (BSTArray<T>::reserve, one instance of the template). Makes room for count items of 0x8 bytes
-// through a temporary heap-allocator functor.
-void BSTArray_HUDModeType_BSTArrayHeapAllocator_InitialReserve(HeapArrayParts* array, uint32_t aiReserveSize)
-{
-    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), aiReserveSize, 0x8);
-}
-}   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<HUDModeType, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140a50be0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_SetAllocSize {
-// A BSTArray on the engine heap (allocator first, then the count).
-struct HeapArrayForResize : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity,
-                   uint32_t count, uint32_t itemSize);  // sets the capacity for count items
-
-// src: reasoned name (one instance of a BSTArray template). Passes the current capacity and the wanted count of
-// 0x8-byte items to 0x141b10f40 with a heap-allocator functor.
-void BSTArray_HUDModeType_BSTArrayHeapAllocator_SetAllocSize(HeapArrayForResize* array, uint32_t aiAllocSize)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_SetAllocSize(&(*array), allocator, capacity, aiAllocSize, 0x8);
-}
-}   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<HUDModeType, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142a7b0b0  game/interface/hud/HUDModes.cpp:169
 namespace ns_init_pActivatePromptModesA {
@@ -3398,7 +3324,7 @@ static inline void InstallName(BSFixedString& destination, BSFixedString& name,
     BSFixedString_ctor_2(&destination, &name);
 }
 
-int init_pMessagesModesA()
+void init_pMessagesModesA()
 {
     InstallName(pMessagesModesA, AllMode, S3_HUDModes, "All", atexit_HUDMode_QAll_AllMode);
     InstallName(pMessagesModesA_1_ModeString_pData, VATSMode, S31_HUDModes, "VATS", atexit_HUDMode_QVATS_VATSMode);
@@ -3421,7 +3347,7 @@ int init_pMessagesModesA()
     InstallName(pMessagesModesA_18_ModeString_pData, ContainerModeMode, S8_HUDModes, "ContainerMode", atexit_HUDMode_QContainerMode_ContainerModeMode);
     InstallName(pMessagesModesA_19_ModeString_pData, CharGen_InitMode, S6_HUDModes, "CharGen_Init", atexit_HUDMode_QCharGen_Init_CharGen_InitMode);
     InstallName(pMessagesModesA_20_ModeString_pData, CharGen_WalkingToVaultMode, S7_HUDModes, "CharGen_WalkingToVault", atexit_HUDMode_QCharGen_WalkingToVault_CharGen_WalkingToVaultMode);
-    return atexit_atonexit(atexit_pMessagesModesA);
+    atexit_atonexit(atexit_pMessagesModesA);
 }
 }   // namespace ns_init_pMessagesModesA
 
@@ -3525,7 +3451,7 @@ static inline void InstallName(BSFixedString& destination, BSFixedString& name,
     BSFixedString_ctor_2(&destination, &name);
 }
 
-int init_pPerkVaultBoyModesA()
+void init_pPerkVaultBoyModesA()
 {
     InstallName(pPerkVaultBoyModesA, AllMode, S3_HUDModes, "All", atexit_HUDMode_QAll_AllMode);
     InstallName(pPerkVaultBoyModesA_1_ModeString_pData, VATSMode, S31_HUDModes, "VATS", atexit_HUDMode_QVATS_VATSMode);
@@ -3547,7 +3473,7 @@ int init_pPerkVaultBoyModesA()
     InstallName(pPerkVaultBoyModesA_17_ModeString_pData, PipboyMode, S24_HUDModes, "Pipboy", atexit_HUDMode_QPipboy_PipboyMode);
     InstallName(pPerkVaultBoyModesA_18_ModeString_pData, FurnitureEnterExitMode, S12_HUDModes, "FurnitureEnterExit", atexit_HUDMode_QFurnitureEnterExit_FurnitureEnterExitMode);
     InstallName(pPerkVaultBoyModesA_19_ModeString_pData, InsideMemoryMode, S15_HUDModes, "InsideMemory", atexit_HUDMode_QInsideMemory_InsideMemoryMode);
-    return atexit_atonexit(atexit_pPerkVaultBoyModesA);
+    atexit_atonexit(atexit_pPerkVaultBoyModesA);
 }
 }   // namespace ns_init_pPerkVaultBoyModesA
 
@@ -3765,7 +3691,7 @@ static inline void InstallName(BSFixedString& destination, BSFixedString& name,
     BSFixedString_ctor_2(&destination, &name);
 }
 
-int init_pQuestUpdateModesA()
+void init_pQuestUpdateModesA()
 {
     InstallName(pQuestUpdateModesA, AllMode, S3_HUDModes, "All", atexit_HUDMode_QAll_AllMode);
     InstallName(pQuestUpdateModesA_1_ModeString_pData, VATSMode, S31_HUDModes, "VATS", atexit_HUDMode_QVATS_VATSMode);
@@ -3787,7 +3713,7 @@ int init_pQuestUpdateModesA()
     InstallName(pQuestUpdateModesA_17_ModeString_pData, PipboyMode, S24_HUDModes, "Pipboy", atexit_HUDMode_QPipboy_PipboyMode);
     InstallName(pQuestUpdateModesA_18_ModeString_pData, FurnitureEnterExitMode, S12_HUDModes, "FurnitureEnterExit", atexit_HUDMode_QFurnitureEnterExit_FurnitureEnterExitMode);
     InstallName(pQuestUpdateModesA_19_ModeString_pData, InsideMemoryMode, S15_HUDModes, "InsideMemory", atexit_HUDMode_QInsideMemory_InsideMemoryMode);
-    return atexit_atonexit(atexit_pQuestUpdateModesA);
+    atexit_atonexit(atexit_pQuestUpdateModesA);
 }
 }   // namespace ns_init_pQuestUpdateModesA
 
@@ -4042,7 +3968,7 @@ BSFixedString* BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* 
 int atexit_atonexit(void (*function)());
 void atexit_pSubtitlesModesA();
 
-int init_pSubtitlesModesA()
+void init_pSubtitlesModesA()
 {
     if (!(S3_HUDModes & 1))
     {
@@ -4149,7 +4075,7 @@ int init_pSubtitlesModesA()
         atexit_atonexit(atexit_HUDMode_QFurnitureEnterExit_FurnitureEnterExitMode);
     }
     BSFixedString_ctor_2(&pSubtitlesModesA[14], &FurnitureEnterExitMode);
-    return atexit_atonexit(atexit_pSubtitlesModesA);
+    atexit_atonexit(atexit_pSubtitlesModesA);
 }
 }   // namespace ns_init_pSubtitlesModesA
 
@@ -4257,7 +4183,7 @@ static inline void InstallName(BSFixedString& destination, BSFixedString& name,
     BSFixedString_ctor_2(&destination, &name);
 }
 
-int init_pTutorialTextModesA()
+void init_pTutorialTextModesA()
 {
     InstallName(pTutorialTextModesA, AllMode, S3_HUDModes, "All", atexit_HUDMode_QAll_AllMode);
     InstallName(pTutorialTextModesA_1_ModeString_pData, VATSMode, S31_HUDModes, "VATS", atexit_HUDMode_QVATS_VATSMode);
@@ -4280,7 +4206,7 @@ int init_pTutorialTextModesA()
     InstallName(pTutorialTextModesA_18_ModeString_pData, ScopeMenuMode, S26_HUDModes, "ScopeMenu", atexit_HUDMode_QScopeMenu_ScopeMenuMode);
     InstallName(pTutorialTextModesA_19_ModeString_pData, FurnitureEnterExitMode, S12_HUDModes, "FurnitureEnterExit", atexit_HUDMode_QFurnitureEnterExit_FurnitureEnterExitMode);
     InstallName(pTutorialTextModesA_20_ModeString_pData, InsideMemoryMode, S15_HUDModes, "InsideMemory", atexit_HUDMode_QInsideMemory_InsideMemoryMode);
-    return atexit_atonexit(atexit_pTutorialTextModesA);
+    atexit_atonexit(atexit_pTutorialTextModesA);
 }
 }   // namespace ns_init_pTutorialTextModesA
 

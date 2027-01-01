@@ -43,10 +43,10 @@ BSFixedString* BSFixedString_ctor_char(BSFixedString* a_string, const char* a_te
 void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSComponentBindings();
 int atexit_atonexit(void (*a_function)());
 
-int init_BSScript_Constants_sEmptyStateNameC_BGSBGSComponentBindings()
+void init_BSScript_Constants_sEmptyStateNameC_BGSBGSComponentBindings()
 {
     BSFixedString_ctor_char(&sEmptyStateNameC_BGSBGSComponentBindings, "");
-    return atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSComponentBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSComponentBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSComponentBindings
 

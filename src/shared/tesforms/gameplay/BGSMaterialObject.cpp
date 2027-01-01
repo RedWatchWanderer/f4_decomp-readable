@@ -1,4 +1,8 @@
 // Functions of shared/tesforms/gameplay/BGSMaterialObject in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -18,6 +22,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "layout/BSGeometry.h"
 #include "layout/NiPointer_NiProperty.h"
+#include "BSTArray.inl"
 
 // @f4 0x1404b16a0  shared/tesforms/gameplay/BGSMaterialObject.cpp:33
 namespace ns_BGSMaterialObject_ctor {
@@ -418,31 +423,14 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 
 // @f4 0x1404b2350  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+struct FILE_DATA {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_ctor::FILE_DATA, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1404b2370  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_ctor
+template BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1404b2390  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSMaterialObject_130_ctor {
@@ -927,124 +915,25 @@ FILE_DATA* BGSMaterialObject_FILE_DATA_scalar_deleting_dtor(FILE_DATA* object, i
 
 // @f4 0x1404b2a20  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add {
-// One element of the array: two words.  src: reasoned name
-struct FILE_DATA
-{
-    void* pBuffer;
-    void* second;
+struct FILE_DATA {
+    uint64_t f[2];   // size 0x10
 };
-
-// BSTArray<PairEntry, BSTArrayHeapAllocator>
-struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-// Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add(PairEntryArray* array, const FILE_DATA& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-        ::new (static_cast<FILE_DATA*>(array->data) + iindex) FILE_DATA(aValue);
-    return iindex;
-}
 }   // namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add::FILE_DATA, BSTArrayHeapAllocator>::Add(const ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add::FILE_DATA&);
 
 // @f4 0x1404b2a90  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add {
-// NiProperty base class  // src: PDB 1.10.155
-struct NiProperty {
-    char pad_0[8];
-    volatile long m_uiRefCount;
-};
-
-// NiPointer<NiProperty>  // src: PDB 1.10.155
-struct NiPointer_NiProperty {
-    NiProperty* m_pObject;
-};
-
-// BSTArray<NiPointer<NiProperty>,BSTArrayHeapAllocator>  // src: PDB 1.10.155
-struct BSTArray_NiPointer_NiProperty
-{
-    NiPointer_NiProperty* pBuffer; // +0x00
-    uint32_t iAllocSize;           // +0x08
-    uint32_t pad;                  // +0x0c
-    BSTArrayBase base;             // +0x10
-};
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>  // src: PDB 1.10.155
-struct HeapAllocatorFunctor
-{
-    const void* vftable;
-    BSTArray_NiPointer_NiProperty* owner;
-};
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>::`vftable'  // src: PDB 1.10.155
-extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-// BSTArrayBase::AddUninitialized  // src: PDB 1.10.155
-uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* base, HeapAllocatorFunctor* functor, uint32_t allocSize, uint32_t itemSize);
-
-// BSTArray<NiPointer<NiProperty>,BSTArrayHeapAllocator>::Add  // src: PDB 1.10.155
-uint32_t __fastcall BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add(BSTArray_NiPointer_NiProperty* array, const NiPointer_NiProperty* aValue)
-{
-    HeapAllocatorFunctor functor;
-    functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    functor.owner = array;
-    uint32_t iindex = BSTArrayBase_AddUninitialized(&array->base, &functor, array->iAllocSize, 8u);
-    if (iindex != 0xFFFFFFFFu)
-    {
-        NiPointer_NiProperty* element = &array->pBuffer[iindex];
-        if (element != nullptr)
-        {
-            element->m_pObject = aValue->m_pObject;
-            NiProperty* obj = aValue->m_pObject;
-            if (obj != nullptr)
-            {
-                _InterlockedIncrement(&obj->m_uiRefCount);
-            }
-            element->m_pObject = obj;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::Add(const NiPointer<NiProperty>&);
 
 // @f4 0x1404b2b00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSMaterialObject {
-struct BGSMaterialObject_FILE_DATA;  // BGSMaterialObject::FILE_DATA
-
-// BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator>
-struct BGSMaterialObject_FILE_DATAArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct FILE_DATA {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSMaterialObject_FILE_DATAArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BGSMaterialObject::FILE_DATA) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BGSMaterialObject
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1404b2b40  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_AddUninitialized {
-struct NiPointerNiProperty;  // NiPointer<NiProperty>
-
-// BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>
-struct NiPointerNiPropertyArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerNiPropertyArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<NiProperty>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1404b2b80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear {
@@ -1087,31 +976,7 @@ void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear(BSTArray_B
 }   // namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1404b2c20  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Clear {
-
-
-
-// BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>
-struct NiPointerNiPropertyArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array: releases every item; frees the block too when freeMemory is set.
-void NiPointerNiPropertyArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        NiPointer<NiProperty>* items = (NiPointer<NiProperty>*)data;
-        uint32_t count = size;
-        for (uint32_t i = 0; i < count; i++) {
-            items[i].~NiPointer<NiProperty>();
-        }
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1404b2ca0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSMaterialObject_130_Create {
@@ -1170,23 +1035,7 @@ void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_DestructItems(BS
 }   // namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1404b2d60  bscore/BSTArray.inl:1452
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long iRefCount;
-};
-
-void BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
-{
-	RefCounted** ppEntry = *apThis + aiStartIndex;
-	for (unsigned int i = 0; i < aiCount; ++i)
-	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
-			pObject->DeleteThis();
-	}
-}
+template void BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1404b2dc0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSMaterialObject_130_GetFormID {

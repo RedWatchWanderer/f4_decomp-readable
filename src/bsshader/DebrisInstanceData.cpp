@@ -213,7 +213,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t NVFlex_DebrisInstanceData_DeleteThis(uint64_t self)
+void NVFlex_DebrisInstanceData_DeleteThis(uint64_t self)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (!(value61 == 0)) {
@@ -222,17 +222,19 @@ uint64_t NVFlex_DebrisInstanceData_DeleteThis(uint64_t self)
         if (!(value191 == 0)) {
             *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
         }
-        const uint64_t callResult391 = NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(value61, self);
+        NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(value61, self);
         const uint32_t atomicValue441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value61)->value));
         if (!(atomicValue441 != 0)) {
             const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value61);
-            return reinterpret_cast<NiRefObject*>(value61)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(value61)->DeleteThis();
+            return;
         } else {
-            return callResult391;
+            return;
         }
     } else {
         const uint64_t value651 = *reinterpret_cast<const uint64_t*>(self);
-        return reinterpret_cast<DebrisInstanceData*>(self)->Invoke(1);
+        reinterpret_cast<DebrisInstanceData*>(self)->Invoke(1);
+        return;
     }
 }
 }   // namespace ns_NVFlex_DebrisInstanceData_DeleteThis

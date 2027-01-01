@@ -447,7 +447,7 @@ bool BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatControlle
 // @f4 0x1428c6000  bsshader/BSEffectShaderPropertyFloatController.cpp:132
 extern unsigned char BSEffectShaderPropertyFloatController_uiFloatOffsetTableA[];
 
-uint32_t BSEffectShaderPropertyFloatController_GetTargetFloatValue(BSEffectShaderPropertyFloatController* self, uint64_t fValue)
+void BSEffectShaderPropertyFloatController_GetTargetFloatValue(BSEffectShaderPropertyFloatController* self, uint64_t fValue)
 {
     const uint32_t value1 = self->uiType;
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(BSEffectShaderPropertyFloatController_uiFloatOffsetTableA) + (static_cast<uint64_t>(value1) * 4));
@@ -455,7 +455,6 @@ uint32_t BSEffectShaderPropertyFloatController_GetTargetFloatValue(BSEffectShade
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value3) + 0x58);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4 + (static_cast<uint64_t>(value2) * 4));
     *reinterpret_cast<uint32_t*>(fValue) = value5;
-    return value5;
 }
 
 // @f4 0x1428c6030  bsshader/BSEffectShaderPropertyFloatController.cpp:24

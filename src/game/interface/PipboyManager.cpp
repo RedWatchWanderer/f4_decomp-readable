@@ -1,4 +1,5 @@
 // Functions of game/interface/PipboyManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -318,14 +319,6 @@ struct BSTSingletonSDMBase : public Traits { // src: RTTI
 template <class T, template <class> class Policy>
 struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Policy<T> > > {}; // src: RTTI
 
-class BSFixedString { // src: PC_PDB_2019 0x141b41e60
-public:
-    ~BSFixedString();
-
-private:
-    const char* pData; // src: modding community
-};
-
 namespace InterfaceStrings {
 const BSFixedString& QPipboyMenu(); // src: PC_PDB_2019 0x14204bd30
 }
@@ -526,7 +519,7 @@ class BGSTerminal;
 // Stand-in for the object that owns the stored slot at offset 0x188.
 struct PipboyManager {
     void* unused;
-    void* PlayPipboyOpenTerminalAnim(BGSTerminal* arg);
+    void PlayPipboyOpenTerminalAnim(BGSTerminal* arg);
 };
 
 // Helpers bound by address in the shared symbol map.
@@ -534,17 +527,16 @@ void* InterfaceStrings_QTerminalMenu(PipboyManager* owner, void* arg);
 void* PipboyManager_PlayPipboyOpenAnim(PipboyManager* owner, void* value);
 
 // Store the argument in the owner's slot, then chain through the two helpers.
-void* PipboyManager::PlayPipboyOpenTerminalAnim(BGSTerminal* apTerminalRef) {
+void PipboyManager::PlayPipboyOpenTerminalAnim(BGSTerminal* apTerminalRef) {
     *(void* *)&((fields::PipboyManager *)this)->pTerminalToLoad = apTerminalRef;
     void* value = InterfaceStrings_QTerminalMenu(this, apTerminalRef);
-    return PipboyManager_PlayPipboyOpenAnim(this, value);
+    PipboyManager_PlayPipboyOpenAnim(this, value);
 }
 }   // namespace ns_PipboyManager_PlayPipboyOpenTerminalAnim
 
 // @f4 0x140c1f0f0  game/interface/PipboyManager.cpp:256
 namespace ns_PipboyManager_PlayPipboyLoadHolotapeAnim {
 struct PipboyManager;
-struct BSFixedString;
 
 class BGSNote;
 struct PipboyManager
@@ -558,11 +550,6 @@ struct PipboyManager
     uint8_t pad199[0x2d];
     unsigned char bPipboyOpening; // +0x1c6
     void PlayPipboyLoadHolotapeAnim(BGSNote* apArg2, bool apArg3);
-};
-
-struct BSFixedString
-{
-    void* pData; // +0x0
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -770,7 +757,6 @@ void PipboyManager::PlayPipboyGenericOpenAnim(void* astrMenuToOpen, void* astrAn
 namespace ns_PipboyManager_OnPipboyOpenAnim {
 struct PipboyManager;
 struct Object2;
-struct BSFixedString;
 
 struct PipboyManager
 {
@@ -782,11 +768,6 @@ struct PipboyManager
 };
 
 struct Object2
-{
-    void* pData; // +0x0
-};
-
-struct BSFixedString
 {
     void* pData; // +0x0
 };
@@ -4245,7 +4226,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4254,7 +4235,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyManager
 

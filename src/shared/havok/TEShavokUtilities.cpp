@@ -47,6 +47,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/NiTFlags_unsigned_int64.h"
+#include "NiPointer.h"
+#include "Actor.h"
 
 // @f4 0x14063b7c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TEShavokUtilities_lambda_3917b636_operator_call {
@@ -485,7 +487,6 @@ void TESHavokUtilities_InspectHavokObjects(void* apObject, void* aiColTriCount)
 
 // @f4 0x14063bdc0  shared/havok/TEShavokUtilities.cpp:416
 namespace ns_TESHavokUtilities_Should3DRagDoll {
-class Actor;
 struct FORM;
 struct BSTDefaultScatterTable;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -740,12 +741,6 @@ public:
     virtual void UnknownVirtual5F0();
     virtual void SetParentCell(TESObjectCELL* cell);
     virtual bool IsDead(bool notEssential) const;
-};
-
-class Actor : public TESObjectREFR
-{
-public:
-    bool IsKnockedOut() const;
 };
 
 class NiObjectNET {};
@@ -2614,9 +2609,6 @@ public:
     const hknpBSWorld* bhkPhysicsSystem_getWorld() const throw();   // getWorld
 };
 
-template <class T>
-class NiPointer { public: T* m_pObject; };
-
 class bhkNPCollisionObject
 {
 public:
@@ -2637,7 +2629,7 @@ bool bhkNPCollisionObject::bhkNPCollisionObject_GetProperty_unsigned_int(unsigne
     hknpBodyId bodyId = bhkNPCollisionObject_GetBodyId();
     if (bodyId.isValid())
     {
-        pprop = spSystem.m_pObject->bhkPhysicsSystem_getWorld()->getBodyProperty<uint32_t>(bodyId, key);
+        pprop = spSystem->bhkPhysicsSystem_getWorld()->getBodyProperty<uint32_t>(bodyId, key);
         if (pprop)
             arPropOut = *pprop;
     }
@@ -2727,9 +2719,6 @@ public:
     const hknpBSWorld* bhkPhysicsSystem_getWorld() const throw();   // getWorld
 };
 
-template <class T>
-class NiPointer { public: T* m_pObject; };
-
 class bhkNPCollisionObject
 {
 public:
@@ -2750,7 +2739,7 @@ bool bhkNPCollisionObject::bhkNPCollisionObject_GetProperty_float(unsigned short
     hknpBodyId bodyId = bhkNPCollisionObject_GetBodyId();
     if (bodyId.isValid())
     {
-        prop = spSystem.m_pObject->bhkPhysicsSystem_getWorld()->getBodyProperty<uint32_t>(bodyId, key);
+        prop = spSystem->bhkPhysicsSystem_getWorld()->getBodyProperty<uint32_t>(bodyId, key);
         if (prop)
             arPropOut = *prop;
     }
@@ -4080,7 +4069,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TEShavokUtilities() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TEShavokUtilities() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4089,23 +4078,23 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TEShav
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TEShavokUtilities);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TEShavokUtilities);
 }
 
 // @f4 0x1429d9c10  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TEShavokUtilities(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TEShavokUtilities(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429d9c20  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities);
 }
 
 // @f4 0x1429d9c30  bsresource/bsresourcestreamer.h:162
@@ -4113,8 +4102,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShav
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtilities;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtilities(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtilities);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtilities(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtilities);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtilities
 
@@ -4122,8 +4111,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtili
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TEShavokUtilities;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TEShavokUtilities(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TEShavokUtilities);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TEShavokUtilities(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TEShavokUtilities);
 }
 
 // @f4 0x1429d9c50  bscore/bscoremath.h:47
@@ -4159,10 +4148,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TEShavokUtilities()
 extern float fHk2BSScaleSC_TEShavokUtilities;
 extern float fBS2HkScaleSC_TEShavokUtilities;
 
-float init_bhkConvert_fBS2HkScaleSC_TEShavokUtilities()
+void init_bhkConvert_fBS2HkScaleSC_TEShavokUtilities()
 {
     fBS2HkScaleSC_TEShavokUtilities = 1.0f / fHk2BSScaleSC_TEShavokUtilities;
-    return 1.0f / fHk2BSScaleSC_TEShavokUtilities;
 }
 
 // @f4 0x1429d9cc0  bspathfinding/MovementDefines.h:247

@@ -10,29 +10,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/BaseExtraList.h"
 #include "types/TESContainer.h"
-
-template <class T> class NiPointer {
-  public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer &operator=(T *apObject) {
-        if (m_pObject != apObject) {
-            T *pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T *() const { return m_pObject; }
-    T *operator->() const { return m_pObject; }
-    T *m_pObject;
-};
+#include "NiPointer.h"
 
 template <class H> class BSPointerHandleManager {
   public:
@@ -59,14 +37,14 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<TESObjectREFR *>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = static_cast<TESObjectREFR *>(rEntry.spPointer.getPtr());
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-            (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex)
+            (spSmartPointerOut->m_uiRefCount >> 11) != iIndex)
             spSmartPointerOut = 0;
     } else {
         spSmartPointerOut = 0;
     }
-    return spSmartPointerOut.m_pObject != 0;
+    return spSmartPointerOut != 0;
 }
 
 template <class Interface> class BSPointerHandleSmartPointer : public NiPointer<typename Interface::ObjectType> {

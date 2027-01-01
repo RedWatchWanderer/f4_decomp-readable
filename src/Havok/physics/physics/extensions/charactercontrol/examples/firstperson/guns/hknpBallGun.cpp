@@ -65,15 +65,10 @@ void hknpBallGun::reset(hknpWorld* world)
         --queue->m_elementsInUse;
 
         int lastBody = m_listeners_m_size - 1;
-        int64_t bodyIndex = lastBody;
-        if (lastBody >= 0)
+        for (int64_t bodyIndex = lastBody; bodyIndex >= 0; --bodyIndex)
         {
-            do
-            {
-                hknpBallBody* body = m_listeners_m_data[bodyIndex];
-                body->bulletDeletedCallback(bodyId, world);
-                --bodyIndex;
-            } while (bodyIndex >= 0);
+            hknpBallBody* body = m_listeners_m_data[bodyIndex];
+            body->bulletDeletedCallback(bodyId, world);
         }
 
         hknpWorld_removeBodies(world, &bodyId, 1, hknpActivationMode::ACTIVATE);

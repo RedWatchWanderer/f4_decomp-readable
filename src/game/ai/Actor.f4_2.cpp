@@ -1,4 +1,5 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -27,6 +28,7 @@
 #include "enums/KNOCK_STATE_ENUM.h"
 #include "enums/PROCESS_TYPE.h"
 #include "enums/SIT_SLEEP_STATE.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d76000  game/ai/Actor.cpp:27408
 namespace ns_Actor_InitHavok {
@@ -204,18 +206,6 @@ struct LOADED_REF_DATA {
         unsigned char cFlags;
     };
     bool QActive() const { return cFlags & 1; }
-};
-
-class BSHandleRefObject {
-  public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
 };
 
 struct BSPointerHandle_TESObjectREFR {
@@ -2378,15 +2368,6 @@ private:
     unsigned int stateFlags[2];
 };
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* entry;
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class RefCount>
@@ -2636,16 +2617,6 @@ bool Actor::SetSneaking(bool abSneaking)
 // @f4 0x140db8940  game/ai/Actor.cpp:31391
 namespace ns_Actor_SetupTweenerForNextIdleTargetLocAndOrient_SubgraphIdentifier {
 class ScrapHeap;
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    const char* pData;
-};
 
 class BSScrapArrayAllocator
 {

@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatCoverUtilities in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSPathingLocation.h"
@@ -64,6 +65,7 @@
 #include "layout/CombatPathingGoalPolicyFindCover.h"
 #include "layout/CombatPathingSearchPolicyStandard.h"
 #include "layout/NiPointer_CombatCoverSearch.h"
+#include "BSTArray.inl"
 
 // @f4 0x14101f4e0  game/ai/combat/CombatPath.h:259
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
@@ -658,70 +660,13 @@ bool IsRecordValueNegative(const Record* record)
 }
 
 // @f4 0x14101faf0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_InitialReserve {
-// BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 88-byte items, with a functor
-// that lets it grow or free the array's BSTArrayHeapAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count);
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;  // 10
-};
-
-void Array::BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 88);
-}
-}   // namespace ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<CombatCoverEdge, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14101fb30  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_InitialReserve {
-// BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 8-byte items, with a functor
-// that lets it grow or free the array's BSTArrayHeapAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count);
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;  // 10
-};
-
-void Array::BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<CombatCoverEdgeLocation, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14101fb70  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve {
-// BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 24-byte items, with a functor
-// that lets it grow or free the array's BSTArrayHeapAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count);
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;  // 10
-};
-
-void Array::BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
-}
-}   // namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<CombatCoverEdgeSegment, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14101fdf0  game/ai/combat/CombatPath.inl:207
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindCover {
@@ -3470,32 +3415,11 @@ void Array::BSTArray_SetAllocSize_bhkCollisionQueryResultHandle(uint32_t aiAlloc
 
 // @f4 0x141021d90  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_EdgeData {
-class CountedArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    bool BSTArray_SetSize_EdgeData(uint32_t count);
+struct EdgeData {
+    uint32_t f[9];   // size 0x24
 };
-bool BSTArrayHeapAllocator_Allocate(CountedArray* self, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(CountedArray* self, uint32_t count, uint32_t oldCount,
-                   uint32_t frontCount, uint32_t backCount, uint32_t itemSize);
-bool CountedArray::BSTArray_SetSize_EdgeData(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (this->data != nullptr)
-            this->size = aiNewSize;
-    } else if (aiNewSize == this->size) {
-        bres = true;
-    } else if (aiNewSize > this->capacity) {
-        if (this->capacity == 0)
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 0x24);
-        else
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, this->size, 0, 0, 0x24);
-    }
-    if (bres)
-        this->size = aiNewSize;
-    return bres;
-}
 }   // namespace ns_BSTArray_SetSize_EdgeData
+template bool BSTArray<ns_BSTArray_SetSize_EdgeData::EdgeData, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x141021e20  game/ai/combat/CombatPath.h:269
 namespace ns_CombatPathT_SetupDestination_CombatCoverUtilities {
@@ -3503,9 +3427,9 @@ namespace ns_CombatPathT_SetupDestination_CombatCoverUtilities {
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatCoverUtilities(char* rcx)
+void CombatPathT_SetupDestination_CombatCoverUtilities(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 256, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 256, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatCoverUtilities
 
@@ -3515,9 +3439,9 @@ namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPat
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(char* rcx)
+void CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 200, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 200, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -3527,9 +3451,9 @@ namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGen
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(char* rcx)
+void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 168, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 168, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -3539,9 +3463,9 @@ namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_Co
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(char* rcx)
+void CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 112, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 112, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -4130,7 +4054,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverUtilities() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverUtilities() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4139,7 +4063,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverUtilities);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverUtilities);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverUtilities
 
@@ -4385,10 +4309,10 @@ void atexit_registerCombatCoverLocation();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatCoverLocation()
+void init_registerCombatCoverLocation()
 {
     AutoRegisterCombatObject_CombatCoverLocation_ctor(&registerCombatCoverLocation);
-    return atexit_atonexit(atexit_registerCombatCoverLocation);
+    atexit_atonexit(atexit_registerCombatCoverLocation);
 }
 }   // namespace ns_init_registerCombatCoverLocation
 
@@ -4401,10 +4325,10 @@ void atexit_registerCombatCoverSearch();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatCoverSearch()
+void init_registerCombatCoverSearch()
 {
     AutoRegisterCombatObject_CombatCoverSearch_ctor(&registerCombatCoverSearch);
-    return atexit_atonexit(atexit_registerCombatCoverSearch);
+    atexit_atonexit(atexit_registerCombatCoverSearch);
 }
 }   // namespace ns_init_registerCombatCoverSearch
 
@@ -4417,10 +4341,10 @@ void atexit_registerCombatCoverSearchDebugData();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatCoverSearchDebugData()
+void init_registerCombatCoverSearchDebugData()
 {
     AutoRegisterCombatObject_CombatCoverSearchDebugData_ctor(&registerCombatCoverSearchDebugData);
-    return atexit_atonexit(atexit_registerCombatCoverSearchDebugData);
+    atexit_atonexit(atexit_registerCombatCoverSearchDebugData);
 }
 }   // namespace ns_init_registerCombatCoverSearchDebugData
 
@@ -4433,10 +4357,10 @@ void atexit_registerCombatCoverSearchResult();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatCoverSearchResult()
+void init_registerCombatCoverSearchResult()
 {
     AutoRegisterCombatObject_CombatCoverSearchResult_ctor(&registerCombatCoverSearchResult);
-    return atexit_atonexit(atexit_registerCombatCoverSearchResult);
+    atexit_atonexit(atexit_registerCombatCoverSearchResult);
 }
 }   // namespace ns_init_registerCombatCoverSearchResult
 
@@ -4449,10 +4373,10 @@ void atexit_registerCombatEnterCoverPathController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatEnterCoverPathController()
+void init_registerCombatEnterCoverPathController()
 {
     AutoRegisterCombatObject_CombatEnterCoverPathController_ctor(&registerCombatEnterCoverPathController);
-    return atexit_atonexit(atexit_registerCombatEnterCoverPathController);
+    atexit_atonexit(atexit_registerCombatEnterCoverPathController);
 }
 }   // namespace ns_init_registerCombatEnterCoverPathController
 
@@ -4465,10 +4389,10 @@ void atexit_registerCombatMantlePathController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMantlePathController()
+void init_registerCombatMantlePathController()
 {
     AutoRegisterCombatObject_CombatMantlePathController_ctor(&registerCombatMantlePathController);
-    return atexit_atonexit(atexit_registerCombatMantlePathController);
+    atexit_atonexit(atexit_registerCombatMantlePathController);
 }
 }   // namespace ns_init_registerCombatMantlePathController
 

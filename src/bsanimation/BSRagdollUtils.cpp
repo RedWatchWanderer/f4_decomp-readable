@@ -520,19 +520,14 @@ void BSTScatterTableBase_KillTable_short_BSTScatterTableHeapAllocator(Table* sel
     Table* s = self;
     if (pentry)
     {
-        unsigned int uisize = s->count;
-        if (uisize)
+        for (unsigned int uisize = s->count; uisize-- != 0;)
         {
-            do
+            if (pentry->next != (void*)z)
             {
-                --uisize;
-                if (pentry->next != (void*)z)
-                {
-                    f(pentry->key, pentry->value);
-                    pentry->next = (void*)z;
-                }
-                ++pentry;
-            } while (uisize);
+                f(pentry->key, pentry->value);
+                pentry->next = (void*)z;
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -1085,7 +1080,7 @@ void BSTScatterTableKernel_InitializeTable_short(BSTScatterTableKernel* apArg1, 
     if (apTable != 0 && apArg1->uiSize != 0)
     {
         int value = apArg1->uiSize;
-        int uisize = value;
+        unsigned int uisize = value;
         Object3* cur2 = (Object3*)&apTable->pNext;
         do
         {

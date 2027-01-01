@@ -252,14 +252,13 @@ public:
     virtual void SaveLinkID(uint64_t) = 0;
 };
 
-uint64_t bhkNPCollisionObject_SaveBinary(layout::bhkNPCollisionObject* self, NiStream* arStream)
+void bhkNPCollisionObject_SaveBinary(layout::bhkNPCollisionObject* self, NiStream* arStream)
 {
     NiCollisionObject_SaveBinary();
     arStream->m_pkOstr->Write(&self->m_uFlags, 2);
     bhkPhysicsSystem* value7 = self->spSystem.m_pObject;
     reinterpret_cast<DispatchInterface_42*>(arStream)->SaveLinkID(reinterpret_cast<uint64_t>(value7));
-    const uint64_t callResult4 = arStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x28, 4);
-    return callResult4;
+    arStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x28, 4);
 }
 
 // @f4 0x141d7eb20  bshavok/bhkNPCollisionObject.cpp:137

@@ -3928,7 +3928,7 @@ unsigned char GameScript_SaveObjectReferenceHandle(unsigned __int64, void*);
 
 unsigned char ResetFunctor::SaveImpl(unsigned __int64 arStorage)
 {
-	unsigned char retVal = GameScript_SaveObjectReferenceHandle(arStorage, &hkObjectToReset);
+	bool retVal = GameScript_SaveObjectReferenceHandle(arStorage, &hkObjectToReset);
 	if ((unsigned char)retVal)
 	{
 	unsigned char k142 = GameScript_SaveObjectReferenceHandle(arStorage, &hkTargetObject);
@@ -4776,9 +4776,9 @@ namespace BGSMotorAction { bool SetOn(TESObjectREFR& arRef, bool abOn); }
 namespace GameScript {
 
 // src: STRING "FanMotorOn" (native function of the script class ObjectReference)
-bool mem_ObjectReference_FanMotorOn(BSScript::IVirtualMachine*, unsigned int, TESObjectREFR* apSelf, bool arg1)
+void mem_ObjectReference_FanMotorOn(BSScript::IVirtualMachine*, unsigned int, TESObjectREFR* apSelf, bool arg1)
 {
-    return BGSMotorAction::SetOn(*apSelf, arg1);
+    BGSMotorAction::SetOn(*apSelf, arg1);
 }
 
 }
@@ -4978,77 +4978,6 @@ class Mod;
 
 // src: PC_PDB_2019 (TESForm)
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual void Unk000();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual bool IsBoundObject() const; // 0x170
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void Unk190();
-    virtual void Unk198();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual const char* GetFormEditorID() const; // 0x1d0
-
-    unsigned int GetFormID() const { return iFormID; }
-
-    TESFileArray* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem)
 class BGSInventoryItem
@@ -8119,9 +8048,9 @@ uint64_t GameScript_ReadExtraData_lambda_ea0ff11a(uint64_t, uint64_t);
 uint32_t GameScript_mem_ObjectReference_HasActorRefOwner(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf)
 {
     uint64_t outputValue1;
-    uint8_t bretVal;
+    bool bretVal;
     outputValue1 = reinterpret_cast<uintptr_t>(&bretVal);
-    bretVal = 0;
+    bretVal = false;
     GameScript_ReadExtraData_lambda_ea0ff11a(apSelf, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint8_t value4 = bretVal;
     return static_cast<uint32_t>(value4);
@@ -11199,17 +11128,17 @@ extern "C" void GameScript_mem_ObjectReference_SetLockLevel(void* apVM, void* au
 {
     void* rbx = apSelf;
     uint8_t sil = static_cast<uint8_t>(arg1);
-    uint8_t bnewLock = 0;
+    bool bnewLock = false;
     REFR_LOCK* plock = TESObjectREFR_GetLock(rbx);
     if (plock == nullptr) {
-        bnewLock = 1;
+        bnewLock = true;
         plock = TESObjectREFR_AddLock(rbx);
         if (plock == nullptr) {
             return;
         }
     }
     plock->cBaseLevel = sil;
-    if (bnewLock != 0) {
+    if (bnewLock) {
         REFR_LOCK_SetLocked(plock, 0);
     }
     TESObjectREFR_AddLockChange(rbx);
@@ -18913,8 +18842,6 @@ struct ArrayElementDeleter {
 }
 
 
-// A form.  src: RTTI
-class TESForm;
 
 // A base object that can be placed in the world.  src: RTTI
 class TESBoundObject;
@@ -18936,12 +18863,6 @@ struct InventoryStackState {
     bool HaveEquivalentStackData(const InventoryStackState* other) const;
 };
 
-// A form, as far as this file reads it.  src: RTTI; layout src: modding community (TESForm, form type at +0x1a)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;
-};
 
 // Form types.  src: modding community (CommonLibF4 ENUM_FORM_ID values)
 enum ENUM_FORM_ID {

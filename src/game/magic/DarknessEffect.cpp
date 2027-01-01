@@ -297,7 +297,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dar
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DarknessEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DarknessEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -306,7 +306,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Darkne
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DarknessEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DarknessEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DarknessEffect
 
@@ -400,10 +400,9 @@ void init_darknessRegistrar()
 extern float fHk2BSScaleSC_DarknessEffect;
 extern float fBS2HkScaleSC_DarknessEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_DarknessEffect()
+void init_bhkConvert_fBS2HkScaleSC_DarknessEffect()
 {
     fBS2HkScaleSC_DarknessEffect = 1.0f / fHk2BSScaleSC_DarknessEffect;
-    return 1.0f / fHk2BSScaleSC_DarknessEffect;
 }
 
 // @f4 0x142a953d0  bspathfinding/MovementDefines.h:247

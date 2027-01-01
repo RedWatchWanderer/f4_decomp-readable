@@ -528,7 +528,7 @@ void ReferenceEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     if (sptarget.m_pointer)
         sptarget.m_pointer->DecRefHandle();
     bool bsaveController;
-    char cownedControllerType;
+    unsigned char cownedControllerType;
     if (bOwnController && pController) {
         bsaveController = true;
         cownedControllerType = pController->EffectAttachesToCamera() ? 2 : 1;
@@ -761,7 +761,6 @@ bool ReferenceEffect::GetAttached() const
 
 // @f4 0x140c7c710  game/magic/ReferenceEffect.cpp:385
 namespace ns_ReferenceEffect_GetAimVectorEndpoint {
-class Actor;
 
 
 class NiAVObject
@@ -973,12 +972,6 @@ public:
     unsigned char cFormType;               // +0x1a
     char pad1b[0xd0 - 0x1b];
     NiPoint3 kPosition;                    // +0xd0
-};
-
-class Actor : public TESObjectREFR
-{
-public:
-    float GetHeight() const;
 };
 
 class ReferenceEffect
@@ -1433,7 +1426,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Ref
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1442,7 +1435,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Refere
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffect
 
@@ -1573,10 +1566,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ReferenceEffect {
 extern float fHk2BSScaleSC_ReferenceEffect;
 extern float fBS2HkScaleSC_ReferenceEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_ReferenceEffect()
+void init_bhkConvert_fBS2HkScaleSC_ReferenceEffect()
 {
     fBS2HkScaleSC_ReferenceEffect = 1.0f / fHk2BSScaleSC_ReferenceEffect;
-    return 1.0f / fHk2BSScaleSC_ReferenceEffect;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ReferenceEffect
 
@@ -1731,11 +1723,10 @@ extern unsigned char ConcreteTempEffectFactory_ReferenceEffect_8_vftable[];
 extern void* sDefaultMagicEffectFactory;
 void ITempEffectFactory_UnregisterFactory(unsigned char);
 
-void* atexit_sDefaultMagicEffectFactory()
+void atexit_sDefaultMagicEffectFactory()
 {
     sDefaultMagicEffectFactory = ConcreteTempEffectFactory_ReferenceEffect_8_vftable;
     ITempEffectFactory_UnregisterFactory(8);
     sDefaultMagicEffectFactory = ITempEffectFactory_vftable;
-    return ITempEffectFactory_vftable;
 }
 }   // namespace ns_atexit_sDefaultMagicEffectFactory

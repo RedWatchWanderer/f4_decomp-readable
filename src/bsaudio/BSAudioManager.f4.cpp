@@ -2282,10 +2282,6 @@ public:
   char sceneState[160];
   NiPoint3 m_kWorld_m_Translate;
 };
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-};
 class BSSoundMessage {
 public:
   NiPoint3 position;
@@ -2418,8 +2414,8 @@ void BSAudioManager::HandleRegisterMovingSound(unsigned auiSoundID,
   BSGameSound *psound;
   if (SoundMap.get(soundID, psound)) {
     NiPoint3 loc;
-    if (!LocationOverrideMap.get(arspObj.m_pObject, loc))
-      loc = arspObj.m_pObject->m_kWorld_m_Translate;
+    if (!LocationOverrideMap.get(arspObj, loc))
+      loc = arspObj->m_kWorld_m_Translate;
     if (psound->IsSynchronous()) {
       psound->SetEmitterPosition(loc);
     } else {
@@ -2444,7 +2440,7 @@ void BSAudioManager::HandleRegisterMovingSound(unsigned auiSoundID,
     if (!out || !out->methods->hasOverride(out)) {
       {
         BSAutoLock<BSSpinLock> guard(OutputOverrideLock);
-        OutputOverrideMap.GetOverride(arspObj.m_pObject, poverrideModel);
+        OutputOverrideMap.GetOverride(arspObj, poverrideModel);
       }
       if (poverrideModel) {
         if (psound->IsSynchronous()) {
@@ -4053,27 +4049,6 @@ namespace BSContainer
 
 class NiAVObject;
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion, the dereference and getPtr)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 0x141ba5830; src: PDB 1.10.155 (class, Add with its parameter)
 class NiObjectGarbage
@@ -4729,8 +4704,7 @@ void BSTScatterTableBase<Traits>::KillTable(Functor& aFunctor, bool abFreeMemory
     Entry* pentry = pTable;
     if (pentry)
     {
-        unsigned uisize = this->uiSize;
-        while (uisize--)
+        for (unsigned uisize = this->uiSize; uisize-- != 0;)
         {
             if (pentry->pNext)
             {

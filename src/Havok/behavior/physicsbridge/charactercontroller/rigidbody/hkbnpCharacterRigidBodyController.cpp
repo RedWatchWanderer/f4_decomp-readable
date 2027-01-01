@@ -313,7 +313,7 @@ struct hkVector4f
 void hknpThreadSafetyCheck_acquireReadAccess(void*) throw();
 void hknpThreadSafetyCheck_releaseReadAccess(void*);
 
-__m128 hkbnpCharacterRigidBodyController_getLinearVelocity(const hkbnpCharacterRigidBodyController* apArg1, hkVector4f& linearVelocityOut)
+void hkbnpCharacterRigidBodyController_getLinearVelocity(const hkbnpCharacterRigidBodyController* apArg1, hkVector4f& linearVelocityOut)
 {
     hknpWorld* value2;
     value2 = apArg1->m_characterRigidBody->m_world;
@@ -334,7 +334,6 @@ __m128 hkbnpCharacterRigidBodyController_getLinearVelocity(const hkbnpCharacterR
     hknpThreadSafetyCheck_releaseReadAccess(value5->m_threadSafetyCheck);
     __m128 hoist0 = value7->m40;
     (&linearVelocityOut.m_quad)[0] = hoist0;
-    return hoist0;
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_getLinearVelocity
 

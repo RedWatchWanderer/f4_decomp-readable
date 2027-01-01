@@ -54,10 +54,10 @@ public:
     virtual uint64_t DoRead(uint64_t) = 0;
 };
 
-uint64_t BSPathingSearchAreaRestrictions_Read(uint64_t self, uint64_t arStream)
+void BSPathingSearchAreaRestrictions_Read(uint64_t self, uint64_t arStream)
 {
     reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(self);
     reinterpret_cast<DispatchInterface_26*>(arStream)->DoRead(self + 0x4);
     reinterpret_cast<DispatchInterface_33*>(arStream)->DoRead(self + 0x8);
-    return reinterpret_cast<DispatchInterface_4a*>(arStream)->DoRead(self + 0xc);
+    reinterpret_cast<DispatchInterface_4a*>(arStream)->DoRead(self + 0xc);
 }

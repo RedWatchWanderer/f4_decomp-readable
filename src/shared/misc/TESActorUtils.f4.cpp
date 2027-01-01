@@ -1,9 +1,11 @@
 // Functions of shared/misc/TESActorUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <cstdlib>
 #include <new>
 #include "types/BGSEquipSlot.h"
+#include "BSFixedString.h"
 
 // @f4 0x1401e6b20  shared/misc/TESActorUtils.cpp:39
 namespace ns_ActorUtils_GetBodyPart3D_BGSBodyPartData {
@@ -55,14 +57,6 @@ void* ActorUtils_GetBodyPart3D_BGSBodyPartData(BGSBodyPartData* apPartData, NiAV
 
 // @f4 0x1401e6f70  shared/tesforms/character/TESRace.h:704
 namespace ns_TESRace_GetEquipSlotNode {
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* text);
-
-private:
-    const void* entry;
-};
 
 
 struct EquipSlotData

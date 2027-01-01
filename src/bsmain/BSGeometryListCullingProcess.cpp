@@ -1,4 +1,5 @@
 // Functions of bsmain/BSGeometryListCullingProcess in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -6,6 +7,7 @@
 #include <new>
 #include "NiBound.h"
 #include "NiAVObject.h"
+#include "BSTArray.inl"
 
 // @f4 0x142977b10  bsmain/BSGeometryListCullingProcess.cpp:32
 namespace ns_BSGeometryListCullingProcess_dtor {
@@ -483,100 +485,19 @@ uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometry(PointerArray* 
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometry
 
 // @f4 0x1429781a0  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometryListCullingProcess(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+template unsigned int BSTArray<NiAVObject*, BSTArrayHeapAllocator>::Add(NiAVObject*&&);
 
 // @f4 0x142978200  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_Add {
-struct NiBound;  // NiBound
-
-// BSTArray<NiBound*, BSTArrayHeapAllocator>
-struct NiBoundPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(NiBound* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t NiBoundPtrArray::Add(NiBound* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(NiBound*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<NiBound**>(data)[iindex]) NiBound*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<NiBound const*, BSTArrayHeapAllocator>::Add(const NiBound* const&);
 
 // @f4 0x142978260  bscore/BSTArray.inl:584
-struct BSTArray_bool_BSTArrayHeapAllocator_Add_Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a byte to the heap-allocated array and returns its index.
-uint32_t BSTArray_bool_BSTArrayHeapAllocator_Add(BSTArray_bool_BSTArrayHeapAllocator_Add_Array* array, const uint8_t* value)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 1);
-    if (iindex != 0xffffffff) {
-        uint8_t* slot = (uint8_t*)array->allocator.data + iindex;
-        if (slot) {
-            *slot = *value;
-        }
-    }
-    return iindex;
-}
+template unsigned int BSTArray<bool, BSTArrayHeapAllocator>::Add(const bool&);
 
 // @f4 0x1429782c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_AddUninitialized {
-struct NiBound;  // NiBound
-
-// BSTArray<NiBound*, BSTArrayHeapAllocator>
-struct NiBoundPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiBoundPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiBound*));
-}
-}   // namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<NiBound const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142978300  bscore/BSTArray.inl:731
-namespace ns_BSTArray_bool_BSTArrayHeapAllocator_AddUninitialized {
-// BSTArray<bool, BSTArrayHeapAllocator>
-struct BoolArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BoolArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 1  /* sizeof(bool) */);
-}
-}   // namespace ns_BSTArray_bool_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<bool, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142b51570  bsmain/BSGeometryListCullingProcess.cpp:24
 struct TypeRegistration;

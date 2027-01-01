@@ -329,17 +329,6 @@ protected:
     unsigned int m_uiRefCount;
 };
 
-// src: PDB 1.10.155 (member, the constructors, assignment and the destructor); a private stand-in until include/ has it
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-private:
-    void* pData;
-};
 
 // src: PDB 1.10.155 (base, members, the constructor, the virtual destructor, IsKeyMatch and their parameters)
 class NiTextKeyMatch : public NiRefObject
@@ -868,7 +857,7 @@ void NiControllerSequence::SetPriority(unsigned int aiIndex, NiAVObject* apRoot)
     if (aiIndex >= m_uiArraySize)
         return;
 
-    int ipri = 0;
+    unsigned long ipri = 0;
     if (!apRoot)
         apRoot = m_pkAccumRoot;
     if (apRoot)
@@ -920,26 +909,6 @@ inline void* operator new[](unsigned __int64 aSize)
     return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 
-// src: PDB 1.10.155 (constructors, destructor, assignment, QEmptyString and its static); a private stand-in until
-// include/ has it
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    static const BSFixedString& QEmptyString()
-    {
-        static BSFixedString empty("");
-        return empty;
-    }
-
-private:
-    void* pData;
-};
 
 // src: PDB 1.10.155 (members, virtual slots 0 and 1, IncRefCount, DecRefCount); the decremented count in a named local
 // as CommonLibF4 NiRefObject.h spells it

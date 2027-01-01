@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSHeadPart in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "BaseFormComponent.h"
@@ -19,6 +20,7 @@
 #include "types/BGSListForm.h"
 #include "types/BGSNativeTerminalForm.h"
 #include "types/TESModelTri.h"
+#include "BSFixedString.h"
 
 // @f4 0x1405660a0  shared/tesforms/character/BGSHeadPart.cpp:37
 namespace ns_BGSHeadPart_ctor {
@@ -110,14 +112,6 @@ public:
     TESCondition();
     ~TESCondition();
     TESConditionItem* head;
-};
-// A shared, case-insensitive string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
 };
 
 // A head part: a piece of a face (hair, eyes, brows...).  src: PC_PDB_2019 (class name); bases src: the game's

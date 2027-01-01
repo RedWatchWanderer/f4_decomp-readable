@@ -1,4 +1,5 @@
 // Functions of game/ai/AIProcess_MiddleHigh in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -112,7 +113,6 @@ namespace ns_EquippedItem_SaveGame {
 
 class BGSLoadFormBuffer;
 class EquippedItem;
-class TESForm;
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveData overload
 // used here and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any
@@ -158,12 +158,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-// src: PDB 1.10.155 (the virtual destructor)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-};
 
 // src: PDB 1.10.155 (base)
 class BGSEquipSlot : public TESForm
@@ -2056,7 +2050,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint32_t auiCount)
+void AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint32_t auiCount)
 {
     uint64_t spequippedWeaponData;
     spequippedWeaponData = 0;
@@ -2066,16 +2060,16 @@ uint64_t AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint
         *reinterpret_cast<uint32_t*>(value281 + 0x18) = auiCount;
     }
     if (value281 == 0) {
-        return callResult231;
+        return;
     } else {
         const uint32_t atomicValue451 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value281)->value));
         if (atomicValue451 != 0) {
-            return callResult231;
+            return;
         } else {
             const uint64_t value511 = spequippedWeaponData;
             const uint64_t value561 = *reinterpret_cast<const uint64_t*>(value511);
-            const uint64_t callResult591 = reinterpret_cast<NiRefObject*>(value511)->DeleteThis();
-            return callResult591;
+            reinterpret_cast<NiRefObject*>(value511)->DeleteThis();
+            return;
         }
     }
 }
@@ -3152,11 +3146,6 @@ void AIProcess::ClearDefaultAndWeaponAnimationSubGraphs(void* arActor)
 namespace ns_AIProcess_AddSubGraphIdleManagerRoot {
 // addr: 0x140e71390
 // src: public symbols, PC_PDB_2019 0x140e71390 (AIProcess::AddSubGraphIdleManagerRoot)
-
-struct BSFixedString
-{
-    void* pData;
-};
 
 struct SubgraphIdentifier
 {
@@ -13115,7 +13104,7 @@ void AIProcess::LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer)
             pController->SetBumperEnabled(btemp);
 
             if (pactor) {
-                int uisitState = pactor->state.DoGetSitSleepState();
+                unsigned int uisitState = pactor->state.DoGetSitSleepState();
                 if (uisitState == 3 || uisitState == 7) {
                     pController->SetTrueState((hknpCharacterState::hknpCharacterStateType)(((Actor_V*)pactor)->DoesFloat() ? 6 : 0));
                     pController->SetLinearVelocityImpl(g_vectorfConstants_2_m128_f32_0);
@@ -18995,7 +18984,7 @@ struct SegmentedPointerArray {
 int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value,
     const ArrayEqualFunctor<BSClothExtraData*,BSClothExtraData*>& arFunctor)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = array->Begin();
     void** end = array->Normalize(array->writeCursor);
     void** current = it.current;
@@ -19379,12 +19368,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_64846c0f
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
 
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
-
 struct EquippedWeapon
 {
     TESForm* Item_pObject;
@@ -19433,11 +19416,6 @@ uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6
 
 // @f4 0x140e892d0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_75c03154 {
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedItem
 {
@@ -19844,10 +19822,6 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_b2d0fd8a(PointerL
 
 // @f4 0x140e89690  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_57b7808e {
-struct TESForm {
-	char pad[0x1a];
-	uint8_t cFormType;
-};
 
 struct EquippedWeapon {
 	TESForm* Item_pObject;

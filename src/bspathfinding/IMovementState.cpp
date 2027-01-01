@@ -1,4 +1,5 @@
 // Functions of bspathfinding/IMovementState in the original source (src: PDB 1.10.155).
+#define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -12,6 +13,7 @@
 #include "IMovementInterface.h"
 #include "NiTransform.h"
 #include "IMovementState.h"
+#include "NiPoint3A.h"
 
 // @f4 0x1424cb200  bspathfinding/IMovementState.cpp:78
 namespace ns_IMovementState_GetDirectionVector {
@@ -137,9 +139,9 @@ struct IMovementState {
 void IMovementState::GetDirectionAngles(NiPoint3 &arAngles,
                    bool abHeadingOnly) const {
   arAngles = NiPoint3_ZERO;
-  NiPoint3 actorOrient_WS = NiPoint3_ZERO;
+  NiPoint3A actorOrient_WS = NiPoint3_ZERO;
   DoGetEulerAngles(actorOrient_WS);
-  NiPoint3 movementOrient_BS = NiPoint3_ZERO;
+  NiPoint3A movementOrient_BS = NiPoint3_ZERO;
   if (!abHeadingOnly || DoGetMovementSpeed() >= 5.0f)
     DoGetMovementRotation(movementOrient_BS);
   if (abHeadingOnly) {

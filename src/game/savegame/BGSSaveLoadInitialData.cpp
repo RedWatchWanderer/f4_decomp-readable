@@ -387,14 +387,6 @@ bool ReferenceInitialData_GetOriginalLocationCellAndWorld(char* self, char* arpC
 // @f4 0x140ceaa80  game/savegame/BGSSaveLoadInitialData.cpp:167
 namespace ns_BGSSaveLoadInitialData_GetInitialDataType_TESForm {
 
-// The game's form records.  src: modding community (Buffout 4 PDB)
-class TESForm {
-public:
-    uint8_t pad00[0x14];
-    uint32_t iFormID;  // src: modding community
-    uint8_t pad18[2];
-    uint8_t cFormType;  // src: modding community
-};
 
 // src: modding community (Buffout 4 PDB)
 class BGSSaveLoadInitialData {
@@ -1430,10 +1422,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadInitialData()
 extern float fHk2BSScaleSC_BGSSaveLoadInitialData;
 extern float fBS2HkScaleSC_BGSSaveLoadInitialData;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadInitialData()
+void init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadInitialData()
 {
     fBS2HkScaleSC_BGSSaveLoadInitialData = 1.0f / fHk2BSScaleSC_BGSSaveLoadInitialData;
-    return 1.0f / fHk2BSScaleSC_BGSSaveLoadInitialData;
 }
 
 // @f4 0x142a9cda0  bspathfinding/MovementDefines.h:247

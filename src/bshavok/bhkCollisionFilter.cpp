@@ -1104,8 +1104,7 @@ void bhkCollisionFilter::SetMultiLayerCollision(int aeA, uint64_t auiLayerBits)
     uint64_t uilayerAFlag = uicurrentFlag << aeA;
     this->bits[aeA] = auiLayerBits;
     uint64_t* bits = &this->bits[0];
-    uint64_t count = 0x2f;
-    do
+    for (uint64_t count = 0x2f; count != 0; --count)
     {
         if ((auiLayerBits & uicurrentFlag) != 0)
             *bits |= uilayerAFlag;
@@ -1113,8 +1112,7 @@ void bhkCollisionFilter::SetMultiLayerCollision(int aeA, uint64_t auiLayerBits)
             *bits &= ~uilayerAFlag;
         uicurrentFlag += uicurrentFlag;
         ++bits;
-        --count;
-    } while (count != 0);
+    }
 }
 }   // namespace ns_bhkCollisionFilter_SetMultiLayerCollision
 

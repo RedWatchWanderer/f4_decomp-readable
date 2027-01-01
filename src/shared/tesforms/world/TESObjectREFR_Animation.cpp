@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESObjectREFR_Animation in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -65,6 +66,7 @@
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 #include "layout/BSTSmartPointer_WeaponAnimationGraphManagerHolder.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "BSTArray.inl"
 
 // @f4 0x140430510  shared/tesforms/world/TESObjectREFR_Animation.cpp:728
 namespace ns_TESObjectREFR_PopulateGraphProjectsToLoad {
@@ -2472,14 +2474,12 @@ bool UpdateAnimationBIPObjectVisitor_operator_call(void* dest, uint32_t* index, 
 bool BipedAnim::ForEachBipedObject(void* visitor)
 {
     bool ok = true;
-    uint32_t i = 0;
-    do {
+    for (uint32_t i = 0; i < 0x2c; ++i) {
         if (!ok)
             break;
         uint32_t index = i;
         ok = UpdateAnimationBIPObjectVisitor_operator_call(visitor, &index, &object[i]);
-        ++i;
-    } while (i < 0x2c);
+    }
     return ok;
 }
 }   // namespace ns_BipedAnim_ForEachBipedObject_UpdateAnimationBIPObjectVisitor
@@ -2987,20 +2987,7 @@ uint32_t BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add(BSTArray_BSStati
 }   // namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add
 
 // @f4 0x140433660  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSActiveGraphIfInactiveEvent {
-struct BSTEventSinkBSActiveGraphIfInactiveEvent;  // BSTEventSink<BSActiveGraphIfInactiveEvent>
-
-// BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSActiveGraphIfInactiveEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSActiveGraphIfInactiveEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSActiveGraphIfInactiveEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSActiveGraphIfInactiveEvent
+template void BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140433740  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSActiveGraphIfInactiveEvent_RegisterSink {
@@ -3122,23 +3109,7 @@ void BSTEventSource_BSActiveGraphIfInactiveEvent_RegisterSink(BSTEventSource_BSA
 }   // namespace ns_BSTEventSource_BSActiveGraphIfInactiveEvent_RegisterSink
 
 // @f4 0x140433af0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSActiveGraphIfInactiveEvent {
-struct BSTEventSinkBSActiveGraphIfInactiveEvent;  // BSTEventSink<BSActiveGraphIfInactiveEvent>
-
-// BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSActiveGraphIfInactiveEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_BSActiveGraphIfInactiveEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBSActiveGraphIfInactiveEventPtrArray::BSTArray_RemoveFast_BSActiveGraphIfInactiveEvent(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBSActiveGraphIfInactiveEvent*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSActiveGraphIfInactiveEvent
+template void BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140433ed0  shared/tesforms/world/TESObjectREFR_Animation.cpp:406
 // src: PC_PDB_2019 0x140433ed0

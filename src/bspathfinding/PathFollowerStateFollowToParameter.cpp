@@ -235,7 +235,7 @@ void PathFollowerStateFollowPathToParameter_SaveGame(Settings* self, Writer* arS
     arStream->unk08(self->fNextNodeSpeed);
     arStream->unk50(self->bNextNodeSpeedNormalized);
     arStream->unk08(self->fNextNodeParameter);
-    int uifunctorIndex = arFunctorMapper->GetCheckEndReachedFunctorIndex(self->pEndReachedFunctor);
+    unsigned int uifunctorIndex = arFunctorMapper->GetCheckEndReachedFunctorIndex(self->pEndReachedFunctor);
     arStream->unk20(uifunctorIndex);
     arStream->unk50(self->bActorVectorToPathContributing);
     arStream->unk50(self->bPassedParameterIsGoal);

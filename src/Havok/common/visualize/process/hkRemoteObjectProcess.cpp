@@ -226,11 +226,10 @@ struct Object2
 
 extern unsigned char remoteObject_cmds[];
 
-void* hkRemoteObjectProcess_getConsumableCommands(hkRemoteObjectProcess* apArg1, Object* commands, Object2* numCommands)
+void hkRemoteObjectProcess_getConsumableCommands(hkRemoteObjectProcess* apArg1, Object* commands, Object2* numCommands)
 {
     commands->m0 = remoteObject_cmds;
     numCommands->m0 = 1;
-    return remoteObject_cmds;
 }
 }   // namespace ns_hkRemoteObjectProcess_getConsumableCommands
 
@@ -403,111 +402,16 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkRemoteObjectProcess_scalar_deleting_dtor
 
 // @f4 0x141a8f680  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_clearAndDeallocate {
-
 class hkRemoteObjectServerSideListener;
-
-template <class T> class hkArrayBase
-{
-public:
-	enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-	int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-};
-
-// src: PC_PDB_2019 0x141a8f680
-template <>
-void hkArrayBase<hkRemoteObjectServerSideListener*>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	m_size = 0;
-	if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-		alloc.bufFree(m_data, getCapacity() * sizeof(hkRemoteObjectServerSideListener*));
-	m_data = 0;
-	m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-}   // namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_clearAndDeallocate
+template void hkArrayBase<hkRemoteObjectServerSideListener*>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141a8f6e0  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_pushBack {
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
 class hkRemoteObjectServerSideListener;
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // src: PC_PDB_2019 0x141a8f6e0
-    void _pushBack(hkMemoryAllocator& alloc, const T& t)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-        m_size++;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template void hkArrayBase<hkRemoteObjectServerSideListener*>::_pushBack(hkMemoryAllocator& alloc, hkRemoteObjectServerSideListener* const& t);
-}   // namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_pushBack
+template void hkArrayBase<hkRemoteObjectServerSideListener*>::_pushBack(hkMemoryAllocator&, hkRemoteObjectServerSideListener* const&);
 
 // @f4 0x141a8f740  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_clearAndDeallocate_hkRemoteObjectServerSideListener {
-// src: PC_PDB_2019 0x140060630 (twin 0x141a8f740)
-
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f;
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkRemoteObjectServerSideListener
+class hkRemoteObjectServerSideListener;
+template void hkArray<hkRemoteObjectServerSideListener*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141a8f7b0  Havok/common/visualize/process/hkRemoteObjectProcess.h:95
 namespace ns_hkRemoteObjectProcess_getProcessTag {
@@ -519,113 +423,14 @@ unsigned int hkRemoteObjectProcess_getProcessTag()
 }   // namespace ns_hkRemoteObjectProcess_getProcessTag
 
 // @f4 0x141a8f7c0  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_getSize {
-// src: PC_PDB_2019 0x141a8f7c0  int hkArrayBase<hkRemoteObjectServerSideListener*>::getSize() const
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    int getSize() const;
-};
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
-}   // namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_getSize
+class hkRemoteObjectServerSideListener;
+template int hkArrayBase<hkRemoteObjectServerSideListener*>::getSize() const;
 
 // @f4 0x141a8f7d0  Havok/common/base/container/array/hkarray.inl:236
-namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_indexOf {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
-
 class hkRemoteObjectServerSideListener;
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    T** m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    int indexOf(T* const& value, int startIdx, int endIdx) const;
-};
-
-int hkArrayBase_hkRemoteObjectServerSideListener_indexOf(const hkArrayBase<hkRemoteObjectServerSideListener>* object, hkRemoteObjectServerSideListener* const& t, int startIdx, int endIdx)
-{
-    if (endIdx < 0)
-        endIdx = object->m_size;
-
-    int index = startIdx;
-    for (int i = startIdx; i < endIdx; ++i)
-    {
-        if (object->m_data[i] == t)
-            return i;
-    }
-    return -1;
-}
-}   // namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_indexOf
+template int hkArrayBase<hkRemoteObjectServerSideListener*>::indexOf(hkRemoteObjectServerSideListener* const&, int, int) const;
 
 // @f4 0x141a8f810  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_pushBack_hkRemoteObjectServerSideListener {
-// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
-// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
-// stand-ins until include/ has them.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void pushBack(const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
-
-template <class T>
-void hkArray<T>::pushBack(const T& e)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
-    m_size++;
-}
-
-template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_pushBack_hkRemoteObjectServerSideListener
+class hkRemoteObjectServerSideListener;
+template void hkArray<hkRemoteObjectServerSideListener*, hkContainerHeapAllocator>::pushBack(hkRemoteObjectServerSideListener* const&);

@@ -1,4 +1,8 @@
 // Functions of shared/events/BGSCombatEvents in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -14,6 +18,7 @@
 #include "types/BGSLocation.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "BSTArray.inl"
 
 // @f4 0x1407e62e0  shared/events/BGSCombatEvents.cpp:27
 namespace ns_BGSKillActorEvent_ctor {
@@ -389,17 +394,11 @@ void* BGSStoryEventAutoRegister_BGSTriggerMineExplosionEvent_ctor(void* result, 
 
 // @f4 0x1407e69f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+struct BGSStoryEventMember {
+    uint64_t f[3];   // size 0x18
+};
 }   // namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_ctor::BGSStoryEventMember, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1407e6a10  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_dtor {
@@ -478,21 +477,11 @@ void* BGSStoryEventMember_scalar_deleting_dtor(BGSStoryEventMember* self, uint32
 
 // @f4 0x1407e6b40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSStoryEventMember;  // BGSStoryEventMember
-
-// BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator>
-struct BGSStoryEventMemberArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BGSStoryEventMember {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSStoryEventMemberArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(BGSStoryEventMember) */);
-}
 }   // namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_AddUninitialized::BGSStoryEventMember, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407e6b80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_Clear {
@@ -654,7 +643,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCombatEvents() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCombatEvents() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -663,7 +652,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCom
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCombatEvents);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCombatEvents);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCombatEvents
 
@@ -671,8 +660,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCom
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSCombatEvents(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSCombatEvents(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x142a69660  bsresource/bsresourcestreamer.h:162
@@ -680,8 +669,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents
 
@@ -690,8 +679,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCom
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents
 
@@ -764,7 +753,7 @@ void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(); // BSTSingletonImpl
 unsigned int BGSStoryEventManager_RegisterEvent(void* manager, const char* eventName, const char* eventCode, void* memberArray, bool flag); // BGSStoryEventManager::RegisterEvent  // src: PDB 1.10.155
 
 // dynamic initializer for 'RegisterBGSAssualtActorEvent'  // src: PDB 1.10.155
-unsigned int init_RegisterBGSAssualtActorEvent()
+void init_RegisterBGSAssualtActorEvent()
 {
     int savedGuard = etMemContextS;
     etMemContextS = 108;
@@ -775,7 +764,6 @@ unsigned int init_RegisterBGSAssualtActorEvent()
 
     etMemContextS = savedGuard;
     BGSAssualtActorEvent_uiIndex = result;
-    return result;
 }
 }   // namespace ns_init_RegisterBGSAssualtActorEvent
 

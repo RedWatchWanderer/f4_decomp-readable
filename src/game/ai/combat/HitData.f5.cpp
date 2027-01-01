@@ -111,29 +111,6 @@ public:
     T* pPtr;   // 0x0
 };
 
-// src: PDB 1.10.155
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject != nullptr)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld != nullptr)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arOther) { return operator=(arOther.m_pObject); }
-
-    T* m_pObject;   // 0x0
-};
 
 // src: PDB 1.10.155
 class BGSObjectInstance
@@ -412,7 +389,7 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, const BGSOb
         EquipIndex = aEquipIndex;
     }
 
-    if (spAttackData.m_pObject == nullptr && apAggressor != nullptr && !GetFlag(kSkipDamageCalc))
+    if (spAttackData == nullptr && apAggressor != nullptr && !GetFlag(kSkipDamageCalc))
         spAttackData = *Actor_GetCurrentAttackData(apAggressor);
 
     // The critical bonus is kept apart and added after the attack's own multiplier.
@@ -503,7 +480,7 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, const BGSOb
         BGSObjectInstanceT<TESObjectARMO> shield;
         Actor_GetCurrentShield(apAggressor, &shield);
 
-        const float fDamageMult = spAttackData.m_pObject != nullptr ? spAttackData.m_pObject->Data.fDamageMult : 1.0f;
+        const float fDamageMult = spAttackData != nullptr ? spAttackData->Data.fDamageMult : 1.0f;
         const BGSObjectInstance* pBashWeapon = shield.pObject != nullptr
             ? &shield
             : static_cast<const BGSObjectInstance*>(&arWeapon);
@@ -519,7 +496,7 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, const BGSOb
 
     eStagger = HitData_CalculateStagger(this, apAggressor, apTarget);
 
-    const BGSAttackData* pAttackData = spAttackData.m_pObject;
+    const BGSAttackData* pAttackData = spAttackData;
     if (pAttackData != nullptr)
     {
         pHitEffect = pAttackData->Data.pAttackSpell;
@@ -535,7 +512,7 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, const BGSOb
         // Q14: the damage fields are reached through a reference to this object here; with plain member access the
         // first product takes its operands in the other order.
         HitData& rHit = *this;
-        const BGSAttackData* pData = rHit.spAttackData.m_pObject;
+        const BGSAttackData* pData = rHit.spAttackData;
         if (pData != nullptr)
         {
             rHit.fHealthDamage *= pData->Data.fDamageMult;

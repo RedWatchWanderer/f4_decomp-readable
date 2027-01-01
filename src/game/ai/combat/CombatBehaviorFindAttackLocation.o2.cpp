@@ -249,7 +249,7 @@ extern void* autoRegisterCombatPathingRequestFindAttackLocation_at_18;
 extern void* autoRegisterCombatPathingRequestFindAttackLocation_at_20;
 extern void* autoRegisterCombatPathingRequestFindAttackLocation_at_28;
 
-void* atexit_autoRegisterCombatPathingRequestFindAttackLocation()
+void atexit_autoRegisterCombatPathingRequestFindAttackLocation()
 {
     autoRegisterCombatPathingRequestFindAttackLocation_at_28 = IBSTCreator_CombatObjectBase_vftable;
     autoRegisterCombatPathingRequestFindAttackLocation_at_20 = IBSTCreator_CombatObjectBase_vftable;
@@ -257,7 +257,6 @@ void* atexit_autoRegisterCombatPathingRequestFindAttackLocation()
     autoRegisterCombatPathingRequestFindAttackLocation_at_10 = IBSTCreator_CombatObjectBase_vftable;
     autoRegisterCombatPathingRequestFindAttackLocation_at_8 = IPathBuilderFactoryBase_vftable;
     autoRegisterCombatPathingRequestFindAttackLocation = IBSTCreator_BSPathingRequest_vftable;
-    return IBSTCreator_BSPathingRequest_vftable;
 }
 
 // @f4 0x142bec0f0

@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiPathInterpolator in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
@@ -121,18 +123,6 @@ bool NiPathInterpolator::IsEqual(NiObject* pkObject)
 // @f4 0x141c21ba0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:276
 namespace ns_NiPathInterpolator_Update_NiQuatTransform {
 class NiObjectNET;
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  bool operator==(const NiPoint3 &p) const {
-    return x == p.x && y == p.y && z == p.z;
-  }
-};
 struct NiQuatTransform {
   NiPoint3 m_kTranslate;
   NiQuaternion m_kRotate;

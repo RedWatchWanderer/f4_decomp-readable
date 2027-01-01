@@ -262,7 +262,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sta
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -271,7 +271,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Stagge
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect
 
@@ -351,10 +351,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_StaggerEffect {
 extern float fHk2BSScaleSC_StaggerEffect;
 extern float fBS2HkScaleSC_StaggerEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_StaggerEffect()
+void init_bhkConvert_fBS2HkScaleSC_StaggerEffect()
 {
     fBS2HkScaleSC_StaggerEffect = 1.0f / fHk2BSScaleSC_StaggerEffect;
-    return 1.0f / fHk2BSScaleSC_StaggerEffect;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_StaggerEffect
 

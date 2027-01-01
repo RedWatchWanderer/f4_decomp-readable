@@ -1,10 +1,12 @@
 // Functions of game/misc/ChargenUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include "SEX.h"
 #include "TESObjectREFR.h"
+#include "BSFixedString.h"
 
 // @f4 0x140cac870  game/misc/ChargenUtils.cpp:100
 namespace ns_BGSChargenUtils_ClearMetadata {
@@ -16,11 +18,6 @@ extern void BSTArrayBase_dtor(BSTArrayBase *);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *);
 extern int BSTArray_ForEach_BGSCharacterTint_Template_Entry_ChargenUtils_2(void *, void *);
 
-class BSFixedString {
-public:
-  void *entry;
-  ~BSFixedString();
-};
 class BSFixedStringCS {
 public:
   void *entry;

@@ -1596,15 +1596,6 @@ struct Event {
     uint64_t unk78;
 };
 
-struct Actor {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    long m_uiRefCount;
-};
-
 struct BSPackedTaskQueue {
     virtual bool unk00(Event* event);
     virtual bool Push(Event* event);
@@ -2519,11 +2510,6 @@ void TaskQueueInterface::QueueAttachEnchantmentVisuals(TESObjectREFR* apRef) {
 
 // @f4 0x140d5af30  game/misc/TaskQueueInterface.cpp:953
 namespace ns_TaskQueueInterface_QueueAttachWeapon {
-// An object with an atomic reference count at +0x28.  src: reasoned (lock inc at +0x28)
-struct Actor {
-    char unk00[0x28];
-    volatile long m_uiRefCount;
-};
 
 // An object with an atomic reference count at +8.  src: reasoned (NiRefObject layout)
 struct TBO_InstanceData {
@@ -3081,13 +3067,6 @@ void TaskQueueInterface::QueueUpdate3D(TESObjectREFR* apRef, uint32_t aiFlags)
 namespace ns_TaskQueueInterface_QueueCharacterReset3D {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-class Actor
-{
-public:
-    char pad000[0x28];
-    volatile long m_uiRefCount;             // 0x28
-};
-
 struct BSPackedTask
 {
     uint32_t type;
@@ -3159,11 +3138,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern bool TaskQueueInterface_bActive;
 extern unsigned long TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
-
-struct Actor {
-    unsigned char unk0[0x28];
-    long m_uiRefCount;
-};
 
 struct BSPackedTask {
     int type;
@@ -3237,12 +3211,6 @@ extern char TaskQueueInterface_bActive;
 extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
-struct Actor
-{
-    char pad00[0x28];
-    volatile long m_uiRefCount;
-};
-
 struct Request
 {
     uint32_t type;
@@ -3303,11 +3271,6 @@ namespace ns_TaskQueueInterface_QueueActorTriggerPain {
 // TaskQueueInterface_QueueActorTriggerPain: stage a state-change message and hand it to the sink on the
 // owning thread; otherwise take the global lock and let the sink decide whether
 // the slow path is still required.  // src: reasoned name
-
-struct Actor {
-    uint8_t pad[0x28];
-    volatile long m_uiRefCount;             // 0x28
-};
 
 struct BSPackedTaskQueue {
     virtual void unusedVirtual() = 0;
@@ -4225,15 +4188,6 @@ extern BSSpinLock ActiveQueueLock;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 void TaskQueueInterface_TaskUnpackFunc(LocalMessage*);
-
-struct Actor {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    long m_uiRefCount;
-};
 
 struct Message {
     uint32_t type;
@@ -7785,28 +7739,23 @@ void BSTScatterTableBase_dtor_NiNodeSetHashPolicy(Object* apArg1)
     void* zero = nullptr;
     if (pTable != nullptr)
     {
-        uint32_t count = (uint32_t)apArg1->uiSize;
-        if (count != 0)
+        for (uint32_t count = (uint32_t)apArg1->uiSize; count-- != 0;)
         {
-            do
+            if (pTable->m8 != zero)
             {
-                --count;
-                if (pTable->m8 != zero)
+                BSTScatterTableKernel_NoOpFunctor_NiNodeSetHashPolicy(pTable, pTable);
+                NiRefObject* value = pTable->m0;
+                pTable->m8 = zero;
+                if (value != nullptr)
                 {
-                    BSTScatterTableKernel_NoOpFunctor_NiNodeSetHashPolicy(pTable, pTable);
-                    NiRefObject* value = pTable->m0;
-                    pTable->m8 = zero;
-                    if (value != nullptr)
+                    long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
+                    if (refCount == 0)
                     {
-                        long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
-                        if (refCount == 0)
-                        {
-                            value->DeleteThis();
-                        }
+                        value->DeleteThis();
                     }
                 }
-                pTable = (Object2*)((uint8_t*)pTable + 0x10);
-            } while (count != 0);
+            }
+            pTable = (Object2*)((uint8_t*)pTable + 0x10);
         }
         Object2* block = (Object2*)apArg1->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -8552,7 +8501,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Tas
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -8561,7 +8510,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQu
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface
 
@@ -8811,10 +8760,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TaskQueueInterface {
 extern float fHk2BSScaleSC_TaskQueueInterface;
 extern float fBS2HkScaleSC_TaskQueueInterface;
 
-float init_bhkConvert_fBS2HkScaleSC_TaskQueueInterface()
+void init_bhkConvert_fBS2HkScaleSC_TaskQueueInterface()
 {
     fBS2HkScaleSC_TaskQueueInterface = 1.0f / fHk2BSScaleSC_TaskQueueInterface;
-    return 1.0f / fHk2BSScaleSC_TaskQueueInterface;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TaskQueueInterface
 

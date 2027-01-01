@@ -99,6 +99,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1411f7700  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatPathUtilities_lambda_3917b636_operator_call {
@@ -685,48 +686,12 @@ template <class T1, class T2> struct BSTTuple {
   T2 second;
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  void IncRefCount() throw() {
-    _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount));
-  }
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) &
-         0x3ff) == 0)
-      DeleteThis();
-  }
-  unsigned int uiRefCount;
-};
 class TESForm {
 public:
   virtual ~TESForm();
   char formData[0x18];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-
-template <class T> class NiPointer {
-public:
-  NiPointer() throw() : m_pObject(0) {}
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) throw() {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const throw() { return m_pObject; }
-  T *m_pObject;
-};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -756,16 +721,16 @@ inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const unsigned int iAge = iBits & 0x3e00000;
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry =
         BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
+    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.getPtr());
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+        (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
       spSmartPointerOut = 0;
     }
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.m_pObject != 0;
+  return spSmartPointerOut != 0;
 }
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
     RefManager;
@@ -21918,9 +21883,6 @@ namespace ns_CombatPathT_ctor_CombatPathUtilities_5 {
 // vftable of CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestFlight, CombatPathDestinationLocation>.  src: RTTI
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation[];
 
-struct NiPoint3 {
-    float x, y, z;
-};
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 extern float CombatPath_DEFAULT_RADIUS;           // default search radius
 
@@ -22347,9 +22309,6 @@ namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 // vftable of CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestLanding, CombatPathDestinationLocation>.  src: RTTI
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding[];
 
-struct NiPoint3 {
-    float x, y, z;
-};
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 extern float CombatPath_DEFAULT_RADIUS;           // default search radius
 
@@ -22707,9 +22666,6 @@ namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 // vftable of CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestOrbit, CombatPathDestinationLocation>.  src: RTTI
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit[];
 
-struct NiPoint3 {
-    float x, y, z;
-};
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 extern float CombatPath_DEFAULT_RADIUS;           // default search radius
 

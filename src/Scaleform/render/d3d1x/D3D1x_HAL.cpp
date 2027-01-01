@@ -4709,9 +4709,9 @@ struct HAL
     unsigned char m38698; // +0x38698
     uint8_t pad38699[0x7];
     unsigned char m386a0; // +0x386a0
-    uint8_t pad386a1[0x477];
-    void* m38b18; // +0x38b18
-    uint8_t pad38b20[0x88];
+    char pad386A1[0x46F];
+    void* DepthStencilStates[8]; // +0x38B10
+    char pad38B50[0x58];
     int CurrentConstantBuffer; // +0x38ba8
 };
 
@@ -4821,7 +4821,7 @@ bool Scaleform_Render_D3D1x_HAL_BeginScene(HAL* apArg1)
         Scaleform_Render_D3D1x_ShaderInterface_BeginScene(&apArg1->m374c8);
         apArg1->pDeviceContext->OMGetRenderTargets(1, &apArg1->m38698, &apArg1->m386a0);
         apArg1->pDeviceContext->IASetPrimitiveTopology(4);
-        apArg1->pDeviceContext->OMSetDepthStencilState(apArg1->m38b18, 0);
+        apArg1->pDeviceContext->OMSetDepthStencilState(apArg1->DepthStencilStates[1], 0);
         apArg1->CurrentConstantBuffer = 0;
         return true;
     }
@@ -9235,15 +9235,13 @@ void Scaleform_ArrayBase_PopBack_BlendStackEntry(Scaleform_ArrayBase* owner, uin
     if (removed > oldSize) {
         BlendStackEntry* element = &owner->Data_Data[oldSize];
         uint64_t count = removed - oldSize;
-        if (count != 0) {
-            do {
-                if (element != 0) {
-                    element->unk00 = 0;
-                    element->unk08 = 0;
-                    element->unk10 = 0;
-                }
-                ++element;
-            } while (--count != 0);
+        for (; count != 0; --count) {
+            if (element != 0) {
+                element->unk00 = 0;
+                element->unk08 = 0;
+                element->unk10 = 0;
+            }
+            ++element;
         }
     }
 }
@@ -9918,16 +9916,13 @@ void Scaleform_ArrayData_Resize_BlendStackEntry(Scaleform_ArrayData* array, uint
 
     if (newSize > oldSize) {
         BlendStackEntry* element = &array->Data[oldSize];
-        uint64_t remaining = newSize - oldSize;
-        if (remaining != 0) {
-            do {
-                if (element != 0) {
-                    element->pPrimitive = 0;
-                    element->pRenderTarget = 0;
-                    element->pLayerAlpha = 0;
-                }
-                ++element;
-            } while (--remaining != 0);
+        for (uint64_t remaining = newSize - oldSize; remaining != 0; --remaining) {
+            if (element != 0) {
+                element->pPrimitive = 0;
+                element->pRenderTarget = 0;
+                element->pLayerAlpha = 0;
+            }
+            ++element;
         }
     }
 }
@@ -12722,15 +12717,13 @@ struct HAL
 void HAL::destroyBlendStates()
 {
     ID3D11BlendState** slot = BlendStates;
-    uint64_t remaining = 0x29;
-    do
+    for (uint64_t remaining = 0x29; remaining != 0; --remaining)
     {
         ID3D11BlendState* entry = *slot;
         if (entry != 0)
             entry->Release();
         ++slot;
-        --remaining;
-    } while (remaining != 0);
+    }
 
     memset(BlendStates, 0, 0x148);
 }
@@ -13997,7 +13990,7 @@ struct PrimitiveBatch
 unsigned __int64 HAL::setVertexArray(PrimitiveBatch* pbatch, Object* pmeshBase)
 {
     void* pb;
-    int offset;
+    unsigned int offset;
     int value = pmeshBase->m68;
     Object5* value2 = pmeshBase->m60;
     ID3D11DeviceContext* value3 = this->pDeviceContext;

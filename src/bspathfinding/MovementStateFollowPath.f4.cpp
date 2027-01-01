@@ -49,7 +49,7 @@ static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key,
 
 // Dynamic initializer for AutoRegisterMovementAgentCreator<MovementStateFollowPath>.
 // src: PC_PDB_2019 0x142b3f0c0
-int InitMovementStateFollowPathCreator() {
+void InitMovementStateFollowPathCreator() {
     {
         if ((S4_MovementStateFollowPath & 1) == 0) {
             S4_MovementStateFollowPath |= 1;
@@ -63,5 +63,5 @@ int InitMovementStateFollowPathCreator() {
         autoRegisterMovementStateFollowPath = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_MovementStateFollowPath_vftable));
         MovementAgent::RegisterSaveType(0, typeString_MovementStateFollowPath);
     }
-    return atexit(atexit_autoRegisterMovementStateFollowPath);
+    atexit(atexit_autoRegisterMovementStateFollowPath);
 }

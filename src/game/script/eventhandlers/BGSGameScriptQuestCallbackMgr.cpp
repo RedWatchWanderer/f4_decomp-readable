@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptQuestCallbackMgr in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdio.h>
 #include <stdarg.h>
@@ -23,6 +24,7 @@
 #include "BSScript_IVirtualMachine.h"
 #include "enums/BSStorageDefs.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "BSTArray.inl"
 
 // @f4 0x1413496c0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -1409,11 +1411,11 @@ int EvaluateConditionArray(ConditionArray* conditions, ConditionEvaluation* func
     ConditionEntry* entry = !conditions->base.size ? 0 : static_cast<ConditionEntry*>(conditions->allocator.data);
     ConditionEntry* end = !conditions->base.size ? 0 : static_cast<ConditionEntry*>(conditions->allocator.data) + conditions->base.size;
     if (entry != end) {
-    int result;
+    BSContainer::ForEachResult result;
     do {
         functor->bSuccess = functor->bSuccess && GameScript_ScriptWithStage_Save(entry, functor->rkStorage);
-        result = functor->bSuccess ? 1 : 0;
-        if (result != 1)
+        result = functor->bSuccess ? BSContainer::Continue : BSContainer::Stop;
+        if (result != BSContainer::Continue)
             break;
         ++entry;
     } while (entry != end);
@@ -2103,27 +2105,23 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_WaitingOnProcessEventScripts(B
     uint32_t r14 = 0;
     uint8_t r12 = abFreeMemory;
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                Entry* entry = reinterpret_cast<Entry*>(pentry);
-                if (entry->unk10 != nullptr) {
-                    aFunctor(entry, &entry->unk08);
-                    void* rbx = entry->unk08;
-                    entry->unk10 = nullptr;
-                    if (rbx != nullptr) {
-                        if (_InterlockedDecrement(&reinterpret_cast<Ref*>(rbx)->refCount) == 0) {
-                            BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(reinterpret_cast<uint8_t*>(rbx) + 8);
-                            if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            }
-                            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            Entry* entry = reinterpret_cast<Entry*>(pentry);
+            if (entry->unk10 != nullptr) {
+                aFunctor(entry, &entry->unk08);
+                void* rbx = entry->unk08;
+                entry->unk10 = nullptr;
+                if (rbx != nullptr) {
+                    if (_InterlockedDecrement(&reinterpret_cast<Ref*>(rbx)->refCount) == 0) {
+                        BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(reinterpret_cast<uint8_t*>(rbx) + 8);
+                        if (MemoryManager_Instance_uiinitFence != 2) {
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         }
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
                     }
                 }
-                pentry = reinterpret_cast<uint8_t*>(pentry) + 0x18;
-            } while (uisize != 0);
+            }
+            pentry = reinterpret_cast<uint8_t*>(pentry) + 0x18;
         }
         if (r12 != 0) {
             void* rbx = self->pTable;
@@ -2188,23 +2186,19 @@ static inline void HeapFree(void* memory) {
 void BSTScatterTableBase_KillTable_WaitingOnQuestStageScripts(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    GameScript_QuestMgrInternal_WaitingOnQuestStageScripts* shared = pentry->Value;
-                    pentry->pNext = 0;
-                    if (shared) {
-                        if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
-                            BSTScatterTableBase_KillTable_WaitingOnQuestStageItemScripts(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageItemScripts, true);
-                            HeapFree(shared);
-                        }
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                GameScript_QuestMgrInternal_WaitingOnQuestStageScripts* shared = pentry->Value;
+                pentry->pNext = 0;
+                if (shared) {
+                    if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
+                        BSTScatterTableBase_KillTable_WaitingOnQuestStageItemScripts(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageItemScripts, true);
+                        HeapFree(shared);
                     }
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -2252,27 +2246,23 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_WaitingOnQuestStartScripts(BST
     uint32_t r14 = 0;
     uint8_t r12 = abFreeMemory;
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                Entry* entry = reinterpret_cast<Entry*>(pentry);
-                if (entry->unk10 != nullptr) {
-                    aFunctor(entry, &entry->unk08);
-                    void* rbx = entry->unk08;
-                    entry->unk10 = nullptr;
-                    if (rbx != nullptr) {
-                        if (_InterlockedDecrement(&reinterpret_cast<Ref*>(rbx)->refCount) == 0) {
-                            BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(reinterpret_cast<uint8_t*>(rbx) + 8);
-                            if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            }
-                            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            Entry* entry = reinterpret_cast<Entry*>(pentry);
+            if (entry->unk10 != nullptr) {
+                aFunctor(entry, &entry->unk08);
+                void* rbx = entry->unk08;
+                entry->unk10 = nullptr;
+                if (rbx != nullptr) {
+                    if (_InterlockedDecrement(&reinterpret_cast<Ref*>(rbx)->refCount) == 0) {
+                        BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(reinterpret_cast<uint8_t*>(rbx) + 8);
+                        if (MemoryManager_Instance_uiinitFence != 2) {
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         }
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
                     }
                 }
-                pentry = reinterpret_cast<uint8_t*>(pentry) + 0x18;
-            } while (uisize != 0);
+            }
+            pentry = reinterpret_cast<uint8_t*>(pentry) + 0x18;
         }
         if (r12 != 0) {
             void* rbx = self->pTable;
@@ -4664,21 +4654,11 @@ uint32_t GameScript_Anonymous_namespace_ScriptWithStageArray::AddUninitialized()
 
 // @f4 0x141351300  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_SuspendedScript {
-struct GameScript_SuspendedScript;  // GameScript::SuspendedScript
-
-// BSTArray<GameScript::SuspendedScript, BSTArrayHeapAllocator>
-struct GameScript_SuspendedScriptArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct SuspendedScript {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t GameScript_SuspendedScriptArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(GameScript::SuspendedScript) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_SuspendedScript
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_SuspendedScript::SuspendedScript, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141351340  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:556
 namespace ns_GameScript_QuestMgrInternal_WaitingOnProcessEventScripts_AddWaitingScript {

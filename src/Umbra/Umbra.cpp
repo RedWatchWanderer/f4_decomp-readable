@@ -854,47 +854,41 @@ void* Umbra_RuntimeTomeGenerator_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1428f6c90
 namespace ns_Umbra_MemOutputStream_scalar_deleting_dtor {
-extern const unsigned char Umbra_OutputStream_vftable[];
-extern const unsigned char Umbra_MemOutputStream_vftable[];
-
-extern "C" void operator_delete_BGSAIWorldLocation(void*);
-
 namespace Umbra
 {
-struct MemOutputStreamAllocator
+class Allocator
 {
-    virtual void unused0() = 0;
-    virtual void unused1() = 0;
-    virtual void release(void* buffer) = 0;
+public:
+    virtual ~Allocator();
+    virtual void* allocate(size_t size, const char* info) = 0;
+    virtual void deallocate(void* ptr) = 0;
 };
 
-struct MemOutputStream
+class OutputStream
 {
-    const unsigned char* vftable;
-    MemOutputStreamAllocator* allocator;
-    void* buffer;
-
-    MemOutputStream* scalar_deleting_destructor(unsigned int flags);
+public:
+    OutputStream();
+    virtual ~OutputStream() {}
+    virtual unsigned int write(const void* ptr, unsigned int numBytes) = 0;
 };
 
-// Umbra::MemOutputStream::`scalar_deleting_destructor'(uint)  // src: PDB 1.10.155
-MemOutputStream* MemOutputStream::scalar_deleting_destructor(unsigned int flags)
+class MemOutputStream : public OutputStream
 {
-    try {
-        vftable = Umbra_MemOutputStream_vftable;
-        if (buffer != nullptr) {
-            allocator->release(buffer);
-            __nop();
-        }
-        vftable = Umbra_OutputStream_vftable;
-        if ((flags & 1) != 0)
-            operator_delete_BGSAIWorldLocation(this);
-        return this;
-    } catch (...) {
-        operator_delete_BGSAIWorldLocation(this);
-        throw;
-    }
+public:
+    virtual ~MemOutputStream();
+    virtual unsigned int write(const void* ptr, unsigned int numBytes);
+
+private:
+    Allocator* m_allocator;    // 0x8, name guessed
+    void* m_buffer;            // 0x10, name guessed
+};
 }
+
+// src: PC_PDB_2019 0x1428f6c90 (the deleting destructor)
+Umbra::MemOutputStream::~MemOutputStream()
+{
+    if (m_buffer)
+        m_allocator->deallocate(m_buffer);
 }
 }   // namespace ns_Umbra_MemOutputStream_scalar_deleting_dtor
 

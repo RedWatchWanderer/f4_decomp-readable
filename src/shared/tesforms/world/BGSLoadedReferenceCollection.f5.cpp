@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/world/BGSLoadedReferenceCollection in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -558,21 +560,6 @@ BSContainer::ForEachResult RunEnumRefsFunc::operator()(unsigned int, BSPointerHa
 
 // @f4 0x14037c720  shared/tesforms/world/BGSLoadedReferenceCollection.cpp:437
 namespace ns_RunEnumRefsSimplifiedFunc_operator_call {
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator-(const NiPoint3& other) const
-    {
-        return NiPoint3(x - other.x, y - other.y, z - other.z);
-    }
-    float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {

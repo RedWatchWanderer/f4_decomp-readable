@@ -1799,10 +1799,9 @@ extern float DEG_90_MovementPathManagerAgentAvoidBox;
 extern float DEG_45_MovementPathManagerAgentAvoidBox;
 extern float fValidDoorAngleRangeC;
 
-float init_fValidDoorAngleRangeC()
+void init_fValidDoorAngleRangeC()
 {
     fValidDoorAngleRangeC = DEG_90_MovementPathManagerAgentAvoidBox - DEG_45_MovementPathManagerAgentAvoidBox;
-    return DEG_90_MovementPathManagerAgentAvoidBox - DEG_45_MovementPathManagerAgentAvoidBox;
 }
 }   // namespace ns_init_fValidDoorAngleRangeC
 

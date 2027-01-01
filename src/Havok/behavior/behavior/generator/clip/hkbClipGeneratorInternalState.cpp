@@ -306,44 +306,6 @@ hkArray<hkbClipGenerator::Echo, hkContainerHeapAllocator>::operator=(const hkArr
 
 // @f4 0x1419ac860  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_hkbClipGenerator_Echo_copyFromArray {
-// src: PDB 1.10.155
-
-struct hkTrait {
-    template <bool B> struct TraitBool {};
-};
-
-
 struct hkbClipGenerator { struct __declspec(align(16)) Echo { __m128 v; }; };
-
-template <class T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    __forceinline int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    hkArrayBase<T>& copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase<T>& a, hkTrait::TraitBool<true>);
-};
-
-template <>
-hkArrayBase<hkbClipGenerator::Echo>& hkArrayBase<hkbClipGenerator::Echo>::copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase<hkbClipGenerator::Echo>& a, hkTrait::TraitBool<true>) {
-    int oldCap = getCapacity();
-    if (oldCap < a.m_size) {
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, oldCap * static_cast<int>(sizeof(hkbClipGenerator::Echo)));
-        }
-        int numBytes = a.m_size * static_cast<int>(sizeof(hkbClipGenerator::Echo));
-        m_data = static_cast<hkbClipGenerator::Echo*>(alloc.bufAlloc(numBytes));
-        m_capacityAndFlags = numBytes / static_cast<int>(sizeof(hkbClipGenerator::Echo));
-    }
-    int n = a.m_size;
-    m_size = n;
-    hkbClipGenerator::Echo* dst = m_data;
-    const hkbClipGenerator::Echo* src = a.m_data;
-    for (int i = 0; i < n; ++i) {
-        dst[i] = src[i];
-    }
-    return *this;
-}
 }   // namespace ns_hkArrayBase_hkbClipGenerator_Echo_copyFromArray
+template hkArrayBase<ns_hkArrayBase_hkbClipGenerator_Echo_copyFromArray::hkbClipGenerator::Echo>& hkArrayBase<ns_hkArrayBase_hkbClipGenerator_Echo_copyFromArray::hkbClipGenerator::Echo>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_hkbClipGenerator_Echo_copyFromArray::hkbClipGenerator::Echo>&, hkTrait::TraitBool<1>);

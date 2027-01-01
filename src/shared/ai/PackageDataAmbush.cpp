@@ -35,12 +35,6 @@ struct PackageLocation
     virtual void* vf0(int);
 };
 
-struct Object3
-{
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESPackageData_RTTI_Type_Descriptor[];
 extern unsigned char TESAmbushPackageData_RTTI_Type_Descriptor[];
@@ -53,7 +47,7 @@ Object3* RTDynamicCast(void*, int, void*, void*, int);
 
 void TESAmbushPackageData_Copy(TESAmbushPackageData* apArg1, void* apCopy)
 {
-    Object3* pcopy = (Object3*)(RTDynamicCast(apCopy, 0, TESPackageData_RTTI_Type_Descriptor, TESAmbushPackageData_RTTI_Type_Descriptor, 0));
+    TESAmbushPackageData* pcopy = (TESAmbushPackageData*)(RTDynamicCast(apCopy, 0, TESPackageData_RTTI_Type_Descriptor, TESAmbushPackageData_RTTI_Type_Descriptor, 0));
     void* value9 = 0;
     if (pcopy != 0)
     {
@@ -63,7 +57,7 @@ void TESAmbushPackageData_Copy(TESAmbushPackageData* apArg1, void* apCopy)
             apArg1->pAmbushLocation = 0;
         }
         void* value8 = 0;
-        if (pcopy->m8 != 0)
+        if (pcopy->pAmbushLocation != 0)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
             {
@@ -77,7 +71,7 @@ void TESAmbushPackageData_Copy(TESAmbushPackageData* apArg1, void* apCopy)
                 value6 = result5;
             }
             apArg1->pAmbushLocation = (PackageLocation*)value6;
-            PackageLocation_Copy(value6, pcopy->m8, 0);
+            PackageLocation_Copy(value6, pcopy->pAmbushLocation, 0);
             value8 = value6;
         }
         value9 = value8;
@@ -219,10 +213,10 @@ struct TESAmbushPackageData
 // src: reasoned name — creates the element when the source byte is set.
 void TESAmbushPackageData_LoadGame(TESAmbushPackageData* self, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    uint8_t bhasLocation = 0;
+    bool bhasLocation = false;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLocation, 1, 1);
 
-    if (bhasLocation == 0)
+    if (!bhasLocation)
         return;
 
     if (MemoryManager_Instance_uiinitFence != 2)

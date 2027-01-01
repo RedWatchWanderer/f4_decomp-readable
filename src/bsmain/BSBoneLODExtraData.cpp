@@ -1,4 +1,6 @@
 // Functions of bsmain/BSBoneLODExtraData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -15,6 +17,7 @@
 #include "types/BSBoneLODTuple.h"
 #include "types/BSBoneLODExtraData.h"
 #include "shared/NiBinaryStream.h"
+#include "BSTArray.inl"
 
 // @f4 0x141cf8c00  bsmain/BSBoneLODExtraData.cpp:233
 namespace ns_BSBoneLODTuple_SaveBinary {
@@ -64,11 +67,6 @@ struct NiStream
     }
 };
 
-struct BSFixedString
-{
-    const char* pData;
-};
-
 struct BSBoneLODTuple
 {
     uint32_t uiDistance;
@@ -98,16 +96,8 @@ BSBoneLODExtraData* BSBoneLODExtraData_CreateClone(BSBoneLODExtraData* self)
 
 // @f4 0x141cf8cd0  bsmain/BSBoneLODExtraData.cpp:68
 namespace ns_BSBoneLODExtraData_CopyMembers {
-struct BSFixedString;
 extern void BSFixedString_ctor_2(BSFixedString* name, const BSFixedString* other);
 extern void BSFixedString_dtor(BSFixedString* name);
-
-struct BSFixedString {
-    const char* pData;
-
-    BSFixedString(const BSFixedString& other) { BSFixedString_ctor_2(this, &other); }
-    ~BSFixedString() { BSFixedString_dtor(this); }
-};
 
 struct BSBoneLODTuple {
     uint32_t uiDistance;
@@ -907,24 +897,7 @@ int BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_Insert(BSTArray_BSBoneLODTuple
 }   // namespace ns_BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_Insert
 
 // @f4 0x141cf9910  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 16);
-}
-}   // namespace ns_BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x141cf9950  bsmain/BSBoneLODExtraData.h:104
 namespace ns_BSBoneLODExtraData_KeepForExport {

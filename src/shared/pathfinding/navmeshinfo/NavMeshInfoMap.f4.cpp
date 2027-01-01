@@ -1441,11 +1441,11 @@ void NavMeshInfoMap::RemoveInfoFromCellKeyMap(BSNavmeshInfo *apNavMeshInfo) {
   if (e) {
     InfoArray *arr = e->value;
     if (arr) {
-      int index = -1;
-      for (unsigned i = 0; i < arr->size && index == -1; ++i)
+      unsigned int index = 0xFFFFFFFF;
+      for (unsigned i = 0; i < arr->size && index == 0xFFFFFFFF; ++i)
         if (static_cast<BSNavmeshInfo **>(arr->data)[i] == apNavMeshInfo)
           index = i;
-      if (index != -1) {
+      if (index != 0xFFFFFFFF) {
         BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Remove(arr, index, 1);
         if (!arr->size) {
           unsigned crc;

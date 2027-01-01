@@ -656,8 +656,7 @@ extern "C" void Scaleform_Render_RQCacheInterface_UnlockCaches(Cls* self)
     uint32_t bit = 1;
     Cls* p = self;
     uint32_t* flags = &self->flags10;
-    uint64_t count = 2;
-    do {
+    for (uint64_t count = 2; count != 0; --count) {
         if ((*flags & bit) != 0) {
             void* obj = p->ptr00;
             if (obj != nullptr) {
@@ -667,8 +666,7 @@ extern "C" void Scaleform_Render_RQCacheInterface_UnlockCaches(Cls* self)
         }
         bit = (bit << 1) | (bit >> 31);
         p = reinterpret_cast<Cls*>(reinterpret_cast<uint8_t*>(p) + 8);
-        --count;
-    } while (count != 0);
+    }
 }
 
 // @f4 0x14232fc50  Scaleform/render/Render_Queue.cpp:134

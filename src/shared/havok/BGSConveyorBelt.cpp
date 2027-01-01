@@ -1787,7 +1787,7 @@ void BSTScatterTableKernel_InitializeTable_InitActionI(ArrayObject* obj, void** 
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;
@@ -1878,11 +1878,6 @@ void bhkAutoWorldMark::MarkWorld() {
 namespace ns_BGSConveyorBelt_ConveyorBelt_OnDetach {
 // addr: 0x140058e50
 // src: public PC_PDB_2019 0x140058e50
-
-class BSFixedString {
-public:
-    void* pData;
-};
 
 class NiAVObject {
 public:
@@ -2451,7 +2446,7 @@ void ConveyorBelt::SetOn(TESObjectREFR* arReference, bool aOn)
     if (spSurfVel == 0)
         return;
 
-    void* p3d = arReference->Get3D();
+    NiAVObject* p3d = arReference->Get3D();
     if (p3d == 0)
         return;
 
@@ -2795,9 +2790,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyor
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt);
 }
 
 // @f4 0x1429a2a80  bsresource/bsresourcestreamer.h:162
@@ -2806,9 +2801,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorB
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt
 
@@ -2821,10 +2816,10 @@ void atexit_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ConveyorBeltVelocityNode" string and schedules its release.  src: STRING "ConveyorBeltVelocityNode"
-int init_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC()
+void init_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC()
 {
     BSFixedString_ctor_char(&ConveyorBeltVelocityNodeNameSC, "ConveyorBeltVelocityNode");
-    return atexit_atonexit(atexit_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC);
+    atexit_atonexit(atexit_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC);
 }
 }   // namespace ns_init_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC
 
@@ -2837,10 +2832,10 @@ void atexit_BGSConveyorBelt_ConveyorBeltsNodeNameSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ConveyorBeltsNode" string and schedules its release.  src: STRING "ConveyorBeltsNode"
-int init_BGSConveyorBelt_ConveyorBeltsNodeNameSC()
+void init_BGSConveyorBelt_ConveyorBeltsNodeNameSC()
 {
     BSFixedString_ctor_char(&ConveyorBeltsNodeNameSC, "ConveyorBeltsNode");
-    return atexit_atonexit(atexit_BGSConveyorBelt_ConveyorBeltsNodeNameSC);
+    atexit_atonexit(atexit_BGSConveyorBelt_ConveyorBeltsNodeNameSC);
 }
 }   // namespace ns_init_BGSConveyorBelt_ConveyorBeltsNodeNameSC
 

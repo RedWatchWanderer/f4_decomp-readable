@@ -759,7 +759,7 @@ extern "C" const char* BSPlatform_BSBethesdaPlatform_GetBNetResultString(BNetRes
 void ModManager::HandleAsyncCallbackResults() {
     ModManager_AsyncLogLock.LockForWrite();
 
-    unsigned calculatedEffectiveDownloads = 0;
+    int calculatedEffectiveDownloads = 0;
     for (auto it = ModManager_AsyncRequestLog.begin(); it != ModManager_AsyncRequestLog.end();) {
         AsyncModRequest* request = *it;
         bool removeRequest = false;

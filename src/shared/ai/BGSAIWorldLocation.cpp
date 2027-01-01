@@ -215,11 +215,10 @@ struct IAIWorldLocation {
 };
 
 
-void BGSAIWorldLocation_GetOuterBoundRadius(__int64 self)
+float BGSAIWorldLocation_GetOuterBoundRadius(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((IAIWorldLocation*)((__int64)(self)))->GetRadius();
-    return;
+    return ((IAIWorldLocation*)((__int64)(self)))->GetRadius();
 }
 }   // namespace ns_BGSAIWorldLocation_GetOuterBoundRadius
 
@@ -248,11 +247,10 @@ struct IAIWorldLocation {
 };
 
 
-void BGSAIWorldLocation_GetHeight(__int64 self)
+float BGSAIWorldLocation_GetHeight(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((IAIWorldLocation*)((__int64)(self)))->GetRadius();
-    return;
+    return ((IAIWorldLocation*)((__int64)(self)))->GetRadius();
 }
 }   // namespace ns_BGSAIWorldLocation_GetHeight
 
@@ -1730,17 +1728,13 @@ struct BSTScatterTableBase {
 void BSTScatterTableBase::BSTScatterTableBase_dtor_IAIWorldLocation() {
     Entry* cur = pTable;
     if (cur != nullptr) {
-        uint32_t n = uiSize;
-        if (n != 0) {
-            do {
-                --n;
-                if (cur->ptr10 != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_IAIWorldLocation(cur, &cur->unk08);
-                    cur->ptr10 = nullptr;
-                    cur->key.~BSFixedString();
-                }
-                ++cur;
-            } while (n != 0);
+        for (uint32_t n = uiSize; n-- != 0;) {
+            if (cur->ptr10 != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_IAIWorldLocation(cur, &cur->unk08);
+                cur->ptr10 = nullptr;
+                cur->key.~BSFixedString();
+            }
+            ++cur;
         }
         uiSize = 0;
         uiFree = 0;
@@ -2486,7 +2480,7 @@ struct RingItem;
 template <>
 void LockFreeRing<RingItem, 0x8000>::BSTLocklessQueue_PtrMultiProdCons_Add_BSStaticTriShapeDB(RingItem* apElement)
 {
-	long i = uiQueueAlloced;
+	unsigned int i = uiQueueAlloced;
 	for (;;) {
 		long next = i + 1;
 		if (((uiQueueFetched ^ next) & 0x7FFF) == 0) {
@@ -2499,7 +2493,7 @@ void LockFreeRing<RingItem, 0x8000>::BSTLocklessQueue_PtrMultiProdCons_Add_BSSta
 		i = uiQueueAlloced;
 	}
 	QueueA[i & 0x7FFF] = apElement;
-	long j = uiQueueEnd;
+	unsigned int j = uiQueueEnd;
 	while (QueueA[j & 0x7FFF]) {
 		if (uiQueueEnd == uiQueueAlloced)
 			break;
@@ -2529,7 +2523,7 @@ typedef struct
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSAnimationDBData(AddQueue* q, void* apElement)
 {
     AddQueue& self = *q;
-    long i = self.m_head;
+    unsigned int i = self.m_head;
     for (;;)
     {
         long next = i + 1;
@@ -2544,7 +2538,7 @@ extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSAnimationDBData(AddQueue
         i = self.m_head;
     }
     self.m_slots[i & 0x7ff] = apElement;
-    long j = self.m_outHead;
+    unsigned int j = self.m_outHead;
     while (self.m_slots[j & 0x7ff] != 0)
     {
         if (self.m_outHead == self.m_head)
@@ -2648,9 +2642,9 @@ struct RefCountedHandle
 // Drops one reference and returns the remaining reference count.
 int BSResource_StreamBase_DecRef(RefCountedHandle* handle)
 {
-    long uiwitness = handle->uiFlags;
+    unsigned int uiwitness = handle->uiFlags;
     long expected;
-    long uinewval;
+    unsigned int uinewval;
     do {
         expected = uiwitness;
         uinewval = expected - 0x1000;
@@ -2825,7 +2819,7 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* arena, HandleStateWo
 uint32_t BSResource_EntryDB_BShkbHkxDB_DBTraits_Force(uint8_t* arena, HandleStateWord** arHandle)
 {
     HandleStateWord* pentry = *arHandle;
-    uint32_t eresult = BSResource::EC_NONE;
+    BSResource::ErrorCode eresult = BSResource::EC_NONE;
 
     uint32_t state = pentry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
@@ -3389,7 +3383,7 @@ struct RingQueue {
 
 void* RingQueuePop(RingQueue* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -3404,7 +3398,7 @@ void* RingQueuePop(RingQueue* q)
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x7fff] != nullptr)
             break;
@@ -3434,21 +3428,21 @@ struct PointerRingQueue {
 void* PopPointerRingQueue(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
-    long i = queue->readClaimed.sequence;
+    unsigned int i = queue->readClaimed.sequence;
     while (i != queue->writeCompleted.sequence) {
-        const long next = static_cast<long>(static_cast<uint32_t>(i) + 1);
+        const long next = static_cast<long>(i + 1);
         if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, i) == i) {
-            const uint32_t index = static_cast<uint32_t>(i) & slotMask;
+            const uint32_t index = i & slotMask;
             void*& slot = queue->QueueA[index];
             void* pelement = slot;
             slot = nullptr;
 
-            long j = queue->readCompleted.sequence;
+            unsigned int j = queue->readCompleted.sequence;
             while (!queue->QueueA[static_cast<uint32_t>(queue->readCompleted.sequence) & slotMask]) {
                 if (queue->readCompleted.sequence == queue->readClaimed.sequence) {
                     break;
                 }
-                const long nextCompleted = static_cast<long>(static_cast<uint32_t>(j) + 1);
+                const long nextCompleted = static_cast<long>(j + 1);
                 if (_InterlockedCompareExchange(&queue->readCompleted.sequence, nextCompleted, j) != j) {
                     break;
                 }
@@ -5636,19 +5630,19 @@ void BSResource_Streamer_TableRemove_BSAnimationDBData(PendingStoreSmall* store,
 // @f4 0x140007190  bscore/bsautolock.h:46
 // Publishes the null replacement across all threads: fence first, then the
 // atomic swap that hands back the previous value.
-long BSAutoLockDefaultPolicy_BSNonReentrantSpinLock_Unlock(long* target)
+void BSAutoLockDefaultPolicy_BSNonReentrantSpinLock_Unlock(long* target)
 {
     _mm_mfence();
-    return _InterlockedExchange(target, 0);
+    _InterlockedExchange(target, 0);
 }
 
 // @f4 0x1400071a0  bscore/BSNonReentrantSpinLock.h:72
 // Releases the lock: the fence publishes earlier writes, then the owner slot is cleared
 // and the previous owner is handed back.
-int BSNonReentrantSpinLock_Unlock(int *pOwner)
+void BSNonReentrantSpinLock_Unlock(int *pOwner)
 {
     _mm_mfence();
-    return (int)_InterlockedExchange((long *)pOwner, 0);
+    _InterlockedExchange((long *)pOwner, 0);
 }
 
 // @f4 0x1400071b0  bsresource/bsresourcestreamer.h:352
@@ -5695,9 +5689,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldL
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocation()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocation()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocation);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocation);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocation
 
@@ -5707,9 +5701,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAI
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocation()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocation()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocation);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocation);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocation
 
@@ -5719,9 +5713,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLo
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocation()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocation()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocation);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocation);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocation
 
@@ -5730,9 +5724,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLoca
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocation()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocation()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocation);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocation);
 }
 
 // @f4 0x14299fde0  bsanimation/BSSubGraphDataTypes.h:71

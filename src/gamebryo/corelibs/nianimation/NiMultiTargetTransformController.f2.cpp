@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiMultiTargetTransformController in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include <float.h>
@@ -10,23 +12,10 @@
 #include "types/NiInterpolator.h"
 #include "types/NiBlendTransformInterpolator.h"
 #include "NiAVObject.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c1c5f0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:45
 namespace ns_NiMultiTargetTransformController_Update {
-// src: PC_PDB_2019 (class names)
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    NiPoint3& operator=(const NiPoint3& kPt)
-    {
-        x = kPt.x;
-        y = kPt.y;
-        z = kPt.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (class and member names)
 class NiQuaternion {

@@ -2054,8 +2054,7 @@ void HeapHashMap::BSTScatterTableBase_KillTable_hkbStateMachine(void (*aFunctor)
     if (entries)
     {
         MapEntry* pentry = entries;
-        uint32_t uisize = capacity;
-        while (uisize--)
+        for (uint32_t uisize = capacity; uisize-- != 0;)
         {
             if (pentry->next)
             {
@@ -2109,17 +2108,13 @@ void BSTScatterTableBase_KillTable_BSFixedString_int(BSTScatterTableBase* contai
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -3105,9 +3100,6 @@ void* BSResource_Streamer_ctor_BSAnimationDBData(BSResource_Streamer* apArg1)
 namespace ns_BShkbHkxDB_DBTraits_ArgsType_ctor {
 // Reference-counted pointer member: its assignment operator keeps the count in
 // the header ahead of the pointee.
-struct BSFixedString {
-    void* pData;
-};
 
 // Assigns the reference-counted pointer member at offset 8 from another object.
 void BSFixedString_ctor_2(BSFixedString* self, const BSFixedString* rhs);
@@ -3480,8 +3472,7 @@ void BSTScatterTableBase_dtor_hkbStateMachine(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_hkbStateMachine(entry, &entry->owner);
                 entry->data = 0;
@@ -3546,8 +3537,7 @@ void BSTScatterTableBase_dtor_BSFixedString_int(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {

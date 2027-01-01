@@ -936,7 +936,7 @@ extern "C" Style* Scaleform_Render_Text_Style_scalar_deleting_dtor(Style* self, 
 // @f4 0x142454620  Scaleform/kernel/sf_hash.h:1300
 uint64_t Scaleform_HashSetBase_add_StyleKey(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_Hash_Add_Text(uint64_t self, layout::Text_StyleKey* key, uint64_t value)
+void Scaleform_Hash_Add_Text(uint64_t self, layout::Text_StyleKey* key, uint64_t value)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -946,8 +946,7 @@ uint64_t Scaleform_Hash_Add_Text(uint64_t self, layout::Text_StyleKey* key, uint
     const uint64_t value1 = key->HashValue;
     localState1.value2 = value;
     localState1.value1 = reinterpret_cast<uint64_t>(key);
-    const uint64_t callResult1 = Scaleform_HashSetBase_add_StyleKey(self, self, reinterpret_cast<uintptr_t>(&localState1), value1);
-    return callResult1;
+    Scaleform_HashSetBase_add_StyleKey(self, self, reinterpret_cast<uintptr_t>(&localState1), value1);
 }
 
 // @f4 0x142454650  Scaleform/gfx/text/Text_StyleSheet.cpp:1495
@@ -4877,7 +4876,7 @@ private:
             Allocator::Alloc(
                 pheapAddr,
                 sizeof(TableType) + sizeof(Entry) * newSize,
-                "c:\\users\\chaosen3\\f4decomp\\ready\\sflayout\\shadow_kept\\src\\kernel\\SF_Hash.h", 850);
+                "Src/Kernel/SF_Hash.h", 850);
         newHash.pTable->EntryCount = 0;
         newHash.pTable->SizeMask = newSize - 1;
         UPInt i, n;

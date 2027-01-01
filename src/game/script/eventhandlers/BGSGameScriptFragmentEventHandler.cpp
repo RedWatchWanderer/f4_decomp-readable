@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptFragmentEventHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -298,7 +299,7 @@ struct FragmentEventHandler {
     char m28[8];
     char m30[8];
     char m38[8];
-    void* RegisterForAllGameEvents();
+    void RegisterForAllGameEvents();
 };
 
 void TESObjectREFR_Events_RegisterForPackage(void* p) throw();
@@ -310,7 +311,7 @@ void TESObjectREFR_Events_RegisterForScenePhase(void* p) throw();
 void TESObjectREFR_Events_RegisterForTerminalMenuItemRun(void* p) throw();
 void* TESObjectREFR_Events_RegisterForTopicInfo(void* p) throw();
 
-void* FragmentEventHandler::RegisterForAllGameEvents() {
+void FragmentEventHandler::RegisterForAllGameEvents() {
     TESObjectREFR_Events_RegisterForPackage(this ? m8 : 0);
     TESObjectREFR_Events_RegisterForPerkEntryRun(this ? m10 : 0);
     TESObjectREFR_Events_RegisterForQuestStage(this ? m18 : 0);
@@ -318,7 +319,7 @@ void* FragmentEventHandler::RegisterForAllGameEvents() {
     TESObjectREFR_Events_RegisterForSceneAction(this ? m20 : 0);
     TESObjectREFR_Events_RegisterForScenePhase(this ? m30 : 0);
     TESObjectREFR_Events_RegisterForTerminalMenuItemRun(this);
-    return TESObjectREFR_Events_RegisterForTopicInfo(this ? m38 : 0);
+    TESObjectREFR_Events_RegisterForTopicInfo(this ? m38 : 0);
 }
 }   // namespace ns_GameScript_FragmentEventHandler_RegisterForAllGameEvents
 
@@ -932,13 +933,6 @@ bool FragmentArgsLambda::BGSGameScriptFragmentEventHandler_lambda_2389b5b4_opera
 
 // @f4 0x1413098e0  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:383
 namespace ns_BGSGameScriptFragmentEventHandler_lambda_c7271046_operator_call {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string) throw();
-
-    const char* pData;
-};
 
 
 struct BSStaticStringT_1024
@@ -1066,13 +1060,6 @@ public:
     unsigned int uiLength;
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
-    void* pData;
-};
-
 struct TESSceneEvent
 {
     unsigned int uiSceneFormID;
@@ -1162,10 +1149,6 @@ BSFixedString& SceneRef_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operat
 
 // @f4 0x141309b10  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:540
 namespace ns_BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call {
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* string);
-};
 
 struct TESTopicInfoEvent {
     char unknown0[0x10];
@@ -9661,7 +9644,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptFragmentEventHandler() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptFragmentEventHandler() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -9670,7 +9653,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGam
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptFragmentEventHandler);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptFragmentEventHandler);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptFragmentEventHandler
 

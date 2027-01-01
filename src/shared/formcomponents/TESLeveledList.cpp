@@ -1,4 +1,5 @@
 // Functions of shared/formcomponents/TESLeveledList in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
@@ -36,6 +37,8 @@
 #include "types/BGSKeyword.h"
 #include "types/TESLeveledList.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x14015b170  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLeveledList_lambda_3917b636_operator_call {
@@ -985,13 +988,12 @@ void TESLeveledList::SetSpecialGlobal(TESGlobal* apGlobal)
 // @f4 0x14015ba20  shared/formcomponents/TESLeveledList.cpp:428
 uint64_t BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(uint64_t, uint64_t);
 
-uint64_t TESLeveledList_AddKeywordChancesToInstanceFilter(uint64_t self, uint64_t arFilter)
+void TESLeveledList_AddKeywordChancesToInstanceFilter(uint64_t self, uint64_t arFilter)
 {
     uint64_t outputValue1;
     outputValue1 = arFilter;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint64_t callResult1 = BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(reinterpret_cast<uintptr_t>(&outputValue1), value2);
-    return callResult1;
+    BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(reinterpret_cast<uintptr_t>(&outputValue1), value2);
 }
 
 // @f4 0x14015c850  shared/formcomponents/TESLeveledList.cpp:282
@@ -1168,37 +1170,32 @@ extern "C" void TESLeveledList_SaveGame(TESLeveledList* src, BGSSaveFormBuffer* 
     apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = first;
     apSaveGameBuffer->iBufferPosition = idx;
 
-    uint32_t i = 0;
-    if (src->ucScriptListCount > 0) {
-        do {
-            void** items = src->pScriptAddedListA;
-            Item* item = reinterpret_cast<Item*>(items[i]);
-            BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, *reinterpret_cast<void**>(item), 0);
+    for (uint32_t i = 0; i < src->ucScriptListCount; ++i) {
+        void** items = src->pScriptAddedListA;
+        Item* item = reinterpret_cast<Item*>(items[i]);
+        BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, *reinterpret_cast<void**>(item), 0);
 
-            items = src->pScriptAddedListA;
-            item = reinterpret_cast<Item*>(items[i]);
-            uint32_t idx2 = apSaveGameBuffer->iBufferPosition + 2;
-            std::atomic_signal_fence(std::memory_order_seq_cst);
-            uint16_t u122 = item->u12;
-            if (idx2 > apSaveGameBuffer->iBufferSize) {
-                BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx2);
-            }
-            *reinterpret_cast<uint16_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u122;
-            apSaveGameBuffer->iBufferPosition = idx2;
+        items = src->pScriptAddedListA;
+        item = reinterpret_cast<Item*>(items[i]);
+        uint32_t idx2 = apSaveGameBuffer->iBufferPosition + 2;
+        std::atomic_signal_fence(std::memory_order_seq_cst);
+        uint16_t u122 = item->u12;
+        if (idx2 > apSaveGameBuffer->iBufferSize) {
+            BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx2);
+        }
+        *reinterpret_cast<uint16_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u122;
+        apSaveGameBuffer->iBufferPosition = idx2;
 
-            items = src->pScriptAddedListA;
-            item = reinterpret_cast<Item*>(items[i]);
-            uint32_t idx3 = apSaveGameBuffer->iBufferPosition + 2;
-            std::atomic_signal_fence(std::memory_order_seq_cst);
-            uint16_t u102 = item->u10;
-            if (idx3 > apSaveGameBuffer->iBufferSize) {
-                BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx3);
-            }
-            *reinterpret_cast<uint16_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u102;
-            apSaveGameBuffer->iBufferPosition = idx3;
-
-            ++i;
-        } while (i < src->ucScriptListCount);
+        items = src->pScriptAddedListA;
+        item = reinterpret_cast<Item*>(items[i]);
+        uint32_t idx3 = apSaveGameBuffer->iBufferPosition + 2;
+        std::atomic_signal_fence(std::memory_order_seq_cst);
+        uint16_t u102 = item->u10;
+        if (idx3 > apSaveGameBuffer->iBufferSize) {
+            BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx3);
+        }
+        *reinterpret_cast<uint16_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u102;
+        apSaveGameBuffer->iBufferPosition = idx3;
     }
 }
 }   // namespace ns_TESLeveledList_SaveGame
@@ -2522,8 +2519,7 @@ void BSTScatterTableBase_dtor_TESLeveledList(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESLeveledList(entry, &entry->owner);
                 entry->data = 0;
@@ -2621,59 +2617,10 @@ TESLeveledList_scalar_deleting_dtor::TESLeveledList_scalar_deleting_dtor(int fla
 }
 
 // @f4 0x14015f0c0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_Add {
-class ScrapHeap;
-
-// BSTArray<uchar, BSScrapArrayAllocator>
-struct UcharArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const uint8_t& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t UcharArrayScrap::Add(const uint8_t& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint8_t));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<uint8_t*>(data)[iindex]) uint8_t(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<unsigned char, BSScrapArrayAllocator>::Add(const unsigned char&);
 
 // @f4 0x14015f120  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Add_TESLeveledList {
-// BSTTuple<BGSKeyword*,uint>
-struct BSTTuple_BGSKeyword_ptr_unsigned_int {
-    BSTTuple_BGSKeyword_ptr_unsigned_int(const BSTTuple_BGSKeyword_ptr_unsigned_int& other)
-    {
-        First = other.First;
-        Second = other.Second;
-    }
-
-    uint64_t First;
-    uint32_t Second;
-};
-class ScrapHeap;
-
-// BSTArray<BSTTuple<BGSKeyword*,uint>, BSScrapArrayAllocator>
-struct BSTTupleBGSKeywordUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const BSTTuple_BGSKeyword_ptr_unsigned_int& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleBGSKeywordUintArrayScrap::Add(const BSTTuple_BGSKeyword_ptr_unsigned_int& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple_BGSKeyword_ptr_unsigned_int));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTTuple_BGSKeyword_ptr_unsigned_int*>(data)[iindex]) BSTTuple_BGSKeyword_ptr_unsigned_int(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Add_TESLeveledList
+template unsigned int BSTArray<BSTTuple<BGSKeyword*,unsigned int>, BSScrapArrayAllocator>::Add(const BSTTuple<BGSKeyword*,unsigned int>&);
 
 // @f4 0x14015f190  bscore/BSTArray.inl:584
 // Appends a copy of a_value to a scrap-heap array of 0x58-byte elements; returns the new element's index, or -1 when
@@ -2713,67 +2660,18 @@ uint32_t ScrapElementArray::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_Add(con
 }
 
 // @f4 0x14015f200  bscore/BSTArray.inl:731
-namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_AddUninitialized {
-struct Uchar;  // uchar
-class ScrapHeap;
-
-// BSTArray<uchar, BSScrapArrayAllocator>
-struct UcharArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t UcharArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 1  /* sizeof(uchar) */);
-}
-}   // namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<unsigned char, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14015f240  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_TESLeveledList {
-class BGSKeyword;
-class ScrapHeap;
-
-// BSTTuple<BGSKeyword*, uint>
-struct BSTTupleBGSKeywordUint {
-    BGSKeyword* first;   // 0x00
-    uint32_t second;     // 0x08
-};
-
-// BSTArray<BSTTuple<BGSKeyword*,uint>, BSScrapArrayAllocator>
-struct BSTTupleBGSKeywordUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-};
-
-// Makes room for one more item at the end, growing the block when needed;
-// returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BGSKeyword(BSTTupleBGSKeywordUintArrayScrap* array)
-{
-    uint32_t currentCapacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    return array->AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSKeywordUint));
-}
-}   // namespace ns_BSTArray_AddUninitialized_TESLeveledList
+template unsigned int BSTArray<BSTTuple<BGSKeyword*,unsigned int>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14015f280  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_AddUninitialized {
-struct CALCED_OBJECT;  // CALCED_OBJECT
-class ScrapHeap;
-
-// BSTArray<CALCED_OBJECT, BSScrapArrayAllocator>
-struct CALCED_OBJECTArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CALCED_OBJECT {
+    uint64_t f[11];   // size 0x58
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CALCED_OBJECTArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 88  /* sizeof(CALCED_OBJECT) */);
-}
 }   // namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_AddUninitialized::CALCED_OBJECT, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14015f2c0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TESLeveledList {
@@ -2818,30 +2716,7 @@ void* TESLeveledListTESGlobalEntryAllocator::BSTScatterTableHeapAllocator_Alloca
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESLeveledList
 
 // @f4 0x14015f310  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_unsigned_char_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_unsigned_char_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_Clear
+template void BSTArray<unsigned char, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14015f370  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESLeveledList {
@@ -2996,16 +2871,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESLeveledList_Hash(void* unused, cons
 }
 
 // @f4 0x14015f5e0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_TESLeveledList {
-extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_InitialReserve_TESLeveledList(void* self, uint32_t aiReserveSize)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, aiReserveSize, 0x10);
-}
-}   // namespace ns_BSTArray_InitialReserve_TESLeveledList
+template bool BSTArray<BSTTuple<BGSKeyword*,unsigned int>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14015f640  bscore/BSTScatterTable.h:148
 void BSTScatterTableKernel_NoOpFunctor_TESLeveledList()
@@ -3376,24 +3242,7 @@ void BSTArray<CALCED_OBJECT, BSScrapArrayAllocator>::RemoveLast()
 }   // namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_RemoveLast
 
 // @f4 0x14015f940  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_BSTTuple_BGSKeyword_BSScrapArrayAllocator {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_BSTTuple_BGSKeyword_BSScrapArrayAllocator(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSTTuple_BGSKeyword_BSScrapArrayAllocator(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
-}
-}   // namespace ns_BSTArray_SetAllocSize_BSTTuple_BGSKeyword_BSScrapArrayAllocator
+template bool BSTArray<BSTTuple<BGSKeyword*,unsigned int>, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14015f990  bscore/BSTScatterTable.h:370
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESLeveledList(HashTable* table, HashEntry* entries);
@@ -3449,44 +3298,7 @@ void BSTScatterTableBase_SetAtImpl_TESLeveledList_TESGlobal_BSTScatterTableHeapA
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESLeveledList_TESGlobal_BSTScatterTableHeapAllocator
 
 // @f4 0x14015fb70  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_SetSize {
-struct BSTTupleBGSKeywordUint;  // BSTTuple<BGSKeyword*,uint>
-class ScrapHeap;
-
-// BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Reallocate(BSScrapArrayAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSTTuple<BGSKeyword*,uint>, BSScrapArrayAllocator>
-struct BSTTupleBGSKeywordUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSTTupleBGSKeywordUintArrayScrap::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<BGSKeyword*,uint>) */);
-        } else {
-            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<BGSKeyword*,uint>) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_SetSize
+template bool BSTArray<BSTTuple<BGSKeyword*,unsigned int>, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x1429ac170  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
@@ -3494,7 +3306,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLeveledList() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLeveledList() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3503,23 +3315,23 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLev
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLeveledList);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLeveledList);
 }
 
 // @f4 0x1429ac1a0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESLeveledList(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESLeveledList(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429ac1b0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList);
 }
 
 // @f4 0x1429ac1c0  bsresource/bsresourcestreamer.h:162
@@ -3527,8 +3339,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLev
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList
 
@@ -3536,8 +3348,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledLis
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList);
 }
 
 // @f4 0x1429ac1e0  shared/formcomponents/TESLeveledList.cpp:51
@@ -3545,8 +3357,8 @@ namespace ns_init_AllSpecialChanceGlobalsMap {
 extern uint8_t atexit_AllSpecialChanceGlobalsMap;
 void* atexit_atonexit(void*);
 
-void* init_AllSpecialChanceGlobalsMap(void) {
-    return atexit_atonexit(&atexit_AllSpecialChanceGlobalsMap);
+void init_AllSpecialChanceGlobalsMap(void) {
+    atexit_atonexit(&atexit_AllSpecialChanceGlobalsMap);
 }
 }   // namespace ns_init_AllSpecialChanceGlobalsMap
 

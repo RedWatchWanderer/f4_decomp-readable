@@ -906,7 +906,7 @@ namespace ns_Swap {
 // Swaps two bytes.
 void Swap(uint8_t* apcA, uint8_t* apcB)
 {
-    uint8_t cvalue = *apcA;
+    char cvalue = *apcA;
     *apcA = *apcB;
     *apcB = cvalue;
 }

@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSNavmeshSearch in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -12,6 +13,7 @@
 #include "types/BSNavmesh.h"
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 // @f4 0x14251a590  bspathfinding/BSNavmeshSearch.cpp:58
 namespace ns_BSNavmeshSearch_ctor {
@@ -422,40 +424,15 @@ void* BSNavmeshSearch::BSNavmeshSearch_scalar_deleting_dtor(unsigned int flags)
 }   // namespace ns_BSNavmeshSearch_scalar_deleting_dtor
 
 // @f4 0x14251b190  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_AddUninitialized {
-class ScrapArray : public BSScrapArrayAllocator
-{
-public:
-    BSTArrayBase base;
-};
-
-uint32_t BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_AddUninitialized(ScrapArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->base.AddUninitialized(functor, capacity, 16);
-}
-}   // namespace ns_BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BSFastNavmeshTriHandle, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14251b210  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+struct BSFastNavmeshTriHandle {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
-}
 }   // namespace ns_BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_SetAllocSize::BSFastNavmeshTriHandle, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142b3b7d0  bscore/bscoremath.h:47
 extern float DEG_1_BSNavmeshSearch;

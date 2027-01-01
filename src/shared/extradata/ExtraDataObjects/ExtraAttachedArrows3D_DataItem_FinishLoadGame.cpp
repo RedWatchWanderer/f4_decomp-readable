@@ -6,6 +6,7 @@
 class NiTimeController;
 class NiExtraDataContainer;
 #include <math.h>
+#include "NiPointer.h"
 extern "C" __declspec(dllimport) unsigned long long __stdcall GetTickCount64();
 class __declspec(align(16)) NiPoint4 {
 public:
@@ -160,28 +161,6 @@ public:
 class NiNode : public NiAVObject {
 public:
   virtual void AttachChild(NiAVObject *child, bool firstAvail);
-};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  NiPointer &operator=(T *object) {
-    T *old = m_pObject;
-    if (old != object) {
-      if (object)
-        object->IncRefCount();
-      m_pObject = object;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
 };
 class TESModel : public BaseFormComponent {
 public:

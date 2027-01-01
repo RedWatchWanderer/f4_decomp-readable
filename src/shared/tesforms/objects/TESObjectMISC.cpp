@@ -1644,8 +1644,7 @@ void BSTScatterTableBase_dtor_uint_BGSMod_Attachment_Mod(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_BGSMod_Attachment_Mod(entry, &entry->owner);
                 entry->data = 0;
@@ -2264,7 +2263,7 @@ void BSTScatterTableKernel_InitializeTable_BGSMod(ArrayObject* obj, void** apTab
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;

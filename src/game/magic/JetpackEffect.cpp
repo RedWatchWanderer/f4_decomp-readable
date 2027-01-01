@@ -1,4 +1,5 @@
 // Functions of game/magic/JetpackEffect in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSoundHandle.h"
 #include "MemoryManager.h"
@@ -20,6 +21,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x140c60640  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_JetpackEffect_lambda_3917b636_operator_call {
@@ -203,12 +205,6 @@ uint32_t JetpackEffect_ProcessEvent(uint64_t self, const MenuModeChangeEvent* ar
 
 // @f4 0x140c60d10  game/magic/JetpackEffect.cpp:257
 namespace ns_JetpackEffect_JetpackStop {
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-};
 
 class ActionInput {
 public:
@@ -638,7 +634,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Jet
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_JetpackEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_JetpackEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -647,7 +643,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Jetpac
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_JetpackEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_JetpackEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_JetpackEffect
 
@@ -758,10 +754,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_JetpackEffect {
 extern float fHk2BSScaleSC_JetpackEffect;
 extern float fBS2HkScaleSC_JetpackEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_JetpackEffect()
+void init_bhkConvert_fBS2HkScaleSC_JetpackEffect()
 {
     fBS2HkScaleSC_JetpackEffect = 1.0f / fHk2BSScaleSC_JetpackEffect;
-    return 1.0f / fHk2BSScaleSC_JetpackEffect;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_JetpackEffect
 

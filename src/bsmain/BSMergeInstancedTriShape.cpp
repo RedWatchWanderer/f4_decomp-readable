@@ -20,31 +20,30 @@ uint64_t BSGraphics_Renderer_IncRef_StructuredBuffer(uint64_t, uint64_t);
 
 extern unsigned char BSGraphics_gRenderer[];
 
-uint64_t BSMergeInstancedTriShape_CopyMembers(BSMergeInstancedTriShape* self, uint64_t pkDest)
+void BSMergeInstancedTriShape_CopyMembers(BSMergeInstancedTriShape* self, uint64_t pkDest)
 {
-    const uint64_t callResult1 = BSTriShape_CopyMembers();
+    BSTriShape_CopyMembers();
     const uint64_t value2 = reinterpret_cast<uint64_t>(self->pShapeDataBuffer);
     if (value2 == 0) {
         const uint64_t value3 = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
         if (value3 == 0) {
-            return callResult1;
+            return;
         }
         const uint64_t callResult2 = BSGraphics_Renderer_IncRef_ByteBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value3);
         const uint64_t value5 = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
         *reinterpret_cast<uint64_t*>(pkDest + 0x178) = value5;
-        return value5;
+        return;
     }
     const uint64_t callResult2 = BSGraphics_Renderer_IncRef_StructuredBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value2);
     const uint64_t value4 = reinterpret_cast<uint64_t>(self->pShapeDataBuffer);
     *reinterpret_cast<uint64_t*>(pkDest + 0x170) = value4;
     const uint64_t value6 = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
     if (value6 == 0) {
-        return value4;
+        return;
     }
     BSGraphics_Renderer_IncRef_ByteBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value6);
     const uint64_t value8 = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
     *reinterpret_cast<uint64_t*>(pkDest + 0x178) = value8;
-    return value8;
 }
 }   // namespace ns_BSMergeInstancedTriShape_CopyMembers
 
@@ -255,7 +254,7 @@ struct Counter {
 
 // Returns three times the sum of the first counts when bit 7 is set.
 int32_t Counter::BSMergeInstancedTriShape_GetStartIndex(uint32_t aLodLevel) const {
-    int32_t startPrimitive = 0;
+    unsigned int startPrimitive = 0;
     if ((aLodLevel & 0x80) > 0) {
         uint32_t activeindex = aLodLevel & ~0x80u;
         for (uint32_t i = 0; i < activeindex; ++i) {
@@ -340,11 +339,10 @@ uint64_t BSGraphics_Renderer_CreateStructuredBuffer(uint64_t, uint32_t, uint64_t
 
 extern unsigned char BSGraphics_gRenderer[];
 
-uint64_t BSMergeInstancedTriShape_SetupShapeDataBuffer(uint64_t self, uint64_t apShapeData, uint64_t aShapeCount)
+void BSMergeInstancedTriShape_SetupShapeDataBuffer(uint64_t self, uint64_t apShapeData, uint64_t aShapeCount)
 {
     const uint64_t callResult1 = BSGraphics_Renderer_CreateStructuredBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x50), aShapeCount, 0, 0, apShapeData, 0, 0);
     *reinterpret_cast<uint64_t*>(self + 0x170) = callResult1;
-    return callResult1;
 }
 }   // namespace ns_BSMergeInstancedTriShape_SetupShapeDataBuffer
 

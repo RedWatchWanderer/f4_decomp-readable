@@ -1,4 +1,7 @@
 // Functions of bsaudio/xaudio2/BSXAudio2Audio in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -26,6 +29,7 @@
 #include "BSFixedString.h"
 #include "types/BSAudioListener.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 // @f4 0x141af1270  bsaudio/xaudio2/BSXAudio2Audio.cpp:775
 namespace ns_BSXAudio2Audio_GetSystemName {
@@ -227,14 +231,14 @@ extern void* spMainGraph;
 extern void* spProtectedGraph;
 void* BSXAudio2Graph_SetMonitorSendOnVoice(void* a, void* b, void* c, void* d);
 
-void* BSXAudio2Audio_SetMonitorSendOnVoice(BSXAudio2Audio* a, IXAudio2SourceVoice* apVoice, void* auiInChannels, void* auiMonitorID, void* afSendLevel, bool aProtected)
+void BSXAudio2Audio_SetMonitorSendOnVoice(BSXAudio2Audio* a, IXAudio2SourceVoice* apVoice, void* auiInChannels, void* auiMonitorID, void* afSendLevel, bool aProtected)
 {
     void** slot;
     if (aProtected && spProtectedGraph != 0)
         slot = &spProtectedGraph;
     else
         slot = &spMainGraph;
-    return BSXAudio2Graph_SetMonitorSendOnVoice(*slot, apVoice, auiInChannels, auiMonitorID);
+    BSXAudio2Graph_SetMonitorSendOnVoice(*slot, apVoice, auiInChannels, auiMonitorID);
 }
 }   // namespace ns_BSXAudio2Audio_SetMonitorSendOnVoice
 
@@ -352,9 +356,9 @@ struct BSXAudio2Audio {
 };
 
 // src: XAudio2 import (X3DAudioInitialize); initializes the 3D audio handle for the global channel mask. Name unknown.
-long BSXAudio2Audio_SetSpeedOfSound(BSXAudio2Audio* listener, float afSpeedUnitsPerSec)
+void BSXAudio2Audio_SetSpeedOfSound(BSXAudio2Audio* listener, float afSpeedUnitsPerSec)
 {
-    return X3DAudioInitialize(spMainGraph->channelMask, afSpeedUnitsPerSec, listener->X3DInstance);
+    X3DAudioInitialize(spMainGraph->channelMask, afSpeedUnitsPerSec, listener->X3DInstance);
 }
 }   // namespace ns_BSXAudio2Audio_SetSpeedOfSound
 
@@ -856,26 +860,11 @@ InitializedOwner* BSScrapArray_XAUDIO2_SEND_DESCRIPTOR_ctor(InitializedOwner* se
 
 // @f4 0x141af24c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_ctor {
-// Zeroes the three plain fields and constructs the embedded array.
-// src: reasoned name (list constructor)
-
-struct BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator {
-    void* pScrapHeap;                      // 0x00
-    BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
-    BSTArrayBase base;                // 0x18 size
+struct XAUDIO2_SEND_DESCRIPTOR {
+    uint32_t f[3];   // size 0xc
 };
-
-void* BSTArrayBase_ctor(BSTArrayBase* base);
-
-BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator* BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_ctor(BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator* self)
-{
-    self->pScrapHeap = 0;
-    self->allocator.data = 0;
-    self->allocator.capacity = 0;
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
 }   // namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_ctor
+template BSTArray<ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_ctor::XAUDIO2_SEND_DESCRIPTOR, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x141af24f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_ctor {
@@ -1162,29 +1151,11 @@ void BSScrapArray_XAUDIO2_SEND_DESCRIPTOR::BSScrapArray_XAUDIO2_SEND_DESCRIPTOR_
 
 // @f4 0x141af2900  bscore/BSTArray.inl:155
 namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_dtor {
-struct BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_dtor();
+struct XAUDIO2_SEND_DESCRIPTOR {
+    uint32_t f[3];   // size 0xc
 };
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator::BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
 }   // namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_dtor
+template BSTArray<ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_dtor::XAUDIO2_SEND_DESCRIPTOR, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x141af2930  bscore/BSTArray.inl:155
 namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_dtor {
@@ -1943,29 +1914,11 @@ int CXAPOBase_CalcOutputFrames(int, int InputFrameCount) { return InputFrameCoun
 
 // @f4 0x141af3420  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct XAUDIO2_SEND_DESCRIPTOR {
+    uint32_t f[3];   // size 0xc
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_Clear::XAUDIO2_SEND_DESCRIPTOR, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x141af3450  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Clear {
@@ -2029,7 +1982,7 @@ void BSTScatterTableKernel_ConstructEntry_BSAudio(ChainTarget* apEntry, void* ap
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSAudio
 
@@ -2276,7 +2229,7 @@ void BSTScatterTableKernel_InitializeTable_BSAudio(ArrayObject* obj, void** apTa
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;
@@ -2904,7 +2857,7 @@ public:
 // src: reasoned; drops a reference, deleting the object (slot 14) at zero; returns the new count. Name unknown.
 long CXAPOBase_Release(Counted_141af4480* object)
 {
-    long uTmpReferenceCount = _InterlockedDecrement(&object->m_lReferenceCount);
+    unsigned long uTmpReferenceCount = _InterlockedDecrement(&object->m_lReferenceCount);
     if (uTmpReferenceCount == 0 && object) {
         object->DeletingDestructor(1);
     }
@@ -3114,10 +3067,10 @@ void atexit_ActiveMonitorsA();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_ActiveMonitorsA()
+void init_ActiveMonitorsA()
 {
     BSTArrayBase_ctor(&ActiveMonitorsA_iSize);
-    return atexit_atonexit(atexit_ActiveMonitorsA);
+    atexit_atonexit(atexit_ActiveMonitorsA);
 }
 }   // namespace ns_init_ActiveMonitorsA
 
@@ -3130,10 +3083,10 @@ void atexit_InactiveMonitorsA();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_InactiveMonitorsA()
+void init_InactiveMonitorsA()
 {
     BSTArrayBase_ctor(&InactiveMonitorsA_iSize);
-    return atexit_atonexit(atexit_InactiveMonitorsA);
+    atexit_atonexit(atexit_InactiveMonitorsA);
 }
 }   // namespace ns_init_InactiveMonitorsA
 

@@ -21,13 +21,13 @@ void DestroyINISetting_fBuildABotMouseRotationScalar_Interface();  // src: symbo
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_BuildABot_fBuildABotMouseRotationScalar()
+void init_BuildABot_fBuildABotMouseRotationScalar()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&BuildABot_fBuildABotMouseRotationScalar);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fBuildABotMouseRotationScalar_Interface);
+	atexit_atonexit(DestroyINISetting_fBuildABotMouseRotationScalar_Interface);
 }
 }   // namespace ns_init_BuildABot_fBuildABotMouseRotationScalar

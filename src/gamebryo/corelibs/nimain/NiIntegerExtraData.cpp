@@ -272,11 +272,10 @@ void NiIntegerExtraData_RegisterStreamables(void)
 // @f4 0x141bb55e0  gamebryo/corelibs/nimain/NiIntegerExtraData.cpp:57
 uint64_t NiExtraData_SaveBinary();
 
-uint64_t NiIntegerExtraData_SaveBinary(uint64_t self, NiStream* kStream)
+void NiIntegerExtraData_SaveBinary(uint64_t self, NiStream* kStream)
 {
     NiExtraData_SaveBinary();
-    const uint64_t callResult2 = kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x18), 4);
-    return callResult2;
+    kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x18), 4);
 }
 
 // @f4 0x141bb5630  gamebryo/corelibs/nimain/NiIntegerExtraData.cpp:63

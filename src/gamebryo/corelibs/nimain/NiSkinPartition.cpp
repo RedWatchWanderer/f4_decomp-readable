@@ -399,13 +399,13 @@ void NiSkinPartition::Partition::SaveBinary(NiStream& kStream, uint32_t) const
     kStream.m_pkOstr->Write(m_usBonesPerVertex);
     kStream.m_pkOstr->WriteArray(m_pusBones, m_usBones);
 
-    bool bHasMap = m_pusVertexMap != 0;
+    unsigned char bHasMap = m_pusVertexMap != 0;
     kStream.m_pkOstr->Write(bHasMap);
     if (bHasMap)
         kStream.m_pkOstr->WriteArray(m_pusVertexMap, m_usVertices);
 
     const uint32_t uiInteractions = static_cast<uint32_t>(m_usVertices) * m_usBonesPerVertex;
-    bool bHasWeights = m_pfWeights != 0;
+    unsigned char bHasWeights = m_pfWeights != 0;
     kStream.m_pkOstr->Write(bHasWeights);
     if (bHasWeights)
         kStream.m_pkOstr->WriteArray(m_pfWeights, uiInteractions);
@@ -417,12 +417,12 @@ void NiSkinPartition::Partition::SaveBinary(NiStream& kStream, uint32_t) const
         kStream.m_pkOstr->WriteArray(m_pusStripLengths, m_usStrips);
         uiListLen = NiSkinPartition_Partition_GetStripLengthSum(this);
     }
-    bool bHasList = m_pusTriList != 0;
+    unsigned char bHasList = m_pusTriList != 0;
     kStream.m_pkOstr->Write(bHasList);
     if (bHasList)
         kStream.m_pkOstr->WriteArray(m_pusTriList, uiListLen);
 
-    bool bHasPalette = m_pucBonePalette != 0;
+    unsigned char bHasPalette = m_pucBonePalette != 0;
     kStream.m_pkOstr->Write(bHasPalette);
     if (bHasPalette)
         kStream.m_pkOstr->WriteArray(m_pucBonePalette, uiInteractions);

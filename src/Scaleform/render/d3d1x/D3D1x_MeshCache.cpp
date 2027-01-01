@@ -3383,11 +3383,9 @@ struct LockList
 
     void UnlockAll(ID3D11DeviceContext* context)
     {
-        MeshBuffer* p = pFirst;
-        while (p)
+        for (MeshBuffer* p = pFirst; p; p = p->pNextLock)
         {
             p->Unlock(context);
-            p = p->pNextLock;
         }
         pFirst = 0;
     }

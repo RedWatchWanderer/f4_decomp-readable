@@ -254,18 +254,6 @@ float BSNavmeshMath::DistanceFromLine(const NiPoint3A& arPointC, const NiPoint3A
 
 // @f4 0x1424c4ae0  bspathfinding/BSNavmeshMath.cpp:853
 namespace ns_BSNavmeshMath_DistanceFromSegment {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-  NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
-  NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
-  NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
-  float Dot(const NiPoint3 &p) const { return x * p.x + y * p.y + z * p.z; }
-  float SqrLength() const { return x * x + y * y + z * z; }
-  float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 class BSNavmeshMath {
 public:
@@ -979,27 +967,6 @@ bool BSNavmeshMath_Find2DIntersectionStable(const Point& aSegment1Start,const Po
 
 // @f4 0x1424c7980  bspathfinding/BSNavmeshMath.cpp:1476
 namespace ns_BSNavmeshMath_ClosestPointOnSegmentToLine_NiPoint3 {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3& operator=(const NiPoint3& p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3 operator-(const NiPoint3& q) const { return NiPoint3(x - q.x, y - q.y, z - q.z); }
-    NiPoint3& operator+=(const NiPoint3& q) {
-        x += q.x;
-        y += q.y;
-        z += q.z;
-        return *this;
-    }
-    NiPoint3 operator*(float q) const { return NiPoint3(x * q, y * q, z * q); }
-    float lengthSquared() const { return x * x + y * y + z * z; }
-};
 
 static inline float signedArea2D(const NiPoint3& origin, const NiPoint3& a, const NiPoint3& b) {
     return (a.x - origin.x) * (b.y - origin.y) - (a.y - origin.y) * (b.x - origin.x);
@@ -1018,8 +985,8 @@ void IntersectNavSegmentWithLine2D(const NiPoint3& aSegmentStart, const NiPoint3
     NiPoint3 lineLineIntersection(aSegmentStart);
     lineLineIntersection += (aSegmentEnd - aSegmentStart) * fraction;
     if (fa2 * fa1 > 0.0f) {
-        float distanceA = (lineLineIntersection - aSegmentStart).lengthSquared();
-        float distanceB = (lineLineIntersection - aSegmentEnd).lengthSquared();
+        float distanceA = (lineLineIntersection - aSegmentStart).SqrLength();
+        float distanceB = (lineLineIntersection - aSegmentEnd).SqrLength();
         if (!(distanceA >= distanceB))
             arRetPoint = aSegmentStart;
         else

@@ -180,11 +180,9 @@ void BSPCKeyboardDevice::ProcessWinPCRawInput(const tagRAWINPUT* apInputData)
     }
 
     if (key >= 0x100)
-        goto done;
+        return;
 store:
     pCurrKeyboardStateA[key] = static_cast<uint8_t>(~flags & 1);
-done:
-    ;
 }
 }   // namespace ns_BSPCKeyboardDevice_ProcessWinPCRawInput
 

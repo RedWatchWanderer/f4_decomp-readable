@@ -89,18 +89,6 @@ class Actor;
 
 // src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
 // references, which the game's own copy of DecRefCount (0x14000aa20) tests, the bits from 11 up the object's handle entry
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, operator= and its parameter, the conversion and
 // operator->)
@@ -217,15 +205,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -334,18 +313,6 @@ class Actor;
 
 // src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
 // references, which the game's own copy of DecRefCount (0x14000aa20) tests, the bits from 11 up the object's handle entry
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, operator= and its parameter, the conversion and
 // operator->)
@@ -1667,7 +1634,7 @@ bool CombatGroup::CheckSplitGroupForTarget(Actor& arTarget)
     BSAutoReadAndWriteLock readAndWriteLock(Lock);
     uint32_t uimemberCount = MemberArray.size;
     Actor* pinvalidTargetMember = 0;
-    int uiinvalidTargetMemberIndex = -1;
+    unsigned int uiinvalidTargetMemberIndex = 0xFFFFFFFF;
     for (uint32_t i = 0; i < uimemberCount; ++i) {
         if (pinvalidTargetMember)
             break;
@@ -1676,7 +1643,7 @@ bool CombatGroup::CheckSplitGroupForTarget(Actor& arTarget)
             pinvalidTargetMember = spmember;
         else
             pinvalidTargetMember = 0;
-        uiinvalidTargetMemberIndex = pinvalidTargetMember ? i : -1;
+        uiinvalidTargetMemberIndex = pinvalidTargetMember ? i : 0xFFFFFFFF;
     }
 
     if (pinvalidTargetMember && uimemberCount > 1) {
@@ -1697,7 +1664,7 @@ bool CombatGroup::CheckSplitGroupForTarget(Actor& arTarget)
             return false;
         }
     }
-    return uiinvalidTargetMemberIndex == -1;
+    return uiinvalidTargetMemberIndex == 0xFFFFFFFF;
 }
 }   // namespace ns_CombatGroup_CheckSplitGroupForTarget
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

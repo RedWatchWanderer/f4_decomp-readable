@@ -2887,7 +2887,7 @@ void __cdecl BSHash_Create(const unsigned char* apString, const unsigned char* a
 {
     const unsigned char* p;
     unsigned int icrc;
-    int c;
+    unsigned int c;
     arHash.cFirst = (unsigned char)tolower(apString[0]);
     arHash.iCRC = 0;
     icrc = 0;

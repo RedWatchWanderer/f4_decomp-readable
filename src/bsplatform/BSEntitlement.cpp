@@ -1565,27 +1565,6 @@ void* Vector::Ucopy(void* first, void* last, void* dest)
 }
 }   // namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Umove_wchar_t_2
 
-// @f4 0x142609c80
-uint16_t* std_Uninit_copy_wchar_t(uint16_t* begin, uint16_t* end, uint16_t* out)
-{
-    try
-    {
-        for (; begin != end; ++begin)
-        {
-            if (out)
-                *out = *begin;
-            ++out;
-        }
-        return out;
-    }
-    catch (...)
-    {
-        if (begin)
-            throw;
-        throw;
-    }
-}
-
 // @f4 0x142609cc0
 namespace ns_std_Uninit_def_fill_n_wchar_t_Nonscalar_ptr_iterator_tag {
 // Zero each word in the buffer while the count remains, tolerating a null pointer.

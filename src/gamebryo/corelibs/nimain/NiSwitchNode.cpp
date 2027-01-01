@@ -91,13 +91,12 @@ struct NiSwitchNode { char pad00[0x140]; NiTFlags_unsigned_short_NiSwitchNode m_
 
 uint64_t NiNode_LoadBinary();
 
-uint64_t NiSwitchNode_LoadBinary(NiSwitchNode* self, NiStream* kStream)
+void NiSwitchNode_LoadBinary(NiSwitchNode* self, NiStream* kStream)
 {
     NiNode_LoadBinary();
     kStream->m_pkIstr->Read(&self->m_uFlags, 2);
-    const uint64_t callResult3 = kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x144, 4);
+    kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x144, 4);
     self->m_uFlags.Flags = (self->m_uFlags.Flags | 2);
-    return callResult3;
 }
 }   // namespace ns_NiSwitchNode_LoadBinary
 

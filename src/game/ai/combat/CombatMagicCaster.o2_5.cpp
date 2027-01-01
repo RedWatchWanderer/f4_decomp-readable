@@ -144,7 +144,7 @@ void BSTScatterTableKernel_InitializeTable_CombatMagicEffectData(ArrayObject* ob
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;
@@ -1517,7 +1517,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMagicCaster() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMagicCaster() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1526,7 +1526,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMagicCaster);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMagicCaster);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMagicCaster
 
@@ -2230,10 +2230,10 @@ void atexit_registerCombatMagicCasterArmor();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMagicCasterArmor()
+void init_registerCombatMagicCasterArmor()
 {
     AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_ctor(&registerCombatMagicCasterArmor);
-    return atexit_atonexit(atexit_registerCombatMagicCasterArmor);
+    atexit_atonexit(atexit_registerCombatMagicCasterArmor);
 }
 }   // namespace ns_init_registerCombatMagicCasterArmor
 
@@ -2246,10 +2246,10 @@ void atexit_registerCombatMagicCasterBoundItem();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMagicCasterBoundItem()
+void init_registerCombatMagicCasterBoundItem()
 {
     AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_ctor(&registerCombatMagicCasterBoundItem);
-    return atexit_atonexit(atexit_registerCombatMagicCasterBoundItem);
+    atexit_atonexit(atexit_registerCombatMagicCasterBoundItem);
 }
 }   // namespace ns_init_registerCombatMagicCasterBoundItem
 
@@ -2262,10 +2262,10 @@ void atexit_registerCombatMagicCasterChameleon();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMagicCasterChameleon()
+void init_registerCombatMagicCasterChameleon()
 {
     AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_ctor(&registerCombatMagicCasterChameleon);
-    return atexit_atonexit(atexit_registerCombatMagicCasterChameleon);
+    atexit_atonexit(atexit_registerCombatMagicCasterChameleon);
 }
 }   // namespace ns_init_registerCombatMagicCasterChameleon
 
@@ -2277,10 +2277,10 @@ void atexit_registerCombatMagicCasterCloak();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMagicCasterCloak()
+void init_registerCombatMagicCasterCloak()
 {
     AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_ctor(&registerCombatMagicCasterCloak);
-    return atexit_atonexit(atexit_registerCombatMagicCasterCloak);
+    atexit_atonexit(atexit_registerCombatMagicCasterCloak);
 }
 
 // @f4 0x142aba2b0  game/ai/combat/CombatMagicCaster.cpp:105
@@ -2292,10 +2292,10 @@ void atexit_registerCombatMagicCasterDisarm();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMagicCasterDisarm()
+void init_registerCombatMagicCasterDisarm()
 {
     AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_ctor(&registerCombatMagicCasterDisarm);
-    return atexit_atonexit(atexit_registerCombatMagicCasterDisarm);
+    atexit_atonexit(atexit_registerCombatMagicCasterDisarm);
 }
 }   // namespace ns_init_registerCombatMagicCasterDisarm
 
@@ -2308,10 +2308,10 @@ void atexit_registerCombatMagicCasterInvisibility();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMagicCasterInvisibility()
+void init_registerCombatMagicCasterInvisibility()
 {
     AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_ctor(&registerCombatMagicCasterInvisibility);
-    return atexit_atonexit(atexit_registerCombatMagicCasterInvisibility);
+    atexit_atonexit(atexit_registerCombatMagicCasterInvisibility);
 }
 }   // namespace ns_init_registerCombatMagicCasterInvisibility
 
@@ -2324,10 +2324,10 @@ void atexit_registerCombatMagicCasterLight();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMagicCasterLight()
+void init_registerCombatMagicCasterLight()
 {
     AutoRegisterCombatMagicCaster_CombatMagicCasterLight_ctor(&registerCombatMagicCasterLight);
-    return atexit_atonexit(atexit_registerCombatMagicCasterLight);
+    atexit_atonexit(atexit_registerCombatMagicCasterLight);
 }
 }   // namespace ns_init_registerCombatMagicCasterLight
 
@@ -2340,10 +2340,10 @@ void atexit_registerCombatMagicCasterOffensive();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMagicCasterOffensive()
+void init_registerCombatMagicCasterOffensive()
 {
     AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_ctor(&registerCombatMagicCasterOffensive);
-    return atexit_atonexit(atexit_registerCombatMagicCasterOffensive);
+    atexit_atonexit(atexit_registerCombatMagicCasterOffensive);
 }
 }   // namespace ns_init_registerCombatMagicCasterOffensive
 
@@ -2356,10 +2356,10 @@ void atexit_registerCombatMagicCasterParalyze();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMagicCasterParalyze()
+void init_registerCombatMagicCasterParalyze()
 {
     AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_ctor(&registerCombatMagicCasterParalyze);
-    return atexit_atonexit(atexit_registerCombatMagicCasterParalyze);
+    atexit_atonexit(atexit_registerCombatMagicCasterParalyze);
 }
 }   // namespace ns_init_registerCombatMagicCasterParalyze
 
@@ -2372,10 +2372,10 @@ void atexit_registerCombatMagicCasterReanimate();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMagicCasterReanimate()
+void init_registerCombatMagicCasterReanimate()
 {
     AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_ctor(&registerCombatMagicCasterReanimate);
-    return atexit_atonexit(atexit_registerCombatMagicCasterReanimate);
+    atexit_atonexit(atexit_registerCombatMagicCasterReanimate);
 }
 }   // namespace ns_init_registerCombatMagicCasterReanimate
 
@@ -2388,10 +2388,10 @@ void atexit_registerCombatMagicCasterRestore();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMagicCasterRestore()
+void init_registerCombatMagicCasterRestore()
 {
     AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_ctor(&registerCombatMagicCasterRestore);
-    return atexit_atonexit(atexit_registerCombatMagicCasterRestore);
+    atexit_atonexit(atexit_registerCombatMagicCasterRestore);
 }
 }   // namespace ns_init_registerCombatMagicCasterRestore
 
@@ -2404,10 +2404,10 @@ void atexit_registerCombatMagicCasterScript();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMagicCasterScript()
+void init_registerCombatMagicCasterScript()
 {
     AutoRegisterCombatMagicCaster_CombatMagicCasterScript_ctor(&registerCombatMagicCasterScript);
-    return atexit_atonexit(atexit_registerCombatMagicCasterScript);
+    atexit_atonexit(atexit_registerCombatMagicCasterScript);
 }
 }   // namespace ns_init_registerCombatMagicCasterScript
 
@@ -2420,10 +2420,10 @@ void atexit_registerCombatMagicCasterStagger();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMagicCasterStagger()
+void init_registerCombatMagicCasterStagger()
 {
     AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_ctor(&registerCombatMagicCasterStagger);
-    return atexit_atonexit(atexit_registerCombatMagicCasterStagger);
+    atexit_atonexit(atexit_registerCombatMagicCasterStagger);
 }
 }   // namespace ns_init_registerCombatMagicCasterStagger
 
@@ -2436,10 +2436,10 @@ void atexit_registerCombatMagicCasterSummon();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMagicCasterSummon()
+void init_registerCombatMagicCasterSummon()
 {
     AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_ctor(&registerCombatMagicCasterSummon);
-    return atexit_atonexit(atexit_registerCombatMagicCasterSummon);
+    atexit_atonexit(atexit_registerCombatMagicCasterSummon);
 }
 }   // namespace ns_init_registerCombatMagicCasterSummon
 
@@ -2452,10 +2452,10 @@ void atexit_registerCombatMagicCasterTargetEffect();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMagicCasterTargetEffect()
+void init_registerCombatMagicCasterTargetEffect()
 {
     AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_ctor(&registerCombatMagicCasterTargetEffect);
-    return atexit_atonexit(atexit_registerCombatMagicCasterTargetEffect);
+    atexit_atonexit(atexit_registerCombatMagicCasterTargetEffect);
 }
 }   // namespace ns_init_registerCombatMagicCasterTargetEffect
 
@@ -2468,10 +2468,10 @@ void atexit_registerCombatMagicCasterWard();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMagicCasterWard()
+void init_registerCombatMagicCasterWard()
 {
     AutoRegisterCombatMagicCaster_CombatMagicCasterWard_ctor(&registerCombatMagicCasterWard);
-    return atexit_atonexit(atexit_registerCombatMagicCasterWard);
+    atexit_atonexit(atexit_registerCombatMagicCasterWard);
 }
 }   // namespace ns_init_registerCombatMagicCasterWard
 
@@ -2689,14 +2689,13 @@ extern void* registerCombatMagicCasterBoundItem_at_10;
 extern void* registerCombatMagicCasterBoundItem_at_18;
 extern void* registerCombatMagicCasterBoundItem_at_20;
 
-void* atexit_registerCombatMagicCasterBoundItem()
+void atexit_registerCombatMagicCasterBoundItem()
 {
     registerCombatMagicCasterBoundItem_at_20 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterBoundItem_at_18 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterBoundItem_at_10 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterBoundItem_at_8 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterBoundItem = IBSTCreator_CombatObjectBase_vftable;
-    return IBSTCreator_CombatObjectBase_vftable;
 }
 }   // namespace ns_atexit_registerCombatMagicCasterBoundItem
 
@@ -2711,14 +2710,13 @@ extern void* registerCombatMagicCasterChameleon_at_10;
 extern void* registerCombatMagicCasterChameleon_at_18;
 extern void* registerCombatMagicCasterChameleon_at_20;
 
-void* atexit_registerCombatMagicCasterChameleon()
+void atexit_registerCombatMagicCasterChameleon()
 {
     registerCombatMagicCasterChameleon_at_20 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterChameleon_at_18 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterChameleon_at_10 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterChameleon_at_8 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterChameleon = IBSTCreator_CombatObjectBase_vftable;
-    return IBSTCreator_CombatObjectBase_vftable;
 }
 }   // namespace ns_atexit_registerCombatMagicCasterChameleon
 
@@ -2733,14 +2731,13 @@ extern void* registerCombatMagicCasterCloak_at_10;
 extern void* registerCombatMagicCasterCloak_at_18;
 extern void* registerCombatMagicCasterCloak_at_20;
 
-void* atexit_registerCombatMagicCasterCloak()
+void atexit_registerCombatMagicCasterCloak()
 {
     registerCombatMagicCasterCloak_at_20 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterCloak_at_18 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterCloak_at_10 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterCloak_at_8 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterCloak = IBSTCreator_CombatObjectBase_vftable;
-    return IBSTCreator_CombatObjectBase_vftable;
 }
 }   // namespace ns_atexit_registerCombatMagicCasterCloak
 
@@ -2755,14 +2752,13 @@ extern void* registerCombatMagicCasterDisarm_at_10;
 extern void* registerCombatMagicCasterDisarm_at_18;
 extern void* registerCombatMagicCasterDisarm_at_20;
 
-void* atexit_registerCombatMagicCasterDisarm()
+void atexit_registerCombatMagicCasterDisarm()
 {
     registerCombatMagicCasterDisarm_at_20 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterDisarm_at_18 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterDisarm_at_10 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterDisarm_at_8 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterDisarm = IBSTCreator_CombatObjectBase_vftable;
-    return IBSTCreator_CombatObjectBase_vftable;
 }
 }   // namespace ns_atexit_registerCombatMagicCasterDisarm
 
@@ -2777,14 +2773,13 @@ extern void* registerCombatMagicCasterInvisibility_at_10;
 extern void* registerCombatMagicCasterInvisibility_at_18;
 extern void* registerCombatMagicCasterInvisibility_at_20;
 
-void* atexit_registerCombatMagicCasterInvisibility()
+void atexit_registerCombatMagicCasterInvisibility()
 {
     registerCombatMagicCasterInvisibility_at_20 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterInvisibility_at_18 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterInvisibility_at_10 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterInvisibility_at_8 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterInvisibility = IBSTCreator_CombatObjectBase_vftable;
-    return IBSTCreator_CombatObjectBase_vftable;
 }
 }   // namespace ns_atexit_registerCombatMagicCasterInvisibility
 
@@ -2798,14 +2793,13 @@ extern void* registerCombatMagicCasterLight_at_10;
 extern void* registerCombatMagicCasterLight_at_18;
 extern void* registerCombatMagicCasterLight_at_20;
 
-void* atexit_registerCombatMagicCasterLight()
+void atexit_registerCombatMagicCasterLight()
 {
     registerCombatMagicCasterLight_at_20 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterLight_at_18 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterLight_at_10 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterLight_at_8 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterLight = IBSTCreator_CombatObjectBase_vftable;
-    return IBSTCreator_CombatObjectBase_vftable;
 }
 
 // @f4 0x142bea940
@@ -2819,14 +2813,13 @@ extern void* registerCombatMagicCasterOffensive_at_10;
 extern void* registerCombatMagicCasterOffensive_at_18;
 extern void* registerCombatMagicCasterOffensive_at_20;
 
-void* atexit_registerCombatMagicCasterOffensive()
+void atexit_registerCombatMagicCasterOffensive()
 {
     registerCombatMagicCasterOffensive_at_20 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterOffensive_at_18 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterOffensive_at_10 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterOffensive_at_8 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterOffensive = IBSTCreator_CombatObjectBase_vftable;
-    return IBSTCreator_CombatObjectBase_vftable;
 }
 }   // namespace ns_atexit_registerCombatMagicCasterOffensive
 
@@ -2841,14 +2834,13 @@ extern void* registerCombatMagicCasterParalyze_at_10;
 extern void* registerCombatMagicCasterParalyze_at_18;
 extern void* registerCombatMagicCasterParalyze_at_20;
 
-void* atexit_registerCombatMagicCasterParalyze()
+void atexit_registerCombatMagicCasterParalyze()
 {
     registerCombatMagicCasterParalyze_at_20 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterParalyze_at_18 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterParalyze_at_10 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterParalyze_at_8 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterParalyze = IBSTCreator_CombatObjectBase_vftable;
-    return IBSTCreator_CombatObjectBase_vftable;
 }
 }   // namespace ns_atexit_registerCombatMagicCasterParalyze
 
@@ -2863,14 +2855,13 @@ extern void* registerCombatMagicCasterReanimate_at_10;
 extern void* registerCombatMagicCasterReanimate_at_18;
 extern void* registerCombatMagicCasterReanimate_at_20;
 
-void* atexit_registerCombatMagicCasterReanimate()
+void atexit_registerCombatMagicCasterReanimate()
 {
     registerCombatMagicCasterReanimate_at_20 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterReanimate_at_18 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterReanimate_at_10 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterReanimate_at_8 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterReanimate = IBSTCreator_CombatObjectBase_vftable;
-    return IBSTCreator_CombatObjectBase_vftable;
 }
 }   // namespace ns_atexit_registerCombatMagicCasterReanimate
 
@@ -2885,14 +2876,13 @@ extern void* registerCombatMagicCasterRestore_at_10;
 extern void* registerCombatMagicCasterRestore_at_18;
 extern void* registerCombatMagicCasterRestore_at_20;
 
-void* atexit_registerCombatMagicCasterRestore()
+void atexit_registerCombatMagicCasterRestore()
 {
     registerCombatMagicCasterRestore_at_20 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterRestore_at_18 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterRestore_at_10 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterRestore_at_8 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterRestore = IBSTCreator_CombatObjectBase_vftable;
-    return IBSTCreator_CombatObjectBase_vftable;
 }
 }   // namespace ns_atexit_registerCombatMagicCasterRestore
 
@@ -2907,14 +2897,13 @@ extern void* registerCombatMagicCasterScript_at_10;
 extern void* registerCombatMagicCasterScript_at_18;
 extern void* registerCombatMagicCasterScript_at_20;
 
-void* atexit_registerCombatMagicCasterScript()
+void atexit_registerCombatMagicCasterScript()
 {
     registerCombatMagicCasterScript_at_20 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterScript_at_18 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterScript_at_10 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterScript_at_8 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterScript = IBSTCreator_CombatObjectBase_vftable;
-    return IBSTCreator_CombatObjectBase_vftable;
 }
 }   // namespace ns_atexit_registerCombatMagicCasterScript
 
@@ -2929,14 +2918,13 @@ extern void* registerCombatMagicCasterStagger_at_10;
 extern void* registerCombatMagicCasterStagger_at_18;
 extern void* registerCombatMagicCasterStagger_at_20;
 
-void* atexit_registerCombatMagicCasterStagger()
+void atexit_registerCombatMagicCasterStagger()
 {
     registerCombatMagicCasterStagger_at_20 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterStagger_at_18 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterStagger_at_10 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterStagger_at_8 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterStagger = IBSTCreator_CombatObjectBase_vftable;
-    return IBSTCreator_CombatObjectBase_vftable;
 }
 }   // namespace ns_atexit_registerCombatMagicCasterStagger
 
@@ -2951,14 +2939,13 @@ extern void* registerCombatMagicCasterSummon_at_10;
 extern void* registerCombatMagicCasterSummon_at_18;
 extern void* registerCombatMagicCasterSummon_at_20;
 
-void* atexit_registerCombatMagicCasterSummon()
+void atexit_registerCombatMagicCasterSummon()
 {
     registerCombatMagicCasterSummon_at_20 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterSummon_at_18 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterSummon_at_10 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterSummon_at_8 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterSummon = IBSTCreator_CombatObjectBase_vftable;
-    return IBSTCreator_CombatObjectBase_vftable;
 }
 }   // namespace ns_atexit_registerCombatMagicCasterSummon
 
@@ -2973,14 +2960,13 @@ extern void* registerCombatMagicCasterTargetEffect_at_10;
 extern void* registerCombatMagicCasterTargetEffect_at_18;
 extern void* registerCombatMagicCasterTargetEffect_at_20;
 
-void* atexit_registerCombatMagicCasterTargetEffect()
+void atexit_registerCombatMagicCasterTargetEffect()
 {
     registerCombatMagicCasterTargetEffect_at_20 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterTargetEffect_at_18 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterTargetEffect_at_10 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterTargetEffect_at_8 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterTargetEffect = IBSTCreator_CombatObjectBase_vftable;
-    return IBSTCreator_CombatObjectBase_vftable;
 }
 }   // namespace ns_atexit_registerCombatMagicCasterTargetEffect
 
@@ -2995,13 +2981,12 @@ extern void* registerCombatMagicCasterWard_at_10;
 extern void* registerCombatMagicCasterWard_at_18;
 extern void* registerCombatMagicCasterWard_at_20;
 
-void* atexit_registerCombatMagicCasterWard()
+void atexit_registerCombatMagicCasterWard()
 {
     registerCombatMagicCasterWard_at_20 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterWard_at_18 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterWard_at_10 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterWard_at_8 = IBSTCreator_CombatObjectBase_vftable;
     registerCombatMagicCasterWard = IBSTCreator_CombatObjectBase_vftable;
-    return IBSTCreator_CombatObjectBase_vftable;
 }
 }   // namespace ns_atexit_registerCombatMagicCasterWard

@@ -1467,11 +1467,10 @@ struct Object2
 };
 
 
-int hkProcess_getConsumableCommands(hkProcess* apArg1, Object* commands, Object2* numCommands)
+void hkProcess_getConsumableCommands(hkProcess* apArg1, Object* commands, Object2* numCommands)
 {
     commands->m0 = 0;
     numCommands->m0 = 0;
-    return 0;
 }
 }   // namespace ns_hkProcess_getConsumableCommands
 

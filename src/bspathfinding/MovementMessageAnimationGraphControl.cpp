@@ -124,7 +124,7 @@ public:
     virtual uint64_t DoRead(uint64_t) = 0;
 };
 
-uint64_t MovementMessageFreezeDirection_Read(uint64_t self, uint64_t arStream)
+void MovementMessageFreezeDirection_Read(uint64_t self, uint64_t arStream)
 {
     uint32_t uifreezeVal;
     uifreezeVal = 0;
@@ -134,8 +134,7 @@ uint64_t MovementMessageFreezeDirection_Read(uint64_t self, uint64_t arStream)
     if (!(value381 != 3)) {
         *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     }
-    const uint64_t callResult671 = reinterpret_cast<DispatchInterface_43*>(arStream)->DoRead(self + 0x14);
-    return callResult671;
+    reinterpret_cast<DispatchInterface_43*>(arStream)->DoRead(self + 0x14);
 }
 
 // @f4 0x1424f60a0  bssystem/bstcreatefactory.h:124

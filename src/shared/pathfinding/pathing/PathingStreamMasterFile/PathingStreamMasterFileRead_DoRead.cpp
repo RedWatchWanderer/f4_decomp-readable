@@ -1,15 +1,7 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "shared/BSPathingStreamRead.h"
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-
-    void* pData;
-};
-
+#include "BSFixedString.h"
 
 class TESFile;
 class PathingStreamMasterFileRead

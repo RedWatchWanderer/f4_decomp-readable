@@ -648,10 +648,7 @@ struct Object
 	unsigned int Bounds_y1;
 	unsigned int Bounds_x2;
 	unsigned int Bounds_y2;
-	char pad30[0xc];
-	unsigned int u3c;
-	char pad40[0xc];
-	unsigned int u4c;
+	unsigned int ShapeMtx_M[2][4]; // +0x30
 	char pad50[0x20];
 	Member70_Object k70;
 };
@@ -689,8 +686,8 @@ void Scaleform_Render_Scale9GridData_MakeMeshKey(Object* apThis, Arg1* apArg1)
 	apArg1->u18 = apThis->Bounds_x2;
 	apArg1->u1c = apThis->Bounds_y2;
 	Scaleform_Render_MeshKey_CalcMatrixKey(&apThis->k70, &apArg1->k20, 0);
-	apArg1->u2c = apThis->u3c;
-	unsigned int u4c2 = apThis->u4c;
+	apArg1->u2c = apThis->ShapeMtx_M[0][3];
+	unsigned int u4c2 = apThis->ShapeMtx_M[1][3];
 	apArg1->u30 = u4c2;
 }
 

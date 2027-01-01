@@ -5,6 +5,7 @@
 #include "OBJ_REFR.h"
 #include "AIProcess.h"
 #include "types/BGSProcedureUseWeaponExecState.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1407124b0  shared/ai/BGSProcedureUseWeapon.cpp:890
 namespace ns_BGSProcedureUseWeapon_lambda_36a9ba64_operator_call {
@@ -76,7 +77,7 @@ void AIProcess_SetProcedureHeadTrackTarget(AIProcess* pProcess, TESObjectREFR* p
 
 unsigned int AimTargetFilter::operator()(TESObjectREFR* arRef)
 {
-    unsigned int retVal = 1;
+    BSContainer::ForEachResult retVal = BSContainer::Continue;
     TESObjectREFR* pTarget = arRef->cFormType == 0x41 ? arRef : nullptr;  // kFormType_ACHR
 
     if (pTarget != nullptr
@@ -122,7 +123,7 @@ unsigned int AimTargetFilter::operator()(TESObjectREFR* arRef)
                 *this->breadyToFire = false;
                 this->rexecState->eUseWeaponStatus = 7;
                 AIProcess_SetProcedureHeadTrackTarget(*this->pproc, this->ractor, pTarget);
-                retVal = 0;
+                retVal = BSContainer::Stop;
             }
         }
     }

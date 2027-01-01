@@ -1,4 +1,9 @@
 // Functions of game/interface/menus/PowerArmorModMenu in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSIntrusiveRefCounted.h"
@@ -60,6 +65,8 @@
 #include "layout/PowerArmorModMenu.h"
 #include "layout/Template_Item.h"
 #include "layout/WorkbenchMenuBase_ModChoiceData.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -4298,7 +4305,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
     __int64 v1026;
     __int64 threadScrapHeap;
     __declspec(align(16)) int eresult;
-    int uiindex;
+    unsigned int uiindex;
     __int64 v1040;
     __int64 v1041;
     __int64 v1042;
@@ -4340,7 +4347,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
     threadScrapHeap = (__int64)MemoryManager_GetThreadScrapHeap((__int64)(v1026));
     *(__int64*)((char*)((__int64)&lframe) + 72) = (__int64)(v1007);
     eresult = (int)((int)1);
-    uiindex = (int)((unsigned int)(v1007));
+    uiindex = ((unsigned int)(v1007));
     *(__int64*)((char*)((__int64)&lframe) + 64) = (__int64)(threadScrapHeap);
     if (v1010 == (__int64)0) goto L140ba7225;
     LocalL:;
@@ -4361,7 +4368,14 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
             v1047 = (unsigned int)((unsigned int)(v1007));
             LCopy:;
             v1048 = (unsigned int)(*(unsigned char*)((char*)(v1045) + 3));
-            if ((unsigned char)(v1048) == (unsigned char)0) goto L140ba723c;
+            if ((unsigned char)(v1048) == (unsigned char)0) {
+                v1105 = (unsigned int)(*(int*)((char*)(v1045)));
+                v1106 = (unsigned int)(v1046);
+                v1107 = (unsigned int)(v1105 >> (unsigned char)4);
+                v1051 = (__int64)(v1106 + v1040);
+                v1052 = (unsigned int)(v1107 & (unsigned int)1048575);
+                goto LType;
+            }
             if ((unsigned char)(v1048) != (unsigned char)255) {
                 v1049 = (unsigned int)(*(int*)((char*)(v1045)));
                 v1047 = (unsigned int)(v1047 + (unsigned int)1);
@@ -4387,7 +4401,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
         if (v1062 == (unsigned int)1) goto L140ba71d0;
     }
     if (eresult == (int)1) {
-        uiindex = (int)(uiindex + (int)1);
+        uiindex = (uiindex + (int)1);
         v1071 = v1010;
         parentItem = BGSMod_Template_Item_GetParentItem((__int64)(v1071));
         v1010 = parentItem;
@@ -4397,13 +4411,6 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
     v1088 = (__int64)((__int64)&lframe + (__int64)40);
     BSTScatterTableBase_dtor_BGSKeyword_BSTScatterTableScrapAllocator((__int64)(v1088));
     return;
-    L140ba723c:;
-    v1105 = (unsigned int)(*(int*)((char*)(v1045)));
-    v1106 = (unsigned int)(v1046);
-    v1107 = (unsigned int)(v1105 >> (unsigned char)4);
-    v1051 = (__int64)(v1106 + v1040);
-    v1052 = (unsigned int)(v1107 & (unsigned int)1048575);
-    goto LType;
 }
 }   // namespace ns_BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac
 
@@ -4719,56 +4726,12 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESBoundObject_uint_Pow
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESBoundObject_uint_PowerArmorModMenu
 
 // @f4 0x140ba77e0  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_BGSMod_Attachment_Mod_ctor_PowerArmorModMenu {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSScrapArray_BGSMod_Attachment_Mod_ptr {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSScrapArray_BGSMod_Attachment_Mod_ptr* BSScrapArray_BGSMod_Attachment_Mod_ctor_PowerArmorModMenu();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSScrapArray_BGSMod_Attachment_Mod_ptr* BSScrapArray_BGSMod_Attachment_Mod_ptr::BSScrapArray_BGSMod_Attachment_Mod_ctor_PowerArmorModMenu()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSScrapArray_BGSMod_Attachment_Mod_ctor_PowerArmorModMenu
+namespace BGSMod { namespace Attachment { class Mod; } }
+template BSScrapArray<BGSMod::Attachment::Mod*>::BSScrapArray();
 
 // @f4 0x140ba7810  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_ctor_PowerArmorModMenu {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSTArray_BGSMod_Attachment_Mod_ptr_BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSTArray_BGSMod_Attachment_Mod_ptr_BSScrapArrayAllocator* BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_ctor_PowerArmorModMenu();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSTArray_BGSMod_Attachment_Mod_ptr_BSScrapArrayAllocator* BSTArray_BGSMod_Attachment_Mod_ptr_BSScrapArrayAllocator::BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_ctor_PowerArmorModMenu()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_ctor_PowerArmorModMenu
+namespace BGSMod { namespace Attachment { class Mod; } }
+template BSTArray<BGSMod::Attachment::Mod*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x140ba7840  bscore/bstscraphashmap.h:61
 namespace ns_BSTDefaultScrapScatterTable_BGSKeyword_unsigned_int_ctor {
@@ -4822,7 +4785,7 @@ InitObject* BSTHashMapBase_ctor_BGSKeyword_BSTDefaultScrapScatterTable(InitObjec
     self->vtable = &BSTScatterTableKernel_deadbeef_BGSKeyword_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4897,7 +4860,7 @@ InitObject* BSTScrapHashMap_BGSKeyword_unsigned_int_ctor(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_BGSKeyword_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4932,54 +4895,12 @@ Registration* TMenuFactory_PowerArmorModMenu_g_pPowerArmorModMenuNameA_ctor(Regi
 }
 
 // @f4 0x140ba7b00
-namespace ns_BSScrapArray_BGSMod_Attachment_Mod_dtor_PowerArmorModMenu {
-struct BGSMod_Attachment_Mod;  // BGSMod::Attachment::Mod
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BGSMod::Attachment::Mod*, BSScrapArrayAllocator>
-struct BGSMod_Attachment_ModPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BGSMod_Attachment_Mod_dtor_PowerArmorModMenu();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BGSMod_Attachment_ModPtrArrayScrap::BSScrapArray_BGSMod_Attachment_Mod_dtor_PowerArmorModMenu()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BGSMod_Attachment_Mod_dtor_PowerArmorModMenu
+namespace BGSMod { namespace Attachment { class Mod; } }
+template BSScrapArray<BGSMod::Attachment::Mod*>::~BSScrapArray();
 
 // @f4 0x140ba7b30  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_dtor_PowerArmorModMenu {
-struct BSTArray_BGSMod_Attachment_Mod_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_dtor_PowerArmorModMenu();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BGSMod_Attachment_Mod_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BGSMod_Attachment_Mod_ptr_BSScrapArrayAllocator::BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_dtor_PowerArmorModMenu()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_dtor_PowerArmorModMenu
+namespace BGSMod { namespace Attachment { class Mod; } }
+template BSTArray<BGSMod::Attachment::Mod*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140ba7b80  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSKeyword_BSTScatterTableScrapAllocator {
@@ -5007,16 +4928,12 @@ void BSTScatterTableBase_dtor_BGSKeyword_BSTScatterTableScrapAllocator(BSTScatte
 {
     Entry* entry = table->pTable;
     if (entry) {
-        uint32_t remaining = table->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSKeyword_BSTScatterTableScrapAllocator(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_BGSKeyword_BSTScatterTableScrapAllocator(entry, &entry->field_08);
+                entry->field_10 = 0;
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
         table->uiSize = 0;
@@ -5200,30 +5117,8 @@ void* BSTScatterTableHeapAllocator_Allocate_PowerArmorModMenu(ArrayAllocator*, u
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PowerArmorModMenu
 
 // @f4 0x140ba7ea0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Clear_PowerArmorModMenu {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Clear_PowerArmorModMenu(bool enable);
-};
-
-void NiCamera::BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Clear_PowerArmorModMenu(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Clear_PowerArmorModMenu
+namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Clear_PowerArmorModMenu { class Mod; }   // BGSMod::Attachment::Mod
+template void BSTArray<ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Clear_PowerArmorModMenu::Mod*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140ba8010  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_PowerArmorModMenu_2 {
@@ -5882,14 +5777,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_PowerArmorModMenu_g_pPowerArmorModMenuNameA_CreateMenu();
 
-uint64_t init_g_PowerArmorModMenuFactory()
+void init_g_PowerArmorModMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PowerArmorModMenu", (void*)&TMenuFactory_PowerArmorModMenu_g_pPowerArmorModMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PowerArmorModMenu", (void*)&TMenuFactory_PowerArmorModMenu_g_pPowerArmorModMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_PowerArmorModMenuFactory
 

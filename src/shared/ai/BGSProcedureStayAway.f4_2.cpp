@@ -18,23 +18,10 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/BGSTypedItem.h"
 #include "shared/BSPathingRequest.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140028070  shared/ai/BGSProcedureStayAway.cpp:259
 namespace ns_BGSProcedureStayAwayExecState_GetClosestAvoidedRef {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() throw() {
-    _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount));
-  }
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) &
-         0x3ff) == 0)
-      DeleteThis();
-  }
-  uint32_t uiRefCount;
-};
 
 template <class T> class NiPointer {
 public:
@@ -100,7 +87,7 @@ bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
       aHandle.iBits = 0;
       spSmartPointerOut = 0;
     }

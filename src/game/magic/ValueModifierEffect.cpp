@@ -24,6 +24,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/EffectSetting.h"
 #include "layout/EffectSetting_EffectSettingData.h"
+#include "TESForm.h"
 
 // @f4 0x140c8a780  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ValueModifierEffect_lambda_3917b636_operator_call {
@@ -1215,14 +1216,6 @@ struct SourceByte {
     uint8_t value;              // +0x00
 };
 
-struct TESForm {
-    uint64_t unk00;             // +0x00
-    uint64_t SourceFiles;             // +0x08
-    uint64_t unk10;             // +0x10
-    uint16_t sInGameFormFlags;             // +0x18
-    uint8_t  cFormType;              // +0x1a
-};
-
 struct CallArg;
 struct Holder { CallArg* target; };
 struct Wrapper { Holder* holder; };
@@ -1326,7 +1319,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Val
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ValueModifierEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ValueModifierEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1335,7 +1328,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ValueM
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ValueModifierEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ValueModifierEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ValueModifierEffect
 
@@ -1430,10 +1423,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ValueModifierEffect {
 extern float fHk2BSScaleSC_ValueModifierEffect;
 extern float fBS2HkScaleSC_ValueModifierEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_ValueModifierEffect()
+void init_bhkConvert_fBS2HkScaleSC_ValueModifierEffect()
 {
     fBS2HkScaleSC_ValueModifierEffect = 1.0f / fHk2BSScaleSC_ValueModifierEffect;
-    return 1.0f / fHk2BSScaleSC_ValueModifierEffect;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ValueModifierEffect
 

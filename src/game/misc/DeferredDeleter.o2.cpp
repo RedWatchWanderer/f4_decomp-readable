@@ -1,4 +1,5 @@
 // Functions of game/misc/DeferredDeleter in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -22,22 +23,12 @@
 #include "layout/BSTSmartPointer_BSAnimationGraphManager.h"
 #include "layout/NiPointer_BSCloneReserver.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 // @f4 0x140d307b0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_DeferredDeleter {
-struct BSTEventSinkDeferredDeleter_QueueStatusEvent;  // BSTEventSink<DeferredDeleter::QueueStatusEvent>
-
-// BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkDeferredDeleter_QueueStatusEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_DeferredDeleter
+namespace DeferredDeleter { class QueueStatusEvent; }
+template void BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140d307e0  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Next {
@@ -55,7 +46,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_ptr_128_0 {
 
 void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_ptr_128_0* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -70,7 +61,7 @@ void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_ptr_128_0* q
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x7f] != nullptr)
             break;
@@ -100,7 +91,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_ptr_64_0 {
 
 void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_ptr_64_0* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -115,7 +106,7 @@ void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_ptr_64_0* q)
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x3f] != nullptr)
             break;
@@ -180,12 +171,12 @@ struct PointerRing8 {
 
 // Takes the next pointer, or null when the ring is empty; then moves the release cursor past emptied slots.
 void* BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next(PointerRing8* ring) {
-    long i = ring->uiQueueStart;
+    unsigned int i = ring->uiQueueStart;
     while (i != ring->uiQueueEnd) {
         if (_InterlockedCompareExchange(&ring->uiQueueStart, i + 1, i) == i) {
             void* pelement = ring->QueueA[i & 7];
             ring->QueueA[i & 7] = 0;
-            long j = ring->uiQueueFetched;
+            unsigned int j = ring->uiQueueFetched;
             while (ring->QueueA[ring->uiQueueFetched & 7] == 0) {
                 if (ring->uiQueueFetched == ring->uiQueueStart) {
                     break;
@@ -249,14 +240,14 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // src: reasoned name
 void* BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096() {
     for (;;) {
-        long i = uiQueueStart;
+        unsigned int i = uiQueueStart;
         if (i == uiQueueEnd) {
             return nullptr;
         }
         if (_InterlockedCompareExchange(&uiQueueStart, i + 1, i) == i) {
             void* pelement = QueueA[i & 0xfff];
             QueueA[i & 0xfff] = nullptr;
-            long j = uiQueueFetched;
+            unsigned int j = uiQueueFetched;
             if (!QueueA[uiQueueFetched & 0xfff]) {
                 do {
                     if (uiQueueFetched == uiQueueStart) {
@@ -290,7 +281,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 
 void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -305,7 +296,7 @@ void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x7f] != nullptr)
             break;
@@ -335,7 +326,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 
 void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -350,7 +341,7 @@ void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x7f] != nullptr)
             break;
@@ -380,7 +371,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 
 void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -395,7 +386,7 @@ void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x7f] != nullptr)
             break;
@@ -425,7 +416,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 
 void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -440,7 +431,7 @@ void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x7f] != nullptr)
             break;
@@ -501,14 +492,14 @@ struct BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0 {
 // src: reasoned name
 void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Next() {
     for (;;) {
-        long i = uiQueueStart;
+        unsigned int i = uiQueueStart;
         if (i == uiQueueEnd) {
             return nullptr;
         }
         if (_InterlockedCompareExchange(&uiQueueStart, i + 1, i) == i) {
             void* pelement = QueueA[i & 0xfff];
             QueueA[i & 0xfff] = nullptr;
-            long j = uiQueueFetched;
+            unsigned int j = uiQueueFetched;
             if (!QueueA[uiQueueFetched & 0xfff]) {
                 do {
                     if (uiQueueFetched == uiQueueStart) {
@@ -542,7 +533,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0 {
 
 void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -557,7 +548,7 @@ void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x1f] != nullptr)
             break;
@@ -587,7 +578,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0 {
 
 void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -602,7 +593,7 @@ void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0*
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x7f] != nullptr)
             break;
@@ -2099,101 +2090,12 @@ int ProcessQueuePolicyBase_TempEffectQueuePolicy_QueueSize()
 }
 
 // @f4 0x140d34770  bscore/bstevent.h:131
-namespace ns_BSTEventSource_DeferredDeleter_QueueStatusEvent_RegisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_DeferredDeleter_QueueStatusEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_DeferredDeleter_QueueStatusEvent_RegisterSink(BSTEventSource_DeferredDeleter_QueueStatusEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pendingRegisters;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    uint32_t index = source->pPendingUnregistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingUnregistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_DeferredDeleter_QueueStatusEvent_RegisterSink
+namespace DeferredDeleter { class QueueStatusEvent; }
+template void BSTEventSource<DeferredDeleter::QueueStatusEvent>::RegisterSink(BSTEventSink<DeferredDeleter::QueueStatusEvent>*);
 
 // @f4 0x140d34940  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_DeferredDeleter {
-void BSTArray_RemoveFast_DeferredDeleter(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_DeferredDeleter
+namespace DeferredDeleter { class QueueStatusEvent; }
+template void BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140d349a0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_RemoveHeadPage {
@@ -3130,106 +3032,8 @@ extern "C" void QueueInternals_ClearItem_Run_BSTSmartPointer(RefCounted** arItem
 }   // namespace ns_QueueInternals_ClearItem_Run_BSTSmartPointer
 
 // @f4 0x140d356a0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_DeferredDeleter_QueueStatusEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_DeferredDeleter(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock              mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t                 cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_DeferredDeleter(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_DeferredDeleter_QueueStatusEvent_UnregisterSink
+namespace DeferredDeleter { class QueueStatusEvent; }
+template void BSTEventSource<DeferredDeleter::QueueStatusEvent>::UnregisterSink(BSTEventSink<DeferredDeleter::QueueStatusEvent>*);
 
 // @f4 0x142a9efe0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DeferredDeleter {
@@ -3238,7 +3042,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Def
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DeferredDeleter() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DeferredDeleter() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3247,7 +3051,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Deferr
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DeferredDeleter);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DeferredDeleter);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DeferredDeleter
 
@@ -3368,10 +3172,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_DeferredDeleter {
 extern float fHk2BSScaleSC_DeferredDeleter;
 extern float fBS2HkScaleSC_DeferredDeleter;
 
-float init_bhkConvert_fBS2HkScaleSC_DeferredDeleter()
+void init_bhkConvert_fBS2HkScaleSC_DeferredDeleter()
 {
     fBS2HkScaleSC_DeferredDeleter = 1.0f / fHk2BSScaleSC_DeferredDeleter;
-    return 1.0f / fHk2BSScaleSC_DeferredDeleter;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DeferredDeleter
 

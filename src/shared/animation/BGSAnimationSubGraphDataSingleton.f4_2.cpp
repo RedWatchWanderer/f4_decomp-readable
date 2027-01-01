@@ -1,4 +1,5 @@
 // Functions of shared/animation/BGSAnimationSubGraphDataSingleton in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <cstdint>
@@ -13,6 +14,7 @@
 #include "shared/SubgraphIdentifier.h"
 #include "types/BGSKeyword.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "BSFixedString.h"
 
 // @f4 0x140030140  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:104
 namespace ns_BGSAnimationSubGraphDataSingleton_ctor {
@@ -204,7 +206,6 @@ class BGSAnimationSubGraphDataSingleton {
 public:
     enum Role : int;
 };
-class BSFixedString;
 struct SubgraphIdentifier;
 template<class T> class BSScrapArray;
 template<class T, unsigned N> class BSTSmallArray;
@@ -224,12 +225,6 @@ extern unsigned CalculateKeywordArrayRank(const BSTSmallArray<const BGSKeyword*,
 struct SubgraphIdentifier {
     unsigned __int64 ulIdentifier;
     SubgraphIdentifier() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(this); }
-};
-
-class BSFixedString {
-    const char* pData;
-public:
-    BSFixedString(const BSFixedString& other) { BSFixedString_ctor_2(this, other); }
 };
 
 template<unsigned N>
@@ -401,14 +396,6 @@ namespace ns_SubGraphData_dtor {
 // src: PC_PDB_2019 0x140035180
 // SubGraphData::~SubGraphData() (Shared/Animation/BGSAnimationSubGraphDataSingleton.cpp).
 
-// src: symbol map (~BSFixedString is bound)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // BSTArrayBase destructor (not declared by the shared header yet).
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -496,11 +483,6 @@ class BSTSmallArrayHeapAllocatorCore;
 extern void BSTArrayBase_dtor(BSTArrayBase* self);
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocatorCore* self);
 
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 class BSTSmallArrayHeapAllocatorCore {
     unsigned uiAllocSize : 31;
     unsigned uiUsingInternalBuffer : 1;

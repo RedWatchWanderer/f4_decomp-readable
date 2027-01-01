@@ -844,7 +844,7 @@ void DrawingContext::ChangeLineStyle(float apArg2, unsigned int apArg3, bool hin
 {
     StackObj40 tmp;
     unsigned char hinting8 = hinting;
-    int rgba = apArg3;
+    unsigned int rgba = apArg3;
     if ((rgba & 0xff000000) != 0)
     {
         float lineWidth;

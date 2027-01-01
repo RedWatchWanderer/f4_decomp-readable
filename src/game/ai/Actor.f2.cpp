@@ -111,6 +111,7 @@
 #include "types/hknpCharacterState.h"
 #include "types/BGSAwakeSoundData.h"
 #include "types/BGSSaveLoadGame.h"
+#include "NiPointer.h"
 
 // @f4 0x140d6e4c0  game/ai/Actor.cpp:35810
 namespace ns_ActorSounds_FadeAwakeSound {
@@ -3258,7 +3259,7 @@ struct Actor
 {
     char pad000[0x418];
     TESRace* pRace;   // 0x418
-    float SetBanking(float x);
+    void SetBanking(float x);
 };
 
 // Applies the value.  src: reasoned name
@@ -3266,7 +3267,7 @@ extern "C" float TESObjectREFR_SetAngleOnReferenceY(Actor* self, float a2);
 
 // Clamps the input to the scaled range and applies it.
 // src: reasoned name
-float Actor::SetBanking(float afAngle)
+void Actor::SetBanking(float afAngle)
 {
     float v;
     if (pRace != NULL)
@@ -3281,7 +3282,7 @@ float Actor::SetBanking(float afAngle)
     else if (afAngle < lo)
         afAngle = lo;
 
-    return TESObjectREFR_SetAngleOnReferenceY(this, afAngle);
+    TESObjectREFR_SetAngleOnReferenceY(this, afAngle);
 }
 }   // namespace ns_Actor_SetBanking
 
@@ -3380,14 +3381,6 @@ public:
     bool IsFadeNode() const { return (m_uFlags >> 14) & 1; }
 };
 
-template <class T> class NiPointer {
-    T* object;
-
-public:
-    T* get() const { return object; }
-};
-
-
 template <class T, class Allocator> class NiTArray {
     T* data;
     uint16_t capacity, size, count, growBy;
@@ -3405,7 +3398,7 @@ class NiNode : public NiAVObject {
 
 public:
     unsigned int GetArrayCount() const { return m_kChildren.GetSize(); }
-    NiAVObject* GetAt(unsigned int index) const { return m_kChildren.GetAt(index).get(); }
+    NiAVObject* GetAt(unsigned int index) const { return m_kChildren.GetAt(index).getPtr(); }
 };
 
 
@@ -6999,7 +6992,7 @@ void Actor::UpdateSprinting() {
 
 // @f4 0x140dc30e0  game/ai/Actor.cpp:6958
 
-uint32_t Actor_DoGetEulerAngles(uint64_t self, NiPoint3* arRetAngles)
+void Actor_DoGetEulerAngles(uint64_t self, NiPoint3* arRetAngles)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self - 0x68);
     const float value31 = FLT_MAX;
@@ -7012,7 +7005,6 @@ uint32_t Actor_DoGetEulerAngles(uint64_t self, NiPoint3* arRetAngles)
     if (!(value31 != value161)) {
         arRetAngles->x = 0.0f;
     }
-    return value221;
 }
 
 // @f4 0x140dc31d0  game/ai/Actor.cpp:6985
@@ -7097,206 +7089,6 @@ public:
     NiPoint3 CachedLinearVelocity;
 };
 
-class Actor {
-public:
-    virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();
-    virtual void Unk003();
-    virtual void Unk004();
-    virtual void Unk005();
-    virtual void Unk006();
-    virtual void Unk007();
-    virtual void Unk008();
-    virtual void Unk009();
-    virtual void Unk00a();
-    virtual void Unk00b();
-    virtual void Unk00c();
-    virtual void Unk00d();
-    virtual void Unk00e();
-    virtual void Unk00f();
-    virtual void Unk010();
-    virtual void Unk011();
-    virtual void Unk012();
-    virtual void Unk013();
-    virtual void Unk014();
-    virtual void Unk015();
-    virtual void Unk016();
-    virtual void Unk017();
-    virtual void Unk018();
-    virtual void Unk019();
-    virtual void Unk01a();
-    virtual void Unk01b();
-    virtual void Unk01c();
-    virtual void Unk01d();
-    virtual void Unk01e();
-    virtual void Unk01f();
-    virtual void Unk020();
-    virtual void Unk021();
-    virtual void Unk022();
-    virtual void Unk023();
-    virtual void Unk024();
-    virtual void Unk025();
-    virtual void Unk026();
-    virtual void Unk027();
-    virtual void Unk028();
-    virtual void Unk029();
-    virtual void Unk02a();
-    virtual void Unk02b();
-    virtual void Unk02c();
-    virtual void Unk02d();
-    virtual void Unk02e();
-    virtual void Unk02f();
-    virtual void Unk030();
-    virtual void Unk031();
-    virtual void Unk032();
-    virtual void Unk033();
-    virtual void Unk034();
-    virtual void Unk035();
-    virtual void Unk036();
-    virtual void Unk037();
-    virtual void Unk038();
-    virtual void Unk039();
-    virtual void Unk03a();
-    virtual void Unk03b();
-    virtual void Unk03c();
-    virtual void Unk03d();
-    virtual void Unk03e();
-    virtual void Unk03f();
-    virtual void Unk040();
-    virtual void Unk041();
-    virtual void Unk042();
-    virtual void Unk043();
-    virtual void Unk044();
-    virtual void Unk045();
-    virtual void Unk046();
-    virtual void Unk047();
-    virtual void Unk048();
-    virtual void Unk049();
-    virtual void Unk04a();
-    virtual void Unk04b();
-    virtual void Unk04c();
-    virtual void Unk04d();
-    virtual void Unk04e();
-    virtual void Unk04f();
-    virtual void Unk050();
-    virtual void Unk051();
-    virtual void Unk052();
-    virtual void Unk053();
-    virtual void Unk054();
-    virtual void Unk055();
-    virtual void Unk056();
-    virtual void Unk057();
-    virtual void Unk058();
-    virtual void Unk059();
-    virtual void Unk05a();
-    virtual void Unk05b();
-    virtual void Unk05c();
-    virtual void Unk05d();
-    virtual void Unk05e();
-    virtual void Unk05f();
-    virtual void Unk060();
-    virtual void Unk061();
-    virtual void Unk062();
-    virtual void Unk063();
-    virtual void Unk064();
-    virtual void Unk065();
-    virtual void Unk066();
-    virtual void Unk067();
-    virtual void Unk068();
-    virtual void Unk069();
-    virtual void Unk06a();
-    virtual void Unk06b();
-    virtual void Unk06c();
-    virtual void Unk06d();
-    virtual void Unk06e();
-    virtual void Unk06f();
-    virtual void Unk070();
-    virtual void Unk071();
-    virtual void Unk072();
-    virtual void Unk073();
-    virtual void Unk074();
-    virtual void Unk075();
-    virtual void Unk076();
-    virtual void Unk077();
-    virtual void Unk078();
-    virtual void Unk079();
-    virtual void Unk07a();
-    virtual void Unk07b();
-    virtual void Unk07c();
-    virtual void Unk07d();
-    virtual void Unk07e();
-    virtual void Unk07f();
-    virtual void Unk080();
-    virtual void Unk081();
-    virtual void Unk082();
-    virtual void Unk083();
-    virtual void Unk084();
-    virtual void Unk085();
-    virtual void Unk086();
-    virtual void Unk087();
-    virtual void Unk088();
-    virtual void Unk089();
-    virtual void Unk08a();
-    virtual void Unk08b();
-    virtual void Unk08c();
-    virtual void Unk08d();
-    virtual void Unk08e();
-    virtual void Unk08f();
-    virtual void Unk090();
-    virtual void Unk091();
-    virtual void Unk092();
-    virtual void Unk093();
-    virtual void Unk094();
-    virtual void Unk095();
-    virtual void Unk096();
-    virtual void Unk097();
-    virtual void Unk098();
-    virtual void Unk099();
-    virtual void Unk09a();
-    virtual void Unk09b();
-    virtual void Unk09c();
-    virtual void Unk09d();
-    virtual void Unk09e();
-    virtual void Unk09f();
-    virtual void Unk0a0();
-    virtual void Unk0a1();
-    virtual void Unk0a2();
-    virtual void Unk0a3();
-    virtual void Unk0a4();
-    virtual void Unk0a5();
-    virtual void Unk0a6();
-    virtual void Unk0a7();
-    virtual void Unk0a8();
-    virtual void Unk0a9();
-    virtual void Unk0aa();
-    virtual void Unk0ab();
-    virtual void Unk0ac();
-    virtual void Unk0ad();
-    virtual void Unk0ae();
-    virtual void Unk0af();
-    virtual void Unk0b0();
-    virtual void Unk0b1();
-    virtual void Unk0b2();
-    virtual void Unk0b3();
-    virtual void Unk0b4();
-    virtual void Unk0b5();
-    virtual void Unk0b6();
-    virtual void Unk0b7();
-    virtual void Unk0b8();
-    virtual void Unk0b9();
-    virtual void Unk0ba();
-    virtual void Unk0bb();
-    virtual void Unk0bc();
-    virtual void Unk0bd();
-    virtual void Unk0be();
-    virtual void Unk0bf();
-    virtual bool IsDead(bool checkMount);
-
-    uint8_t unk008[0x2f8];
-    void* vehicle;
-};
-
 struct ActorHost;
 Actor* Actor_GetControllingActor_Actor_Interaction(ActorHost* host);
 bhkCharacterController* AIProcess_GetCharController(void* vehicle);
@@ -7311,7 +7103,7 @@ float SpeedSource::Actor_DoGetCurrentSpeed() {
     NiPoint3 linearVelocity(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
     Actor* actor = Actor_GetControllingActor_Actor_Interaction(reinterpret_cast<ActorHost*>(reinterpret_cast<char*>(this) - 0x128));
     bhkCharacterController* body;
-    if (actor->vehicle && (body = AIProcess_GetCharController(actor->vehicle)) != 0 && body->GetWorldImpl() && !actor->IsDead(true)) {
+    if (actor->pCurrentProcess && (body = AIProcess_GetCharController(actor->pCurrentProcess)) != 0 && body->GetWorldImpl() && !actor->IsDead(true)) {
         linearVelocity = body->CachedLinearVelocity;
     } else {
         TESObjectREFR_GetLinearVelocity(actor, &linearVelocity);
@@ -7613,30 +7405,6 @@ namespace ns_Actor_StartFlightActionEntry {
 class BSPathingRequest;
 class PathingRequestFlyAction;
 class TESIdleForm;
-// src: PDB 1.10.155
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* object) {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) object->IncRefCount();
-            m_pObject = object;
-            if (old) old->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -7670,15 +7438,15 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {
         spSmartPointerOut = nullptr;
     }
-    return spSmartPointerOut.m_pObject != nullptr;
+    return spSmartPointerOut.getPtr() != nullptr;
 }
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > TESObjectREFRHandle;
@@ -7852,7 +7620,7 @@ extern "C" void Actor_StartFlightActionEntry(Actor* apActor)
                 const TESObjectREFRHandle& target = pflyActionRequest->hTarget;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(target, spflyActionTarget);
 
-                TESObjectREFR* pTarget = spflyActionTarget.m_pObject;
+                TESObjectREFR* pTarget = spflyActionTarget.getPtr();
                 NiPoint3 vecToTarget;
                 if (pTarget != nullptr)
                 {

@@ -1,4 +1,5 @@
 // Functions of shared/misc/RagDollData in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "NiPoint3.h"
@@ -227,15 +228,6 @@ done:
 
 // @f4 0x1401e3b10  shared/misc/RagDollData.cpp:320
 namespace ns_RagDollData_UpdateRagDollDataFromNode {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 struct NiTransform {
   NiMatrix3 m_Rotate;
   NiPoint3 m_Translate;
@@ -1267,10 +1259,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_RagDollData {
 extern float fHk2BSScaleSC_RagDollData;
 extern float fBS2HkScaleSC_RagDollData;
 
-float init_bhkConvert_fBS2HkScaleSC_RagDollData()
+void init_bhkConvert_fBS2HkScaleSC_RagDollData()
 {
     fBS2HkScaleSC_RagDollData = 1.0f / fHk2BSScaleSC_RagDollData;
-    return 1.0f / fHk2BSScaleSC_RagDollData;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_RagDollData
 

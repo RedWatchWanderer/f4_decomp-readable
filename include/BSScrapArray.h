@@ -21,9 +21,9 @@ public:
     ~BSScrapArrayAllocator() {}                                                                             // 0x140013f20
     void* QBuffer() { return data; }                                                                        // 0x140011fd0
     uint32_t QAllocSize() const { return capacity; }                                                        // 0x140011fc0
-    bool Allocate(uint32_t count, uint32_t itemSize);                                                      // 0x141b112d0
-    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);   // 0x141b11360
-    void Deallocate();                                                                                      // 0x141b114b0
+    bool Allocate(uint32_t count, uint32_t itemSize) BSTARRAY_NOTHROW;                                     // 0x141b112d0
+    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize) BSTARRAY_NOTHROW;   // 0x141b11360
+    void Deallocate() BSTARRAY_NOTHROW;                                                                     // 0x141b114b0
     const void* QBuffer() const;                                                                            // 0x140036310
 
     ScrapHeap* heap;

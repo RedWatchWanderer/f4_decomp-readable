@@ -701,13 +701,6 @@ namespace ns_CombatBehaviorContextCover_CalcChangeStanceChance {
 struct CombatCoverLocation;            // src: PDB 1.10.155
 struct CombatSuppressiveFireBehavior;  // src: PDB 1.10.155
 
-template <typename T>
-struct NiPointer  // src: PDB 1.10.155
-{
-  T* m_pObject;
-};
-
-
 struct AITimeStamp  // src: PDB 1.10.155
 {
   float fTimeStamp;
@@ -737,7 +730,7 @@ extern "C" float fCombatCoverChangeStanceThreatenedInvalidBonus_uValue_str;
 float CombatBehaviorContextCover::CalcChangeStanceChance()
 {
   float chance = 0.0f;
-  if (spCoverLocation.m_pObject != nullptr && ucAttackFromCoverFailedCount <= 0)
+  if (spCoverLocation.getPtr() != nullptr && ucAttackFromCoverFailedCount <= 0)
   {
     chance = CombatAIFormulas_CalcCoverChangeStanceChance();
     if (chance > 0.0f && (bAttackLocationThreatened || bAttackLocationInvalid))
@@ -1764,7 +1757,7 @@ uint64_t CombatObjectT_Save_CombatSharedObject(uint64_t, uint64_t);
 uint64_t AITimer_SaveGame(uint64_t, uint64_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
-uint64_t CombatBehaviorFindCover_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
+void CombatBehaviorFindCover_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value131);
@@ -1787,7 +1780,6 @@ uint64_t CombatBehaviorFindCover_SaveGame(uint64_t self, uint64_t apSaveGameBuff
     const uint64_t value1211 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
     *reinterpret_cast<float*>(static_cast<uint64_t>(value1181) + value1211) = value921;
     *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value971 + 4);
-    return value1211;
 }
 }   // namespace ns_CombatBehaviorFindCover_SaveGame
 
@@ -4091,7 +4083,7 @@ struct CombatPathingGoalPolicyFindFlankCover { char pad00[0x10]; float fThreatHe
 uint64_t CombatPathingGoalPolicyFindCover_SaveGame();
 uint64_t BGSSaveGameBuffer_ExpandBuffer(layout::BGSSaveGameBuffer*, uint32_t);
 
-uint64_t CombatPathingGoalPolicyFindFlankCover_SaveGame(CombatPathingGoalPolicyFindFlankCover* self, layout::BGSSaveGameBuffer* apSaveGameBuffer)
+void CombatPathingGoalPolicyFindFlankCover_SaveGame(CombatPathingGoalPolicyFindFlankCover* self, layout::BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatPathingGoalPolicyFindCover_SaveGame();
     const float value261 = self->fThreatHeading;
@@ -4104,7 +4096,6 @@ uint64_t CombatPathingGoalPolicyFindFlankCover_SaveGame(CombatPathingGoalPolicyF
     const uint64_t value551 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
     *reinterpret_cast<float*>(static_cast<uint64_t>(value521) + value551) = value261;
     apSaveGameBuffer->iBufferPosition = (value311 + 4);
-    return value551;
 }
 }   // namespace ns_CombatPathingGoalPolicyFindFlankCover_SaveGame
 
@@ -4428,7 +4419,6 @@ uint32_t CombatBehaviorUseCover_lambda_e0849816_operator_call(Functor* self, For
 // @f4 0x1411c4e20  game/ai/AIProcess.h:1441
 namespace ns_CombatBehaviorUseCover_lambda_1639204b_operator_call {
 struct CombatHandlePtr_Actor { void* pad; Actor* pObject; };
-struct TESForm { uint8_t pad[0x1a]; uint8_t cFormType; };
 struct EquippedItem { TESForm* Item_pObject; uint8_t pad[0x10]; BGSEquipIndex EquipIndex; };
 struct Lambda {
     const uint8_t* aeFormType;
@@ -8187,12 +8177,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_4a5b42d6
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
 
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
-
 struct EquippedWeapon
 {
     TESForm* Item_pObject;
@@ -8586,37 +8570,32 @@ static inline Object2* GetSmartPointer(int handle)
 
 int CombatGroup_ForEachActiveMemberT_lambda_8843e561(CombatGroup* arFunctor, Actor* apIgnoreMember, void* apArg1)
 {
-    unsigned int i = 0;
-    if (arFunctor->MemberArray_iSize > i)
+    for (unsigned int i = 0; i < arFunctor->MemberArray_iSize; ++i)
     {
-        do
+        Object2* spmember = GetSmartPointer(*(int*)((uint8_t*)arFunctor->MemberArray_pBuffer + (((unsigned __int64)i) * 3) * 8));
+        if (spmember != 0)
         {
-            Object2* spmember = GetSmartPointer(*(int*)((uint8_t*)arFunctor->MemberArray_pBuffer + (((unsigned __int64)i) * 3) * 8));
-            if (spmember != 0)
+            unsigned char result2 = Actor_IsInActiveCombat(spmember);
+            if (result2 != 0)
             {
-                unsigned char result2 = Actor_IsInActiveCombat(spmember);
-                if (result2 != 0)
+                unsigned char result3 = spmember->IsDead(0);
+                if (result3 == 0 && spmember != apArg1)
                 {
-                    unsigned char result3 = spmember->IsDead(0);
-                    if (result3 == 0 && spmember != apArg1)
+                    void* hoist0 = apIgnoreMember->m0[1];
+                    unsigned char result4 = Actor_IsPointInAimCone(hoist0, &spmember->md0, DEG_1_CombatBehaviorUseCover * fCombatCoverFlankTargetAimCone_uValue_str);
+                    if (result4 != 0)
                     {
-                        void* hoist0 = apIgnoreMember->m0[1];
-                        unsigned char result4 = Actor_IsPointInAimCone(hoist0, &spmember->md0, DEG_1_CombatBehaviorUseCover * fCombatCoverFlankTargetAimCone_uValue_str);
-                        if (result4 != 0)
-                        {
-                            ++apIgnoreMember->SourceFiles_pArray[0];
-                        }
+                        ++apIgnoreMember->SourceFiles_pArray[0];
                     }
                 }
-                NiRefObject* sub = (NiRefObject*)&spmember->m20;
-                long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                if (((result5 - 1) & 0x3ff) == 0)
-                {
-                    sub->DeleteThis();
-                }
             }
-            ++i;
-        } while (i < arFunctor->MemberArray_iSize);
+            NiRefObject* sub = (NiRefObject*)&spmember->m20;
+            long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+            if (((result5 - 1) & 0x3ff) == 0)
+            {
+                sub->DeleteThis();
+            }
+        }
     }
     return BSContainer::Continue;
 }
@@ -8651,14 +8630,6 @@ enum ForEachResult : __int32 {
 }
 
 struct LocalAIProcess;
-
-struct TESForm {
-	__int64 pad0;
-	__int64 pad8;
-	__int64 pad10;
-	unsigned __int16 pad18;
-	unsigned char cFormType;
-};
 
 struct EquippedItem {
 	TESForm* pObject;

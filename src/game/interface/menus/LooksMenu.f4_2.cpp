@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/LooksMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include "NiPoint3.h"
@@ -16,6 +17,7 @@
 #include "BSTSingletonSDM.h"
 #include "types/TaskQueueInterface.h"
 #include "ENUM_FORM_ID.h"
+#include "BSFixedString.h"
 
 // @f4 0x140b42670  game/interface/menus/LooksMenu.cpp:2474
 namespace ns_LooksMenu_ComputeWeightPoint {
@@ -259,15 +261,6 @@ public:
 
 // src: PC_PDB_2019 0x141b41d40, 0x141b41e60 (the constructor from a C string and the destructor); src: PDB 1.10.155 (its
 // member)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 
 // src: PDB 1.10.155 (class, base, the destructor, IsActor, the members): the shared header's TESForm declares no
@@ -468,12 +461,6 @@ void LooksMenuUtils::ShowLooksMenu(TESObjectREFR* apTarget, unsigned int aMode, 
 
 // @f4 0x140b44460  game/interface/menus/LooksMenu.cpp:1370
 namespace ns_LooksMenuUtils_ExitConfirmCallback_operator_call {
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-    ~BSFixedString();
-    const char* pData;
-};
 
 enum UI_MESSAGE_TYPE { UI_MESSAGE_1 = 1, UI_MESSAGE_3 = 3 };
 

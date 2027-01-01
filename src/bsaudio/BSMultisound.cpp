@@ -1,4 +1,5 @@
 // Functions of bsaudio/BSMultisound in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSoundHandle.h"
 #include "BSTArray.h"
@@ -11,6 +12,7 @@
 #include "shared/BSISoundOutputModel.h"
 #include "shared/BSISoundCategory.h"
 #include "types/ScrapHeap.h"
+#include "BSTArray.inl"
 
 // @f4 0x141af0270  bsaudio/BSMultisound.cpp:100
 // src: reasoned; a 0x68-byte entry with a 32-bit value at +0x58
@@ -656,23 +658,11 @@ bool ScrapPointerArray::BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialRes
 
 // @f4 0x141af0d60  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
+struct BSMultisoundComponent {
+    uint64_t f[13];   // size 0x68
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 104);
-}
 }   // namespace ns_BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialReserve::BSMultisoundComponent, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141af0da0  bscore/BSTArray.inl:1495
 struct AttenIndexArray

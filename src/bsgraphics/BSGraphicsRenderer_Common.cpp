@@ -234,9 +234,9 @@ uint8_t BSGraphics_Renderer_IsFormatSRGB(uint32_t auiFormat)
 
 {
 
-  uint8_t bresult;
+  bool bresult;
 
-  bresult = 0;
+  bresult = false;
 
   switch(auiFormat) {
 
@@ -254,7 +254,7 @@ uint8_t BSGraphics_Renderer_IsFormatSRGB(uint32_t auiFormat)
 
   case 99:
 
-    bresult = 1;
+    bresult = true;
 
   }
 
@@ -306,10 +306,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_BSGraphics_iUseDXDeviceDebug()
+void init_BSGraphics_iUseDXDeviceDebug()
 {
     reinterpret_cast<SettingInit &>(BSGraphics_iUseDXDeviceDebug).SettingInit::SettingInit();
-    return atexit(atexit_BSGraphics_iUseDXDeviceDebug);
+    atexit(atexit_BSGraphics_iUseDXDeviceDebug);
 }
 }   // namespace ns_init_BSGraphics_iUseDXDeviceDebug
 

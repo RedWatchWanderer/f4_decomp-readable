@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatState in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "AITimer.h"
@@ -38,6 +39,7 @@
 #include "layout/BSTArray_CombatUnreachableTarget.h"
 #include "layout/BSTArray_UnreachableLocation.h"
 #include "layout/CombatState.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -131,7 +133,7 @@ public:
 uint64_t AITimeStamp_LoadGame(uint64_t, uint64_t);
 uint64_t BGSWorldLocation_LoadGame(uint64_t, uint64_t);
 
-uint64_t CombatUnreachableTarget_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatUnreachableTarget_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self);
     const uint64_t callResult2 = reinterpret_cast<BGSLoadFormBuffer*>(apLoadGameBuffer)->GetVersion();
@@ -140,19 +142,18 @@ uint64_t CombatUnreachableTarget_LoadGame(uint64_t self, uint64_t apLoadGameBuff
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(apLoadGameBuffer);
         const uint64_t callResult4 = reinterpret_cast<DispatchInterface_4f*>(apLoadGameBuffer)->GetVersion();
         if (static_cast<uint8_t>(callResult4) < 8) {
-            return callResult4;
+            return;
         }
         const uint64_t callResult5 = AITimeStamp_LoadGame(self + 0x24, apLoadGameBuffer);
-        return callResult5;
+        return;
     }
     const uint64_t callResult3 = BGSWorldLocation_LoadGame(self + 0x8, apLoadGameBuffer);
     const uint64_t callResult4 = BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x20, 4, 4);
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_4f*>(apLoadGameBuffer)->GetVersion();
     if (static_cast<uint8_t>(callResult5) < 8) {
-        return callResult5;
+        return;
     }
-    const uint64_t callResult6 = AITimeStamp_LoadGame(self + 0x24, apLoadGameBuffer);
-    return callResult6;
+    AITimeStamp_LoadGame(self + 0x24, apLoadGameBuffer);
 }
 }   // namespace ns_CombatUnreachableTarget_LoadGame
 
@@ -2881,15 +2882,15 @@ struct SearchContainer
 int Find_lambda_2306ea0c(SearchContainer* container, const KeyTarget* target, uint32_t startIndex)
 {
     uint32_t isize = container->count;
-    int iretIndex = -1;
+    unsigned int iretIndex = 0xFFFFFFFF;
     uint32_t i = startIndex;
 
     while (i < isize) {
-        if (iretIndex != -1)
+        if (iretIndex != 0xFFFFFFFF)
             break;
         uint32_t key = target->key;
         if (container->items[i]->unk10() == key)
-            iretIndex = (int)i;
+            iretIndex = i;
         ++i;
     }
     return iretIndex;
@@ -3396,39 +3397,19 @@ uint32_t NiPointerCombatThreatArray::AddUninitialized()
 
 // @f4 0x1410910f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_AddUninitialized {
-struct CombatUnreachableTarget;  // CombatUnreachableTarget
-
-// BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator>
-struct CombatUnreachableTargetArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CombatUnreachableTarget {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatUnreachableTargetArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(CombatUnreachableTarget) */);
-}
 }   // namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_AddUninitialized::CombatUnreachableTarget, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141091130  bscore/BSTArray.inl:731
 namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_AddUninitialized {
-struct UnreachableLocation;  // UnreachableLocation
-
-// BSTArray<UnreachableLocation, BSTArrayHeapAllocator>
-struct UnreachableLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct UnreachableLocation {
+    uint64_t f[4];   // size 0x20
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t UnreachableLocationArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(UnreachableLocation) */);
-}
 }   // namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_AddUninitialized::UnreachableLocation, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1410911c0  bscore/BSTArray.inl:1188
 struct RefCountedObject {
@@ -3519,45 +3500,19 @@ void BSTArray_NiPointer_CombatThreat::BSTArray_NiPointer_CombatThreat_BSTArrayHe
 
 // @f4 0x1410912c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_Clear {
-struct CombatUnreachableTarget;  // CombatUnreachableTarget
-
-// BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator>
-struct CombatUnreachableTargetArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CombatUnreachableTarget {
+    uint64_t f[5];   // size 0x28
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatUnreachableTargetArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_Clear::CombatUnreachableTarget, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1410912f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_Clear {
-struct UnreachableLocation;  // UnreachableLocation
-
-// BSTArray<UnreachableLocation, BSTArrayHeapAllocator>
-struct UnreachableLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct UnreachableLocation {
+    uint64_t f[4];   // size 0x20
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void UnreachableLocationArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_Clear::UnreachableLocation, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141091350  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_CombatUnreachableTarget {
@@ -3721,35 +3676,19 @@ void NiPointerCombatThreatArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcI
 
 // @f4 0x1410916f0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_MoveItems {
-struct CombatUnreachableTarget;  // CombatUnreachableTarget
-
-// BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator>
-struct CombatUnreachableTargetArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct CombatUnreachableTarget {
+    uint64_t f[5];   // size 0x28
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void CombatUnreachableTargetArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 40  /* sizeof(CombatUnreachableTarget) */);
-}
 }   // namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_MoveItems::CombatUnreachableTarget, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141091720  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_MoveItems {
-struct UnreachableLocation;  // UnreachableLocation
-
-// BSTArray<UnreachableLocation, BSTArrayHeapAllocator>
-struct UnreachableLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct UnreachableLocation {
+    uint64_t f[4];   // size 0x20
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void UnreachableLocationArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 32  /* sizeof(UnreachableLocation) */);
-}
 }   // namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_MoveItems::UnreachableLocation, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141091890  bscore/BSTArray.inl:1040
 void BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)

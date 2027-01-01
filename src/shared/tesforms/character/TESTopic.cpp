@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/TESTopic in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSFixedString.h"
@@ -62,6 +63,7 @@
 #include "enums/DIALOGUE_TYPE.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x140618860  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTopic_lambda_3917b636_operator_call {
@@ -1118,8 +1120,8 @@ uint64_t TESTopic_GetMatchingInfo_TESTopicInfo(uint64_t, uint64_t, uint64_t, uin
 
 uint64_t TESTopic_GetMatchingInfo(uint64_t self, uint64_t apSpeaker, uint64_t apTarget)
 {
-    uint8_t bInfoRefusal;
-    bInfoRefusal = 0;
+    bool bInfoRefusal;
+    bInfoRefusal = false;
     const uint64_t info = TESTopic_GetMatchingInfo_TESTopicInfo(self, reinterpret_cast<uintptr_t>(&bInfoRefusal), apSpeaker, apTarget, static_cast<uint8_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0));
     const uint8_t value3 = bInfoRefusal;
     return (value3 != static_cast<uint8_t>(0)) ? static_cast<uint64_t>(0) : info;
@@ -1424,8 +1426,7 @@ extern Entry pTopicSubtypeData_0_pDefaultTopicTextSettingString[125];
 void TESTopic_KillSDM()
 {
     Entry* entry = pTopicSubtypeData_0_pDefaultTopicTextSettingString;
-    size_t count = 125;
-    do
+    for (size_t count = 125; count != 0; --count)
     {
         void* name = entry->name;
         if (name)
@@ -1438,7 +1439,7 @@ void TESTopic_KillSDM()
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, name, 0);
         }
         ++entry;
-    } while (--count);
+    }
 }
 }   // namespace ns_TESTopic_KillSDM
 
@@ -2346,7 +2347,7 @@ void BSSimpleList_TESTopic_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_TESTopic_dtor
 
@@ -2427,8 +2428,7 @@ void BSTScatterTableBase_dtor_TESTopic_uint(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESTopic_uint(entry, &entry->owner);
                 entry->data = 0;
@@ -2480,8 +2480,7 @@ void BSTScatterTableBase_dtor_TESTopic_BGSScene(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESTopic_BGSScene(entry, &entry->owner);
                 entry->data = 0;
@@ -2717,25 +2716,7 @@ void* TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESTopic_scalar_deleting_dtor
 
 // @f4 0x14061dad0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_TESTopicInfo_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return iindex;
-}
+template unsigned int BSTArray<TESTopicInfo*, BSTArrayHeapAllocator>::Add(TESTopicInfo* const&);
 
 // @f4 0x14061db30  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Add {
@@ -2842,22 +2823,7 @@ void BSSimpleList_TESTopic_ptr::BSSimpleList_TESTopic_AddTail(void* const& item,
 }   // namespace ns_BSSimpleList_TESTopic_AddTail
 
 // @f4 0x14061dcd0  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_TESTopicInfo_BSTArrayHeapAllocator_AddUninitialized(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
+template unsigned int BSTArray<TESTopicInfo*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14061dd10  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TESTopic_BSTScatterTableDefaultKVStorage {
@@ -2884,7 +2850,7 @@ void* BSTScatterTableHeapAllocator_Allocate_TESTopic_BSTScatterTableDefaultKVSto
 namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -2900,13 +2866,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Begin
@@ -3292,28 +3258,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESTopic_Hash(Context* context, Key** 
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_TESTopic_Hash
 
 // @f4 0x14061e340  bscore/BSTArray.inl:745
-namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_Insert {
-// Array object: the allocator (block pointer and capacity) followed by the element count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_DialogueResponse_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (bres) {
-        void** element = static_cast<void**>(array->allocator.data) + aiIndex;
-        if (element != nullptr) {
-            *element = *aValue;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_Insert
+template bool BSTArray<DialogueResponse*, BSTArrayHeapAllocator>::Insert(unsigned int, DialogueResponse* const&);
 
 // @f4 0x14061e3b0  game/dialogue/DialogueItem.h:72
 namespace ns_DialogueItem_InsertResponse {
@@ -3346,24 +3291,7 @@ void DialogueItem_InsertResponse(uint64_t self, uint64_t apResponse)
 }   // namespace ns_DialogueItem_InsertResponse
 
 // @f4 0x14061e410  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_DialogueResponse_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_DialogueResponse_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
-}
-}   // namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<DialogueResponse*, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x14061e4d0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESTopic_uint {
@@ -4011,7 +3939,7 @@ void BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(Node
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -4138,7 +4066,7 @@ void BSTScatterTableBase_SetAtImpl_TESTopic_uint_BSTScatterTableHeapAllocator(Ha
 namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -4154,13 +4082,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_begin

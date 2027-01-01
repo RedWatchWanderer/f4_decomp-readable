@@ -21,14 +21,14 @@ void DestroyINISetting_fAudioRumblePowerAttackAdj_audio();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fAudioRumblePowerAttackAdj()
+void init_fAudioRumblePowerAttackAdj()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fAudioRumblePowerAttackAdj);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fAudioRumblePowerAttackAdj_audio);
+	atexit_atonexit(DestroyINISetting_fAudioRumblePowerAttackAdj_audio);
 }
 }   // namespace ns_init_fAudioRumblePowerAttackAdj
 

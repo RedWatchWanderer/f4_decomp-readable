@@ -812,14 +812,14 @@ public:
     virtual uint64_t Seek(uint32_t, uint32_t) = 0;
 };
 
-uint64_t Scaleform_GFx_ZLibFileImpl_Reset(uint64_t self)
+void Scaleform_GFx_ZLibFileImpl_Reset(uint64_t self)
 {
     *reinterpret_cast<uint32_t*>((self + 8) + 0x64) = 0;
     *reinterpret_cast<uint8_t*>((self + 8) + 0x60) = static_cast<uint8_t>(0);
     const uint64_t callResult1 = inflateReset_2((self + 8));
     if (!(static_cast<uint32_t>(callResult1) == 0)) {
         *reinterpret_cast<uint32_t*>(self + 0x6c) = 1;
-        return callResult1;
+        return;
     }
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x60);
@@ -827,11 +827,10 @@ uint64_t Scaleform_GFx_ZLibFileImpl_Reset(uint64_t self)
     *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_59*>(value4)->Seek(value5, 0);
+    reinterpret_cast<DispatchInterface_59*>(value4)->Seek(value5, 0);
     *reinterpret_cast<uint32_t*>(self + 0x64) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x74) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x70) = 0;
-    return callResult2;
 }
 
 // @f4 0x1424003f0  Scaleform/gfx/GFx_ZLibFile.cpp:379

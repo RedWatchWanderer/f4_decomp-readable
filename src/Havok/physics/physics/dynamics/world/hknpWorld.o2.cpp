@@ -10,31 +10,8 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x1414d4640  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_pushBack_2147483647_hknpConstraintIdDiscriminant {
-class hkMemoryAllocator;
-struct hkArrayUtil
-{
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct Element { uint32_t m_value; };
-struct ArrayStorage
-{
-    Element* data;
-    int size;
-    int capacityAndFlags;
-};
-
-void hkArray_pushBack_hkHandle_2(ArrayStorage& array, const Element& e)
-{
-    if (array.size == (array.capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, &array, sizeof(Element));
-    }
-    std::copy_n(&e, 1, array.data + array.size);
-    ++array.size;
-}
-}   // namespace ns_hkArray_pushBack_2147483647_hknpConstraintIdDiscriminant
+struct hknpConstraintIdDiscriminant;
+template void hkArray<hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>&);
 
 // @f4 0x1414d4690  Havok/common/base/container/array/hkarray.h:345
 struct HavokAllocator;
@@ -127,37 +104,19 @@ hkBool32 hknpBodyManager::removeSingleBodyFromPendingAddLists(hknpBodyId bodyId)
 
 // @f4 0x1414d4800  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_reserve {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray_hknpSolverSumVelocity { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_reserve(hkArray_hknpSolverSumVelocity* self, int32_t* res, int size) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 0x20);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
+struct hknpSolverSumVelocity {
+    uint64_t f[4];   // size 0x20
+};
 }   // namespace ns_hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_reserve
+template hkResult hkArray<ns_hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_reserve::hknpSolverSumVelocity, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x1414d4860  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hknpSolverVelocity_hkContainerHeapAllocator_reserve {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray_hknpSolverVelocity { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hknpSolverVelocity_hkContainerHeapAllocator_reserve(hkArray_hknpSolverVelocity* self, int32_t* res, int size) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 0x20);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
+struct hknpSolverVelocity {
+    uint64_t f[4];   // size 0x20
+};
 }   // namespace ns_hkArray_hknpSolverVelocity_hkContainerHeapAllocator_reserve
+template hkResult hkArray<ns_hkArray_hknpSolverVelocity_hkContainerHeapAllocator_reserve::hknpSolverVelocity, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x1414d48e0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.inl:52
 namespace ns_hknpDeactivationManager_reserveNumMotions {
@@ -320,19 +279,11 @@ void hkRefPtr_hknpMotionPropertiesLibrary_setAndDontIncrementRefCount(hknpMotion
 
 // @f4 0x1414d4ae0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpDeactivationState_hkContainerHeapAllocator_setSize {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray_hknpDeactivationState { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArray_hknpDeactivationState_hkContainerHeapAllocator_setSize(hkArray_hknpDeactivationState* self, int numElem) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
-        int32_t res;
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 0x10);
-    }
-    self->m_size = numElem;
-}
+struct hknpDeactivationState {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_hkArray_hknpDeactivationState_hkContainerHeapAllocator_setSize
+template void hkArray<ns_hkArray_hknpDeactivationState_hkContainerHeapAllocator_setSize::hknpDeactivationState, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x1414d4b40  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkBlockStreamBase_LinkedRange_hkContainerHeapAllocator_setSize {

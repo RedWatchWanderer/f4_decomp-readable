@@ -1,4 +1,5 @@
 // Functions of bsshader/shaders/BSParticleShaderEmitter in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -30,6 +31,7 @@
 #include "layout/BSFlattenedBoneRef.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "BSTArray.inl"
 
 // @f4 0x14284a840  bsshader/shaders/BSParticleShaderEmitter.cpp:180
 namespace ns_BSParticleShaderEmitter_dtor {
@@ -659,11 +661,6 @@ namespace ns_BSParticleShaderRayEmitter_Generate {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-};
-
 namespace BSRandom {
     float Float0To1();
     float Float(float aMin, float aMax);
@@ -680,7 +677,7 @@ public:
 
 // src: PC_PDB_2019 0x14284b220
 bool BSParticleShaderRayEmitter::Generate(bool abWorldSpace, NiPoint3& arOutPosition, NiPoint3& arOutNormal) {
-    NiAVObject* pObject = spObject.m_pObject;
+    NiAVObject* pObject = spObject;
     if (pObject) {
         float fy = BSRandom::Float0To1() * fRayLength;
         arOutPosition.x = 0.0f;
@@ -1190,39 +1187,19 @@ unsigned int NiTArray<NiPointer<NiNode>, NiTNewInterface<NiPointer<NiNode> > >::
 
 // @f4 0x14284bb80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BonePair {
-struct BSParticleShaderGeometryEmitter_BonePair;  // BSParticleShaderGeometryEmitter::BonePair
-
-// BSTArray<BSParticleShaderGeometryEmitter::BonePair, BSTArrayHeapAllocator>
-struct BSParticleShaderGeometryEmitter_BonePairArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BonePair {
+    uint64_t f[4];   // size 0x20
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSParticleShaderGeometryEmitter_BonePairArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(BSParticleShaderGeometryEmitter::BonePair) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BonePair
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BonePair::BonePair, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14284bbc0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_EmissionSource {
-struct BSParticleShaderGeometryEmitter_EmissionSource;  // BSParticleShaderGeometryEmitter::EmissionSource
-
-// BSTArray<BSParticleShaderGeometryEmitter::EmissionSource, BSTArrayHeapAllocator>
-struct BSParticleShaderGeometryEmitter_EmissionSourceArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct EmissionSource {
+    uint64_t f[4];   // size 0x20
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSParticleShaderGeometryEmitter_EmissionSourceArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(BSParticleShaderGeometryEmitter::EmissionSource) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_EmissionSource
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_EmissionSource::EmissionSource, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14284bca0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSParticleShaderGeometryEmitter {
@@ -1616,22 +1593,11 @@ void BSFlattenedBoneSmartRef_IncRef(Counted** holder)
 
 // @f4 0x14284c3d0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSParticleShaderGeometryEmitter {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_BSParticleShaderGeometryEmitter(uint32_t count);
+struct BonePair {
+    uint64_t f[4];   // size 0x20
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSParticleShaderGeometryEmitter(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 32);
-}
 }   // namespace ns_BSTArray_SetAllocSize_BSParticleShaderGeometryEmitter
+template bool BSTArray<ns_BSTArray_SetAllocSize_BSParticleShaderGeometryEmitter::BonePair, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14284c410  gamebryo/corelibs/nimain/NiTArray.inl:151
 namespace ns_NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAt {

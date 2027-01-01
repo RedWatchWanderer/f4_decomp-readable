@@ -55,55 +55,6 @@ extern "C" Obj_142672740* bnet_EntitlementsType_BaseMapping_ctor(Obj_142672740* 
 }
 }   // namespace ns_bnet_EntitlementsType_BaseMapping_ctor
 
-// @f4 0x142672d70
-extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* memory);   // free routine
-
-struct Buffer_142672d70
-{
-    Buffer_142672d70() : data(0), size(0), capacity(0) {}
-    ~Buffer_142672d70()
-    {
-        if (data)
-        {
-            bnet_impl_detail_ToValue_ctor_helper_address(data);
-            data = 0;
-            size = 0;
-            capacity = 0;
-        }
-    }
-
-    void* data;
-    uint64_t size;
-    uint64_t capacity;
-};
-
-class Member_bnet_EntitlementsType_Entitlement_dtor
-{
-public:
-    ~Member_bnet_EntitlementsType_Entitlement_dtor();
-    char data[0x538 - 0x68];
-};
-
-class Object_142672d70
-{
-public:
-    ~Object_142672d70();
-
-    char pad00[0x10];
-    Buffer_142672d70 buf10;
-    char pad28[0x68 - 0x28];
-    Member_bnet_EntitlementsType_Entitlement_dtor member68;
-    Buffer_142672d70 buf538;
-    char pad550[0x588 - 0x550];
-    Buffer_142672d70 buf588;
-    char pad5a0[0x5d0 - 0x5a0];
-    Buffer_142672d70 buf5d0;
-};
-
-Object_142672d70::~Object_142672d70()
-{
-}
-
 // @f4 0x1426733e0
 namespace ns_bnet_EntitlementsType_BaseMapping_operator_assign {
 struct Object;

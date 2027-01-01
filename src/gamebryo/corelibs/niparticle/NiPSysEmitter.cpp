@@ -159,7 +159,7 @@ void NiPSysEmitter_RegisterStreamables(void)
 uint64_t NiPSysModifier_SaveBinary();
 uint64_t NiColorA_SaveBinary(uint64_t, NiStream*);
 
-uint64_t NiPSysEmitter_SaveBinary(uint64_t self, NiStream* kStream)
+void NiPSysEmitter_SaveBinary(uint64_t self, NiStream* kStream)
 {
     NiPSysModifier_SaveBinary();
     kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x34), 4);
@@ -172,8 +172,7 @@ uint64_t NiPSysEmitter_SaveBinary(uint64_t self, NiStream* kStream)
     kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x5c), 4);
     kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x60), 4);
     kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x64), 4);
-    const uint64_t callResult12 = kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x68), 4);
-    return callResult12;
+    kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x68), 4);
 }
 
 // @f4 0x141c630e0  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:71

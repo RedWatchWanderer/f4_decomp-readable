@@ -1,4 +1,5 @@
 // Functions of game/interface/Interface3DRenderer in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <stdlib.h>
@@ -9,17 +10,10 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ae75a0  game/interface/Interface3DRenderer.cpp:309
 namespace ns_Interface3D_Renderer_ctor {
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString &);
-    BSFixedString(const char *);
-    ~BSFixedString();
-    const char *data;
-};
 class NiRefObject {
 public:
     virtual ~NiRefObject();

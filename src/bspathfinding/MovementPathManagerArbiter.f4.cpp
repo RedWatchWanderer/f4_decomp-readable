@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementPathManagerArbiter in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray_inst.h"
 #include "BSReadWriteLock.h"
@@ -1468,11 +1469,6 @@ void ElementArray::BSTArray_ConstructDefaultItems_MovementPathManagerAgentReturn
 
 // @f4 0x142b3a8f0  bspathfinding/MovementPathManagerArbiter.cpp:129
 namespace ns_init_autoRegisterPathManagerArbiter {
-class BSFixedString {
-public:
-    const char* pData;
-    BSFixedString(const char* str);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
@@ -1524,7 +1520,7 @@ static inline void InsertEntry(BSTScatterTableBase* table, const BSFixedString& 
 
 // Dynamic initializer for AutoRegisterMovementArbiterCreator<MovementPathManagerArbiter>.
 // src: PC_PDB_2019 0x142b3a8f0
-int InitMovementPathManagerArbiterCreator() {
+void InitMovementPathManagerArbiterCreator() {
     {
         if ((S4_MovementPathManagerArbiter & 1) == 0) {
             S4_MovementPathManagerArbiter |= 1;
@@ -1538,6 +1534,6 @@ int InitMovementPathManagerArbiterCreator() {
         autoRegisterPathManagerArbiter = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementArbiterCreator_MovementPathManagerArbiter_vftable));
         MovementArbiter::RegisterSaveType(1, typeString_MovementPathManagerArbiter);
     }
-    return atexit(atexit_autoRegisterPathManagerArbiter);
+    atexit(atexit_autoRegisterPathManagerArbiter);
 }
 }   // namespace ns_init_autoRegisterPathManagerArbiter

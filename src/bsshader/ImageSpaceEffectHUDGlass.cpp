@@ -1177,7 +1177,7 @@ void SettingT_INISettingCollection_InitCollection();
 void atexit_bDoHUDQuads();
 int atexit_atonexit(void (*cleanup)());
 
-int init_bDoHUDQuads()
+void init_bDoHUDQuads()
 {
     int32_t* context = &etMemContextS;
     int32_t previous = etMemContextS;
@@ -1186,7 +1186,7 @@ int init_bDoHUDQuads()
     SettingT_INISettingCollection_pCollection->Add(&bDoHUDQuads);
     *context = previous;
 
-    return atexit_atonexit(atexit_bDoHUDQuads);
+    atexit_atonexit(atexit_bDoHUDQuads);
 }
 }   // namespace ns_init_bDoHUDQuads
 

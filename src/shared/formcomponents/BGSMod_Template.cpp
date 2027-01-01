@@ -1,4 +1,7 @@
 // Functions of shared/formcomponents/BGSMod_Template in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
@@ -20,6 +23,7 @@
 #include "types/BGSKeyword.h"
 #include "enums/BSContainer.h"
 #include "layout/Template_Item.h"
+#include "BSTArray.inl"
 
 // @f4 0x140050470  shared/formcomponents/BGSMod_Template.cpp:468
 namespace ns_BGSMod_Template_Item_Data_ClearName {
@@ -1843,29 +1847,8 @@ TESFullName::TESFullName()
 }
 
 // @f4 0x1400524d0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_dtor {
-struct BGSMod_Template_Item;  // BGSMod::Template::Item
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSMod::Template::Item*, BSTArrayHeapAllocator>
-struct BGSMod_Template_ItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSMod_Template_ItemPtrArray::BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_dtor
+namespace BGSMod { namespace Template { class Item; } }
+template BSTArray<BGSMod::Template::Item*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140052570  shared/formcomponents/BGSMod_Template.h:151
 namespace ns_BGSMod_Template_Item_dtor {
@@ -2046,64 +2029,16 @@ Obj* TESFullName_scalar_deleting_dtor(Obj* self, uint32_t b)
 }
 
 // @f4 0x140052800  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Add {
-struct BGSMod_Template_Item;  // BGSMod::Template::Item
-
-// BSTArray<BGSMod::Template::Item*, BSTArrayHeapAllocator>
-struct BGSMod_Template_ItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Add(BGSMod_Template_Item* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BGSMod_Template_ItemPtrArray::BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Add(BGSMod_Template_Item* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BGSMod_Template_Item*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BGSMod_Template_Item**>(data)[iindex]) BGSMod_Template_Item*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Add
+namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Add { class Item; }   // BGSMod::Template::Item
+template unsigned int BSTArray<ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Add::Item*, BSTArrayHeapAllocator>::Add(ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Add::Item* const&);
 
 // @f4 0x140052860  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSMod_Template_Item;  // BGSMod::Template::Item
-
-// BSTArray<BGSMod::Template::Item*, BSTArrayHeapAllocator>
-struct BGSMod_Template_ItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSMod_Template_ItemPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSMod_Template_Item*));
-}
-}   // namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_AddUninitialized
+namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_AddUninitialized { class Item; }   // BGSMod::Template::Item
+template unsigned int BSTArray<ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_AddUninitialized::Item*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1400528a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Clear {
-struct BGSMod_Template_Item;  // BGSMod::Template::Item
-
-// BSTArray<BGSMod::Template::Item*, BSTArrayHeapAllocator>
-struct BGSMod_Template_ItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSMod_Template_ItemPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Clear { class Item; }   // BGSMod::Template::Item
+template void BSTArray<ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Clear::Item*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400528d0  shared/formcomponents/BGSMod_Template.h:347
 // Does nothing (an empty override or callback).
@@ -2113,9 +2048,8 @@ void BGSMod_Template_Items_CopyComponent()
 
 // @f4 0x1400528e0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_DestructItems()
-{
-}
+namespace BGSMod { namespace Template { class Item; } }
+template void BSTArray<BGSMod::Template::Item*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1400528f0  shared/formcomponents/BGSMod_Template.h:155
 extern void BGSMod_Container_GetData(void*);
@@ -2202,9 +2136,9 @@ struct TESFullName
 
 extern "C" uint32_t BGSLocalizedString_QLength(void*);
 
-void TESFullName_GetFullNameLength_BGSMod_Template(TESFullName* apArg1)
+unsigned int TESFullName_GetFullNameLength_BGSMod_Template(TESFullName* apArg1)
 {
-    BGSLocalizedString_QLength(&apArg1->strFullName);
+    return BGSLocalizedString_QLength(&apArg1->strFullName);
 }
 }   // namespace ns_TESFullName_GetFullNameLength_BGSMod_Template
 
@@ -2365,24 +2299,8 @@ void Cursor::BSStreamer_BaseT_BSStreamer_ScrapAllocator_Reset()
 }
 
 // @f4 0x140052aa0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_SetAllocSize {
-struct BGSMod_Template_Item;  // BGSMod::Template::Item
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BGSMod::Template::Item*, BSTArrayHeapAllocator>
-struct BGSMod_Template_ItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void BGSMod_Template_ItemPtrArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, sizeof(BGSMod_Template_Item*));
-}
-}   // namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_SetAllocSize
+namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_SetAllocSize { class Item; }   // BGSMod::Template::Item
+template bool BSTArray<ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_SetAllocSize::Item*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1429a28e0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSMod_Template[];

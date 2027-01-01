@@ -1,8 +1,11 @@
 // Functions of gamebryo/corelibs/nianimation/NiTransformController in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "shared/NiQuaternion.h"
 #include "NiObjectNET.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c26520  gamebryo/corelibs/nianimation/NiTransformController.cpp:34
 namespace ns_NiTransformController_CreatePoseInterpolator {
@@ -27,13 +30,6 @@ protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence);
 };
 
-// src: PC_PDB_2019 (class names)
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (class and member names)
 class NiQuaternion {
@@ -136,13 +132,6 @@ public:
 protected:
     static void UpdateInitState(char* apBuffer, uint32_t* apFence);
 };
-
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& r) { x = r.x; y = r.y; z = r.z; return *this; }
-    float x, y, z;
-};
-
 
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;      // NiQuatTransform::INVALID_TRANSLATE
 extern const NiQuaternion NiQuatTransform_INVALID_ROTATE;  // NiQuatTransform::INVALID_ROTATE

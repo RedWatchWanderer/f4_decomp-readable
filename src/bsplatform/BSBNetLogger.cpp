@@ -1,4 +1,5 @@
 // Functions of bsplatform/BSBNetLogger in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <chrono>
@@ -11,6 +12,7 @@
 #include "types/BSLog.h"
 #include "enums/BSPlatform.h"
 #include "enums/bnet_EventLogType_Environment.h"
+#include "BSFixedString.h"
 
 // @f4 0x1425c3190  bsplatform/BSBNetLogger.cpp:153
 namespace ns_BSPlatform_BSBNetLogger_GetCurrentTimestamp {
@@ -699,17 +701,6 @@ namespace
 namespace ns_BSPlatform_BSAsyncRequestBase_SetName {
 // src: PC_PDB_2019 0x1425c3f00
 
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    BSFixedString& operator=(BSFixedString&& arOther);
-    const char* QString() const;
-
-private:
-    void* pData;
-};
-
 namespace BSCRC32 {
     enum ForceCaseMode {
         FORCE_NONE = 0
@@ -932,10 +923,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_bEnableLocalLogging()
+void init_bEnableLocalLogging()
 {
     reinterpret_cast<SettingInit &>(bEnableLocalLogging).SettingInit::SettingInit();
-    return atexit(atexit_bEnableLocalLogging);
+    atexit(atexit_bEnableLocalLogging);
 }
 }   // namespace ns_init_bEnableLocalLogging
 

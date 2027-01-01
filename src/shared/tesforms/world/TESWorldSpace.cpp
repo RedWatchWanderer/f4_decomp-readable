@@ -1,4 +1,9 @@
 // Functions of shared/tesforms/world/TESWorldSpace in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
@@ -74,6 +79,8 @@
 #include "layout/NiTMapBase_DFALL_NiTMapItem_TESFile.h"
 #include "layout/TESObjectREFR.h"
 #include "layout/TESWorldSpace.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x140490160  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESWorldSpace_lambda_3917b636_operator_call {
@@ -754,7 +761,7 @@ protected:
 // Returns the linear index of cell (aiX, aiY) within the file's offset grid, or -1.
 int TESWorldSpace::GetIndexForCellCoord(TESFile* apFile, int aiX, int aiY)
 {
-    LocalOFFSET_DATA* pdata = GetOffsetData(apFile);
+    TESWorldSpace::OFFSET_DATA* pdata = GetOffsetData(apFile);
     if (!pdata)
         return -1;
 
@@ -1569,7 +1576,7 @@ extern void *BGSLocation_GetEncounterZone(void *source, bool create);
 // src: reasoned — uses cached data or requests a creatable fallback from the
 // object.
 void *ResolveCachedOrCreatedData(layout::TESWorldSpace* object) {
-  void *pzone =
+  BGSEncounterZone *pzone =
       object->pEncounterZone;
   if (!pzone) {
     void *ploc = TESWorldSpace_GetLocation(object);
@@ -2320,7 +2327,7 @@ void TESWorldSpace::ReleaseCell(TESObjectCELL* cell) {
         int x;
         int icelly;
         cell->GetDataXandY(x, icelly);
-        const uint32_t key = (static_cast<uint32_t>(static_cast<int16_t>(x)) << 16) | static_cast<uint16_t>(icelly);
+        const int key = (static_cast<uint32_t>(static_cast<int16_t>(x)) << 16) | static_cast<uint16_t>(icelly);
         CellMapLock.Lock();
         uint32_t hash;
         BSCRC32::GenerateCRC(hash, key, 0);
@@ -2960,17 +2967,9 @@ Reference* TESWorldSpace_FindClosestLandingZone(ReferenceSearch* search, const P
 
 // @f4 0x1404958a0  shared/tesforms/world/TESWorldSpace.cpp:3477
 namespace ns_TESWorldSpace_FindClosestLandingZones {
-struct NiPoint3;
 struct Localm38;
 struct Arg2;
 struct Arg3;
-
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-};
 
 struct Localm38
 {
@@ -4258,7 +4257,7 @@ struct LOADED_CELL_DATA {
 bool TESWorldSpace::GetFlightMaxHeightAtPoint(const NiPoint3& aPoint, float afRadius, float& afOutMaxHeight) const
 {
     bool bResult = true;
-    int uiradius = ((unsigned int)afRadius + 127) & ~127;
+    unsigned int uiradius = ((unsigned int)afRadius + 127) & ~127;
     int iX = (int)aPoint.x;
     int istartX = iX - uiradius;
     int iendX = iX + uiradius;
@@ -4607,13 +4606,11 @@ public:
 	virtual bool IsKeysEqual(T_Key k0, T_Key k1) const { return k0 == k1; }
 
 	bool GetAt(T_Key key, T_Data& data) {
-		Item* item = m_ppkHashTable[KeyToHashIndex(key)];
-		while (item) {
+		for (Item* item = m_ppkHashTable[KeyToHashIndex(key)]; item; item = item->m_pkNext) {
 			if (IsKeysEqual(key, item->m_key)) {
 				data = item->m_val;
 				return true;
 			}
-			item = item->m_pkNext;
 		}
 		return false;
 	}
@@ -5628,13 +5625,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A form.  src: RTTI; layout src: modding community (TESForm, form type at +0x1a)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-    uint8_t pad1B[0x5];
-};
 
 // Form types.  src: modding community (CommonLibF4 ENUM_FORM_ID values)
 enum ENUM_FORM_ID {
@@ -5659,7 +5649,7 @@ namespace {
 struct PutWorldFullLODRefsInSkyFunc {
     BSContainer::ForEachResult operator()(TESForm* form)
     {
-        if (form->formType == WRLD_ID) {
+        if (form->cFormType == WRLD_ID) {
             TESWorldSpace* world = static_cast<TESWorldSpace*>(form);
             TESObjectCELL* persistent = world->pPersistentCell;
             if (persistent) {
@@ -6321,16 +6311,12 @@ struct BSTScatterTableBase {
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_lambda_93906626(SlotListener* aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = pTable;
     if (pentry) {
-        uint32_t uisize = uiSize;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    TESWorldSpace_lambda_93906626_operator_call(aFunctor, pentry->Key, pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize);
+        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                TESWorldSpace_lambda_93906626_operator_call(aFunctor, pentry->Key, pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = pTable;
@@ -6957,30 +6943,7 @@ Cls* Cls::BSScrapArray_WorldSkyCellSaveData_ctor_TESWorldSpace()
 }   // namespace ns_BSScrapArray_WorldSkyCellSaveData_ctor_TESWorldSpace
 
 // @f4 0x14049a6f0  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_NiPoint3_ctor_TESWorldSpace {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSScrapArray_NiPoint3 {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSScrapArray_NiPoint3* BSScrapArray_NiPoint3_ctor_TESWorldSpace();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSScrapArray_NiPoint3* BSScrapArray_NiPoint3::BSScrapArray_NiPoint3_ctor_TESWorldSpace()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSScrapArray_NiPoint3_ctor_TESWorldSpace
+template BSScrapArray<NiPoint3>::BSScrapArray();
 
 // @f4 0x14049a720  bscore/BSTArray.inl:72
 namespace ns_BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_ctor_uint {
@@ -7035,30 +6998,7 @@ Cls* Cls::BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_ctor_TESWorldSpace
 }   // namespace ns_BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_ctor_TESWorldSpace
 
 // @f4 0x14049a7a0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_TESWorldSpace {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSTArray_NiPoint3_BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSTArray_NiPoint3_BSScrapArrayAllocator* BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_TESWorldSpace();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSTArray_NiPoint3_BSScrapArrayAllocator* BSTArray_NiPoint3_BSScrapArrayAllocator::BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_TESWorldSpace()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_TESWorldSpace
+template BSTArray<NiPoint3, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x14049a7d0  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_int_TESObjectCELL_ctor {
@@ -7302,28 +7242,7 @@ void Anonymous_namespace_WorldSkyCellSaveDataArrayScrap::BSScrapArray_WorldSkyCe
 }   // namespace ns_BSScrapArray_WorldSkyCellSaveData_dtor
 
 // @f4 0x14049af40
-namespace ns_BSScrapArray_NiPoint3_dtor {
-struct NiPoint3;  // NiPoint3
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<NiPoint3, BSScrapArrayAllocator>
-struct NiPoint3ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_NiPoint3_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void NiPoint3ArrayScrap::BSScrapArray_NiPoint3_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_NiPoint3_dtor
+template BSScrapArray<NiPoint3>::~BSScrapArray();
 
 // @f4 0x14049af70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_dtor {
@@ -7352,30 +7271,7 @@ void AllocatorArray::BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_dtor()
 }   // namespace ns_BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_dtor
 
 // @f4 0x14049afa0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_dtor {
-struct BSTArray_NiPoint3_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_NiPoint3_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_NiPoint3_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_NiPoint3_BSScrapArrayAllocator::BSTArray_NiPoint3_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_dtor
+template BSTArray<NiPoint3, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x14049b0d0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_int_TESObjectCELL {
@@ -7406,8 +7302,7 @@ void BSTScatterTableBase_dtor_int_TESObjectCELL(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_int_TESObjectCELL(entry, &entry->owner);
                 entry->data = 0;
@@ -7459,8 +7354,7 @@ void BSTScatterTableBase_dtor_BSSimpleList_TESObjectREFR(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSSimpleList_TESObjectREFR(entry, &entry->owner);
                 entry->data = 0;
@@ -7512,8 +7406,7 @@ void BSTScatterTableBase_dtor_BSTArray_NiPointer(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSTArray_NiPointer(entry, &entry->owner);
                 entry->data = 0;
@@ -7565,8 +7458,7 @@ void BSTScatterTableBase_dtor_uint_BGSLocation(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_BGSLocation(entry, &entry->owner);
                 entry->data = 0;
@@ -8893,32 +8785,7 @@ void NiCamera::BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_Clear(bool ab
 }   // namespace ns_BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_Clear
 
 // @f4 0x14049c6c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Clear {
-// Array whose storage lives behind an allocator header.
-struct BSTArray_NiPoint3_BSScrapArrayAllocator
-{
-    void* pScrapHeap;    // 0x00
-    void* pBuffer;         // 0x08
-    uint32_t uiAllocSize;  // 0x10
-    uint32_t pad14;
-    uint32_t iSize;      // 0x18
-
-    void BSTArray_NiPoint3_BSScrapArrayAllocator_Clear(bool freeMemory);
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_NiPoint3_BSScrapArrayAllocator* array);
-
-// Empties the array, releasing its block first when asked to.
-void BSTArray_NiPoint3_BSScrapArrayAllocator::BSTArray_NiPoint3_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (pBuffer)
-    {
-        if (abFreeMemory)
-            BSScrapArrayAllocator_Deallocate(this);
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Clear
+template void BSTArray<NiPoint3, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14049c720  gamebryo/corelibs/nimain/nitmapbase.inl:197
 class WorldSpaceOffsetMap

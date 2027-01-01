@@ -1,4 +1,5 @@
 // Functions of shared/magic/EffectSetting in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <wchar.h>
@@ -31,6 +32,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "layout/EffectSetting.h"
 #include "layout/EffectSetting_EffectSettingData.h"
+#include "BSTArray.inl"
 
 // @f4 0x14006e5e0  shared/magic/EffectSetting.cpp:198
 namespace ns_EffectSetting_ctor {
@@ -872,7 +874,7 @@ static_assert(sizeof(EffectSetting) == 0x1b0, "Effect setting layout");
 // src: CommonLibF4 EffectSetting and TESForm copy interface.
 void EffectSetting::Copy(TESForm* apCopy)
 {
-    const auto* psetting = dynamic_cast<EffectSetting*>(apCopy);
+    const EffectSetting* psetting = dynamic_cast<EffectSetting*>(apCopy);
     if (!psetting)
         return;
 
@@ -2982,7 +2984,7 @@ void BSSimpleList_EffectSetting_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_EffectSetting_dtor
 
@@ -3279,28 +3281,11 @@ bool TESForm_Activate()
 
 // @f4 0x140071850  bscore/BSTArray.inl:584
 namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add {
-// One element of the array: two words.  src: reasoned name
-struct SoundPair
-{
-    void* first;
-    void* pSound;
+struct SoundPair {
+    uint64_t f[2];   // size 0x10
 };
-
-// BSTArray<PairEntry, BSTArrayHeapAllocator>
-struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-// Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add(PairEntryArray* array, const SoundPair& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-        ::new (static_cast<SoundPair*>(array->data) + iindex) SoundPair(aValue);
-    return iindex;
-}
 }   // namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add::SoundPair, BSTArrayHeapAllocator>::Add(const ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add::SoundPair&);
 
 // @f4 0x1400718c0  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_EffectSetting_AddHead {
@@ -3352,42 +3337,19 @@ void BSSimpleList_EffectSetting_AddHead(EffectNode* head, const EffectNode& item
 
 // @f4 0x140071960  bscore/BSTArray.inl:731
 namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_AddUninitialized {
-struct EffectSetting_SoundPair;  // EffectSetting::SoundPair
-
-// BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>
-struct EffectSetting_SoundPairArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct SoundPair {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t EffectSetting_SoundPairArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(EffectSetting::SoundPair) */);
-}
 }   // namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_AddUninitialized::SoundPair, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1400719a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Clear {
-struct EffectSetting_SoundPair;  // EffectSetting::SoundPair
-
-// BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>
-struct EffectSetting_SoundPairArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct SoundPair {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void EffectSetting_SoundPairArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Clear::SoundPair, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400719d0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_EffectSetting_21_Create {
@@ -3497,11 +3459,17 @@ void* BGSMenuDisplayObject_GetMenuDisplayObject(HolderB* self)
 
 // @f4 0x140071a90  shared/tesforms/objects/BGSProjectile.h:198
 namespace ns_BGSProjectile_GetMotionType {
+struct BGSProjectile
+{
+    char pad0[0xC0];
+    uint32_t Data_iFlags; // +0xC0
+};
+
 class EffectSetting;
 
 uint32_t BGSProjectile_GetMotionType(const EffectSetting* setting)
 {
-    return *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0xc0) & 0x7f0000;
+    return ((BGSProjectile*)setting)->Data_iFlags & 0x7f0000;
 }
 }   // namespace ns_BGSProjectile_GetMotionType
 
@@ -3659,21 +3627,33 @@ bool TESForm_IsBoundObject()
 
 // @f4 0x140071bd0  shared/magic/BGSDualCastData.h:107
 namespace ns_BGSDualCastData_IsFlagSet {
+struct BGSDualCastData
+{
+    char pad0[0x90];
+    uint32_t Data_uiFlags; // +0x90
+};
+
 class EffectSetting;
 
 bool BGSDualCastData_IsFlagSet(const EffectSetting* setting, uint32_t aeFlag)
 {
-    return (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x90) & aeFlag) != 0;
+    return (((BGSDualCastData*)setting)->Data_uiFlags & aeFlag) != 0;
 }
 }   // namespace ns_BGSDualCastData_IsFlagSet
 
 // @f4 0x140071be0  shared/tesforms/objects/BGSExplosion.h:196
 namespace ns_BGSExplosion_IsFlagSet {
+struct BGSExplosion
+{
+    char pad0[0x134];
+    uint32_t Data_uiFlags; // +0x134
+};
+
 class EffectSetting;
 
 bool BGSExplosion_IsFlagSet(const EffectSetting* setting, uint32_t aeFlag)
 {
-    return (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x134) & aeFlag) != 0;
+    return (((BGSExplosion*)setting)->Data_uiFlags & aeFlag) != 0;
 }
 }   // namespace ns_BGSExplosion_IsFlagSet
 
@@ -3719,7 +3699,7 @@ struct Node { uint64_t m_item; Node* m_pkNext; };
 
 int FUN_140071C40(Node* p)
 {
-    int uiItems = 0;
+    unsigned int uiItems = 0;
     while (p) {
         if (p->m_item) ++uiItems;
         p = p->m_pkNext;
@@ -3741,40 +3721,19 @@ void TESForm_LoadPreviewTransform()
 
 // @f4 0x140071c80  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_MoveItems {
-struct EffectSetting_SoundPair;  // EffectSetting::SoundPair
-
-// BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>
-struct EffectSetting_SoundPairArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct SoundPair {
+    uint64_t f[2];   // size 0x10
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void EffectSetting_SoundPairArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(EffectSetting::SoundPair) */);
-}
 }   // namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_MoveItems::SoundPair, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140071e80  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Remove {
-void BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (aiHowMany == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
-                                  array->elements.size - aiIndex - aiHowMany, 16);
-        array->elements.size -= aiHowMany;
-    }
-}
+struct SoundPair {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Remove
+template void BSTArray<ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Remove::SoundPair, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140071ee0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_EffectSetting_RemoveAll {
@@ -3824,9 +3783,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetti
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting
 
@@ -3836,9 +3795,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting
 

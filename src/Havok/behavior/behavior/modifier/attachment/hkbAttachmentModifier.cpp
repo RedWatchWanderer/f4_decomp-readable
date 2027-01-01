@@ -157,7 +157,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-int hkbAttachmentModifier_activate(hkbAttachmentModifier* apArg1)
+void hkbAttachmentModifier_activate(hkbAttachmentModifier* apArg1)
 {
     if (apArg1->m_attacheeRB != 0)
     {
@@ -166,7 +166,6 @@ int hkbAttachmentModifier_activate(hkbAttachmentModifier* apArg1)
     apArg1->m_attacheeRB = 0;
     apArg1->m_oldFilterInfo = 0;
     apArg1->m_attachment = 0;
-    return 0;
 }
 }   // namespace ns_hkbAttachmentModifier_activate
 

@@ -1,4 +1,5 @@
 // Functions of bsmain/BSLog in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
@@ -9,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "types/BSLog.h"
 #include "types/ScrapHeap.h"
+#include "BSFixedString.h"
 
 // @f4 0x141cf37f0  bsmain/BSLog.cpp:298
 namespace ns_BSLog_ctor {
@@ -34,15 +36,6 @@ inline MemoryManager& GetMemoryManager()
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Instance_cbuffer;
 }
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    const char* pData;
-};
 
 // a list entry (named as in the shared symbol map)
 class Entry
@@ -110,15 +103,6 @@ BSLog::BSLog(const char* asLogName, const char* asLogSubdir, bool abAddTimestamp
 
 // @f4 0x141cf3990  bsmain/BSLog.cpp:331
 namespace ns_BSLog_CycleLog {
-class BSFixedString {
-public:
-    void *pData;
-    BSFixedString();
-    ~BSFixedString();
-    const char *QString() const;
-    BSFixedString &operator=(const char *);
-    BSFixedString &operator=(const BSFixedString &);
-};
 class BSSystemFile {
 public:
     enum AccessMode { AM_WRONLY = 2 };

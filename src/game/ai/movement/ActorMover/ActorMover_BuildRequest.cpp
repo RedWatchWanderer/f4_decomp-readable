@@ -12,6 +12,7 @@
 #include "types/BSPathingCell.h"
 #include "types/BSPathingAvoidNode.h"
 #include "enums/PROCESS_TYPE.h"
+#include "NiPointer.h"
 
 extern NiPoint3 DefaultRotationSpeedMultS_ActorMover;
 class BSPathingLocation
@@ -381,18 +382,6 @@ float Actor_GetNormalizedSpeedFromMoveMode(const Actor* apActor, bool a, bool b)
 float Actor_GetNormalizedAcceleration(const Actor* apActor);
 float Actor_GetNormalizedDeceleration(const Actor* apActor);
 float Actor_GetNormalizedAngleAcceleration(const Actor* apActor);
-template<class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* m_pObject;
-};
 bool Actor_GetRider(const Actor* apActor, NiPointer<Actor>& arRider);
 void Actor_GetActorHandle(Actor* apActor, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >* aphOut);
 BSPathingLockData* PathingLockData_ctor_BSPointerHandle(void* apMemory, const unsigned int* aphRef, bool abAllActors);
@@ -443,7 +432,7 @@ void ActorMover::BuildRequest(Actor* apActor, const BSTSmartPointer<BSPathingReq
     if (TestBoolFlag(apActor->uiFlags, 1)) {
         NiPointer<Actor> sprider;
         if (Actor_GetRider(apActor, sprider))
-            aspRequest->SetActorAvoidanceParametersIgnoreOneActor(sprider.m_pObject->iFormID);
+            aspRequest->SetActorAvoidanceParametersIgnoreOneActor(sprider->iFormID);
         else
             aspRequest->SetActorAvoidanceParametersAllActors();
     } else {

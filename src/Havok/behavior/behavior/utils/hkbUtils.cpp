@@ -164,7 +164,7 @@ uint64_t hkMapBase_dtor_uint64(uint64_t);
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-uint64_t hkbUtils_collectNodesLeafFirst(uint64_t rootNode, uint64_t behavior, uint64_t flags, uint64_t nodeInfo)
+void hkbUtils_collectNodesLeafFirst(uint64_t rootNode, uint64_t behavior, uint64_t flags, uint64_t nodeInfo)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -177,8 +177,7 @@ uint64_t hkbUtils_collectNodesLeafFirst(uint64_t rootNode, uint64_t behavior, ui
     nodeToIndexMap.value2 = 0;
     hkbUtils_collectNodesLeafFirstInternal(rootNode, behavior, flags, nodeInfo, reinterpret_cast<uintptr_t>(&nodeToIndexMap));
     hkMapBase_clearAndDeallocate_uint64(reinterpret_cast<uintptr_t>(&nodeToIndexMap), reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc));
-    const uint64_t callResult3 = hkMapBase_dtor_uint64(reinterpret_cast<uintptr_t>(&nodeToIndexMap));
-    return callResult3;
+    hkMapBase_dtor_uint64(reinterpret_cast<uintptr_t>(&nodeToIndexMap));
 }
 }   // namespace ns_hkbUtils_collectNodesLeafFirst
 

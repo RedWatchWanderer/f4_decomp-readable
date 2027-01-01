@@ -293,13 +293,6 @@ void* hkPointerMap_unsigned_int_int_hkContainerHeapAllocator_ctor(void* apArg1)
 
 // @f4 0x141ffc9e0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkFindUniquePositionsUtil_Entry_expandOne {
-
-class hkArrayUtil
-{
-public:
-	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-
 namespace hkFindUniquePositionsUtil
 {
 	struct Entry
@@ -307,31 +300,8 @@ namespace hkFindUniquePositionsUtil
 		char m_pad[8];
 	};
 }
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	T& _expandOne(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x141ffc9e0
-template <typename T>
-T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
-{
-	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
-		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-	T& ref = m_data[m_size];
-	++m_size;
-	return ref;
-}
-
-template class hkArrayBase<hkFindUniquePositionsUtil::Entry>;
 }   // namespace ns_hkArrayBase_hkFindUniquePositionsUtil_Entry_expandOne
+template ns_hkArrayBase_hkFindUniquePositionsUtil_Entry_expandOne::hkFindUniquePositionsUtil::Entry& hkArrayBase<ns_hkArrayBase_hkFindUniquePositionsUtil_Entry_expandOne::hkFindUniquePositionsUtil::Entry>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141ffca30  Havok/common/base/container/array/hkarray.inl:76
 struct HashSlot;
@@ -370,60 +340,16 @@ LocalHashSlot* hkArrayBase_hkFindUniquePositionsUtil_Entry_reserve(LocalHashTabl
 
 // @f4 0x141ffcab0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkFindUniquePositionsUtil {
-struct QwordArray;
-
-struct hkArray_hkFindUniquePositionsUtil_Entry {
-    uint64_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct Entry {
+    uint64_t f[1];   // size 0x8
 };
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
-
-uint64_t* hkArray_expandOne_hkFindUniquePositionsUtil(hkArray_hkFindUniquePositionsUtil_Entry* array)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 8);
-
-    uint64_t* slot = &array->m_data[array->m_size];
-    array->m_size++;
-    return slot;
-}
 }   // namespace ns_hkArray_expandOne_hkFindUniquePositionsUtil
+template ns_hkArray_expandOne_hkFindUniquePositionsUtil::Entry& hkArray<ns_hkArray_expandOne_hkFindUniquePositionsUtil::Entry, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x141ffcba0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkFindUniquePositionsUtil_Entry_hkContainerHeapAllocator_reserve {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
+struct Entry {
     uint8_t unk00[8];
 };
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n);
-};
-
-// src: PC_PDB_2019 0x141ffcba0
-template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
 }   // namespace ns_hkArray_hkFindUniquePositionsUtil_Entry_hkContainerHeapAllocator_reserve
+template hkResult hkArray<ns_hkArray_hkFindUniquePositionsUtil_Entry_hkContainerHeapAllocator_reserve::Entry, hkContainerHeapAllocator>::reserve(int);

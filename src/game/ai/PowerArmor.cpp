@@ -1,4 +1,6 @@
 // Functions of game/ai/PowerArmor in the original source (src: PDB 1.10.155).
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -100,6 +102,8 @@
 #include "layout/BSTSmartPointer_BipedAnim.h"
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/TESObjectARMO.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -2122,7 +2126,7 @@ int PowerArmor_lambda_e1854635_operator_call(__int64 self, __int64 arEquippedIte
     unsigned char ok2;
     __int64 f8;
     __int64 framePtr;
-    int uistackcount;
+    unsigned int uistackcount;
     __int64 f16;
     __int64 armorAddr;
     __int64 countAddr;
@@ -2221,10 +2225,10 @@ struct LinkOwner {
 };
 
 // src: reasoned name. Computes the owner's value and applies it to its linked object.
-void* PowerArmor_InitializePowerArmorRaceExtra(LinkOwner* owner)
+void PowerArmor_InitializePowerArmorRaceExtra(LinkOwner* owner)
 {
     ComputedValue* praceToBecome = PowerArmor_GetPowerArmorRace(owner);
-    return ExtraDataList_SetPowerArmorRace(owner->spExtraList, praceToBecome);
+    ExtraDataList_SetPowerArmorRace(owner->spExtraList, praceToBecome);
 }
 
 // @f4 0x1409d1400  game/ai/PowerArmor.cpp:448
@@ -3274,15 +3278,6 @@ public:
     Actor* AsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : nullptr; }
 };
 
-// A reference-counted pointer.  src: PC_PDB_2019 (NiPointer)
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // Sent when a reference leaves a trigger.  src: PC_PDB_2019 (TESTriggerLeaveEvent)
 struct TESTriggerLeaveEvent {
@@ -3307,8 +3302,8 @@ public:
 // src: PC_PDB_2019 0x1409d2910
 BSEventNotifyControl EventHandler::ProcessEvent(const TESTriggerLeaveEvent& arEvent, BSTEventSource<TESTriggerLeaveEvent>*)
 {
-    TESObjectREFR* pTrigger = arEvent.hTrigger.get();
-    if (pTrigger && arEvent.hActionRef.get() && pTrigger->HasKeyword(PowerArmor_GetPreventExitTriggerKeyword(), nullptr)
+    TESObjectREFR* pTrigger = arEvent.hTrigger.getPtr();
+    if (pTrigger && arEvent.hActionRef.getPtr() && pTrigger->HasKeyword(PowerArmor_GetPreventExitTriggerKeyword(), nullptr)
         && arEvent.hActionRef->AsActor() && QActorInPowerArmor(*arEvent.hActionRef->AsActor())) {
         arEvent.hActionRef->pExtraList->SetCanExitPowerArmor(true);
     }
@@ -12568,13 +12563,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    unsigned char pad08[0x12];
-    unsigned char formType;  // 0x1a
-};
-
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {
 public:
@@ -12610,7 +12598,7 @@ struct FindFrameArmorFunctor
         for (BSTArray<TESForm*, BSTArrayHeapAllocator>::const_iterator it = pItems->begin(), itEnd = pItems->end(); it != itEnd; ++it)
         {
             TESForm* pItem = *it;
-            if (pItem->formType == 0x1d && static_cast<TESObjectARMO*>(pItem)->keywordForm.HasKeyword(apKeyword, 0))
+            if (pItem->cFormType == 0x1d && static_cast<TESObjectARMO*>(pItem)->keywordForm.HasKeyword(apKeyword, 0))
             {
                 bFound = true;
                 break;
@@ -13963,10 +13951,8 @@ struct BGSInventoryItem {
 BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_9e61a92d(BGSInventoryItem* apItem, const LocalLambda& arFunctor)
 {
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    Stack* pstack = apItem->spStackData;
-    while (eResult == BSContainer::Continue && pstack) {
+    for (Stack* pstack = apItem->spStackData; eResult == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
         eResult = arFunctor(*pstack);
-        pstack = pstack->spNextStack;
     }
     return eResult;
 }
@@ -14856,62 +14842,11 @@ LoadWatcher_scalar_deleting_dtor::LoadWatcher_scalar_deleting_dtor(int flag)
 }
 
 // @f4 0x1409dc9f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_Add {
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_TESObjectARMO_BSScrapArrayAllocator_Add(ScrapArray* array, void** aValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<TESObjectARMO*, BSScrapArrayAllocator>::Add(TESObjectARMO* const&);
 
 // @f4 0x1409dca50  bscore/BSTArray.inl:602
-namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_PowerArmor {
-struct Object;
-struct Arg1;
-struct Elem2_8;
-
-struct Object
-{
-	BSScrapArrayAllocator k0;
-	BSTArrayBase k18;
-};
-
-struct Arg1
-{
-	unsigned __int64 u0;
-};
-
-struct Elem2_8
-{
-	unsigned __int64 u0;
-};
-
-unsigned int BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_PowerArmor(Object* apThis, Arg1* amValue)
-{
-	unsigned int capacity2 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
-	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
-	if (v1)
-	{
-	v1->u0 = amValue->u0;
-	}
-	return iindex;
-}
-}   // namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_PowerArmor
+namespace BGSMod { namespace Attachment { class Mod; } }
+template unsigned int BSTArray<BGSMod::Attachment::Mod const*, BSScrapArrayAllocator>::Add(const BGSMod::Attachment::Mod*&&);
 
 // @f4 0x1409dcab0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add {
@@ -14950,88 +14885,16 @@ extern "C" uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add(LocalBST
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add
 
 // @f4 0x1409dcb30  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_AddUninitialized {
-// A BSTArray of pointer-sized items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapPointerArray : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSScrapArray<T*>::AddUninitialized, one instance of the template). Makes room for one more
-// item through the scrap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_TESObjectARMO_BSScrapArrayAllocator_AddUninitialized(ScrapPointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<TESObjectARMO*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1409dcb70  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_TESObjectARMO {
-// A BSTArray of 0x10-byte items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapArray10 : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSScrapArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x10-byte item through the scrap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_TESObjectARMO(ScrapArray10* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x10);
-}
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectARMO
+template unsigned int BSTArray<BSTTuple<TESObjectARMO*,unsigned int>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1409dcbb0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_TESObjectARMO_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_TESObjectARMO_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_Clear
+template void BSTArray<TESObjectARMO*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1409dcbe0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_Clear
+template void BSTArray<BSTTuple<TESObjectARMO*,unsigned int>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1409dcc40  shared/tesforms/world/BGSLoadedReferenceCollection.h:55
 namespace ns_LoadedReferenceMap_GetCount {
@@ -15076,82 +14939,21 @@ unsigned int LoadedReferenceMap::GetCount()
 }   // namespace ns_LoadedReferenceMap_GetCount
 
 // @f4 0x1409dcc80  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_TESForm_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_TESForm_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_TESForm_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_TESForm_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<TESForm*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1409dccc0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_TESObjectARMO_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_TESObjectARMO_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<TESObjectARMO*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1409dcd00  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_TESObjectARMO {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_TESObjectARMO(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_TESObjectARMO(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
-}   // namespace ns_BSTArray_InitialReserve_TESObjectARMO
+template bool BSTArray<BSTTuple<TESObjectARMO*,unsigned int>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1409dcd40  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_InitialReserve {
-// BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_InitialReserve: reserves storage for a 16-byte-element BSTArray by allocating
-// through a temporary allocator functor.  src: reasoned from the vtable store.
-
-extern "C" void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator,
-                              uint32_t count, uint32_t itemSize);
-
-void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_InitialReserve(BSTArrayHeapAllocator* p, uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(p);
-    BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(p + 1), functor, aiReserveSize, 0x10);
-}
+struct BGSInventoryItem {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_InitialReserve::BGSInventoryItem, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1409dcd80  game/ai/PowerArmor.cpp:149
 namespace ns_LoadWatcher_ProcessEvent {
@@ -15317,53 +15119,17 @@ void FindPowerArmorUnwearablesConditionFunctor::FindPowerArmorUnwearablesConditi
 }   // namespace ns_FindPowerArmorUnwearablesConditionFunctor_QueueAllFound
 
 // @f4 0x1409dcfa0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_float_BSScrapArrayAllocator_SetSize {
-class ScrapHeap;
-
-// BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Reallocate(BSScrapArrayAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<float, BSScrapArrayAllocator>
-struct FloatArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool FloatArrayScrap::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 4  /* sizeof(float) */);
-        } else {
-            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(float) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_float_BSScrapArrayAllocator_SetSize
+template bool BSTArray<float, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x1409dd040  game/ai/PowerArmor.cpp:2124
 namespace ns_FindPowerArmorUnwearablesConditionFunctor_UnequipAllFound {
 void* BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f1c3714a(void* part, void** object);
 
 // src: reasoned; BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f1c3714a on the +0x10 part with the address of a copy of the object pointer. Name unknown.
-void* FindPowerArmorUnwearablesConditionFunctor_UnequipAllFound(char* object)
+void FindPowerArmorUnwearablesConditionFunctor_UnequipAllFound(char* object)
 {
     void* self = object;
-    return BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f1c3714a(object + 0x10, &self);
+    BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f1c3714a(object + 0x10, &self);
 }
 }   // namespace ns_FindPowerArmorUnwearablesConditionFunctor_UnequipAllFound
 
@@ -15384,126 +15150,30 @@ struct Stack {
 // The extra-data removal this functor tails into.
 bool ExtraDataList_RemoveLevelItemExtra(ExtraDataList*);
 
-bool RemoveLeveledExtraFunctor_WriteDataImpl(void* a, void* b, Stack* arStack) {
-    return ExtraDataList_RemoveLevelItemExtra(arStack->spExtra);
+void RemoveLeveledExtraFunctor_WriteDataImpl(void* a, void* b, Stack* arStack) {
+    ExtraDataList_RemoveLevelItemExtra(arStack->spExtra);
 }
 }   // namespace ns_RemoveLeveledExtraFunctor_WriteDataImpl
 
 // @f4 0x1409dd070  bscore/BSTArray.inl:286
-
-extern "C" uint64_t* BSTArray_TESObjectARMO_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
-{
-    SourceStruct* pSelf = self;
-    uint32_t* pUnk18 = (uint32_t*)((uint8_t*)pSelf + 0x18);
-
-    if (*pUnk18 == 0)
-    {
-        *dest = 0;
-    }
-    else
-    {
-        uint64_t* pUnk08 = (uint64_t*)((uint8_t*)pSelf + 0x8);
-        uint64_t val = *pUnk08;
-        *dest = val;
-    }
-    return dest;
-}
+template BSTArrayIterator<TESObjectARMO*> BSTArray<TESObjectARMO*, BSScrapArrayAllocator>::begin();
 
 // @f4 0x1409dd090  bscore/BSTArray.inl:286
-
-extern "C" uint64_t* BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
-{
-    SourceStruct* pSelf = self;
-    uint32_t* pUnk18 = (uint32_t*)((uint8_t*)pSelf + 0x18);
-
-    if (*pUnk18 == 0)
-    {
-        *dest = 0;
-    }
-    else
-    {
-        uint64_t* pUnk08 = (uint64_t*)((uint8_t*)pSelf + 0x8);
-        uint64_t val = *pUnk08;
-        *dest = val;
-    }
-    return dest;
-}
+template BSTArrayIterator<BSTTuple<TESObjectARMO*,unsigned int>> BSTArray<BSTTuple<TESObjectARMO*,unsigned int>, BSScrapArrayAllocator>::begin();
 
 // @f4 0x1409dd0b0  bscore/BSTArray.inl:276
 namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_begin {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_Explosion_ExplodedLimb {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
+struct ExplodedLimb {
+    uint64_t f[3];   // size 0x18
 };
-
-void* BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_begin(BSTArray_Explosion_ExplodedLimb* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
 }   // namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_begin
+template BSTArrayConstIterator<ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_begin::ExplodedLimb> BSTArray<ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_begin::ExplodedLimb, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x1409dd0d0  bscore/BSTArray.inl:308
-// Private stand-in type for BSTArray_TESObjectARMO_BSScrapArrayAllocator_end (Q5 debt until shared headers land).
-struct Container {
-    char pad0000[8];
-    void** pBuffer;              // 0x08
-    char pad0010[8];
-    unsigned int iSize;        // 0x18
-};
-
-// Copies a pointer to the selected element slot (or null when the container
-// is empty) into the caller's slot, and returns that slot.
-void** BSTArray_TESObjectARMO_BSScrapArrayAllocator_end(Container* self, void** out)
-{
-    if (self->iSize == 0) {
-        *out = NULL;
-        return out;
-    }
-
-    *out = self->pBuffer + self->iSize;
-    return out;
-}
+template BSTArrayIterator<TESObjectARMO*> BSTArray<TESObjectARMO*, BSScrapArrayAllocator>::end();
 
 // @f4 0x1409dd100  bscore/BSTArray.inl:308
-// 16-byte array element.
-struct PairEntry
-{
-    uint64_t First;
-    uint64_t second;
-};
-
-// Iterator over the entries.
-struct PairIterator
-{
-    PairIterator(PairEntry* entry) : entry(entry) {}
-
-    PairEntry* entry;
-};
-
-// Array of entries held after a header.
-struct PairArray
-{
-    uint64_t pScrapHeap;
-    PairEntry* data;  // 0x08
-    uint32_t uiAllocSize;
-    uint32_t pad14;
-    uint32_t iSize;    // 0x18
-
-    PairIterator BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_end() const;
-};
-
-// Returns the end iterator; an empty array yields a null one.
-PairIterator PairArray::BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_end() const
-{
-    return PairIterator(iSize == 0 ? 0 : data + iSize);
-}
+template BSTArrayIterator<BSTTuple<TESObjectARMO*,unsigned int>> BSTArray<BSTTuple<TESObjectARMO*,unsigned int>, BSScrapArrayAllocator>::end();
 
 // @f4 0x1409dd130  bscore/BSTArray.inl:297
 extern "C" uint64_t* BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
@@ -15533,7 +15203,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pow
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -15542,7 +15212,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerA
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor
 
@@ -15710,7 +15380,7 @@ void atexit_PowerArmor_bPreloadPAEnter();                    // atexit destructo
 
 
 // Registers the power-armor preload-enter setting with the INI collection. // src: PDB 1.10.155
-__int64 init_PowerArmor_bPreloadPAEnter()
+void init_PowerArmor_bPreloadPAEnter()
 {
     int savedGuard = etMemContextS;
     etMemContextS = 99;
@@ -15722,7 +15392,7 @@ __int64 init_PowerArmor_bPreloadPAEnter()
 
     etMemContextS = savedGuard;
 
-    return atexit_atonexit((__int64)atexit_PowerArmor_bPreloadPAEnter);
+    atexit_atonexit((__int64)atexit_PowerArmor_bPreloadPAEnter);
 }
 }   // namespace ns_init_PowerArmor_bPreloadPAEnter
 
@@ -15755,10 +15425,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_PowerArmor {
 extern float fHk2BSScaleSC_PowerArmor;
 extern float fBS2HkScaleSC_PowerArmor;
 
-float init_bhkConvert_fBS2HkScaleSC_PowerArmor()
+void init_bhkConvert_fBS2HkScaleSC_PowerArmor()
 {
     fBS2HkScaleSC_PowerArmor = 1.0f / fHk2BSScaleSC_PowerArmor;
-    return 1.0f / fHk2BSScaleSC_PowerArmor;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PowerArmor
 
@@ -15930,12 +15599,11 @@ extern void* PowerArmor_EventHandlerInstance;
 extern void* PowerArmor_EventHandlerInstance_at_8;
 extern void* PowerArmor_EventHandlerInstance_at_10;
 
-void* atexit_PowerArmor_EventHandlerInstance()
+void atexit_PowerArmor_EventHandlerInstance()
 {
     PowerArmor_EventHandlerInstance_at_10 = BSTEventSink_TESTriggerLeaveEvent_vftable;
     PowerArmor_EventHandlerInstance_at_8 = BSTEventSink_TESTriggerEnterEvent_vftable;
     PowerArmor_EventHandlerInstance = BSTEventSink_TESHitEvent_vftable;
-    return BSTEventSink_TESHitEvent_vftable;
 }
 }   // namespace ns_atexit_PowerArmor_EventHandlerInstance
 

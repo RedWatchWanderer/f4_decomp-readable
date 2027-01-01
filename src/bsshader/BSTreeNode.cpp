@@ -1,4 +1,6 @@
 // Functions of bsshader/BSTreeNode in the original source (src: PDB 1.10.155).
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -22,6 +24,7 @@
 #include "types/BSFadeNode.h"
 #include "enums/BSVisit.h"
 #include "shared/NiBinaryStream.h"
+#include "BSTArray.inl"
 
 // @f4 0x1427d3cc0  bsshader/BSTreeNode.cpp:288
 namespace ns_BSTreeNode_CreateClone {
@@ -702,7 +705,7 @@ struct BSTreeNode {
     char pad00[0x1f0];
     char kTrunkBones[0x18];   // 1F0
     char second[1];     // 208
-    void* FindBones(NiAVObject* target);
+    void FindBones(NiAVObject* target);
 };
 struct Pair {
     void* rTrunkBones;
@@ -711,12 +714,12 @@ struct Pair {
 void* BSVisit_TraverseScenegraphAVObjects_DoFindBones(void* target, Pair* pair);
 
 // Calls BSVisit_TraverseScenegraphAVObjects_DoFindBones for the target with the object's two members at +0x1f0 and +0x208.
-void* BSTreeNode::FindBones(NiAVObject* apAVObj)
+void BSTreeNode::FindBones(NiAVObject* apAVObj)
 {
     Pair findBonesFunctor;
     findBonesFunctor.rTrunkBones = kTrunkBones;
     findBonesFunctor.rBranchBones = second;
-    return BSVisit_TraverseScenegraphAVObjects_DoFindBones(apAVObj, &findBonesFunctor);
+    BSVisit_TraverseScenegraphAVObjects_DoFindBones(apAVObj, &findBonesFunctor);
 }
 }   // namespace ns_BSTreeNode_FindBones
 
@@ -1070,24 +1073,7 @@ const NiRTTI* BSTreeNode::GetRTTI() const
 }
 
 // @f4 0x1427d4cf0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_NiAVObject_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_NiAVObject_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<NiAVObject*, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1427d4d30  bsshader/BSTreeNode.h:65
 namespace ns_BSTreeNode_IsTreeNode {
@@ -1100,15 +1086,7 @@ BSTreeNode* BSTreeNode_IsTreeNode(BSTreeNode* self)
 }   // namespace ns_BSTreeNode_IsTreeNode
 
 // @f4 0x1427d4d40  bscore/BSTArray.inl:492
-struct Object {
-    void** pBuffer;
-};
-
-// Stores *value into entry index.
-void BSTArray_NiAVObject_BSTArrayHeapAllocator_SetAt(Object* object, uint32_t index, void* const* value)
-{
-    object->pBuffer[index] = *value;
-}
+template void BSTArray<NiAVObject*, BSTArrayHeapAllocator>::SetAt(unsigned int, NiAVObject* const&);
 
 // @f4 0x1427d4d50  bsshader/BSFadeNode.h:279
 
@@ -1123,38 +1101,10 @@ void BSFadeNode::SetMeshLODUseBoundScale(bool abTF)
 }
 
 // @f4 0x1427d4d80  bscore/BSTArray.inl:276
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct Source {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BSTreeNode(Source* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
+template BSTArrayConstIterator<NiAVObject*> BSTArray<NiAVObject*, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x1427d4da0  bscore/BSTArray.inl:297
-extern "C" uint64_t* BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BSTreeNode(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+template BSTArrayConstIterator<NiAVObject*> BSTArray<NiAVObject*, BSTArrayHeapAllocator>::end() const;
 
 // @f4 0x142b4ad60  bsshader/BSTreeNode.cpp:17
 namespace ns_init_BSTreeNode_ms_RTTI {

@@ -24,12 +24,8 @@ extern "C" void* NiStaticDataManager_ms_apfnShutdownFunctions[];
 
 extern "C" void NiStaticDataManager_Shutdown()
 {
-    uint32_t ui = 0;
-    if (NiStaticDataManager_ms_uiNumLibraries > 0) {
-        do {
-            reinterpret_cast<void(*)()>(NiStaticDataManager_ms_apfnShutdownFunctions[ui])();
-            ++ui;
-        } while (ui < NiStaticDataManager_ms_uiNumLibraries);
+    for (uint32_t ui = 0; ui < NiStaticDataManager_ms_uiNumLibraries; ++ui) {
+        reinterpret_cast<void(*)()>(NiStaticDataManager_ms_apfnShutdownFunctions[ui])();
     }
     void* fn = NiStaticDataManager_ms_pfnRootShutdownFunction;
     if (fn != nullptr) {

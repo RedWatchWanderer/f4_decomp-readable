@@ -1173,7 +1173,7 @@ static int32_t GetCount(StackFrame* stack)
 
 void BSScript_NativeFunction1_MarshallAndDispatch_IngredientItem(BSScript_NativeFunction1_IngredientItem_void_unsigned_int* self, void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t p1 = GetCount(arStackFrame);
+    unsigned int p1 = GetCount(arStackFrame);
     BSScript_NativeFunction1_StubHandler_CallStub_IngredientItem(arSelf, self->pStub, p1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_IngredientItem

@@ -250,7 +250,7 @@ extern "C" void HeadPart_HideShowHair(NiAVObject* apObj, uint32_t auiObjectNumbe
         return;
     }
     void* obj = reinterpret_cast<BSGeometry*>(apObj)->IsGeometry();
-    void* pseg = reinterpret_cast<BSGeometry*>(obj)->GetSegmentData();
+    BSGeometrySegmentData* pseg = reinterpret_cast<BSGeometry*>(obj)->GetSegmentData();
     bool bsubSegmentsFound = false;
     if (pseg != nullptr) {
         uint32_t uiuserIndex = auiObjectNumber + 0x1e;
@@ -1557,7 +1557,7 @@ struct TESNPC {
 
 extern "C" bool TESNPC_GetRootBehaviorGraphName(TESNPC* self, void* arOutFileName)
 {
-    void* prace = self->pFormRace;
+    TESRace* prace = self->pFormRace;
     if (prace != nullptr) {
         uint32_t v = TESActorBase_GetSex(self);
         if (TESNPC_GetRootBehaviorGraphName_TESRace(prace, v, arOutFileName, 0)) {
@@ -2701,7 +2701,7 @@ void TESNPC_StoreUniqueActor(__int64 apActor)
     unsigned int v1085;
     unsigned char tESNPC2;
     __int64 v1099;
-    __int64 pprevActor;
+    Actor* pprevActor;
     originalObjectReference = (__int64)TESObjectREFR_GetOriginalObjectReference();
     v1015 = (__int64)((__int64)UniqueActorLock);
     v1016 = (__int64)(originalObjectReference);
@@ -4816,7 +4816,7 @@ bool TESNPC_GetFaceCustomizationTextureFileName(TESNPC* face, char* apFileName, 
     if (pownerFile)
     {
         const char* pmpfileName = pownerFile->Filename();
-        const uint32_t formIDMask = TESFile_GetSmallFile(pownerFile) ? 0xfff : 0xffffff;
+        const int formIDMask = TESFile_GetSmallFile(pownerFile) ? 0xfff : 0xffffff;
         switch (auiTexType)
         {
         case 0:
@@ -6211,7 +6211,7 @@ extern "C" void* TESNPC_GetObjectVoiceType(TESNPC* self)
     if (pretvoice != nullptr) {
         return pretvoice;
     }
-    void* prace = self->pFormRace;
+    TESRace* prace = self->pFormRace;
     if (prace != nullptr) {
         int sex = TESActorBase_GetSex(self);
         pretvoice = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(prace) + static_cast<int64_t>(sex) * 8 + 0x368);
@@ -9182,10 +9182,10 @@ extern "C" void TESNPC_IntegrityCheckForPackFormLists(TESNPC* self, void** out, 
         return;
     }
     uint32_t id = *reinterpret_cast<uint32_t*>(out);
-    int32_t uitempint = static_cast<int32_t>(id);
+    unsigned int uitempint = id;
     void* a = TESForm_GetFile(self, -1);
     TESForm_AddCompileIndex(&uitempint, a);
-    TESForm* pform = TESForm_GetFormByNumericID(static_cast<uint32_t>(uitempint));
+    TESForm* pform = TESForm_GetFormByNumericID(uitempint);
     if (pform != nullptr && pform->cFormType == 0x5E) {
         *out = pform;
         return;
@@ -10600,17 +10600,16 @@ int Object3::TESNPC_lambda_eff6b177_operator_call(NiObject* apArg2)
             {
                 tmp4 = 0;
                 result4 = BSGraphics_Utility_ApplyExtraDataRemapBones(pcustomTriShape, &tmp4);
-                if (result4 == 0)
+                if (result4 != 0)
                 {
-                    goto L_116;
+                    if (tmp4 != 0)
+                    {
+                        auto t1 = pcustomTriShape->spSkinInstance;
+                        result5 = TESNPC_ScaleSkinBones_BSSkin(t1, this->apBoneScaleMap->m0, 0, 0);
+                    }
+                    result6 = BSGraphics_Utility_BakeSkinningToSkinnedGeometry(ptriShape, pcustomTriShape, result3);
+                    value15 = result3;
                 }
-                if (tmp4 != 0)
-                {
-                    auto t1 = pcustomTriShape->spSkinInstance;
-                    result5 = TESNPC_ScaleSkinBones_BSSkin(t1, this->apBoneScaleMap->m0, 0, 0);
-                }
-                result6 = BSGraphics_Utility_BakeSkinningToSkinnedGeometry(ptriShape, pcustomTriShape, result3);
-                value15 = result3;
             }
             else
             {
@@ -10624,7 +10623,6 @@ int Object3::TESNPC_lambda_eff6b177_operator_call(NiObject* apArg2)
                 result10 = MemoryManager_AutoScrapBuffer_dtor(&tmp4);
                 value15 = value10;
             }
-            L_116: ;
         }
         if (ptriShape)
         {
@@ -12321,8 +12319,7 @@ struct BSStreamer_BaseT_BSStreamer_ScrapAllocator
 extern "C" BSStreamer_BaseT_BSStreamer_ScrapAllocator* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3(BSStreamer_BaseT_BSStreamer_ScrapAllocator* self, const uint8_t* aValue)
 {
     const uint8_t* p = aValue + 2;
-    uint64_t count = 2;
-    do
+    for (uint64_t count = 2; count != 0; --count)
     {
         self->pLoc[0] = p[-2];
         ++self->pLoc;
@@ -12337,8 +12334,7 @@ extern "C" BSStreamer_BaseT_BSStreamer_ScrapAllocator* BSStreamer_BaseT_BSStream
         self->pLoc[0] = p[3];
         ++self->pLoc;
         p += 6;
-        --count;
-    } while (count != 0);
+    }
     return self;
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3
@@ -13704,7 +13700,7 @@ struct BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6 {
 // src: reasoned name (index of the element matching *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6* arObjectArena, const void** arValue)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     void** current = it.current;
@@ -13770,7 +13766,7 @@ struct BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6 {
 // src: reasoned name (index of the element matching *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6* arObjectArena, const void** arValue)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     void** current = it.current;
@@ -17634,8 +17630,7 @@ void BSTScatterTableBase_KillTable_TESNPC_BGSHeadPart(BSTScatterTableBase* self,
 {
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry) {
-        uint32_t uisize = self->uiSize;
-        while (uisize--) {
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = nullptr;
@@ -17727,17 +17722,13 @@ void BSTScatterTableBase_KillTable_BODY_MORPH_REGION(BSTScatterTableBase* contai
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -19318,7 +19309,7 @@ void BSSimpleList_TESNPC_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_TESNPC_dtor
 
@@ -19729,8 +19720,7 @@ void BSTScatterTableBase_dtor_TESNPC_BGSHeadPart(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESNPC_BGSHeadPart(entry, &entry->owner);
                 entry->data = 0;
@@ -19860,8 +19850,7 @@ void BSTScatterTableBase_dtor_BODY_MORPH_REGION(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {

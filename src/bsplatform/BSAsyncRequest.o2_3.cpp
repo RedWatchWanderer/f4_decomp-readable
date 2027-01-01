@@ -1,4 +1,5 @@
 // Functions of bsplatform/BSAsyncRequest in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define _VARIADIC_MAX 10
 #include "f4_common.h"
 #include <stdint.h>
@@ -8,6 +9,7 @@
 #include <bitset>
 #include "shared/DynamicMemoryManagementPol.h"
 #include "types/BSStorage.h"
+#include "BSFixedString.h"
 
 // @f4 0x1425e6000  bsplatform/BSAsyncRequest.cpp:69
 namespace ns_BSPlatform_BSUploadRequest_operator_assign {
@@ -162,16 +164,6 @@ public:
     uint16_t sMaxLen;
 };
 
-// src: PDB 1.10.155
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    const void* pData;
-};
 
 namespace bnet
 {
@@ -405,11 +397,6 @@ struct Sub_bnet_AsyncOperationProxy_ctor {
     Sub_bnet_AsyncOperationProxy_ctor(const Sub_bnet_AsyncOperationProxy_ctor& o);
     ~Sub_bnet_AsyncOperationProxy_ctor();
 };
-class BSFixedString {
-public:
-    BSFixedString(BSFixedString&& o);
-    void* pStr;
-};
 namespace BSPlatform {
 enum BNetResult { BNET_SUCCESS };
 class BSAsyncRequestBase {
@@ -447,11 +434,6 @@ struct Sub_bnet_AsyncOperationProxy_ctor {
     Sub_bnet_AsyncOperationProxy_ctor(const Sub_bnet_AsyncOperationProxy_ctor& o);
     ~Sub_bnet_AsyncOperationProxy_ctor();
 };
-class BSFixedString {
-public:
-    BSFixedString(BSFixedString&& o);
-    void* pStr;
-};
 namespace BSPlatform {
 enum BNetResult { BNET_SUCCESS };
 class BSAsyncRequestBase {
@@ -478,9 +460,6 @@ template class BSAsyncRequest<std::function<void(BNetResult, unsigned __int64, c
 
 // @f4 0x1425e65b0  bsplatform/BSAsyncRequest.h:63
 namespace ns_BSPlatform_BSAsyncRequestBase_ctor {
-// BSPlatform::BSAsyncRequestBase's move constructor: moves the bnet operation proxy and the name, copies the rest.
-// src: the class and constructor names are from the shared map; member names are reasoned.
-class BSFixedString { public: BSFixedString(); BSFixedString(BSFixedString&& other); ~BSFixedString(); const char* pData; };
 template <class T> inline T&& LocalMove(T& v) { return static_cast<T&&>(v); }
 namespace bnet {
 class bnet_AsyncOperationProxy_ctor_ {

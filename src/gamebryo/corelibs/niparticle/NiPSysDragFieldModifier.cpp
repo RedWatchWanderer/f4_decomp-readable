@@ -409,12 +409,6 @@ extern "C" const float NiPoint3_ZERO;
 extern "C" const float NiPoint3_ZERO_y;
 extern "C" const float NiPoint3_ZERO_z;
 
-// A three-component vector.  src: reasoned name
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 // Scales the vector.  src: reasoned name
 inline NiPoint3 operator*(const NiPoint3& value, float scale)

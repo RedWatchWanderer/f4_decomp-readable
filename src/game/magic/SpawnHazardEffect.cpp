@@ -32,6 +32,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/NiPointer_ActorCause.h"
+#include "NiPointer.h"
 
 // @f4 0x140d57540  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SpawnHazardEffect_lambda_3917b636_operator_call {
@@ -503,14 +504,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
 class TESFileArray;
 class TESForm {
 public:
@@ -829,10 +822,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SpawnHazardEffect()
 extern float fHk2BSScaleSC_SpawnHazardEffect;
 extern float fBS2HkScaleSC_SpawnHazardEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_SpawnHazardEffect()
+void init_bhkConvert_fBS2HkScaleSC_SpawnHazardEffect()
 {
     fBS2HkScaleSC_SpawnHazardEffect = 1.0f / fHk2BSScaleSC_SpawnHazardEffect;
-    return 1.0f / fHk2BSScaleSC_SpawnHazardEffect;
 }
 
 // @f4 0x142aa3c80  bspathfinding/MovementDefines.h:247

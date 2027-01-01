@@ -1,4 +1,5 @@
 // Functions of game/ai/TESActionData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "BSTArray.h"
@@ -21,6 +22,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x140f1e6c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESActionData_lambda_3917b636_operator_call {
@@ -363,13 +365,6 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount> class BSTSmartPointer { T* object; };
 namespace BSStringPool { struct Entry; }
 
-class BSFixedString {
-public:
-    BSFixedString& operator=(const BSFixedString& source);
-private:
-    BSStringPool::Entry* entry;
-};
-
 class ActionInput {
 protected:
     virtual ~ActionInput();
@@ -430,7 +425,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActionData() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActionData() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -439,7 +434,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAct
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActionData);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActionData);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActionData
 
@@ -519,10 +514,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESActionData {
 extern float fHk2BSScaleSC_TESActionData;
 extern float fBS2HkScaleSC_TESActionData;
 
-float init_bhkConvert_fBS2HkScaleSC_TESActionData()
+void init_bhkConvert_fBS2HkScaleSC_TESActionData()
 {
     fBS2HkScaleSC_TESActionData = 1.0f / fHk2BSScaleSC_TESActionData;
-    return 1.0f / fHk2BSScaleSC_TESActionData;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESActionData
 

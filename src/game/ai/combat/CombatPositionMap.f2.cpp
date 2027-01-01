@@ -1,36 +1,15 @@
 // Functions of game/ai/combat/CombatPositionMap in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "shared/CombatState.h"
 #include "TESObjectREFR.h"
 #include "types/CombatInventory.h"
+#include "NiPoint3.h"
 
 // @f4 0x1408c1a50  game/ai/combat/CombatPositionMap.cpp:489
 namespace ns_CombatPositionMap_CreateLOF {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 
 namespace CombatMathUtilities {
@@ -52,7 +31,7 @@ struct Segment {
   Segment(const NiPoint3 &from, const NiPoint3 &to) {
     start = from;
     direction = to - from;
-    lengthSquared = direction.LengthSquared();
+    lengthSquared = direction.SqrLength();
   }
 };
 class Capsule {

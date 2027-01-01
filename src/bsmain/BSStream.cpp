@@ -1417,10 +1417,8 @@ void BSNodeReferences_dtor(BSNodeReferences* object)
 {
     object->vtable = &BSNodeReferences_vftable;
 
-    uint16_t index = 0;
-    while (index < object->RefNodeA_m_usSize) {
+    for (uint16_t index = 0; index < object->RefNodeA_m_usSize; ++index) {
         object->RefNodeA_m_pBase[index] = 0;
-        ++index;
     }
 
     (&object->RefNodeA_m_usSize)[0] = 0;

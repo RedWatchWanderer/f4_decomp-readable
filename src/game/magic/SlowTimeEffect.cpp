@@ -683,7 +683,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Slo
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SlowTimeEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SlowTimeEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -692,7 +692,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SlowTi
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SlowTimeEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SlowTimeEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SlowTimeEffect
 
@@ -789,10 +789,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_SlowTimeEffect {
 extern float fHk2BSScaleSC_SlowTimeEffect;
 extern float fBS2HkScaleSC_SlowTimeEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_SlowTimeEffect()
+void init_bhkConvert_fBS2HkScaleSC_SlowTimeEffect()
 {
     fBS2HkScaleSC_SlowTimeEffect = 1.0f / fHk2BSScaleSC_SlowTimeEffect;
-    return 1.0f / fHk2BSScaleSC_SlowTimeEffect;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SlowTimeEffect
 

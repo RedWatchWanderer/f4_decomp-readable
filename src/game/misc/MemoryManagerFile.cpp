@@ -98,7 +98,7 @@ struct Self
 // src: reasoned name — seeks and keeps the high flag bit.
 void MemoryManagerFile_Seek(Self* self, int32_t aiPos)
 {
-    int64_t uipos;
+    unsigned __int64 uipos;
     int result = BSSystemFile_DoSeek(&self->File_uiFlags, aiPos, BSSystemFile::SM_SET, &uipos);
     self->File_uiFlags = (self->File_uiFlags & 0x80000000) | result;
 }

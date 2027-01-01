@@ -251,7 +251,7 @@ struct bhkThreadMemorySource
 void bhkThreadMemorySource::bhkThreadMemorySource_AttemptMergeAndDecommit()
 {
     Guard guard(Lock);
-    uint32_t irow = uiUsedRows;
+    int irow = uiUsedRows;
     char* item = pRowA;
     if (irow)
     {
@@ -1566,15 +1566,17 @@ struct bhkThreadMemorySource {
 extern void* bhkThreadMemorySource_BaseNonRowBlockFree(bhkThreadMemorySource* mgr, uint64_t ptr, uint64_t sz);
 extern void* bhkThreadMemorySource_BaseRowBlockFree(bhkThreadMemorySource* mgr, void* bin, uint64_t ptr);
 
-void* free_block(bhkThreadMemorySource* mgr, uint64_t apPtr, uint64_t ainBytes) {
+void free_block(bhkThreadMemorySource* mgr, uint64_t apPtr, uint64_t ainBytes) {
     if (apPtr < mgr->pBlockPageCommit || apPtr >= mgr->pAddressSpaceEnd) {
-        return bhkThreadMemorySource_BaseNonRowBlockFree(mgr, apPtr, ainBytes);
+        bhkThreadMemorySource_BaseNonRowBlockFree(mgr, apPtr, ainBytes);
+        return;
     }
     int32_t idx = (int32_t)((ainBytes + 0xf) >> 4);
     if (idx < 0x29) {
-        return bhkThreadMemorySource_BaseRowBlockFree(mgr, mgr->pRowA + ((uint64_t)mgr->pSmallRowIndexA[idx] << 5), apPtr);
+        bhkThreadMemorySource_BaseRowBlockFree(mgr, mgr->pRowA + ((uint64_t)mgr->pSmallRowIndexA[idx] << 5), apPtr);
+        return;
     }
-    return bhkThreadMemorySource_BaseRowBlockFree(mgr, mgr->pRowA + ((uint64_t)mgr->pLargeRowIndexA[(int32_t)((ainBytes - 1) >> 10)] << 5), apPtr);
+    bhkThreadMemorySource_BaseRowBlockFree(mgr, mgr->pRowA + ((uint64_t)mgr->pLargeRowIndexA[(int32_t)((ainBytes - 1) >> 10)] << 5), apPtr);
 }
 }   // namespace ns_bhkThreadMemorySource_BaseBlockFree
 

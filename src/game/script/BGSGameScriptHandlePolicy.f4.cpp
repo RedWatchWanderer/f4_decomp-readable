@@ -2881,36 +2881,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObject) {
-        if (m_pObject != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
-
 struct HandleEntry {
     uint32_t uiFlags;
     uint32_t uiPad;
@@ -2932,7 +2902,7 @@ public:
             arspObject = pObj ? static_cast<T*>(pObj) : 0;
             uint32_t uiEntryFlags = rEntry.uiFlags;
             if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge) {
-                if ((static_cast<uint32_t>(arspObject.m_pObject->m_uiRefCount) >> 11) == uiIndex) {
+                if ((static_cast<uint32_t>(arspObject->m_uiRefCount) >> 11) == uiIndex) {
                     return arspObject != 0;
                 }
             }

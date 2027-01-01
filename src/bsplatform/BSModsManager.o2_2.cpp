@@ -1,4 +1,5 @@
 // Functions of bsplatform/BSModsManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define _VARIADIC_MAX 10
 #include "f4_common.h"
 #include <functional>
@@ -103,11 +104,6 @@ struct CallbackBind : public MidCallback {
         pObj = obj;
         pHandler = handler;
     }
-};
-
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -242,11 +238,6 @@ struct CallbackBind : public BaseCallback {
     CallbackBind(void* obj, void (*handler)()) : BaseCallback() {
         vtbl = bnet_CallbackBind_vftable_bnet_std_BSModsManager; pObj = obj; pHandler = handler;
     }
-};
-
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -394,11 +385,6 @@ struct CallbackBind : public MidCallback {
     }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -528,11 +514,6 @@ struct CallbackBind : public BaseCallback {
     CallbackBind(void* obj, void (*handler)()) : BaseCallback() {
         vtbl = bnet_CallbackBind_vftable_bnet_std_BSModsManager; pObj = obj; pHandler = handler;
     }
-};
-
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -666,11 +647,6 @@ struct CallbackBind : public BaseCallback {
     }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -800,11 +776,6 @@ struct CallbackBind : public BaseCallback {
     CallbackBind(void* obj, void (*handler)()) : BaseCallback() {
         vtbl = bnet_CallbackBind_vftable_bnet_std_BSModsManager; pObj = obj; pHandler = handler;
     }
-};
-
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -938,11 +909,6 @@ struct CallbackBind : public BaseCallback {
     }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -1072,11 +1038,6 @@ struct CallbackBind : public BaseCallback {
     CallbackBind(void* obj, void (*handler)()) : BaseCallback() {
         vtbl = bnet_CallbackBind_vftable_bnet_std_BSModsManager; pObj = obj; pHandler = handler;
     }
-};
-
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -1219,11 +1180,6 @@ struct CallbackBind : public BaseCallback {
         pObj = obj;
         pHandler = handler;
     }
-};
-
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -1375,11 +1331,6 @@ struct CallbackBind : public MidCallback {
         pObj = obj;
         pHandler = handler;
     }
-};
-
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -1873,7 +1824,7 @@ bool BSPlatform::BSModsManager::IsValidForCurrentPlatform(const bnet::UgcContent
     bool bValid = false;
     for (const bnet::Platform* it = arContent.kPlatforms.begin(), *itEnd = arContent.kPlatforms.end(); it != itEnd; ++it)
     {
-        const unsigned int platform = *it;
+        const bnet::Platform platform = *it;
         if (platform == bnet_GetCurrentPlatform())
         {
             bValid = true;

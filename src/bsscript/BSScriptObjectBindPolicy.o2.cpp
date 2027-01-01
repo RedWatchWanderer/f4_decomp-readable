@@ -7637,65 +7637,6 @@ void* std_Pop_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey(Entry* sr
 }
 }   // namespace ns_std_Pop_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey
 
-// @f4 0x1426df460
-namespace ns_std_Pop_heap_0_bnet_ElementNode_bnet_ElementNode_lessThanKey {
-// src: reasoned from the array-element move and cleanup calls in the target.
-extern "C" void std_Adjust_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey(void*, long long, long long, void*, bool) throw(...);
-extern "C" void bnet_impl_Array_dtor_ElementNode(void*);
-
-struct Inner {
-    unsigned long long m_first;
-    unsigned long long m_count;
-    unsigned long long m_data;
-    unsigned long long m_end;
-    ~Inner();
-};
-
-struct Outer {
-    unsigned int m_kind;
-    unsigned int m_pad;
-    unsigned long long m_08;
-    unsigned long long m_10;
-    unsigned long long m_18;
-    unsigned long long m_20;
-    Inner m_inner;
-};
-
-void std_Pop_heap_0_bnet_ElementNode_bnet_ElementNode_lessThanKey(Outer* base, Outer* onePast, bool flags)
-{
-    __declspec(align(16)) Outer temp;
-    temp.m_kind = onePast[-1].m_kind;
-    temp.m_08 = onePast[-1].m_08;
-    temp.m_10 = onePast[-1].m_10;
-    temp.m_18 = onePast[-1].m_18;
-    temp.m_20 = onePast[-1].m_20;
-    temp.m_inner.m_first = onePast[-1].m_inner.m_first;
-    temp.m_inner.m_count = onePast[-1].m_inner.m_count;
-    temp.m_inner.m_data = onePast[-1].m_inner.m_data;
-    onePast[-1].m_inner.m_count = 0;
-    onePast[-1].m_inner.m_data = 0;
-    temp.m_inner.m_end = onePast[-1].m_inner.m_end;
-    onePast[-1].m_kind = base->m_kind;
-    onePast[-1].m_08 = base->m_08;
-    onePast[-1].m_10 = base->m_10;
-    onePast[-1].m_18 = base->m_18;
-    onePast[-1].m_20 = base->m_20;
-    onePast[-1].m_inner.m_first = base->m_inner.m_first;
-    onePast[-1].m_inner.m_count = base->m_inner.m_count;
-    onePast[-1].m_inner.m_data = base->m_inner.m_data;
-    base->m_inner.m_count = 0;
-    base->m_inner.m_data = 0;
-    onePast[-1].m_inner.m_end = base->m_inner.m_end;
-    long long index = ((char*)onePast - (char*)base - 0x48) / 0x48;
-    std_Adjust_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey(base, 0, index, &temp, flags);
-}
-
-Inner::~Inner()
-{
-    bnet_impl_Array_dtor_ElementNode(this);
-}
-}   // namespace ns_std_Pop_heap_0_bnet_ElementNode_bnet_ElementNode_lessThanKey
-
 // @f4 0x1426df8c0
 namespace ns_std_Sort_heap_bnet_ElementNode_lessThanKey {
 struct HeapElem { char unk00[0x48]; };
@@ -11015,29 +10956,24 @@ void EntryTable::BSTScatterTableBase_KillTable_BSScript_BoundScript_BSTScatterTa
     BSTScatterTableEntry* pentry = entries;
     if (pentry)
     {
-        uint32_t uisize = capacity;
-        if (uisize)
+        for (uint32_t uisize = capacity; uisize-- != 0;)
         {
-            do
+            if (pentry->pNext)
             {
-                --uisize;
-                if (pentry->pNext)
+                aFunctor(&pentry->key, &pentry->Value);
+                BoundScript* value = pentry->Value;
+                pentry->pNext = 0;
+                if (value && _InterlockedDecrement(&value->uiRefCount) == 0)
                 {
-                    aFunctor(&pentry->key, &pentry->Value);
-                    BoundScript* value = pentry->Value;
-                    pentry->pNext = 0;
-                    if (value && _InterlockedDecrement(&value->uiRefCount) == 0)
-                    {
-                        BSScript_BoundScript_ClearProperties(value);
-                        BSFixedString_dtor(&value->sType);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, value, false);
-                    }
-                    BSFixedString_dtor(&pentry->key);
+                    BSScript_BoundScript_ClearProperties(value);
+                    BSFixedString_dtor(&value->sType);
+                    if (MemoryManager_Instance_uiinitFence != 2)
+                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, value, false);
                 }
-                ++pentry;
-            } while (uisize);
+                BSFixedString_dtor(&pentry->key);
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -11101,18 +11037,14 @@ void BSTScatterTableBase_KillTable_MergedBoundScript(BSTScatterTableBase* map, E
 {
     BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* pentry = map->pTable;
     if (pentry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->value);
-                    pentry->pNext = 0;
-                    BSScript_MergedBoundScript_dtor(&pentry->value);
-                    pentry->Key.~BSFixedString();
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->value);
+                pentry->pNext = 0;
+                BSScript_MergedBoundScript_dtor(&pentry->value);
+                pentry->Key.~BSFixedString();
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(map->pThreadScrapHeap, map->pTable);
@@ -11872,7 +11804,7 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptO
     self->vtable = &BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -12432,7 +12364,7 @@ InitObject* BSTScrapHashMap_ctor_BSFixedString_BoundScript(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -12568,18 +12500,14 @@ void BSTScatterTableBase_dtor_MergedBoundScript(BSTScatterTableBase* map)
 {
     MapEntry* entry = map->pTable;
     if (entry != 0) {
-        uint32_t remaining = map->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->next != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_MergedBoundScript(entry, &entry->value);
-                    entry->next = 0;
-                    BSScript_MergedBoundScript_dtor((ValueHandle*)&entry->value);
-                    BSFixedString_dtor(entry);
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = map->uiSize; remaining-- != 0;) {
+            if (entry->next != 0) {
+                BSTScatterTableKernel_NoOpFunctor_MergedBoundScript(entry, &entry->value);
+                entry->next = 0;
+                BSScript_MergedBoundScript_dtor((ValueHandle*)&entry->value);
+                BSFixedString_dtor(entry);
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(map->pThreadScrapHeap, map->pTable);
         map->uiSize = 0;

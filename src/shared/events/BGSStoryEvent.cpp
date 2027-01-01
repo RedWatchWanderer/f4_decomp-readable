@@ -25,24 +25,19 @@
 struct Object
 {
 	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
+	unsigned __int64 MemberArray[6]; // +0x8
 };
 
 
 Object* BGSStoryEvent_ctor(Object* apThis)
 {
 	apThis->u0 = 0xffffffffffffffff;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
+	apThis->MemberArray[0] = 0;
+	apThis->MemberArray[1] = 0;
+	apThis->MemberArray[2] = 0;
+	apThis->MemberArray[3] = 0;
+	apThis->MemberArray[4] = 0;
+	apThis->MemberArray[5] = 0;
 	return apThis;
 }
 

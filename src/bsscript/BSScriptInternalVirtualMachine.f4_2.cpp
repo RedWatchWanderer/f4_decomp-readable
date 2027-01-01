@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptInternalVirtualMachine in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -6,15 +7,10 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x14275a510  bsscript/BSScriptObjectTypeInfo.h:230
 namespace ns_BSScript_ObjectTypeInfo_ctor {
-class BSFixedString {
-public:
-    const char* pData;
-    BSFixedString(const char*);
-    BSFixedString(const BSFixedString&);
-};
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
@@ -82,13 +78,6 @@ ObjectTypeInfo::ObjectTypeInfo(const BSFixedString& asName)
 namespace ns_BSScript_LinkerProcessor_dtor {
 // BSTArrayBase::~BSTArrayBase (not declared in BSTArray.h yet; called by placeholder).
 void BSTArrayBase_dtor(BSTArrayBase* array);
-
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // A BSTArray that allocates from the thread's scrap heap.
 template <class T>

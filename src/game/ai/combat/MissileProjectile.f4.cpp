@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/MissileProjectile in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -25,6 +27,7 @@
 #include "types/BGSProjectileData.h"
 #include "enums/BGSProjectile_BGSProjectileFlags.h"
 #include "enums/ImpactResult.h"
+#include "NiPoint3.h"
 
 // @f4 0x140fc3220  game/ai/combat/MissileProjectile.cpp:85
 namespace ns_MissileProjectile_ctor_ProjectileLaunchData {
@@ -49,10 +52,6 @@ public:
 struct __declspec(align(16)) NiMatrix3 {
   float rows[3][4];
   NiMatrix3();
-};
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
 };
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 inline NiMatrix3::NiMatrix3() {

@@ -267,7 +267,7 @@ uint32_t BSSystemFile_DoRead(uint32_t* flags, const void* buf, uint64_t size, ui
 uint32_t FileStorage::Write(uint64_t size, const void* buf)
 {
     if (ReadSupported) {
-        uint8_t hitEOF = 0;
+        bool hitEOF = false;
         uint64_t done = 0;
         while (size != 0) {
             if (!FileIsGood || hitEOF)
@@ -276,7 +276,7 @@ uint32_t FileStorage::Write(uint64_t size, const void* buf)
             TheFile_uiFlags = (TheFile_uiFlags & 0x80000000) | r;
             FileIsGood = r == 0;
             if (done == 0)
-                hitEOF = 1;
+                hitEOF = true;
             size -= done;
         }
         if (!FileIsGood || hitEOF)

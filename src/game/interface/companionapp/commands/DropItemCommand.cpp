@@ -463,7 +463,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dro
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DropItemCommand() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DropItemCommand() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -472,7 +472,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DropIt
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DropItemCommand);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DropItemCommand);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DropItemCommand
 
@@ -565,10 +565,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DropItemCommand()
 extern float fHk2BSScaleSC_DropItemCommand;
 extern float fBS2HkScaleSC_DropItemCommand;
 
-float init_bhkConvert_fBS2HkScaleSC_DropItemCommand()
+void init_bhkConvert_fBS2HkScaleSC_DropItemCommand()
 {
     fBS2HkScaleSC_DropItemCommand = 1.0f / fHk2BSScaleSC_DropItemCommand;
-    return 1.0f / fHk2BSScaleSC_DropItemCommand;
 }
 
 // @f4 0x142a75ec0  bspathfinding/MovementDefines.h:247

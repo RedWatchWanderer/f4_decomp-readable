@@ -122,16 +122,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 ValueBuffer* hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage32_scalar_deleting_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 32;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     return buffer;
 }
 }   // namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage32_scalar_deleting_dtor
@@ -151,16 +151,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 ValueBuffer* hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_scalar_deleting_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     return buffer;
 }
 }   // namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_scalar_deleting_dtor
@@ -547,31 +547,11 @@ DefaultTreeStorage6* hkcdStaticTree_DefaultTreeStorage6_scalar_deleting_dtor(Def
 
 // @f4 0x141a60400  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdStaticTree_CodecRaw_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141a60400)
-
-
-struct Elem {
+struct CodecRaw {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkcdStaticTree_CodecRaw_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkcdStaticTree_CodecRaw_clearAndDeallocate::CodecRaw>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141a60470  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_CodecRaw {

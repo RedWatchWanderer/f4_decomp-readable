@@ -345,12 +345,11 @@ struct hkbBlendingTransitionEffect
 };
 
 
-int hkbBlendingTransitionEffect_deactivate(hkbBlendingTransitionEffect* apArg1)
+void hkbBlendingTransitionEffect_deactivate(hkbBlendingTransitionEffect* apArg1)
 {
     apArg1->m_timeRemaining = 0;
     apArg1->m_characterPoseAtBeginningOfTransition_m_size = 0;
     apArg1->m_initializeCharacterPose = 0;
-    return 0;
 }
 }   // namespace ns_hkbBlendingTransitionEffect_deactivate
 

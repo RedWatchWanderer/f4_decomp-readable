@@ -1,4 +1,5 @@
 // Functions of bsanimation/BSSubBehaviorGraphSingleton in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -41,6 +42,7 @@
 #include "layout/BSTArray_BSFixedString_BSTArrayHeapAllocator.h"
 #include "layout/BSTLocklessQueue_PtrMultiProdCons_BSSubBehaviorGraphSingletonData.h"
 #include "layout/hkStringPtr.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1221,14 +1223,12 @@ extern "C" uint32_t Find_hkStringPtr(BSTArray_BSFixedString* arArray, uint64_t* 
 {
     uint32_t isize = arArray->iSize;
     uint32_t iretIndex = 0xFFFFFFFF;
-    uint32_t i = aiStartIndex;
-    while (i < isize && iretIndex == 0xFFFFFFFF) {
+    for (uint32_t i = aiStartIndex; i < isize && iretIndex == 0xFFFFFFFF; ++i) {
         void** data = arArray->pBuffer;
         uint64_t k = *arValue & 0xFFFFFFFFFFFFFFFEULL;
         if (operator_eq_BSFixedString_char(&data[i], k)) {
             iretIndex = i;
         }
-        ++i;
     }
     return iretIndex;
 }
@@ -1552,28 +1552,23 @@ void BSTScatterTableBase_KillTable_SubgraphHandle(BSTScatterTableBase* apArg1, v
     void* zero = nullptr;
     if (pentry != nullptr)
     {
-        uint32_t uisize = apArg1->uiSize;
-        if (uisize != 0)
+        for (uint32_t uisize = apArg1->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->m10 != zero)
             {
-                --uisize;
-                if (pentry->m10 != zero)
+                ((void (*)(void*, void*))aFunctor)(pentry, (uint8_t*)pentry + 8);
+                IOTask* value = pentry->m8;
+                pentry->m10 = zero;
+                if (value != nullptr)
                 {
-                    ((void (*)(void*, void*))aFunctor)(pentry, (uint8_t*)pentry + 8);
-                    IOTask* value = pentry->m8;
-                    pentry->m10 = zero;
-                    if (value != nullptr)
+                    long refCount = _InterlockedDecrement(&value->iRefCount);
+                    if (refCount == 0)
                     {
-                        long refCount = _InterlockedDecrement(&value->iRefCount);
-                        if (refCount == 0)
-                        {
-                            value->vf0(1);
-                        }
+                        value->vf0(1);
                     }
                 }
-                pentry = (Object2*)((uint8_t*)pentry + 0x18);
-            } while (uisize != 0);
+            }
+            pentry = (Object2*)((uint8_t*)pentry + 0x18);
         }
         if (abFreeMemory != 0)
         {
@@ -2443,22 +2438,18 @@ void BSTScatterTableBase_dtor_SubgraphHandle(HashMap* map)
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
-        uint32_t remaining = map->count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->next != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_SubgraphHandle(entry, &entry->value);
-                    BSSubBehaviorGraphSingletonData* value = entry->value;
-                    entry->next = 0;
-                    if (value != 0) {
-                        long count0 = _InterlockedDecrement(&value->iRefCount);
-                        if (count0 == 0)
-                            value->unk00(1);
-                    }
+        for (uint32_t remaining = map->count; remaining-- != 0;) {
+            if (entry->next != 0) {
+                BSTScatterTableKernel_NoOpFunctor_SubgraphHandle(entry, &entry->value);
+                BSSubBehaviorGraphSingletonData* value = entry->value;
+                entry->next = 0;
+                if (value != 0) {
+                    long count0 = _InterlockedDecrement(&value->iRefCount);
+                    if (count0 == 0)
+                        value->unk00(1);
                 }
-                ++entry;
-            } while (remaining != 0);
+            }
+            ++entry;
         }
         void* block = map->buckets;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -3533,24 +3524,7 @@ extern "C" void* QueuedSubBehaviorHandles_scalar_deleting_dtor(QueuedSubBehavior
 }   // namespace ns_QueuedSubBehaviorHandles_scalar_deleting_dtor
 
 // @f4 0x141714fc0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_Add {
-// BSTArray<uchar, BSTArrayHeapAllocator>
-struct UcharArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const uint8_t& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t UcharArray::Add(const uint8_t& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint8_t));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<uint8_t*>(data)[iindex]) uint8_t(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<unsigned char, BSTArrayHeapAllocator>::Add(const unsigned char&);
 
 // @f4 0x141715020  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_BSSubBehaviorGraphSingletonData {
@@ -3661,7 +3635,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BSSubBehaviorGraphSingletonData(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
@@ -3670,7 +3644,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BS
         }
     }
     QueueA[i & 0x7f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -3686,21 +3660,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BS
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSSubBehaviorGraphSingletonData
 
 // @f4 0x141715170  bscore/BSTArray.inl:731
-namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_AddUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_unsigned_char_BSTArrayHeapAllocator_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_unsigned_char_BSTArrayHeapAllocator_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 1);
-}
-}   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<unsigned char, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1417151b0  bscore/bstlocklessqueue.h:358
 namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSSubBehaviorGraphSingletonData {
@@ -4654,24 +4614,7 @@ void BSTSingletonSDMBase_InitSDM_BSSubBehaviorGraphSingleton()
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSSubBehaviorGraphSingleton
 
 // @f4 0x141715e00  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_unsigned_char_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_unsigned_char_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 1);
-}
-}   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<unsigned char, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141715e80  bssystem/IDeferredDeleter.h:595
 namespace ns_CleanupQueue_ItemCount_BSSubBehaviorGraphSingletonDataQueuePolicy {
@@ -4778,7 +4721,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 
 void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -4793,7 +4736,7 @@ void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x7f] != nullptr)
             break;

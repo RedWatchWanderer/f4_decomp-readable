@@ -1,4 +1,5 @@
 // Functions of bsanimation/AnimationClipDataSingleton in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -67,6 +68,8 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
 
 // @f4 0x14160e020  bsanimation/AnimationClipDataSingleton.cpp:92
 // Returns the string "Meshes\\AnimTextData\\AnimationOffsets".  src: STRING "Meshes\\AnimTextData\\AnimationOffsets"
@@ -2012,8 +2015,8 @@ int BSTArray_Add_AnimBoundDataTemp(Object* apArg1, void* aP0, float aP1, void* a
     int value = apArg1->uiAllocSize;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    int iindex = BSTArrayBase_AddUninitialized(&apArg1->m18, &tmp, value, 0x70);
-    if (iindex != -1)
+    unsigned int iindex = BSTArrayBase_AddUninitialized(&apArg1->m18, &tmp, value, 0x70);
+    if (iindex != 0xFFFFFFFF)
     {
         BSTArray_ConstructItems_AnimBoundDataTemp(apArg1, iindex, 1, aP0, aP1, aP2, aP3, aP4);
     }
@@ -2221,15 +2224,14 @@ void BSLinearInterpolate(const BSTInterpolatorData<NiQuaternion>& arData, float 
     bool bfound = false;
     unsigned int uifirstGreater = 0;
     float ffirstGreaterTime = 0.0f;
-search_loop:
-    if (uifirstGreater >= arData.uiSize)
-        goto search_done;
-    ffirstGreaterTime = BSUtilities_ConvertHalfToFloat(*(const unsigned short*)(timeBase + (uint64_t)uifirstGreater * 2));
-    bfound = ffirstGreaterTime >= time;
-    ++uifirstGreater;
-    if (!bfound)
-        goto search_loop;
-search_done:
+    do
+    {
+        if (uifirstGreater >= arData.uiSize)
+            break;
+        ffirstGreaterTime = BSUtilities_ConvertHalfToFloat(*(const unsigned short*)(timeBase + (uint64_t)uifirstGreater * 2));
+        bfound = ffirstGreaterTime >= time;
+        ++uifirstGreater;
+    } while (!bfound);
 
     if (bfound)
     {
@@ -2268,7 +2270,6 @@ search_done:
             const NiQuaternion* to = (const NiQuaternion*)localBase + uifirstGreater;
             arOutData.Slerp(fpercent, *from, *to);
         }
-
     }
     else
     {
@@ -2287,9 +2288,7 @@ search_done:
         arOutData.m_fX = source->m_fX;
         arOutData.m_fY = source->m_fY;
         arOutData.m_fZ = source->m_fZ;
-
     }
-
 }
 }   // namespace ns_BSLinearInterpolate_NiQuaternion_SlerpCalculationPolicy
 
@@ -2802,17 +2801,13 @@ void BSTScatterTableBase_KillTable_BoundAnimationData(BSTScatterTableBase* conta
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -2859,17 +2854,13 @@ void BSTScatterTableBase_KillTable_LoadedGraphData(BSTScatterTableBase* containe
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -2916,17 +2907,13 @@ void BSTScatterTableBase_KillTable_BSFixedString_ClipGeneratorData(BSTScatterTab
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -2972,17 +2959,13 @@ void BSTScatterTableBase_KillTable_BSTTuple_float(BSTScatterTableBase* table, Ca
 {
     BSTScatterTableEntry_BSFixedString_BSTTuple_float_bool* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
@@ -3030,19 +3013,14 @@ void BSTScatterTableBase_KillTable_SubgraphIdentifier_SubgraphClipData_BSContain
     BSTScatterTableEntry_SubgraphIdentifier_SubgraphClipData_ptr* entry = self->pTable;
     if (entry != nullptr)
     {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0)
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;)
         {
-            do
+            if (entry->pNext != nullptr)
             {
-                --uisize;
-                if (entry->pNext != nullptr)
-                {
-                    BSContainer_HashMapDeleter_operator_call_SubgraphClipData(aFunctor, entry, entry->Value);
-                    entry->pNext = nullptr;
-                }
-                ++entry;
-            } while (uisize != 0);
+                BSContainer_HashMapDeleter_operator_call_SubgraphClipData(aFunctor, entry, entry->Value);
+                entry->pNext = nullptr;
+            }
+            ++entry;
         }
 
         if (abFreeMemory)
@@ -3119,8 +3097,7 @@ void BSTScatterTableBase::Clear(void* aFunctor, bool abFreeMemory)
     BSTScatterTableEntry_BSFixedString_LoadedGraphData_ptr* pentry = this->pTable;
     if (pentry != NULL)
     {
-        uint32_t uisize = this->uiSize;
-        while (uisize--)
+        for (uint32_t uisize = this->uiSize; uisize-- != 0;)
         {
             if (pentry->pNext != NULL)
             {
@@ -3158,11 +3135,6 @@ namespace ns_BSTScatterTableBase_KillTable_ClipGeneratorData_BSContainer {
 //     ::KillTable<BSContainer::HashMapDeleter<BSFixedString, ClipGeneratorData const *> >
 // src: PDB 1.10.155
 
-// BSFixedString holds a reference-counted string pointer. // src: PDB 1.10.155
-struct BSFixedString
-{
-    const char *pData;
-};
 
 // ClipGeneratorData begins with its BoundAnimationName. // src: PDB 1.10.155
 struct ClipGeneratorData
@@ -5378,8 +5350,7 @@ void BSTScatterTableBase_dtor_SubgraphClipData(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_SubgraphClipData(entry, &entry->owner);
                 entry->data = 0;
@@ -5444,8 +5415,7 @@ void BSTScatterTableBase_dtor_BoundAnimationData(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -5513,8 +5483,7 @@ void BSTScatterTableBase_dtor_LoadedGraphData(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -5582,8 +5551,7 @@ void BSTScatterTableBase_dtor_ClipGeneratorData(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -5639,17 +5607,13 @@ void ScrapHeap_Deallocate(void* heap, void* memory);
 void BSTScatterTableBase_dtor_BSTTuple_float(BSTScatterTableBase* container) {
     Entry* entry = container->pTable;
     if (entry) {
-        uint32_t remaining = container->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_BSTTuple_float(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                    entry->key.~BSFixedString();
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_BSTTuple_float(entry, &entry->field_08);
+                entry->field_10 = 0;
+                entry->key.~BSFixedString();
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(container->pThreadScrapHeap, container->pTable);
         container->uiSize = 0;
@@ -5743,21 +5707,17 @@ void LoadedGraphData_dtor(LoadedGraphData* object)
     Object2* table = (Object2*)((uint8_t*)object + 8);
     if (entries) {
         uint32_t count = table->uiSize;
-        if (count) {
-            uint32_t remaining = count;
-            do {
-                --remaining;
-                if (entries->pNext) {
-                    void* str = entries->m8;
-                    if (str) {
-                        BSFixedString_dtor(str);
-                        FreeMemory(str);
-                    }
-                    entries->pNext = nullptr;
-                    BSFixedString_dtor(entries);
+        for (uint32_t remaining = count; remaining-- != 0;) {
+            if (entries->pNext) {
+                void* str = entries->m8;
+                if (str) {
+                    BSFixedString_dtor(str);
+                    FreeMemory(str);
                 }
-                entries = (Object3*)((uint8_t*)entries + 0x18);
-            } while (remaining);
+                entries->pNext = nullptr;
+                BSFixedString_dtor(entries);
+            }
+            entries = (Object3*)((uint8_t*)entries + 0x18);
         }
     } else {
         table->uiSize = 0;
@@ -5998,41 +5958,10 @@ bool BSTScatterTableBase_ConstIterator::BSTScatterTableBase_ConstIterator_operat
 }   // namespace ns_BSTScatterTableBase_ConstIterator_operator_ne_bool
 
 // @f4 0x1416171e0  bscore/BSTArray.inl:462
-namespace ns_BSTArray_operator_index_BSFixedString {
-struct Elem { char pad[16]; };
-
-struct BSTArray_BSTTuple_float_BSFixedString_BSScrapArrayAllocator
-{
-    char pad00[8];
-    Elem* pBuffer;   // 0x08
-
-    Elem* BSTArray_operator_index_BSFixedString(uint32_t index);
-};
-
-Elem* BSTArray_BSTTuple_float_BSFixedString_BSScrapArrayAllocator::BSTArray_operator_index_BSFixedString(uint32_t aiIndex)
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_operator_index_BSFixedString
+template BSTTuple<float,BSFixedString>& BSTArray<BSTTuple<float,BSFixedString>, BSScrapArrayAllocator>::operator[](unsigned int);
 
 // @f4 0x1416171f0  bscore/BSTArray.inl:462
-namespace ns_BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_operator_index_AnimationClipDataSingleton {
-struct Item
-{
-    uint8_t unknown000[0x10];
-};
-
-struct BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator
-{
-    uint8_t unknown000[0x8];
-    Item* pBuffer;
-};
-
-Item* BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_operator_index_AnimationClipDataSingleton(BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator* object, uint32_t aiIndex)
-{
-    return &object->pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_operator_index_AnimationClipDataSingleton
+template BSTTuple<float,NiPoint3>& BSTArray<BSTTuple<float,NiPoint3>, BSScrapArrayAllocator>::operator[](unsigned int);
 
 // @f4 0x141617200  bscore/BSTArray.inl:471
 namespace ns_BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_operator_index_AnimationClipDataSingleton_2 {
@@ -6054,23 +5983,7 @@ Item* BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_operator_index_Anim
 }   // namespace ns_BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_operator_index_AnimationClipDataSingleton_2
 
 // @f4 0x141617210  bscore/BSTArray.inl:462
-namespace ns_BSTArray_operator_index_BSTTuple_float_NiQuaternion_AnimationClipDataSingleton {
-struct Entry
-{
-    uint8_t unknown000[0x14];
-};
-
-struct BSTArray_BSTTuple_float_NiQuaternion_BSScrapArrayAllocator
-{
-    uint8_t unknown000[0x8];
-    Entry* pBuffer;
-};
-
-Entry* BSTArray_operator_index_BSTTuple_float_NiQuaternion_AnimationClipDataSingleton(BSTArray_BSTTuple_float_NiQuaternion_BSScrapArrayAllocator* object, uint32_t aiIndex)
-{
-    return &object->pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_operator_index_BSTTuple_float_NiQuaternion_AnimationClipDataSingleton
+template BSTTuple<float,NiQuaternion>& BSTArray<BSTTuple<float,NiQuaternion>, BSScrapArrayAllocator>::operator[](unsigned int);
 
 // @f4 0x141617220  bscore/BSTArray.inl:471
 namespace ns_BSTArray_operator_index_BSTTuple_float_NiQuaternion_AnimationClipDataSingleton_2 {
@@ -6847,72 +6760,10 @@ void* SubgraphClipData::SubgraphClipData_scalar_deleting_dtor(uint32_t flags)
 }   // namespace ns_SubgraphClipData_scalar_deleting_dtor
 
 // @f4 0x141617b80  bscore/BSTArray.inl:602
-namespace ns_BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_Add {
-
-template <class T1, class T2>
-struct BSTTuple
-{
-    T1 First;
-    T2 Second;
-};
-
-class ScrapHeap;
-
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t Add(T&& amValue);
-};
-
-// src: PC_PDB_2019 0x141617b80
-template <>
-uint32_t BSTArray<BSTTuple<float, NiPoint3>, BSScrapArrayAllocator>::Add(BSTTuple<float, NiPoint3>&& amValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kFunctor(this);
-    uint32_t iindex = AddUninitialized(kFunctor, capacity, sizeof(BSTTuple<float, NiPoint3>));
-    new (static_cast<BSTTuple<float, NiPoint3>*>(data) + iindex) BSTTuple<float, NiPoint3>(std::move(amValue));
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<BSTTuple<float,NiPoint3>, BSScrapArrayAllocator>::Add(BSTTuple<float,NiPoint3>&&);
 
 // @f4 0x141617bf0  bscore/BSTArray.inl:602
-
-// One 0x14-byte element.
-// src: reasoned name
-struct ArrayElement
-{
-    float First;  // +0x00
-    float Second_m_fW;  // +0x04
-    float Second_m_fX;  // +0x08
-    float Second_m_fY;  // +0x0C
-    float Second_m_fZ;  // +0x10
-};
-
-// The array instance.
-// src: reasoned name
-struct ScrapArray
-{
-    char pad0[0x08];
-    void* pBuffer;              // +0x08
-    unsigned int uiAllocSize;  // +0x10
-    char pad14[0x04];
-    BSTArrayBase m_base;        // +0x18
-};
-
-// Appends a copy of the element and returns its index.
-// src: reasoned name
-uint32_t BSTArray_BSTTuple_float_NiQuaternion_BSScrapArrayAllocator_Add(ScrapArray* self, const ArrayElement* amValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)self);
-    uint32_t iindex = self->m_base.AddUninitialized(functor, self->uiAllocSize, sizeof(ArrayElement));
-
-    ArrayElement* element = (ArrayElement*)((char*)self->pBuffer + iindex * sizeof(ArrayElement));
-    if (element)
-        *element = *amValue;
-    return iindex;
-}
+template unsigned int BSTArray<BSTTuple<float,NiQuaternion>, BSScrapArrayAllocator>::Add(BSTTuple<float,NiQuaternion>&&);
 
 // @f4 0x141617c70  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTSmartPointer_BoundAnimationData {
@@ -6968,61 +6819,13 @@ uint32_t BoundAnimationDataPtrArray::Add(const BoundAnimationDataPtr& aValue)
 }   // namespace ns_BSTArray_Add_BSTSmartPointer_BoundAnimationData
 
 // @f4 0x141617ce0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_float_BSFixedString {
-struct BSTTupleFloatBSFixedString;  // BSTTuple<float,BSFixedString>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<float,BSFixedString>, BSScrapArrayAllocator>
-struct BSTTupleFloatBSFixedStringArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleFloatBSFixedStringArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<float,BSFixedString>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_float_BSFixedString
+template unsigned int BSTArray<BSTTuple<float,BSFixedString>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141617d20  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_AddUninitialized {
-struct BSTTupleFloatNiPoint3;  // BSTTuple<float,NiPoint3>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<float,NiPoint3>, BSScrapArrayAllocator>
-struct BSTTupleFloatNiPoint3ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleFloatNiPoint3ArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<float,NiPoint3>) */);
-}
-}   // namespace ns_BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BSTTuple<float,NiPoint3>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141617d60  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_NiQuaternion {
-struct BSTTupleFloatNiQuaternion;  // BSTTuple<float,NiQuaternion>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<float,NiQuaternion>, BSScrapArrayAllocator>
-struct BSTTupleFloatNiQuaternionArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleFloatNiQuaternionArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 20  /* sizeof(BSTTuple<float,NiQuaternion>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_NiQuaternion
+template unsigned int BSTArray<BSTTuple<float,NiQuaternion>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141617da0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_AddUninitialized {
@@ -7200,56 +7003,10 @@ void BSTArray_BSTTuple_float_BSFixedString_BSScrapArrayAllocator_Clear(BSTArray_
 }   // namespace ns_BSTArray_BSTTuple_float_BSFixedString_BSScrapArrayAllocator_Clear
 
 // @f4 0x1416180c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_Clear
+template void BSTArray<BSTTuple<float,NiPoint3>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1416180f0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_float_NiQuaternion_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSTTuple_float_NiQuaternion_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSTTuple_float_NiQuaternion_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_float_NiQuaternion_BSScrapArrayAllocator_Clear
+template void BSTArray<BSTTuple<float,NiQuaternion>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x141618120  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_Clear {
@@ -7359,7 +7116,7 @@ void BSTScatterTableKernel_ConstructEntry_BoundAnimationData(ChainTarget* apEntr
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BoundAnimationData
 
@@ -8416,70 +8173,13 @@ BSTScatterTableEntry_BSFixedString_BSFixedString* BSTScatterTableKernel::GetNewE
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTScatterTableHeapAllocator
 
 // @f4 0x141619310  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_float_BSFixedString {
-// BSTArray_InitialReserve_float_BSFixedString: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 16-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_InitialReserve_float_BSFixedString(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
-};
-
-void Array::BSTArray_InitialReserve_float_BSFixedString(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
-}   // namespace ns_BSTArray_InitialReserve_float_BSFixedString
+template bool BSTArray<BSTTuple<float,BSFixedString>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141619350  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_InitialReserve {
-// BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 16-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_InitialReserve(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
-};
-
-void Array::BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
-}   // namespace ns_BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<BSTTuple<float,NiPoint3>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141619390  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_NiQuaternion {
-// BSTArray_InitialReserve_NiQuaternion: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 20-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_InitialReserve_NiQuaternion(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
-};
-
-void Array::BSTArray_InitialReserve_NiQuaternion(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 20);
-}
-}   // namespace ns_BSTArray_InitialReserve_NiQuaternion
+template bool BSTArray<BSTTuple<float,NiQuaternion>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1416193d0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BoundAnimationData {

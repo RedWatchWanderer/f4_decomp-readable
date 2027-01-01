@@ -174,14 +174,11 @@ template <class E> struct ScatterBase {
   __forceinline void Clear() {
     if (entries) {
       E *entry = entries;
-      unsigned n = capacity;
-      if (n)
-        do {
-          --n;
-          if (entry->next)
-            entry->Visit();
-          ++entry;
-        } while (n);
+      for (unsigned n = capacity; n-- != 0;) {
+        if (entry->next)
+          entry->Visit();
+        ++entry;
+      }
     } else {
       capacity = 0;
     }
@@ -225,14 +222,11 @@ void BSAudioManager::ClearMaps() {
   CallbackTable &global = CallBackMap;
   if (global.entries) {
     CallbackEntry *entry = global.entries;
-    unsigned n = global.capacity;
-    if (n)
-      do {
-        --n;
-        if (entry->next)
-          entry->Visit();
-        ++entry;
-      } while (n);
+    for (unsigned n = global.capacity; n-- != 0;) {
+      if (entry->next)
+        entry->Visit();
+      ++entry;
+    }
     FreeMemory(global.entries);
     global.entries = 0;
   }

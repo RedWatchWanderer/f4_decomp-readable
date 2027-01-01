@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatCoveredPath in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -129,6 +130,9 @@
 #include "layout/NiPointer_CombatCoverSearchResult.h"
 #include "layout/NiPointer_CombatPath.h"
 #include "layout/NiPointer_CombatSuppressiveFireBehavior.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
+#include "BSFixedString.h"
 
 // @f4 0x1408ab200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoveredPath_lambda_3917b636_operator_call {
@@ -1753,7 +1757,7 @@ void CombatCoveredPath::RetryPath()
 	if (eInternalState == CombatPath::QUEUED)
 	{
 	unsigned char startRetryWaitTimer = CombatPath_StartRetryWaitTimer(this);
-	unsigned int estate = (unsigned char)startRetryWaitTimer ? CombatPath::REQUEUING : CombatPath::FAILED;
+	CombatPath::STATE estate = (unsigned char)startRetryWaitTimer ? CombatPath::REQUEUING : CombatPath::FAILED;
 	unsigned int u142;
 	u142 = 6;
 	if ((estate) != CombatPath::FAILED)
@@ -2190,7 +2194,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t CombatPathRequestCovered_LoadGame(uint64_t self, uint64_t apLoadGameBuffer, uint64_t arg3, uint64_t arg4)
+void CombatPathRequestCovered_LoadGame(uint64_t self, uint64_t apLoadGameBuffer, uint64_t arg3, uint64_t arg4)
 {
     uint64_t stream;
     CombatPathRequest_CombatPathingRequestCovered_LoadGame(self, apLoadGameBuffer, arg3, arg4);
@@ -2213,8 +2217,7 @@ uint64_t CombatPathRequestCovered_LoadGame(uint64_t self, uint64_t apLoadGameBuf
     PathingStreamLoadGame_ctor(reinterpret_cast<uintptr_t>(&stream), apLoadGameBuffer);
     const uint64_t value931 = stream;
     (*reinterpret_cast<const MemberCallback_6b*>(value931 + 0x70))(reinterpret_cast<uintptr_t>(&stream), self + 0x10);
-    const uint64_t callResult1151 = PathingStreamLoadGame_dtor(reinterpret_cast<uintptr_t>(&stream));
-    return callResult1151;
+    PathingStreamLoadGame_dtor(reinterpret_cast<uintptr_t>(&stream));
 }
 }   // namespace ns_CombatPathRequestCovered_LoadGame
 
@@ -2341,7 +2344,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint32_t CombatPathingRequestCovered_SetData(CombatPathingRequestCovered* self, uint64_t apCoverSearch, uint64_t arspPath, CombatCoveredPathParameters* arParameters)
+void CombatPathingRequestCovered_SetData(CombatPathingRequestCovered* self, uint64_t apCoverSearch, uint64_t arspPath, CombatCoveredPathParameters* arParameters)
 {
     CombatCoverSearch* value181 = self->spCoverSearch.m_pObject;
     if (!(reinterpret_cast<uint64_t>(value181) == apCoverSearch)) {
@@ -2366,7 +2369,6 @@ uint32_t CombatPathingRequestCovered_SetData(CombatPathingRequestCovered* self, 
     *reinterpret_cast<uint32_t*>(&self->Parameters.fActorHeading) = value1061;
     const uint32_t value1151 = arParameters->uiCoverKey;
     self->Parameters.uiCoverKey = value1151;
-    return value1151;
 }
 }   // namespace ns_CombatPathingRequestCovered_SetData
 
@@ -3243,15 +3245,6 @@ struct Unknown_Functor {
     BSTSmallArrayHeapAllocatorCore* allocator;
 };
 
-// A point in 3D.  src: PC_PDB_2019 NiPoint3
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 namespace CombatMathUtilities {
 
@@ -3389,15 +3382,6 @@ struct Unknown_Functor {
     BSTSmallArrayHeapAllocatorCore* allocator;
 };
 
-// A point in 3D.  src: PC_PDB_2019 NiPoint3
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 namespace CombatMathUtilities {
 
@@ -4081,21 +4065,6 @@ void BSTArray_ConditionalRemove_lambda_f74b16a9(HandleList &list, const Proximit
 
 // @f4 0x1408b0ab0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_CombatNavmeshSearchNode_BSScrapArrayAllocator {
-// NiPoint3  // src: PDB 1.10.155
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-    }
-};
 
 // BSFastNavmeshTriHandle  // src: PDB 1.10.155
 struct BSFastNavmeshTriHandle
@@ -4422,12 +4391,6 @@ struct CombatController
 {
 	uint8_t pad00[0x40];
 	CombatGroup* pCombatGroup; // 0x40
-};
-
-struct Actor
-{
-	uint8_t pad00[0x328];
-	CombatController* pCombatController; // 0x328
 };
 
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestCovered flags);
@@ -7316,14 +7279,6 @@ namespace ns_CombatCoveredPathDebugData_dtor {
 struct CombatCoveredPathDebugData;
 struct BSPathingSolution;
 
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	void* pData;
-};
-
 struct Member18_Object
 {
 	char data[0x18];
@@ -9005,14 +8960,14 @@ struct HashMap {
 struct CombatCoverSearch {
     uint8_t pad[0xd8];
     HashMap map;
-    bool AddCoverKey(uint32_t key);
+    void AddCoverKey(uint32_t key);
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, int flag);
 bool BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* m, void* buckets, uint32_t hash, uint32_t* a, uint32_t* b, uint8_t* c);
 void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(HashMap* m);
 
-bool CombatCoverSearch::AddCoverKey(uint32_t auiCoverKey)
+void CombatCoverSearch::AddCoverKey(uint32_t auiCoverKey)
 {
     uint32_t hash;
     uint8_t found;
@@ -9024,7 +8979,6 @@ bool CombatCoverSearch::AddCoverKey(uint32_t auiCoverKey)
         BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(m);
         ok = BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(m, m->pTable, h, &auiCoverKey, &auiCoverKey, &found);
     }
-    return ok;
 }
 }   // namespace ns_CombatCoverSearch_AddCoverKey
 
@@ -9862,36 +9816,15 @@ void EntryProcessor::CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyS
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyStandard
 
 // @f4 0x1408b6a10  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_AddUninitialized {
-// A BSTArray of 0x10-byte items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapArray10 : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSScrapArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x10-byte item through the scrap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_AddUninitialized(ScrapArray10* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x10);
-}
-}   // namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BSTTuple<NiPoint3,float>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1408b6a50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_AddUninitialized {
-// A BSTArray of 0x28-byte items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapArray28 : public BSScrapArrayAllocator, public BSTArrayBase {
+struct CombatNavmeshSearchNode {
+    uint64_t f[5];   // size 0x28
 };
-
-// src: reasoned name (BSScrapArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x28-byte item through the scrap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_AddUninitialized(ScrapArray28* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x28);
-}
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_AddUninitialized::CombatNavmeshSearchNode, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1408b6a90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_GenericShape {
@@ -10062,140 +9995,42 @@ template void BSTArray<BSTTuple<unsigned int, NiPointer<CombatCoverSearchDebugDa
 }   // namespace ns_BSTArray_Clear_CombatCoverSearchDebugData
 
 // @f4 0x1408b6e80  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_float_CombatController_BSTArrayHeapAllocator_Clear {
-struct BSTTupleFloatCombatController;  // BSTTuple<float,CombatController*>
-
-// BSTArray<BSTTuple<float,CombatController*>, BSTArrayHeapAllocator>
-struct BSTTupleFloatCombatControllerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleFloatCombatControllerArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_float_CombatController_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTTuple<float,CombatController*>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1408b6eb0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_Clear
+template void BSTArray<BSTTuple<NiPoint3,float>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1408b6ee0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Clear {
-struct CombatCoverEdge;  // CombatCoverEdge
-
-// BSTArray<CombatCoverEdge, BSTArrayHeapAllocator>
-struct CombatCoverEdgeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CombatCoverEdge {
+    uint64_t f[11];   // size 0x58
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatCoverEdgeArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Clear::CombatCoverEdge, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1408b6f10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_Clear {
-struct CombatCoverEdgeLocation;  // CombatCoverEdgeLocation
-
-// BSTArray<CombatCoverEdgeLocation, BSTArrayHeapAllocator>
-struct CombatCoverEdgeLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CombatCoverEdgeLocation {
+    uint64_t f[1];   // size 0x8
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatCoverEdgeLocationArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_Clear::CombatCoverEdgeLocation, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1408b6f40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_Clear {
-struct CombatCoverEdgeSegment;  // CombatCoverEdgeSegment
-
-// BSTArray<CombatCoverEdgeSegment, BSTArrayHeapAllocator>
-struct CombatCoverEdgeSegmentArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CombatCoverEdgeSegment {
+    uint64_t f[3];   // size 0x18
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatCoverEdgeSegmentArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_Clear::CombatCoverEdgeSegment, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1408b6f70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct CombatNavmeshSearchNode {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_Clear::CombatNavmeshSearchNode, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1408b6fa0  bscore/BSTArray.inl:1188
 // BSTArray_Clear_GenericShape: empties a small array that has a block: frees the block when asked, and zeroes the count.
@@ -11054,9 +10889,9 @@ struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320 {
 };
 
 // src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320* owner)
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320* owner)
 {
-    return BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
+    BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320_Deallocate
 
@@ -12478,46 +12313,15 @@ void* CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyStandard(uint8
 }
 
 // @f4 0x1408bc120  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
-}   // namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<BSTTuple<NiPoint3,float>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1408bc160  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_InitialReserve(uint32_t count);
+struct CombatNavmeshSearchNode {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 40);
-}
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_InitialReserve::CombatNavmeshSearchNode, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1408bc400  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel {
@@ -13054,31 +12858,19 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 
 // @f4 0x1408bcb10  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_MoveItems {
-// A BSTArray of 0x18-byte items on the engine heap (allocator at +0, count at +0x10).
-struct HeapArray18 : public BSTArrayHeapAllocator, public BSTArrayBase {
+struct BSFastNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-// src: reasoned name (BSTArray<T>::MoveItems, one instance of the template). Moves count 0x18-byte items from
-// srcIndex to destIndex inside the block.
-void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_MoveItems(HeapArray18* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, 0x18);
-}
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_MoveItems::BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1408bcb40  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_MoveItems {
-// A BSTArray of 0x28-byte items on the engine heap (allocator at +0, count at +0x10).
-struct HeapArray28 : public BSTArrayHeapAllocator, public BSTArrayBase {
+struct CombatNavmeshSearchNode {
+    uint64_t f[5];   // size 0x28
 };
-
-// src: reasoned name (BSTArray<T>::MoveItems, one instance of the template). Moves count 0x28-byte items from
-// srcIndex to destIndex inside the block.
-void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_MoveItems(HeapArray28* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, 0x28);
-}
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_MoveItems::CombatNavmeshSearchNode, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1408bcdc0  game/ai/combat/CombatPathBuilder.h:367
 extern "C" void* CombatNavmeshSearchT_QSearchPolicy_CombatPathingSearchPolicyCovered(void* self)
@@ -14936,23 +14728,11 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyS
 
 // @f4 0x1408be7f0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+struct CombatNavmeshSearchNode {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 40);
-}
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_SetAllocSize::CombatNavmeshSearchNode, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1408be830  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_CombatMathUtilities {
@@ -15143,41 +14923,11 @@ bool BSTArray<DebugDataEntry, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize
 
 // @f4 0x1408beae0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_SetSize {
-struct BSFastNavmeshEdgeHandle;  // BSFastNavmeshEdgeHandle
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>
-struct BSFastNavmeshEdgeHandleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+struct BSFastNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSFastNavmeshEdgeHandleArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(BSFastNavmeshEdgeHandle) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(BSFastNavmeshEdgeHandle) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_SetSize::BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1408beb70  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_SetSize {
@@ -15297,7 +15047,7 @@ namespace ns_CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyStandard_S
 uint64_t CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch();
 float CombatTunnelPathController_CalculateTunnelCost(uint64_t);
 
-float CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyStandard_Setup(uint64_t self)
+void CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyStandard_Setup(uint64_t self)
 {
     CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
@@ -15305,7 +15055,6 @@ float CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyStandard_Setup(ui
     const float callResult2 = CombatTunnelPathController_CalculateTunnelCost(value3);
     *reinterpret_cast<uint8_t*>(self + 0x1c) = 0;
     *reinterpret_cast<float*>(self + 0x18) = callResult2;
-    return callResult2;
 }
 }   // namespace ns_CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyStandard_Setup
 
@@ -15315,9 +15064,9 @@ namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_Co
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered(char* rcx)
+void CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 248, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 248, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered
 
@@ -15327,9 +15076,9 @@ namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPat
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestCovered(char* rcx)
+void CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestCovered(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 192, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 192, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestCovered
 
@@ -15339,9 +15088,9 @@ namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestCov
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestCovered_CombatPathDestinationNone(char* rcx)
+void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestCovered_CombatPathDestinationNone(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 160, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 160, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestCovered_CombatPathDestinationNone
 
@@ -15465,12 +15214,12 @@ namespace ns_CombatPathT_SetupRequest_CombatPath_CombatPathRequestCovered_Combat
 class RequestTarget;
 class RequestKey;
 
-void* CombatPathingRequestCovered_SetData(RequestTarget* target, RequestKey* key, void* result, void* extra);  // runs the request
+void CombatPathingRequestCovered_SetData(RequestTarget* target, RequestKey* key, void* result, void* extra);  // runs the request
 
 // src: reasoned name. A stored request: target at +0x40, key at +0x48, result storage at +0x50, extra at +0x58.
 class CombatPathT {
 public:
-    void* CombatPathT_SetupRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone();
+    void CombatPathT_SetupRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone();
 
     char unk00[0x40];
     RequestTarget* spRequest;  // 40
@@ -15480,9 +15229,9 @@ public:
 };
 
 // Runs the stored request.
-void* CombatPathT::CombatPathT_SetupRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone()
+void CombatPathT::CombatPathT_SetupRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone()
 {
-    return CombatPathingRequestCovered_SetData(spRequest, spCoverSearch, spPath, extra);
+    CombatPathingRequestCovered_SetData(spRequest, spCoverSearch, spPath, extra);
 }
 }   // namespace ns_CombatPathT_SetupRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone
 
@@ -16022,7 +15771,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoveredPath() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoveredPath() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -16031,7 +15780,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoveredPath);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoveredPath);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoveredPath
 
@@ -16185,10 +15934,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatCoveredPath {
 extern float fHk2BSScaleSC_CombatCoveredPath;
 extern float fBS2HkScaleSC_CombatCoveredPath;
 
-float init_bhkConvert_fBS2HkScaleSC_CombatCoveredPath()
+void init_bhkConvert_fBS2HkScaleSC_CombatCoveredPath()
 {
     fBS2HkScaleSC_CombatCoveredPath = 1.0f / fHk2BSScaleSC_CombatCoveredPath;
-    return 1.0f / fHk2BSScaleSC_CombatCoveredPath;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatCoveredPath
 

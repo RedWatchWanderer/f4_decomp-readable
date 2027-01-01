@@ -1,4 +1,7 @@
 // Functions of bsmain/BSMultiBoundRoom in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <xmmintrin.h>
@@ -17,6 +20,7 @@
 #include "types/BSOcclusionShape.h"
 #include "types/BSLight.h"
 #include "types/BSMultiBoundNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x141caaa20  bsmain/BSMultiBoundRoom.cpp:343
 class BSMultiBoundRoom;
@@ -734,12 +738,6 @@ uint32_t TestRoomSlot42(BSMultiBoundRoom* room, void* aTargetBound)
 namespace ns_BSMultiBoundRoom_UpdateWorldBound {
 // src: PC_PDB_2019 0x141cab070
 
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    float x, y, z;
-};
 extern "C" const NiPoint3 NiPoint3_ZERO;
 class NiBound
 {
@@ -1162,25 +1160,7 @@ extern "C" void NiTPointerListBase_AddTail_BSOcclusionShape(NiTPointerListBase* 
 }   // namespace ns_NiTPointerListBase_AddTail_BSOcclusionShape
 
 // @f4 0x141cab5e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_Clear {
-struct BSLight;  // BSLight
-
-// BSTArray<BSLight*, BSTArrayHeapAllocator>
-struct BSLightPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSLightPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSLight*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141cab610  gamebryo/corelibs/nimain/nitpointerlistbase.inl:50
 namespace ns_NiTPointerListBase_DeleteItem_BSMultiBound {

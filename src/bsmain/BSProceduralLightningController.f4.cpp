@@ -23,15 +23,6 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 class BSProceduralLightningTasklet;
 struct BSProceduralGeomEvent;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-
-    T* pObject;
-};
-
-
 class NiInterpController : public NiTimeController {
 protected:
     NiInterpController();
@@ -427,7 +418,7 @@ void BSProceduralLightningTasklet::Process()
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t *v1;
-    int uiknownref;
+    unsigned int uiknownref;
     uint8_t *v4;
     bool v5;
     uint8_t *v6;

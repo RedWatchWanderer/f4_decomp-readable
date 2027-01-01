@@ -492,7 +492,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VAT
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSEmotions() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSEmotions() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -501,7 +501,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSEm
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSEmotions);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSEmotions);
 }
 
 // @f4 0x142a748d0  bsmain/bspointerhandlemanager.h:614
@@ -593,10 +593,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_VATSEmotions {
 extern float fHk2BSScaleSC_VATSEmotions;
 extern float fBS2HkScaleSC_VATSEmotions;
 
-float init_bhkConvert_fBS2HkScaleSC_VATSEmotions()
+void init_bhkConvert_fBS2HkScaleSC_VATSEmotions()
 {
     fBS2HkScaleSC_VATSEmotions = 1.0f / fHk2BSScaleSC_VATSEmotions;
-    return 1.0f / fHk2BSScaleSC_VATSEmotions;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_VATSEmotions
 
@@ -651,9 +650,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object mgr is statically initialised with the `anonymous namespace'::VATSFaceEmotionManager vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::VATSFaceEmotionManager object.
-int RegisterExitDestructor_VATSFaceEmotionManager()
+void RegisterExitDestructor_VATSFaceEmotionManager()
 {
-    return atexit_atonexit(atexit_mgr);
+    atexit_atonexit(atexit_mgr);
 }
 }   // namespace ns_init_mgr
 

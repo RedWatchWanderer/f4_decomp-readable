@@ -595,7 +595,7 @@ struct PatrolActorPackageData {
 // Loads the fixed fields and the trailing array.  src: reasoned name
 void PatrolActorPackageData_LoadGame(PatrolActorPackageData* self, ActorPackageLoadFormBuffer* apCustomLoadGameBuffer)
 {
-    void* apLoadGameBuffer = apCustomLoadGameBuffer->pBuffer;
+    BGSLoadFormBuffer* apLoadGameBuffer = apCustomLoadGameBuffer->pBuffer;
 
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->eState, 4, 4);
     self->eState = (self->eState <= ::PatrolActorPackageData::PATROL_STATE_AT_REF) ? self->eState : ::PatrolActorPackageData::PATROL_STATE_INIT;
@@ -1275,7 +1275,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pat
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PatrolPackage() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PatrolPackage() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1284,7 +1284,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Patrol
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PatrolPackage);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PatrolPackage);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PatrolPackage
 

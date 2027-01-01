@@ -208,24 +208,11 @@ void Point3Array_Free(Point3Array* array, SizedBlockAllocator* allocator)
 
 // @f4 0x141e031c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSet {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hclStretchLinkConstraintSet_Link {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct Link {
+    uint32_t f[3];   // size 0xc
 };
-
-void hkArray_clearAndDeallocate_hclStretchLinkConstraintSet(hkArray_hclStretchLinkConstraintSet_Link* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 12);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSet
+template void hkArray<ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSet::Link, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0f230  Havok/cloth/cloth/classes/reflections/hclStretchLinkConstraintSetReflection.cpp:108
 extern unsigned char hclStretchLinkConstraintSetClass_Members[];

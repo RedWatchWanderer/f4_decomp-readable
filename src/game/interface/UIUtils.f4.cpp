@@ -512,8 +512,10 @@ void CreateManagedString(Scaleform::GFx::Movie& arMovie, Scaleform::GFx::Value* 
                 goto transcode;
         }
     }
-    if (valid)
-        goto copyUtf8;
+    if (valid) {
+        arMovie.CreateString(apDestVal, text);
+        return;
+    }
 transcode: {
         for (unsigned int uiletter = 0; uiletter < uilen; ++uiletter) {
             iUTFSize += GetUtf8SequenceLength(text[uiletter] & 0xff);
@@ -526,9 +528,6 @@ transcode: {
         arMovie.CreateString(apDestVal, UTFString.GetBuffer());
     }
     return;
-
-copyUtf8:
-    arMovie.CreateString(apDestVal, text);
 }
 }
 }   // namespace ns_UIUtils_CreateManagedString

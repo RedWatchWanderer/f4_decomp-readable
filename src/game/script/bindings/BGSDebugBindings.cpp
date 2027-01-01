@@ -4205,7 +4205,7 @@ uint64_t BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BS
 
 uint64_t BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_bool(BSScript_NativeFunction1* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     BSFixedString* name;
     if (arStackFrame->uiSize > 0) {
         name = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint)));
@@ -4464,7 +4464,7 @@ public:
     {
         long& initBarrier = BSTSingletonImplicit_GameScript_LatentPlayerMover_QInstance_initBarrier;
 
-        long witness = initBarrier;
+        unsigned int witness = initBarrier;
         if (witness != 2)
         {
             witness = _InterlockedCompareExchange(&initBarrier, 1, 0);

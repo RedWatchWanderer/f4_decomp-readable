@@ -217,91 +217,10 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkStaticClassNameRegistry_scalar_deleting_dtor
 
 // @f4 0x1417fb680  Havok/common/base/container/array/hkarray.inl:351
-namespace ns_hkArrayBase_hkClass_expandBy {
-struct hkArrayBase_hkClass_ptr {
-    uint64_t* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-extern "C" void hkArrayUtil_reserve(uint32_t* amount, void* source, hkArrayBase_hkClass_ptr* buffer, int32_t requiredCapacity, int32_t elementSize);
-
-uint64_t* hkArrayBase_hkClass_expandBy(hkArrayBase_hkClass_ptr* object, void* alloc, uint32_t count)
-{
-    int64_t index = object->m_size;
-    int32_t capacity = object->m_capacityAndFlags & 0x3fffffff;
-    int32_t required = (int32_t)(index + count);
-    if (capacity < required) {
-        capacity += capacity;
-        if (required < capacity) required = capacity;
-        uint32_t newCount;
-        hkArrayUtil_reserve(&newCount, alloc, object, required, 8);
-    }
-    uint64_t* data = object->m_data;
-    object->m_size += (int32_t)count;
-    return data + index;
-}
-}   // namespace ns_hkArrayBase_hkClass_expandBy
+template const hkClass** hkArrayBase<hkClass const*>::_expandBy(hkMemoryAllocator&, int);
 
 // @f4 0x1417fb6f0  Havok/common/base/container/array/hkarray.inl:76
-namespace ns_hkArrayBase_hkClass_reserve_hkStaticClassNameRegistry {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
-};
-
-struct hkArrayBase_hkClass_ptr
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkClass_reserve_hkStaticClassNameRegistry(hkArrayBase_hkClass_ptr* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
-}   // namespace ns_hkArrayBase_hkClass_reserve_hkStaticClassNameRegistry
+template hkResult hkArrayBase<hkClass const*>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1417fb740  Havok/common/base/container/array/hkarray.h:352
-namespace ns_hkArray_hkClass_hkContainerHeapAllocator_expandBy {
-// src: placeholder name hkArray_hkClass_hkContainerHeapAllocator_expandBy (the real member is an hkArray method; shape and callee from local disassembly)
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
-struct hkElemStub { char bytes[8]; };
-struct hkArray_hkClass_ptr {
-    hkElemStub *m_data; int m_size; int m_capacityAndFlags;
-    hkElemStub *hkArray_hkClass_hkContainerHeapAllocator_expandBy(int n);
-};
-hkElemStub *hkArray_hkClass_ptr::hkArray_hkClass_hkContainerHeapAllocator_expandBy(int n)
-{
-    int oldSize = m_size;
-    int newSize = oldSize + n;
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int want = cap * 2;
-        hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newSize < want ? want : newSize, 8);
-    }
-    hkElemStub *p = m_data + oldSize;
-    m_size += n;
-    return p;
-}
-}   // namespace ns_hkArray_hkClass_hkContainerHeapAllocator_expandBy
+template const hkClass** hkArray<hkClass const*, hkContainerHeapAllocator>::expandBy(int);

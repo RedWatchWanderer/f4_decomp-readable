@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/nimain/NiBound in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
@@ -6,6 +8,7 @@
 #include <xmmintrin.h>
 #include <cmath>
 #include "NiBound.h"
+#include "NiPoint3.h"
 
 // @f4 0x141bb1a90  gamebryo/corelibs/nimain/NiBound.cpp:189
 namespace ns_NiBound_ComputeFromData_NiPoint3 {
@@ -140,30 +143,6 @@ namespace ns_NiBound_TestIntersect {
 // src: PC_PDB_2019 0x141bb2000 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 
-// src: PDB 1.10.155 (members, constructors, assignment and the operators used here, with their parameters)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    NiPoint3 operator-(const NiPoint3& pt) const { return NiPoint3(x - pt.x, y - pt.y, z - pt.z); }
-    float SqrLength() const { return x * x + y * y + z * z; }
-    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (members, GetCenter, GetRadius, TestIntersect and its parameters)
 class NiBound
@@ -219,35 +198,6 @@ bool NiBound::TestIntersect(float fTime, const NiBound& kB0, const NiPoint3& kV0
 
 // @f4 0x141bb2160  gamebryo/corelibs/nimain/NiBound.cpp:78
 namespace ns_NiBound_FindIntersect {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3& operator=(const NiPoint3& p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-    NiPoint3& operator-=(const NiPoint3& p) {
-        x -= p.x;
-        y -= p.y;
-        z -= p.z;
-        return *this;
-    }
-    NiPoint3& operator+=(const NiPoint3& p) {
-        x += p.x;
-        y += p.y;
-        z += p.z;
-        return *this;
-    }
-    NiPoint3& operator*=(float factor) {
-        x *= factor;
-        y *= factor;
-        z *= factor;
-        return *this;
-    }
-    float dot(const NiPoint3& p) const { return x * p.x + y * p.y + z * p.z; }
-};
 
 struct NiBound {
     NiPoint3 m_kCenter;
@@ -262,14 +212,14 @@ bool FindMovingSphereContact(float fTime, const NiBound& kB0, const NiPoint3& kV
                              NiPoint3& kNormal0, NiPoint3& kNormal1) {
     NiPoint3 velocity = kV1;
     velocity -= kV0;
-    float speedSquared = velocity.dot(velocity);
+    float speedSquared = velocity.Dot(velocity);
     NiPoint3 kDeltaC = kB1.m_kCenter;
     kDeltaC -= kB0.m_kCenter;
-    float distanceSquared = kDeltaC.dot(kDeltaC);
+    float distanceSquared = kDeltaC.Dot(kDeltaC);
     float radii = kB1.radius + kB0.radius;
     float fRadiusSumSqr = radii * radii;
     if (speedSquared > 0.0f) {
-        float fB = kDeltaC.dot(velocity);
+        float fB = kDeltaC.Dot(velocity);
         if (fB <= 0.0f) {
             float travel = fTime * speedSquared;
             if (-travel <= fB || fTime * (travel + 2.0f * fB) + distanceSquared <= fRadiusSumSqr) {

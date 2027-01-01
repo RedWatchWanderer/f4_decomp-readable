@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/TESRace in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "BSTArray.h"
@@ -25,6 +26,7 @@
 #include "types/BGSPropertySheet.h"
 #include "enums/ACTOR_STANCE.h"
 #include "enums/ACTOR_STANCE_MODIFIER.h"
+#include "BSFixedString.h"
 
 // @f4 0x1405fe110  shared/tesforms/character/TESRace.cpp:207
 namespace ns_TESRace_dtor {
@@ -152,12 +154,6 @@ public:
 void BSFixedString_QLength(FixedString*);
 void BSFixedString_ctor(FixedString*);
 void BSFixedString_ctor_char(FixedString*, const char*);
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    const char* pData;
-};
 void BSFixedString_operator_assign_2(FixedString*, const BSFixedString&);
 void BSFixedString_ctor_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);

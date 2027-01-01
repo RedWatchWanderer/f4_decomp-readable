@@ -4631,7 +4631,7 @@ int UpdateFaceCustomizationTexturesFunctor::operator()(BSGeometry *apGeometry) {
       TESFile *file = pNPC->GetFile(0);
       if (file) {
         char filenameDDS[260];
-        unsigned formIDMask = file->GetSmallFile() ? 0xfff : 0xffffff;
+        int formIDMask = file->GetSmallFile() ? 0xfff : 0xffffff;
         FormatTextBuffer(filenameDDS, 260, "Data\\Textures\\Actors\\Character\\FaceCustomization\\%s\\%08X_d.dds", file->m_Filename, pNPC->formID & formIDMask);
         mat->textureSet->SetTextureFilename(0, filenameDDS);
         FormatTextBuffer(filenameDDS, 260, "Data\\Textures\\Actors\\Character\\FaceCustomization\\%s\\%08X_msn.dds", file->m_Filename, pNPC->formID & formIDMask);

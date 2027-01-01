@@ -1,4 +1,5 @@
 // Functions of bsanimation/BShkbGraphInspection in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <new>
@@ -32,6 +33,7 @@
 #include "types/hkbStateListener.h"
 #include "types/hkbVariableValueSet.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "BSTArray.inl"
 
 // @f4 0x14172a9b0  bsanimation/BShkbGraphInspection.cpp:464
 // Always false (a trivial override).
@@ -880,50 +882,19 @@ void BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator::BSTArray_BShk
 
 // @f4 0x14172ccf0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct StateRecursionData {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_Clear::StateRecursionData, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14172cd30  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_StateRecursionData {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_StateRecursionData(uint32_t count);
+struct StateRecursionData {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_StateRecursionData(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
-}
 }   // namespace ns_BSTArray_InitialReserve_StateRecursionData
+template bool BSTArray<ns_BSTArray_InitialReserve_StateRecursionData::StateRecursionData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14172cdd0  Havok/behavior/behavior/utils/hkbUtils.h:168
 struct VirtualObject {

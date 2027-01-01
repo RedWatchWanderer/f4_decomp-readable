@@ -16,6 +16,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "NiPointer.h"
 #include "types/BSNavmeshCoverEdge.h"
+#include "CHUNK_ID.h"
 
 // @f4 0x1402868e0  shared/pathfinding/obstacle/NavMeshObstacleCoverManager.cpp:25
 namespace ns_NavMeshObstacleCoverManager_ctor {
@@ -285,7 +286,7 @@ bool NavMeshObstacleCoverManager::Load(TESFile *apFile) {
     NiPointer<BSNavmeshObstacleCoverDataArray> spcoverDataArray =
         new BSNavmeshObstacleCoverDataArray;
 
-    int chunkid = TESFile_GetTESChunk(apFile);
+    CHUNK_ID chunkid = TESFile_GetTESChunk(apFile);
     while (chunkid) {
       switch (chunkid) {
       case 'XDNI':

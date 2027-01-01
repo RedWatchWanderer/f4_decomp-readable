@@ -1010,56 +1010,6 @@ uint32_t BGSGameBindings_lambda_0f6520bf_operator_call(lambda_0f6520bf* self, ui
 
 // @f4 0x1413c0b80  game/script/bindings/BGSGameBindings.cpp:418
 namespace ns_BGSGameBindings_lambda_81d0e461_operator_call {
-class TESForm {
-public:
-    virtual void Unk00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual bool IsBoundObject();
-};
 
 
 struct FormCollection {
@@ -3638,13 +3588,12 @@ extern unsigned char BSShaderManager_St_PendingForceDisableSSR;
 extern unsigned char BSShaderManager_St_PendingForceDisableGodrays;
 extern unsigned char BSShaderManager_St_PendingForceDisableDirLights;
 
-int GameScript_BindGameToScript_st_Game_ForceDisableSSRGodraysDirLight_Game_ForceDisableSSRGodraysDirLight(void* apArg1, void* apArg2, void* apArg3, unsigned char arg1, unsigned char arg2, unsigned char arg3)
+void GameScript_BindGameToScript_st_Game_ForceDisableSSRGodraysDirLight_Game_ForceDisableSSRGodraysDirLight(void* apArg1, void* apArg2, void* apArg3, unsigned char arg1, unsigned char arg2, unsigned char arg3)
 {
     BSShaderManager_St_PendingForceDisableSSR = arg1;
     BSShaderManager_St_PendingForceDisableGodrays = arg2;
     BSShaderManager_St_PendingForceDisableDirLights = arg3;
     BSShaderManager_St_uiForceDisableFrame = BSShaderManager_St_uiFrameCount;
-    return BSShaderManager_St_uiFrameCount;
 }
 
 // @f4 0x1413c57f0  game/script/bindings/BGSGameBindings.cpp:1224
@@ -3833,7 +3782,7 @@ struct Object3
 
 extern Object* pPlayer;
 
-Object2* GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen(void* apArg1, void* apArg2, void* apArg3, bool arg1, bool arg2, bool arg3)
+void GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen(void* apArg1, void* apArg2, void* apArg3, bool arg1, bool arg2, bool arg3)
 {
     Object2* value3;
     if (arg1 != 0)
@@ -3859,10 +3808,9 @@ Object2* GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen(void
     if (arg3 != 0)
     {
         value3->m0 |= 4;
-        return value3;
+        return;
     }
     value3->m0 &= -5;
-    return value3;
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen
 
@@ -10866,7 +10814,7 @@ uint64_t BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_int_BSF
 
 uint64_t BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_int(BSScript_NativeFunction1* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     BSFixedString* name;
     if (arStackFrame->uiSize > 0) {
         name = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint)));
@@ -10909,7 +10857,7 @@ extern "C" int BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_1
 // the callback helper.  src: reasoned name
 int BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BGSGameBindings(BSScript_NativeFunction1* self, void* arSelf, void* arVM, int auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     int value;
     if (arStackFrame->uiSize > 0)
     {

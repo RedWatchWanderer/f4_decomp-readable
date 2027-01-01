@@ -1,4 +1,8 @@
 // Functions of game/interface/menus/LevelUpMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSoundHandle.h"
 #include "BSTArray.h"
@@ -42,6 +46,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
 
 // @f4 0x140b37fc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LevelUpMenu_lambda_3917b636_operator_call {
@@ -2050,18 +2055,7 @@ void BSGFxObject_make_unique_ptr_Movie_14(std_unique_ptr_BSGFxShaderFXTarget* ar
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_14
 
 // @f4 0x140b3b3c0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_LevelUpMenu {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_LevelUpMenu(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_LevelUpMenu
+template BSTArray<BGSPerk const*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140b3b3f0  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_ctor {
@@ -2142,21 +2136,7 @@ LevelUpPromptRequest* nsLevelUpMenu_LevelUpPromptRequest_ctor(LevelUpPromptReque
 }   // namespace ns_nsLevelUpMenu_LevelUpPromptRequest_ctor
 
 // @f4 0x140b3b510  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_dtor_LevelUpMenu {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
-// Frees the array's block, zeroes its size, and runs the base destructors.
-void BSTArray_BGSPerk_BSTArrayHeapAllocator_dtor_LevelUpMenu(Arr* self)
-{
-    if (self->data) {
-        self->Deallocate();
-        self->base.size = 0;
-    }
-    BSTArrayBase_dtor(&self->base);
-    BSTArrayHeapAllocator_dtor(self);
-}
-}   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_dtor_LevelUpMenu
+template BSTArray<BGSPerk const*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140b3b560
 namespace ns_nsLevelUpMenu_LevelUpPromptRequest_dtor {
@@ -2336,69 +2316,13 @@ LevelUpPromptRequest* nsLevelUpMenu_LevelUpPromptRequest_scalar_deleting_dtor(Le
 }   // namespace ns_nsLevelUpMenu_LevelUpPromptRequest_scalar_deleting_dtor
 
 // @f4 0x140b3b7b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_Clear_LevelUpMenu {
-struct BGSPerk;
-
-// BSTArray<BGSPerk*, BSTArrayHeapAllocator>
-struct BGSPerkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Empties the array (its items need no destructor); frees the block too when
-// freeMemory is set.
-void BSTArray_BGSPerk_BSTArrayHeapAllocator_Clear(BGSPerkPtrArray* array, bool abFreeMemory)
-{
-    if (array->data) {
-        if (abFreeMemory) {
-            array->Deallocate();
-        }
-        array->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_Clear_LevelUpMenu
+template void BSTArray<BGSPerk const*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140b3b880  bscore/BSTArray.inl:745
-namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_Insert {
-// Array object: the allocator (block pointer and capacity) followed by the element count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_BGSPerk_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (bres) {
-        void** element = static_cast<void**>(array->allocator.data) + aiIndex;
-        if (element != nullptr) {
-            *element = *aValue;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_Insert
+template bool BSTArray<BGSPerk const*, BSTArrayHeapAllocator>::Insert(unsigned int, const BGSPerk* const&);
 
 // @f4 0x140b3b8f0  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BGSPerk_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_BGSPerk_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
-}
-}   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<BGSPerk const*, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140b3b970  bsdevices/UserEventDefines.h:152
 namespace ns_UserEvents_QPipboy {

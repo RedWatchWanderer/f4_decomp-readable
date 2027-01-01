@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSInstanceNamingRules in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
@@ -22,6 +23,7 @@
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "BSTArray.inl"
 
 // @f4 0x1402d25a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSInstanceNamingRules_lambda_3917b636_operator_call {
@@ -2979,82 +2981,24 @@ void* BGSInstanceNamingRules_RuleData_scalar_deleting_dtor(void* apArg1, int apA
 }   // namespace ns_BGSInstanceNamingRules_RuleData_scalar_deleting_dtor
 
 // @f4 0x1402d57a0  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+class BGSInstanceNamingRules;
+template unsigned int BSTArray<BGSInstanceNamingRules const*, BSTArrayHeapAllocator>::Add(const BGSInstanceNamingRules*&&);
 
 // @f4 0x1402d58d0  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_AddUninitialized(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
+class BGSInstanceNamingRules;
+template unsigned int BSTArray<BGSInstanceNamingRules const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402d5910  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSInstanceNamingRules {
-struct BGSInstanceNamingRules_RuleData;  // BGSInstanceNamingRules::RuleData
-
-// BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>
-struct BGSInstanceNamingRules_RuleDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct RuleData {
+    uint64_t f[7];   // size 0x38
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSInstanceNamingRules_RuleDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 56  /* sizeof(BGSInstanceNamingRules::RuleData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BGSInstanceNamingRules
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402d5950  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_Clear {
-struct BGSInstanceNamingRules;  // BGSInstanceNamingRules
-
-// BSTArray<BGSInstanceNamingRules*, BSTArrayHeapAllocator>
-struct BGSInstanceNamingRulesPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSInstanceNamingRulesPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_Clear
+class BGSInstanceNamingRules;
+template void BSTArray<BGSInstanceNamingRules const*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1402d5980  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Clear {
@@ -3371,39 +3315,19 @@ bool BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Insert(BSTAr
 
 // @f4 0x1402d5ca0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_BGSInstanceNamingRules {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_InsertUninitialized_BGSInstanceNamingRules(uint32_t count);
+struct RuleData {
+    uint64_t f[7];   // size 0x38
 };
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_BGSInstanceNamingRules(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 56);
-}
 }   // namespace ns_BSTArray_InsertUninitialized_BGSInstanceNamingRules
+template bool BSTArray<ns_BSTArray_InsertUninitialized_BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1402d5cf0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_MoveItems {
-struct BGSInstanceNamingRules_RuleData;  // BGSInstanceNamingRules::RuleData
-
-// BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>
-struct BGSInstanceNamingRules_RuleDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct RuleData {
+    uint64_t f[7];   // size 0x38
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSInstanceNamingRules_RuleDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 56  /* sizeof(BGSInstanceNamingRules::RuleData) */);
-}
 }   // namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_MoveItems::RuleData, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1402d5d50  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Remove {
@@ -3592,58 +3516,15 @@ void BSTArray_BGSInstanceNamingRules_RuleData::BSTArray_RemoveFast_BGSInstanceNa
 
 // @f4 0x1402d6030  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BGSInstanceNamingRules {
-struct BGSInstanceNamingRules_RuleData;  // BGSInstanceNamingRules::RuleData
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>
-struct BGSInstanceNamingRules_RuleDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct RuleData {
+    uint64_t f[7];   // size 0x38
 };
-
-// Grows or shrinks the block to room for newSize items.
-void BGSInstanceNamingRules_RuleDataArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 56  /* sizeof(BGSInstanceNamingRules::RuleData) */);
-}
 }   // namespace ns_BSTArray_SetAllocSize_BGSInstanceNamingRules
+template bool BSTArray<ns_BSTArray_SetAllocSize_BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1402d6070  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_SetSize
+class BGSInstanceNamingRules;
+template bool BSTArray<BGSInstanceNamingRules const*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1429c0cd0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:36
 extern void* sInstNRFactory;

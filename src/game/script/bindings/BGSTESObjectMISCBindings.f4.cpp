@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSTESObjectMISCBindings in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -19,14 +20,6 @@
 // @f4 0x1413fabb0  game/script/bindings/BGSTESObjectMISCBindings.cpp:27
 namespace ns_GameScript_mem_MiscObject_GetObjectComponentCount {
 // src: PC_PDB_2019 0x1413fabb0
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace BSContainer
 {

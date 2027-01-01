@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
@@ -640,12 +641,6 @@ void ExtraCulledBone::AddCulledBone(const BSFixedString& arCulledBoneC, const BS
 // @f4 0x1400b7980  shared/extradata/ExtraDataObjects.cpp:388
 namespace ns_ExtraCulledBone_RemoveCulledBone {
 // src: PC_PDB_2019 0x1400b7980
-
-class BSFixedString
-{
-public:
-	const char* pData;
-};
 
 template <class T1, class T2>
 class BSTTuple
@@ -8619,15 +8614,6 @@ struct BREADCRUMB_STATE
     uint32_t unk00;   // 00
 };
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-
-    float x;
-    float y;
-    float z;
-};
-
 extern NiPoint3 NiPoint3_ZERO;
 
 class ExtraFollowerSwimBreadcrumbs : public BSExtraData
@@ -10485,7 +10471,7 @@ void MemoryManager_Deallocate(__int64, __int64, int);
 void MemoryManager_UpdateInitState(__int64, __int64);
 __int64 BSFixedStringCS_QString(__int64);
 
-__int64 ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, __int64 apBaseObject)
+void ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, __int64 apBaseObject)
 {
     struct Locals {
         __int64 first;
@@ -10577,7 +10563,6 @@ __int64 ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, 
         value12 = result;
         result = ReplaceTagsWithText_TextPairParserFunc(arOutString, value11);
     }
-    return result;
 }
 }   // namespace ns_ExtraTextDisplayData_BuildDisplayName
 
@@ -11090,21 +11075,6 @@ void DataItem::FadeOut()
 namespace ns_ExtraAttachedArrows3D_DataItem_SaveGame {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (NiPoint4)
 class __declspec(align(16)) NiPoint4
@@ -11153,15 +11123,6 @@ namespace bhkUtilFunctions
 int GetCollisionObjectIndexInSceneGraph(NiAVObject* apRoot, bhkNPCollisionObject* apCollisionObject, bool abArg3,
                                         bool abArg4, bool abArg5);
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019
 class TESForm
@@ -11393,7 +11354,7 @@ public:
         bool GetArrowIndex(NiAVObject* apRoot3D, uint16_t& arIndex) const
         {
             bool bfound = false;
-            if (spArrow3D.m_pObject && apRoot3D) {
+            if (spArrow3D.getPtr() && apRoot3D) {
                 const int iindex = GetCollisionObjectIndexInSceneGraph(
                     apRoot3D, bhkUtilFunctions::FindFirstCollisionObject((NiAVObject*)spArrow3D->m_pkParent), true,
                     true, true);
@@ -11431,7 +11392,7 @@ void ExtraAttachedArrows3D::DataItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuff
     if (pSource) {
         uint16_t usindex;
         bool bdataOK = false;
-        if (spArrow3D.m_pObject) {
+        if (spArrow3D.getPtr()) {
             NiAVObject* proot3D = GetCurrent3D(apSaveGameBuffer->GetActor());
             bdataOK = GetArrowIndex(proot3D, usindex);
         }
@@ -12000,14 +11961,6 @@ inline RefPointer LookupRef(const ObjectRefHandle& h)
     return ref;
 }
 
-// src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -12096,7 +12049,7 @@ void ExtraRefrPath::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
     apSaveGameBuffer->Write(fSpeed);
     apSaveGameBuffer->Write(fMaxRotSpeed);
     apSaveGameBuffer->Write(fCurrentParameter);
-    int32_t itype = eType;
+    unsigned int itype = eType;
     apSaveGameBuffer->Write(itype);
 }
 }   // namespace ns_ExtraRefrPath_SaveGame
@@ -12549,11 +12502,6 @@ extern uint8_t ExtraGroupConstraint_vftable;
 
 void BSFixedString_ctor_2(void* destination, const void* source);
 
-struct BSFixedString
-{
-    void* pData;
-};
-
 struct NiPoint3
 {
     uint32_t x;
@@ -12618,7 +12566,7 @@ uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t
 uint64_t BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(uint64_t, uint64_t);
 uint64_t BGSLoadGameBuffer_LoadStringA_BSFixedString(uint64_t, uint64_t);
 
-uint64_t ExtraGroupConstraint_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void ExtraGroupConstraint_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x18, 4, 4);
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self + 0x1c);
@@ -12627,7 +12575,7 @@ uint64_t ExtraGroupConstraint_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x30, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x3c, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x48, 4, 4);
-    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x4c, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x4c, 4, 4);
 }
 }   // namespace ns_ExtraGroupConstraint_LoadGame
 
@@ -12677,14 +12625,6 @@ inline RefPointer LookupRef(const ObjectRefHandle& h)
     return ref;
 }
 
-// src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -13093,22 +13033,18 @@ void ExtraScriptedAnimDependence::Revert(TESObjectREFR& arRef) throw()
     BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spdependentManager;
 
     if (arRef.m_graphManagerHolder.GetAnimationGraphManager(spselfManager)) {
-        unsigned int ui = 0;
-        if (DependentManagerA_iSize > 0) {
-            do {
-                NiPointer<TESObjectREFR> spdependentRefr;
-                BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& handle =
-                    DependentManagerA[ui].handle;
-                spdependentRefr.m_pObject = 0;
-                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spdependentRefr);
-                RefrRef refr = { spdependentRefr.m_pObject };
-                if (refr.p) {
-                    if (refr.p->m_graphManagerHolder.GetAnimationGraphManager(spdependentManager))
-                        spselfManager.pPtr->RemoveDependentManager(spdependentManager);
-                    releaseRefr(refr.p);
-                }
-                ++ui;
-            } while (ui < DependentManagerA_iSize);
+        for (unsigned int ui = 0; ui < DependentManagerA_iSize; ++ui) {
+            NiPointer<TESObjectREFR> spdependentRefr;
+            BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& handle =
+                DependentManagerA[ui].handle;
+            spdependentRefr.m_pObject = 0;
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spdependentRefr);
+            RefrRef refr = { spdependentRefr.m_pObject };
+            if (refr.p) {
+                if (refr.p->m_graphManagerHolder.GetAnimationGraphManager(spdependentManager))
+                    spselfManager.pPtr->RemoveDependentManager(spdependentManager);
+                releaseRefr(refr.p);
+            }
         }
     }
 }
@@ -13184,31 +13120,26 @@ void ExtraScriptedAnimDependence::FinishLoadGame(TESObjectREFR& holder)
 
     if (holder.provider.GetAnimationGraphManagerImpl(spselfManager))
     {
-        uint32_t ui = 0;
-        if (ui < DependentManagerA_iSize)
+        for (uint32_t ui = 0; ui < DependentManagerA_iSize; ++ui)
         {
-            do
+            spdependentRefr.m_pObject = 0;
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&DependentManagerA_pBuffer[ui], spdependentRefr.m_pObject);
+            ReferenceObject* refr = spdependentRefr.m_pObject;
+            if (refr != 0)
             {
-                spdependentRefr.m_pObject = 0;
-                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&DependentManagerA_pBuffer[ui], spdependentRefr.m_pObject);
-                ReferenceObject* refr = spdependentRefr.m_pObject;
-                if (refr != 0)
-                {
-                    if (refr->provider.GetAnimationGraphManagerImpl(dependentManager))
-                        BSAnimationGraphManager_AddDependentManager(spselfManager, &dependentManager, true);
+                if (refr->provider.GetAnimationGraphManagerImpl(dependentManager))
+                    BSAnimationGraphManager_AddDependentManager(spselfManager, &dependentManager, true);
 
-                    NiRefObject* handleRef = &refr->handleRef;
-                    long remaining = _InterlockedExchangeAdd(&handleRef->m_uiRefCount, -1);
-                    if ((remaining - 1) & 0x3ff)
-                    {
-                    }
-                    else
-                    {
-                        handleRef->DeleteThis();
-                    }
+                NiRefObject* handleRef = &refr->handleRef;
+                long remaining = _InterlockedExchangeAdd(&handleRef->m_uiRefCount, -1);
+                if ((remaining - 1) & 0x3ff)
+                {
                 }
-                ++ui;
-            } while (ui < DependentManagerA_iSize);
+                else
+                {
+                    handleRef->DeleteThis();
+                }
+            }
         }
     }
 
@@ -13464,15 +13395,6 @@ void ExtraMagicCaster_dtor(ExtraMagicCaster* apThis)
 
 // @f4 0x1400c4bf0  shared/extradata/ExtraDataObjects.cpp:5585
 namespace ns_ExtraBendableSplineParams_ctor {
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 
@@ -13557,14 +13479,6 @@ struct BSTArray {
     BSTArrayBase base;
 };
 
-// A point or a direction in 3D.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // The point (0, 0, 0).  src: reasoned (.data)
 extern NiPoint3 NiPoint3_ZERO;
@@ -14252,7 +14166,7 @@ void ExtraPowerArmor::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &cState, 1, 1);
     if (apLoadGameBuffer->GetVersion() >= 0x10 && apLoadGameBuffer->GetVersion() < 0x3d)
     {
-        uint8_t bignore;
+        bool bignore;
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bignore, 1, 1);
     }
     bAllowExit = true;
@@ -16458,7 +16372,7 @@ void ExtraObjectBreakable_AttachBodiesBasedOnHealth(void* self, void* owner);
 bool ValidateAndProcessEntries(void* self, void* owner)
 {
     bool bvalidBreakableData = true;
-    void* pdestructionNode = ((NiAVObject *)owner)->GetObjectByName(*(const BSFixedString *)&DestructionNodeNameSC);
+    NiAVObject* pdestructionNode = ((NiAVObject *)owner)->GetObjectByName(*(const BSFixedString *)&DestructionNodeNameSC);
 
     void* context[2] = { self, &bvalidBreakableData };
     BSVisit_TraverseScenegraphNPCollision_lambda_75d33986(pdestructionNode, context);

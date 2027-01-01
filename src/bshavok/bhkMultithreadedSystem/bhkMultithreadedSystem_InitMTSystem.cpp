@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "havok_base.h"
 #include "MemoryManager.h"
@@ -8,14 +9,9 @@
 #include "BSTSingletonSDM.h"
 #include "types/hkTaskQueue.h"
 #include "types/hkThreadPool.h"
+#include "BSFixedString.h"
 
 namespace BSStringPool { class Entry; }
-class BSFixedString {
-public:
-    BSFixedString(const char*);
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 inline void* operator new(size_t size)
 {

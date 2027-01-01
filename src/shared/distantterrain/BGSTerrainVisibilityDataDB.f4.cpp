@@ -1,4 +1,5 @@
 // Functions of shared/distantterrain/BGSTerrainVisibilityDataDB in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -6,6 +7,7 @@
 #include "types/BGSTerrainVisibilityData.h"
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
+#include "BSFixedString.h"
 
 // @f4 0x1407cbac0  shared/distantterrain/BGSTerrainVisibilityDataDB.cpp:49
 namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Create {
@@ -292,14 +294,6 @@ bool BSResource_Streamer::BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibi
 
 // @f4 0x1407ce9e0  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSTerrainVisibilityDataDB {
-class BSFixedString
-{
-public:
-  BSFixedString();
-  BSFixedString(const BSFixedString& arRHS);
-  ~BSFixedString();
-  void* data;
-};
 
 
 namespace BGSTerrainVisibilityDataDB {
@@ -416,13 +410,6 @@ void BSResource::EntryDBBase<ThisTraits>::EmptyLoadQueue() {
 
 // @f4 0x1407cef50  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSTerrainVisibilityDataDB {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -776,17 +763,6 @@ namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSTerrainVisibilityDataDB
 // Pops streamer requests of at least the given priority and loads them until one load fails to complete
 // or the streamer has nothing left; returns whether any request was popped.
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    // src: PC_PDB_2019 0x141b41ca0
-    BSFixedString();
-    // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-
-    const char* data;
-};
 
 
 namespace BGSTerrainVisibilityDataDB

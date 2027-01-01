@@ -292,7 +292,7 @@ bool BGSEncounterZone::BGSEncounterZone_Load(TESFile* apFile){
  case 0x444e424f:reinterpret_cast<Read>(dispatch[43])(this,apFile);break;
  case 0x44494445:{AllocationContext context;context.Enter(98);MemoryManager_AutoScrapBuffer buffer;MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer,apFile->m_actualChunkSize,8);char* name=(char*)buffer.pPtr;TESFile_GetChunkData_uint(apFile,name,apFile->m_actualChunkSize);reinterpret_cast<TESForm*>(this)->SetFormEditorID(name);MemoryManager_AutoScrapBuffer_dtor(&buffer);context.Leave();break;}
  case 0x41544144:TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(apFile,&Data);if(apFile->m_currentform_sFormVersion<39)Data.cMaxLevel=0;break;
- case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{void* ptemplate=reinterpret_cast<TESForm*>(this)->GetObjectTemplate();if(ptemplate)BGSMod_Template_Items_Load(ptemplate,apFile);break;}
+ case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{BGSMod::Template::Items* ptemplate=reinterpret_cast<TESForm*>(this)->GetObjectTemplate();if(ptemplate)BGSMod_Template_Items_Load(ptemplate,apFile);break;}
  case 0x50435453:TESForm_LoadSoundTagComponent(this,apFile);break;
  case 0x4e525450:reinterpret_cast<Read>(dispatch[45])(this,apFile);break;
  }if(!TESFile_NextChunk(apFile))break;chunkid=TESFile_GetTESChunk(apFile);}return true;

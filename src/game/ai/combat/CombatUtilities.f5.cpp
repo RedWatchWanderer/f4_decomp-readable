@@ -46,43 +46,6 @@
 
 // @f4 0x1410ae1c0  game/ai/combat/CombatUtilities.cpp:140
 namespace ns_CombatUtilities_GetFacingTarget {
-// src: PC_PDB_2019 (NiPointer<Actor>, the one member); the special members are the engine's usual intrusive
-// reference counting, written out here.
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-            {
-                apObject->IncRefCount();
-            }
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-            {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-};
 
 // One entry of the handle manager's table. src: reasoned from GetSmartPointer.
 struct HandleEntry
@@ -116,7 +79,7 @@ public:
             uint32_t uiEntryFlags = rEntry.uiFlags;
             if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
             {
-                if ((static_cast<uint32_t>(arSmartPointer.m_pObject->m_uiRefCount) >> 11) == uiIndex)
+                if ((static_cast<uint32_t>(arSmartPointer->m_uiRefCount) >> 11) == uiIndex)
                 {
                     return arSmartPointer != 0;
                 }
@@ -1252,25 +1215,6 @@ namespace ns_CombatUtilities_CheckStraightPathObstacles {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-template <class T>
-class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  NiPointer(T *apObject) : m_pObject(apObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  NiPointer(const NiPointer &arOther) : m_pObject(arOther.m_pObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-};
-
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1289,7 +1233,7 @@ static __forceinline NiPointer<Actor> LookupActor(const ActorHandle &arHandle) {
 struct ActorHandlePointer {
   NiPointer<Actor> spActor;
   Actor *pActor;
-  __forceinline ActorHandlePointer(const ActorHandle &arHandle) : spActor(LookupActor(arHandle)), pActor(spActor.m_pObject) {}
+  __forceinline ActorHandlePointer(const ActorHandle &arHandle) : spActor(LookupActor(arHandle)), pActor(spActor) {}
 };
 
 class ProcessLists {
@@ -1486,7 +1430,7 @@ bool CombatUtilities::CheckStraightPathObstacles(TESObjectREFR *apRef, const NiP
   ProcessLists *pprocessLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
   for (unsigned int i = 0; i < pprocessLists->GetHighActorCount() + 1 && bresult; ++i) {
     NiPointer<Actor> spactor(i < pprocessLists->GetHighActorCount() ? ActorHandlePointer(pprocessLists->GetHighActor(i)).pActor : pPlayer);
-    Actor *pother = spactor.m_pObject;
+    Actor *pother = spactor;
     if (pother && pother != apRef && !(*reinterpret_cast<ActorMethods **>(pother))->IsDead(pother, true)) {
       __declspec(align(16)) NiPoint3A actorVec;
       _mm_store_ps(&actorVec.x, _mm_sub_ps(_mm_load_ps(&pother->data.Location.x), _mm_load_ps(&apRef->data.Location.x)));

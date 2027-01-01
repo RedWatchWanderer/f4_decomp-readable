@@ -2151,7 +2151,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureOrbit() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureOrbit() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2160,7 +2160,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureOrbit);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureOrbit);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureOrbit
 
@@ -2447,10 +2447,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureOrbit {
 extern float fHk2BSScaleSC_BGSProcedureOrbit;
 extern float fBS2HkScaleSC_BGSProcedureOrbit;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSProcedureOrbit()
+void init_bhkConvert_fBS2HkScaleSC_BGSProcedureOrbit()
 {
     fBS2HkScaleSC_BGSProcedureOrbit = 1.0f / fHk2BSScaleSC_BGSProcedureOrbit;
-    return 1.0f / fHk2BSScaleSC_BGSProcedureOrbit;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureOrbit
 

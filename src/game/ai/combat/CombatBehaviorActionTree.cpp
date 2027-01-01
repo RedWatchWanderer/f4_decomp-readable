@@ -3714,8 +3714,8 @@ void CombatBehaviorThread_Ascend(CombatBehaviorThread* context);
 void CombatBehaviorChildSelector_ValueChildSelector_Enter(const char* prefixedName)
 {
     void* table = CombatBehaviorAccessors::GetNode();
-    int uichildIndex = ValueChildSelector_SelectChild(prefixedName + 1, table, -1);
-    if (uichildIndex != -1) {
+    unsigned int uichildIndex = ValueChildSelector_SelectChild(prefixedName + 1, table, -1);
+    if (uichildIndex != 0xFFFFFFFF) {
         CombatBehaviorThread_Descend_uint(CombatBehaviorController_pCurrentThread, uichildIndex);
         return;
     }
@@ -5246,7 +5246,7 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorEquipContext;
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorEquipContext;
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatBehaviorEquipContext;
     if (witness != 2) {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorEquipContext, 1, 0);
         if (witness == 1) {

@@ -415,10 +415,10 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDelayFunctor();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDelayFunctor()
+void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDelayFunctor()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_BGSGameScriptDelayFunctor, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDelayFunctor);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDelayFunctor);
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDelayFunctor
 
@@ -444,10 +444,10 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptDelayFunctor();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "self" string and schedules its release.  src: STRING "self"
-int init_BSScript_Constants_sSelfVarNameC_BGSGameScriptDelayFunctor()
+void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptDelayFunctor()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_BGSGameScriptDelayFunctor, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptDelayFunctor);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptDelayFunctor);
 }
 
 // @f4 0x142ad2570  bsscript/bsscriptconstants.h:44
@@ -459,10 +459,10 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptDelayFunctor();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "::State" string and schedules its release.  src: STRING "::State"
-int init_BSScript_Constants_sStateVarNameC_BGSGameScriptDelayFunctor()
+void init_BSScript_Constants_sStateVarNameC_BGSGameScriptDelayFunctor()
 {
     BSFixedString_ctor_char(&sStateVarNameC_BGSGameScriptDelayFunctor, "::State");
-    return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptDelayFunctor);
+    atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptDelayFunctor);
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptDelayFunctor
 

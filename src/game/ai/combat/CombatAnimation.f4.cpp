@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatAnimation in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "Actor.h"
@@ -8,11 +9,11 @@
 #include "BSTSingletonImplicit.h"
 #include "NiPointer.h"
 #include "types/BGSAction.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ff9600  game/ai/combat/CombatAnimation.cpp:80
 namespace ns_CombatAnimation_ctor_ANIM {
 class BGSAction:public TESForm {};class TESIdleForm;
-class BSFixedString {public:const char* pString;BSFixedString();~BSFixedString();};
 class ActionInput {
 public:
     enum ACTIONPRIORITY {CombatPriority=2};
@@ -65,14 +66,6 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 
 class BGSAction;
 class TESIdleForm;
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-
-    void* pData;
-};
 
 class ActionInput
 {
@@ -194,7 +187,6 @@ public:
     Data ActionData;
 protected:ActionInput(ACTIONPRIORITY,TESObjectREFR*,BGSAction*,TESObjectREFR*,Data);
 };
-class BSFixedString {const char* data;public:BSFixedString();};
 class TESIdleForm;
 class ActionOutput {
 public:
@@ -257,15 +249,6 @@ namespace ns_CombatAnimation_ctor_TESObjectREFR_BGSAction {
 
 class ScrapHeap;
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;    // 00
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apArray);  // BSTArrayBase::BSTArrayBase
 

@@ -1,4 +1,12 @@
 // Functions of bsresource/BSResource in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -22,6 +30,8 @@
 #include "shared/SmartPtr.h"
 #include "shared/FixedString.h"
 #include "enums/BSResource.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0> class BSTEventSink;
@@ -324,13 +334,6 @@ void BSResource_UnmountGlobalLocations()
 
 // @f4 0x141b7d230  bsresource/BSResource.cpp:1193
 namespace ns_BSResource_RegisterGlobalPath {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -609,7 +612,7 @@ extern unsigned char BSResource_LocationTree_vftable[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_GlobalPaths;
 extern unsigned char BSResource_Location_vftable[];
 
-uint64_t BSResource_RegisterArchive2(uint64_t apNameText, uint64_t apOptionalStart)
+void BSResource_RegisterArchive2(uint64_t apNameText, uint64_t apOptionalStart)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -627,10 +630,9 @@ uint64_t BSResource_RegisterArchive2(uint64_t apNameText, uint64_t apOptionalSta
     const uint8_t value22 = locs.value2;
     locs.value1 = reinterpret_cast<uintptr_t>(BSResource_Location_vftable);
     if (value22 == 0) {
-        return reinterpret_cast<uintptr_t>(BSResource_Location_vftable);
+        return;
     }
-    const uint64_t callResult2 = lambda_b53adc36_operator_call_data(reinterpret_cast<uintptr_t>(&locs));
-    return callResult2;
+    lambda_b53adc36_operator_call_data(reinterpret_cast<uintptr_t>(&locs));
 }
 }   // namespace ns_BSResource_RegisterArchive2
 
@@ -646,9 +648,9 @@ struct Pair {
 void* BSResource_TraverseNameTextList_lambda_b84b2d7c(void* object, const Pair& pair);
 
 // src: reasoned; BSResource_TraverseNameTextList_lambda_b84b2d7c with the two values packed into a pair. Name unknown.
-void* BSResource_RegisterArchiveList(void* apNameTextList, void* apOptionalStart, void* apCB)
+void BSResource_RegisterArchiveList(void* apNameTextList, void* apOptionalStart, void* apCB)
 {
-    return BSResource_TraverseNameTextList_lambda_b84b2d7c(apNameTextList, Pair(apOptionalStart, apCB));
+    BSResource_TraverseNameTextList_lambda_b84b2d7c(apNameTextList, Pair(apOptionalStart, apCB));
 }
 }   // namespace ns_BSResource_RegisterArchiveList
 
@@ -664,9 +666,9 @@ struct Pair {
 void* BSResource_TraverseNameTextList_lambda_b53adc36(void* object, const Pair& pair);
 
 // src: reasoned; BSResource_TraverseNameTextList_lambda_b53adc36 with the two values packed into a pair. Name unknown.
-void* BSResource_RegisterArchive2List(void* apNameTextList, void* apOptionalStart, void* apCB)
+void BSResource_RegisterArchive2List(void* apNameTextList, void* apOptionalStart, void* apCB)
 {
-    return BSResource_TraverseNameTextList_lambda_b53adc36(apNameTextList, Pair(apOptionalStart, apCB));
+    BSResource_TraverseNameTextList_lambda_b53adc36(apNameTextList, Pair(apOptionalStart, apCB));
 }
 }   // namespace ns_BSResource_RegisterArchive2List
 
@@ -767,9 +769,9 @@ struct Pair {
 void* BSResource_TraverseNameTextList_lambda_6be0af57(void* object, const Pair& pair);
 
 // src: reasoned; BSResource_TraverseNameTextList_lambda_6be0af57 with the two values packed into a pair. Name unknown.
-void* BSResource_RegisterPrefixList(void* apPrefixTextList, void* apPrefixDirSkip, void* apOptionalStart)
+void BSResource_RegisterPrefixList(void* apPrefixTextList, void* apPrefixDirSkip, void* apOptionalStart)
 {
-    return BSResource_TraverseNameTextList_lambda_6be0af57(apPrefixTextList, Pair(apPrefixDirSkip, apOptionalStart));
+    BSResource_TraverseNameTextList_lambda_6be0af57(apPrefixTextList, Pair(apPrefixDirSkip, apOptionalStart));
 }
 }   // namespace ns_BSResource_RegisterPrefixList
 
@@ -1677,7 +1679,7 @@ int FindFirstGreaterEqualSorted_BSFixedString_bool(void* a, void* b, void* c, bo
 int SortedFind_BSFixedString_ArrayQuickSortFunctor(void* arArray, void* arValue, void* arFunctor)
 {
     bool bfoundExact = false;
-    int iretIndex = FindFirstGreaterEqualSorted_BSFixedString_bool(arArray, arValue, arFunctor, &bfoundExact);
+    unsigned int iretIndex = FindFirstGreaterEqualSorted_BSFixedString_bool(arArray, arValue, arFunctor, &bfoundExact);
     return bfoundExact ? iretIndex : -1;
 }
 }   // namespace ns_SortedFind_BSFixedString_ArrayQuickSortFunctor
@@ -1748,9 +1750,9 @@ extern "C" void BSTArray_BSFixedString_BSTArrayHeapAllocator_Insert(void* self, 
 extern "C" int32_t SortedInsert_BSFixedString(void* arArray, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t uiindex = FindFirstGreaterEqualSorted_BSFixedString_bool(arArray, arValue, arFunctor, &local);
-    if (uiindex != -1) {
-        BSTArray_BSFixedString_BSTArrayHeapAllocator_Insert(arArray, (uint32_t)uiindex, arValue);
+    unsigned int uiindex = FindFirstGreaterEqualSorted_BSFixedString_bool(arArray, arValue, arFunctor, &local);
+    if (uiindex != 0xFFFFFFFF) {
+        BSTArray_BSFixedString_BSTArrayHeapAllocator_Insert(arArray, uiindex, arValue);
     }
     return uiindex;
 }
@@ -2950,63 +2952,12 @@ uint64_t BSResource_LocationTree_Traverse_BSResource_TraversePrefixFunctor(Locat
 }   // namespace ns_BSResource_LocationTree_Traverse_BSResource_TraversePrefixFunctor
 
 // @f4 0x141b7fe20  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_NameFoundEvent {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_ctor_NameFoundEvent: construct the array allocator and base, then return it.
-void* BSTArray_ctor_NameFoundEvent(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace ns_BSTArray_ctor_NameFoundEvent
+namespace BSResource { struct NameFoundEvent; }
+template BSTArray<BSTEventSink<BSResource::NameFoundEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141b7fe60  bscore/bstevent.h:126
-namespace ns_BSTEventSource_BSResource_NameFoundEvent_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_BSResource_NameFoundEvent {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_BSResource_NameFoundEvent();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_BSResource_NameFoundEvent::BSTEventSource_BSResource_NameFoundEvent() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_BSResource_NameFoundEvent_ctor
+namespace BSResource { struct NameFoundEvent; }
+template BSTEventSource<BSResource::NameFoundEvent>::BSTEventSource();
 
 // @f4 0x141b80270  bsresource/BSResource.cpp:982
 namespace ns_BSResource_DevNull_ctor {
@@ -3168,6 +3119,9 @@ DevNull::DevNull()
 
 // @f4 0x141b803d0  bsresource/BSResource.cpp:1071
 namespace ns_BSResource_EventSources_ctor {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; };
 extern "C" char BSResource_EventSources_vftable[];
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -3309,80 +3263,12 @@ BSResource_GlobalPaths_ctor::BSResource_GlobalPaths_ctor()
 }   // namespace ns_BSResource_GlobalPaths_ctor
 
 // @f4 0x141b80650  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_NameFoundEvent {
-struct BSTEventSinkBSResource_NameFoundEvent;  // BSTEventSink<BSResource::NameFoundEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<BSResource::NameFoundEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_NameFoundEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_NameFoundEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSResource_NameFoundEventPtrArray::BSTArray_dtor_NameFoundEvent()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_NameFoundEvent
+namespace BSResource { struct NameFoundEvent; }
+template BSTArray<BSTEventSink<BSResource::NameFoundEvent>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141b806b0
-namespace ns_BSTEventSource_BSResource_NameFoundEvent_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_BSResource_NameFoundEvent {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSResource_NameFoundEvent_dtor(BSTEventSource_BSResource_NameFoundEvent* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_BSResource_NameFoundEvent_dtor
+namespace BSResource { struct NameFoundEvent; }
+template BSTEventSource<BSResource::NameFoundEvent>::~BSTEventSource();
 
 // @f4 0x141b80780  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_IEntryDB {
@@ -3411,8 +3297,7 @@ void BSTScatterTableBase_dtor_IEntryDB(InlineTable* table)
     TableEntry* entry = table->entries;
     if (entry)
     {
-        uint32_t remaining = table->capacity;
-        while (remaining--)
+        for (uint32_t remaining = table->capacity; remaining-- != 0;)
         {
             if (entry->chain)
             {
@@ -4082,25 +3967,8 @@ void* BSResource_RegisterPrefix_Traverser_scalar_deleting_dtor(Traverser* apArg1
 }   // namespace ns_BSResource_RegisterPrefix_Traverser_scalar_deleting_dtor
 
 // @f4 0x141b81400  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_NameFoundEvent {
-struct BSTEventSinkBSResource_NameFoundEvent;  // BSTEventSink<BSResource::NameFoundEvent>
-
-// BSTArray<BSTEventSink<BSResource::NameFoundEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_NameFoundEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkBSResource_NameFoundEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSResource_NameFoundEventPtrArray::Add(BSTEventSinkBSResource_NameFoundEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSResource_NameFoundEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSResource_NameFoundEvent**>(data)[iindex]) BSTEventSinkBSResource_NameFoundEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_NameFoundEvent
+namespace BSResource { struct NameFoundEvent; }
+template unsigned int BSTArray<BSTEventSink<BSResource::NameFoundEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSResource::NameFoundEvent>* const&);
 
 // @f4 0x141b81460  bsresource/BSResource.cpp:776
 void BSFixedString_ctor(uint64_t);
@@ -4126,45 +3994,12 @@ void BSResource_GlobalPaths_AddPath(int64_t self,uint64_t apPath)
 }
 
 // @f4 0x141b814c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_NameFoundEvent {
-// Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_NameFoundEvent(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_NameFoundEvent
+namespace BSResource { struct NameFoundEvent; }
+template unsigned int BSTArray<BSTEventSink<BSResource::NameFoundEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141b81510  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_NameFoundEvent {
-struct BSTEventSinkBSResource_NameFoundEvent;  // BSTEventSink<BSResource::NameFoundEvent>
-
-// BSTArray<BSTEventSink<BSResource::NameFoundEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_NameFoundEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSResource_NameFoundEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_NameFoundEvent
+namespace BSResource { struct NameFoundEvent; }
+template void BSTArray<BSTEventSink<BSResource::NameFoundEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141b81540  bsresource/BSResource.cpp:217
 namespace ns_BSResource_GlobalLocations_ClearList {
@@ -5085,24 +4920,7 @@ bool BSFixedStringArray_Insert(BSFixedStringArray* self, uint32_t aiIndex, const
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_Insert
 
 // @f4 0x141b82830  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSFixedString_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_BSFixedString_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<BSFixedString, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x141b82870  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_BSResource_DevNull_BSTSingletonSDMOpStaticBuffer_KillSDM {
@@ -5337,14 +5155,6 @@ namespace ns_BSResource_GlobalPaths_MakeName {
 // BSResource::`anonymous namespace'::GlobalPaths::MakeName (BSResource/BSResource.cpp): copies a path with its separators
 // normalised and makes sure it ends in a separator.
 
-// src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
-
-    void* pData;   // 00 BSStringPool::Entry*
-};
 
 namespace BSResource
 {
@@ -5413,36 +5223,11 @@ int BSResource_Location_Mount(Job* job)
 }
 
 // @f4 0x141b82b40  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_NameFoundEvent {
-struct BSTEventSinkBSResource_NameFoundEvent;  // BSTEventSink<BSResource::NameFoundEvent>
-
-// BSTArray<BSTEventSink<BSResource::NameFoundEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_NameFoundEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSResource_NameFoundEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSResource_NameFoundEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_NameFoundEvent
+namespace BSResource { struct NameFoundEvent; }
+template void BSTArray<BSTEventSink<BSResource::NameFoundEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141b82b70  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_MoveItems {
-struct BSFixedString;  // BSFixedString
-
-// BSTArray<BSFixedString, BSTArrayHeapAllocator>
-struct BSFixedStringArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSFixedStringArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(BSFixedString) */);
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSFixedString, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141b82ba0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_IEntryDB {
@@ -5453,146 +5238,8 @@ void BSTScatterTableKernel_NoOpFunctor_IEntryDB()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_IEntryDB
 
 // @f4 0x141b82bb0  bscore/bstevent.h:207
-namespace ns_BSTEventSource_BSResource_NameFoundEvent_Notify {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent;
-class BSTEventSource_BSResource_NameFoundEvent;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink {
-public:
-    virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSResource_NameFoundEvent* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource_BSResource_NameFoundEvent {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink*> pSinksA;
-    BSTArray<UnknownSink*> pPendingRegistersA;
-    BSTArray<UnknownSink*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_BSResource_NameFoundEvent_Notify(const UnknownEvent* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSResource_NameFoundEvent::BSTEventSource_BSResource_NameFoundEvent_Notify(const UnknownEvent* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BSResource_NameFoundEvent_Notify
+namespace BSResource { struct NameFoundEvent; }
+template void BSTEventSource<BSResource::NameFoundEvent>::Notify(const BSResource::NameFoundEvent&);
 
 // @f4 0x141b82eb0  bsresource/BSResource.cpp:171
 namespace ns_BSResource_RegisterFoundStreamTraverser_ProcessName {
@@ -5976,74 +5623,8 @@ void BSResource_GlobalLocations_Register(void* apArg1, void* apLocation, unsigne
 }   // namespace ns_BSResource_GlobalLocations_Register
 
 // @f4 0x141b83130  bscore/bstevent.h:131
-namespace ns_BSTEventSource_BSResource_NameFoundEvent_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_BSResource_NameFoundEvent
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSResource_NameFoundEvent_RegisterSink(BSTEventSource_BSResource_NameFoundEvent* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	lists->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BSResource_NameFoundEvent_RegisterSink
+namespace BSResource { struct NameFoundEvent; }
+template void BSTEventSource<BSResource::NameFoundEvent>::RegisterSink(BSTEventSink<BSResource::NameFoundEvent>*);
 
 // @f4 0x141b832e0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_IEntryDB {
@@ -6213,21 +5794,8 @@ uint64_t BSTScatterTableBase_RemoveAtImpl_IEntryDB(uint64_t self, uint64_t aKey,
 }
 
 // @f4 0x141b834d0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_NameFoundEvent {
-void BSTArray_RemoveFast_NameFoundEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_NameFoundEvent
+namespace BSResource { struct NameFoundEvent; }
+template void BSTArray<BSTEventSink<BSResource::NameFoundEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141b83530  bsresource/BSResource.cpp:787
 namespace ns_BSResource_GlobalPaths_RemovePath {
@@ -6403,78 +5971,8 @@ namespace BSResource
 }   // namespace ns_BSResource_ExtensionToDB_Unregister
 
 // @f4 0x141b83900  bscore/bstevent.h:166
-namespace ns_BSTEventSource_BSResource_NameFoundEvent_UnregisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_BSResource_NameFoundEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pPendingRegistersA;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSTArray_RemoveFast_NameFoundEvent(SinkArray* list, uint32_t index, uint32_t count);
-
-// Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSResource_NameFoundEvent_UnregisterSink(BSTEventSource_BSResource_NameFoundEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pPendingUnregistersA;
-        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(pSink);
-        if (found != 0xFFFFFFFF)
-            BSTArray_RemoveFast_NameFoundEvent(list, found, 1);
-    }
-    uint32_t index = source->pPendingRegistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingRegistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BSResource_NameFoundEvent_UnregisterSink
+namespace BSResource { struct NameFoundEvent; }
+template void BSTEventSource<BSResource::NameFoundEvent>::UnregisterSink(BSTEventSink<BSResource::NameFoundEvent>*);
 
 // @f4 0x142bfdf30
 namespace ns_atexit_BSResource_GetLocationRoot_globalWithDevNull {

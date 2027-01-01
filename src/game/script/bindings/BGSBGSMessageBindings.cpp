@@ -174,14 +174,14 @@ public:
 
 struct NamedEntrySourceRef
 {
-    void* GameScript_BindBGSMessageTypeToScript();
+    void GameScript_BindBGSMessageTypeToScript();
 
     NamedEntrySource* source;
 };
 
-void* NamedEntrySourceRef::GameScript_BindBGSMessageTypeToScript()
+void NamedEntrySourceRef::GameScript_BindBGSMessageTypeToScript()
 {
-    return source->GetEntry(0x6c, "Message");
+    source->GetEntry(0x6c, "Message");
 }
 
 // @f4 0x1413af660  game/script/bindings/BGSBGSMessageBindings.cpp:157
@@ -1727,7 +1727,7 @@ uint64_t BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSMessageBindings(voi
 
 uint64_t BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSMessageBindings(BSScript_NativeFunction1* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     BSFixedString* p1;
     if (arStackFrame->uiSize > 0) {
         p1 = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint)));

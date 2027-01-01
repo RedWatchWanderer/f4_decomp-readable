@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementMessagePlayIdle in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -43,14 +44,6 @@ MovementMessagePlayIdle* MovementMessagePlayIdle_ctor(MovementMessagePlayIdle* a
 
 // @f4 0x142537e80  bspathfinding/MovementMessagePlayIdle.cpp:46
 namespace ns_MovementMessagePlayIdle_ctor_uint {
-// src: symbol map (??0BSFixedString@@QEAA@AEBV0@@Z)
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other) throw();
-
-    const char* pData;
-};
 
 class IMovementPlayIdleResult
 {

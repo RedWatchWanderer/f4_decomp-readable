@@ -261,7 +261,7 @@ LipSynchAnim *LipSynchAnim_Scatter(const unsigned char *pBuffer, unsigned nBuffe
   nIndex += sizeof(nNumFrames);
   if (nNumFrames == 0 || nNumFrames > 1000000)
     return 0;
-  unsigned nStartingFrame;
+  int nStartingFrame;
   if (nIndex + sizeof(nStartingFrame) > nBufferSize) {
     return 0;
   }
@@ -279,7 +279,7 @@ LipSynchAnim *LipSynchAnim_Scatter(const unsigned char *pBuffer, unsigned nBuffe
   frames = storage ? LipSynchAnim_ctor(storage, nNumFrames, nStartingFrame, uitargetCount,
                                    abHasGestures)
                    : 0;
-  for (int nFrame = 0; static_cast<unsigned>(nFrame) < nNumFrames; ++nFrame) {
+  for (unsigned int nFrame = 0; nFrame < nNumFrames; ++nFrame) {
     for (unsigned nPhon = 0; nPhon < uitargetCount; ++nPhon) {
       if (nIndex + sizeof(float) > nBufferSize) {
         delete frames;
@@ -2975,7 +2975,7 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
 
 void BSResource_REntryCache_AcquireReadCtrl_LipSynchAnim(volatile long* lock, BSSafeSleep* arSleeper)
 {
-    long oldCount = *lock;
+    unsigned int oldCount = *lock;
     oldCount &= 0x7fffffff;
     for (;;)
     {
@@ -3085,7 +3085,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // src: reasoned name (reserves a slot, stores the item, then advances the publish cursor over filled slots)
 void PushPointer(BSTLocklessQueue_PtrMultiProdCons* ring, void* apElement)
 {
-    long i = ring->uiQueueAlloced;
+    unsigned int i = ring->uiQueueAlloced;
     for (;;) {
         if (((ring->uiQueueFetched ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
@@ -3098,7 +3098,7 @@ void PushPointer(BSTLocklessQueue_PtrMultiProdCons* ring, void* apElement)
         i = ring->uiQueueAlloced;
     }
     ring->QueueA[i & 0x7f] = apElement;
-    long j = ring->uiQueueEnd;
+    unsigned int j = ring->uiQueueEnd;
     while (ring->QueueA[j & 0x7f]) {
         if (ring->uiQueueEnd == ring->uiQueueAlloced) {
             break;
@@ -4044,7 +4044,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(BSTLocklessQueue_PtrMultiProdCons* ring)
 {
-    long i = ring->uiQueueStart;
+    unsigned int i = ring->uiQueueStart;
     for (;;) {
         if (i == ring->uiQueueEnd)
             return 0;
@@ -4054,7 +4054,7 @@ void* PopPointer(BSTLocklessQueue_PtrMultiProdCons* ring)
     }
     void* pelement = ring->QueueA[i & 0x7f];
     ring->QueueA[i & 0x7f] = 0;
-    long j = ring->uiQueueFetched;
+    unsigned int j = ring->uiQueueFetched;
     while (!ring->QueueA[ring->uiQueueFetched & 0x7f]) {
         if (ring->uiQueueFetched == ring->uiQueueStart)
             break;
@@ -5387,9 +5387,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object LipSynchAnimDB_AudioInterface is statically initialised with the LipSynchAnimDB::LipAudioInterface vtable)
 // Registers the exit-time destructor of that LipSynchAnimDB::LipAudioInterface object.
-int RegisterExitDestructor_LipSynchAnimDB_LipAudioInterface()
+void RegisterExitDestructor_LipSynchAnimDB_LipAudioInterface()
 {
-    return atexit_atonexit(atexit_LipSynchAnimDB_AudioInterface);
+    atexit_atonexit(atexit_LipSynchAnimDB_AudioInterface);
 }
 }   // namespace ns_init_LipSynchAnimDB_AudioInterface
 

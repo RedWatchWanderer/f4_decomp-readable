@@ -10355,11 +10355,6 @@ public:
     static bool GetPCMiscStatConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue);
 };
 
-struct BSFixedString
-{
-    const char* pData;
-};
-
 struct FindStatByCRC
 {
     void* vtable;
@@ -19104,7 +19099,7 @@ bool Script_GetIsWarningAboutConditionFunction(ConditionCheckParams& arData, voi
     {
         BGSVisitProceduresCheckGuardWarnTarget checkWarnTargetVisitor;
         BGSVisitProceduresCheckGuardWarnTarget_ctor(&checkWarnTargetVisitor);
-        void* pproc = pactor->pCurrentProcess;
+        AIProcess* pproc = pactor->pCurrentProcess;
         if (pproc)
         {
             void* pactorPack = AIProcess_GetActorPackageThatIsRunning(pproc);

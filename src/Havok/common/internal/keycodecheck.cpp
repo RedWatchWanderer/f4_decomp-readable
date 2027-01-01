@@ -146,7 +146,7 @@ extern "C" int hknpProcessFlyingColors(hkBool& flyingColors) {
     }
 
     if (!isEval) {
-        uint32_t total = 0;
+        long total = 0;
         if (*clientID != '\0') {
             do {
                 ++clientID;

@@ -122,7 +122,7 @@ void TESIdleForm_dtor(uint8_t* self)
     int32_t indexForForm;
     uint64_t t3;
     uint8_t* looseIdleArray;
-    int32_t iindex;
+    unsigned int iindex;
     uint64_t t6;
     uint32_t t7;
     uint64_t t8;
@@ -146,8 +146,8 @@ void TESIdleForm_dtor(uint8_t* self)
                 looseIdleArray = TESIdleManager_GetLooseIdleArray((uint8_t*)t3, self);
                 if (((uint64_t)looseIdleArray != (uint64_t)0)) {
                     iindex = NiFormArray_GetIndexForForm(looseIdleArray, self);
-                    if (((uint32_t)iindex != 0xffffffffu)) {
-                        NiTLargeArray_TESForm_NiTMallocInterface_TESForm_RemoveAt(looseIdleArray, (uint32_t)iindex);
+                    if ((iindex != 0xffffffffu)) {
+                        NiTLargeArray_TESForm_NiTMallocInterface_TESForm_RemoveAt(looseIdleArray, iindex);
                         NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(looseIdleArray);
                     }
                     v0 = looseIdleArray;

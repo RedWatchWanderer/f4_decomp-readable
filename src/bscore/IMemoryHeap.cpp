@@ -56,9 +56,9 @@ public:
 };
 
 // src: reasoned; vtable slot 9 with the value the argument points to and null. Name unknown.
-void* IMemoryHeap_DeallocateAlignImpl(Target* target, void* const* apFreeBlock)
+void IMemoryHeap_DeallocateAlignImpl(Target* target, void* const* apFreeBlock)
 {
-    return target->Deallocate(*apFreeBlock, 0);
+    target->Deallocate(*apFreeBlock, 0);
 }
 
 // @f4 0x141b1e100  bscore/IMemoryHeap.cpp:40

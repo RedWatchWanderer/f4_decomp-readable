@@ -1104,7 +1104,7 @@ struct HitRegistrationList
     uint64_t unk00;                  // 0x00
     uint64_t unk08;                  // 0x08
     Table table;           // 0x10
-    bool RemoveAllRegistrations(const uint64_t* key);
+    void RemoveAllRegistrations(const uint64_t* key);
 };
 
 // Hashes a 64-bit key.
@@ -1114,13 +1114,13 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet(Table* table, TableE
                    uint8_t* removed);
 
 // Removes key from the owner's table.
-bool HitRegistrationList::RemoveAllRegistrations(const uint64_t* apObjToUnregister)
+void HitRegistrationList::RemoveAllRegistrations(const uint64_t* apObjToUnregister)
 {
     Table* table = &this->table;
     uint8_t removed;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *apObjToUnregister, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet(table, table->entries, hash, apObjToUnregister, &removed);
+    BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet(table, table->entries, hash, apObjToUnregister, &removed);
 }
 }   // namespace ns_GameScript_Internal_HitRegistrationList_RemoveAllRegistrations
 
@@ -1144,7 +1144,7 @@ struct MagicEffectApplyRegistrationList
     uint64_t unk00;                  // 0x00
     uint64_t unk08;                  // 0x08
     Table table;           // 0x10
-    bool RemoveAllRegistrations(const uint64_t* key);
+    void RemoveAllRegistrations(const uint64_t* key);
 };
 
 // Hashes a 64-bit key.
@@ -1154,13 +1154,13 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(Table* 
                    uint8_t* removed);
 
 // Removes key from the owner's table.
-bool MagicEffectApplyRegistrationList::RemoveAllRegistrations(const uint64_t* apObjToUnregister)
+void MagicEffectApplyRegistrationList::RemoveAllRegistrations(const uint64_t* apObjToUnregister)
 {
     Table* table = &this->table;
     uint8_t removed;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *apObjToUnregister, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(table, table->entries, hash, apObjToUnregister, &removed);
+    BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(table, table->entries, hash, apObjToUnregister, &removed);
 }
 }   // namespace ns_GameScript_Internal_MagicEffectApplyRegistrationList_RemoveAllRegistrations
 
@@ -1184,7 +1184,7 @@ struct RadiationDamageRegistrationList
     uint64_t unk00;                  // 0x00
     uint64_t unk08;                  // 0x08
     Table table;           // 0x10
-    bool RemoveAllRegistrations(const uint64_t* key);
+    void RemoveAllRegistrations(const uint64_t* key);
 };
 
 // Hashes a 64-bit key.
@@ -1194,13 +1194,13 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(Table
                    uint8_t* removed);
 
 // Removes key from the owner's table.
-bool RadiationDamageRegistrationList::RemoveAllRegistrations(const uint64_t* apObjToUnregister)
+void RadiationDamageRegistrationList::RemoveAllRegistrations(const uint64_t* apObjToUnregister)
 {
     Table* table = &this->table;
     uint8_t removed;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *apObjToUnregister, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(table, table->entries, hash, apObjToUnregister, &removed);
+    BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(table, table->entries, hash, apObjToUnregister, &removed);
 }
 }   // namespace ns_GameScript_Internal_RadiationDamageRegistrationList_RemoveAllRegistrations
 

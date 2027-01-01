@@ -87,12 +87,6 @@ public:
     OBJ_REFR data;               // +C0
 };
 
-class Actor : public TESObjectREFR
-{
-public:
-    float GetAimHeading() const;
-};
-
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
 {
@@ -382,27 +376,6 @@ enum ACTOR_LOS_LOCATION : int
     ACTOR_LOS_LOCATION_COUNT = 5,
 };
 
-// src: PDB 1.10.155 (class template, member, constructors, destructor, conversions, the size, 0x8)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject);
-    NiPointer(const NiPointer<T>& arPtr);
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer<T>& operator=(T* apObject);
-    NiPointer<T>& operator=(const NiPointer<T>& arPtr);
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
-};
 
 
 
@@ -455,7 +428,7 @@ public:
         if (arProxy.hObject.iBits != 0)
         {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hObject, spObject);
-            pObject = spObject.m_pObject;
+            pObject = spObject;
         }
         else
         {
@@ -526,11 +499,11 @@ class CombatController
 public:
     CombatHandlePtrProxy<Actor> GetAttacker() const
     {
-        return CombatHandlePtrProxy<Actor>(spCachedAttacker.m_pObject, hAttacker);
+        return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker);
     }
     CombatHandlePtrProxy<Actor> GetTarget() const
     {
-        return CombatHandlePtrProxy<Actor>(spCachedTarget.m_pObject, hTarget);
+        return CombatHandlePtrProxy<Actor>(spCachedTarget, hTarget);
     }
 
     uint8_t unknown000[0x48];
@@ -583,7 +556,7 @@ public:
     void SetFlag(int aiFlag, bool abSet) { Flags.Set(aiFlag, abSet); }
     CombatHandlePtrProxy<Actor> GetAttacker() const
     {
-        return pCombatController ? CombatHandlePtrProxy<Actor>(pCombatController->spCachedAttacker.m_pObject, pCombatController->hAttacker) : CombatHandlePtrProxy<Actor>();
+        return pCombatController ? CombatHandlePtrProxy<Actor>(pCombatController->spCachedAttacker, pCombatController->hAttacker) : CombatHandlePtrProxy<Actor>();
     }
     CombatTargetPtrProxy GetTarget() const;
 

@@ -303,12 +303,6 @@ hkbVariableBindingSet::~hkbVariableBindingSet()
 
 // @f4 0x1419b6d50  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_pushBack {
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };
-struct hkArrayUtil {
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elemSize);
-};
 class hkClass;
 class hkbVariableBindingSet {
 public:
@@ -330,22 +324,5 @@ public:
               m_bitIndex(o.m_bitIndex), m_bindingType(o.m_bindingType), m_memberType(o.m_memberType), m_variableType(o.m_variableType), m_flags(o.m_flags) {}
     };
 };
-template <typename T, typename Allocator>
-class hkArray {
-public:
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    void pushBack(const T& e);
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: PC_PDB_2019 0x1419b6d50
-template <>
-void hkArray<hkbVariableBindingSet::Binding, hkContainerHeapAllocator>::pushBack(const hkbVariableBindingSet::Binding& e) {
-    if (m_size == getCapacity())
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator::get(), this, sizeof(hkbVariableBindingSet::Binding));
-    new (m_data + m_size) hkbVariableBindingSet::Binding(e);
-    m_size++;
-}
 }   // namespace ns_hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_pushBack
+template void hkArray<ns_hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_pushBack::hkbVariableBindingSet::Binding, hkContainerHeapAllocator>::pushBack(const ns_hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_pushBack::hkbVariableBindingSet::Binding&);

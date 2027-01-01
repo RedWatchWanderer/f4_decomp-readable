@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptErrorLogger in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
@@ -267,13 +268,6 @@ public:
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
-
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    void* pData;
-};
 
 struct BSTScatterTableDefaultKVStorage {
     template <class E>
@@ -728,15 +722,6 @@ void FormatError(Stack *apStack, const char *asText,
 
 // @f4 0x14270b000  bsscript/BSScriptErrorLogger.cpp:397
 namespace ns_BSScript_FormatError_BSScriptErrorLogger {
-class BSFixedString {
-  const char *pData;
-
-public:
-  BSFixedString();
-  ~BSFixedString();
-  BSFixedString &operator=(const BSFixedString &);
-  const char *QString() const;
-};
 extern BSFixedString sInfoSeverityC, sWarningSeverityC, sErrorSeverityC, sFatalSeverityC,
     sInvalidSeverityC;
 extern const char *sformatStringC_BSScriptErrorLogger;
@@ -820,16 +805,6 @@ void FormatError(const char *asSelfName, const char *asObjName,
 
 // @f4 0x14270b250  bsscript/BSScriptErrorLogger.cpp:443
 namespace ns_BSScript_FormatError_BSScriptErrorLogger_2 {
-class BSFixedString {
-  const char *pData;
-
-public:
-  BSFixedString();
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-  BSFixedString &operator=(const BSFixedString &);
-  const char *QString() const;
-};
 
 extern __declspec(thread) unsigned etMemContextS;
 extern const BSFixedString sInfoSeverityC;
@@ -914,18 +889,6 @@ void FormatError(const char *asText, ErrorLogger::Severity aeSeverity,
 namespace ns_BSScriptErrorLogger_lambda_96ccd348_operator_call {
 // Formats one cached script error message: a source name, the severity and the
 // message supplied by the thread's script stack.
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& other);
-    BSFixedString& operator=(const char* text);
-    const char* QString() const;
-
-private:
-    const char* pData;
-};
 
 class ICachedErrorMessage {
 public:

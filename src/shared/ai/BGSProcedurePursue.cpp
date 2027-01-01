@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedurePursue in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -153,15 +154,6 @@ void BGSLoadGameBuffer_LoadDataEndian(LocalBGSLoadGameBuffer* apBuffer, void* ap
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffer, void* apString) throw();
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
-
-class BSFixedString
-{
-public:
-    BSFixedString() { BSFixedString_ctor(this); }
-    ~BSFixedString() { BSFixedString_dtor(this); }
-
-    const char* pData;
-};
 
 class IProcedureTreeExecState
 {
@@ -1109,7 +1101,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePursue() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePursue() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1118,7 +1110,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePursue);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePursue);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePursue
 
@@ -1270,9 +1262,9 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedurePursue()
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; Initializes the fixed string and registers its release.
-int init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedurePursue() {
+void init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedurePursue() {
     BSFixedString_ctor(BGSTypedItem_TypeName_BGSProcedureTreeProcedure);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedurePursue);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedurePursue);
 }
 
 // @f4 0x142a5e5c0  shared/ai/BGSTypedItem.h:57
@@ -1483,13 +1475,12 @@ extern IPackageDataTypeCheck* pTypeCheckLocation;
 class IPackageDataTypeCheck;
 extern IPackageDataTypeCheck* pTypeCheckBool;
 
-void* init_kProcedurePursueParamTypes()
+void init_kProcedurePursueParamTypes()
 {
     kProcedurePursueParamTypes_0_pTypeCheck = pTypeCheckTarget;
     kProcedurePursueParamTypes_1_pTypeCheck = pTypeCheckLocation;
     kProcedurePursueParamTypes_2_pTypeCheck = pTypeCheckLocation;
     kProcedurePursueParamTypes_3_pTypeCheck = pTypeCheckBool;
-    return pTypeCheckBool;
 }
 }   // namespace ns_init_kProcedurePursueParamTypes
 
@@ -1502,7 +1493,7 @@ extern void* pTypeCheckBool;
 void* atexit_atonexit(void (*)());
 void atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool();
 
-void* init_pTypeCheckBool()
+void init_pTypeCheckBool()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1) == 0)
     {
@@ -1511,7 +1502,6 @@ void* init_pTypeCheckBool()
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
     pTypeCheckBool = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
-    return &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
 }
 }   // namespace ns_init_pTypeCheckBool
 
@@ -1524,7 +1514,7 @@ extern void* pTypeCheckLocation;
 void* atexit_atonexit(void (*)());
 void atexit_BGSPackageDataTypeCheck_Instance_IPackageDataAIWorldLocationHandle_BGSPackageDataRef();
 
-void* init_pTypeCheckLocation()
+void init_pTypeCheckLocation()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_IPackageDataAIWorldLocationHandle_BGSPackageDataRef & 1) == 0)
     {
@@ -1533,7 +1523,6 @@ void* init_pTypeCheckLocation()
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_IPackageDataAIWorldLocationHandle_BGSPackageDataRef);
     }
     pTypeCheckLocation = &BGSPackageDataTypeCheck_Instance_BGSPackageDataRef;
-    return &BGSPackageDataTypeCheck_Instance_BGSPackageDataRef;
 }
 }   // namespace ns_init_pTypeCheckLocation
 
@@ -1546,7 +1535,7 @@ extern void* pTypeCheckTarget;
 void* atexit_atonexit(void (*)());
 void atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataRef();
 
-void* init_pTypeCheckTarget()
+void init_pTypeCheckTarget()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef & 1) == 0)
     {
@@ -1555,7 +1544,6 @@ void* init_pTypeCheckTarget()
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataRef);
     }
     pTypeCheckTarget = &BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance;
-    return &BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance;
 }
 }   // namespace ns_init_pTypeCheckTarget
 

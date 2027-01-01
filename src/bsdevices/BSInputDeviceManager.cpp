@@ -81,8 +81,7 @@ extern "C" void BSInputDeviceManager_dtor(BSInputDeviceManager* self)
         BSTSingletonSDMBase_pinstanceS_BSInputEventQueue = nullptr;
     }
     void** slot = &self->pDevicesA[0];
-    uint64_t count = 5;
-    do {
+    for (uint64_t count = 5; count != 0; --count) {
         void* obj = *slot;
         if (obj != nullptr) {
             reinterpret_cast<BSInputDevice*>(obj)->Shutdown();
@@ -93,7 +92,7 @@ extern "C" void BSInputDeviceManager_dtor(BSInputDeviceManager* self)
             *slot = nullptr;
         }
         ++slot;
-    } while (--count);
+    }
     BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager = nullptr;
 }
 }   // namespace ns_BSInputDeviceManager_dtor
@@ -520,8 +519,7 @@ struct BSInputDeviceManager {
 extern "C" void BSInputDeviceManager_DestroyInputDevices(BSInputDeviceManager* self)
 {
     void** slot = &self->pDevicesA[0];
-    uint64_t count = 5;
-    do {
+    for (uint64_t count = 5; count != 0; --count) {
         void* obj = *slot;
         if (obj != nullptr) {
             void** vtable = *reinterpret_cast<void***>(obj);
@@ -534,7 +532,7 @@ extern "C" void BSInputDeviceManager_DestroyInputDevices(BSInputDeviceManager* s
             *slot = nullptr;
         }
         ++slot;
-    } while (--count);
+    }
 }
 }   // namespace ns_BSInputDeviceManager_DestroyInputDevices
 

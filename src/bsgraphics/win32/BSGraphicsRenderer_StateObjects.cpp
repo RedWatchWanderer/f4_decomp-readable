@@ -171,7 +171,7 @@ void BSGraphics_CreateAlphaBlendStateObjects()
             target.SrcBlendAlpha = D3D11_BLEND_ONE;
             target.DestBlend = D3D11_BLEND_ZERO;
             target.DestBlendAlpha = D3D11_BLEND_ZERO;
-            for (int i = 1; i < 8; ++i) {
+            for (unsigned int i = 1; i < 8; ++i) {
                 D3D11_RENDER_TARGET_BLEND_DESC& other = desc.RenderTarget[i];
                 other.BlendEnable = true;
                 other.SrcBlend = D3D11_BLEND_SRC_ALPHA;
@@ -1385,7 +1385,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-int init_BSGraphics_iMaxAnisotropy()
+void init_BSGraphics_iMaxAnisotropy()
 {
     struct SettingInit : SettingLifetime
     {
@@ -1396,7 +1396,7 @@ int init_BSGraphics_iMaxAnisotropy()
         }
     };
     reinterpret_cast<SettingInit &>(BSGraphics_iMaxAnisotropy).SettingInit::SettingInit();
-    return atexit(atexit_BSGraphics_iMaxAnisotropy);
+    atexit(atexit_BSGraphics_iMaxAnisotropy);
 }
 }   // namespace ns_init_BSGraphics_iMaxAnisotropy
 

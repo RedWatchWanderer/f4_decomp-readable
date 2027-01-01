@@ -1,4 +1,5 @@
 // Functions of bsmain/BSCullingProcess in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -37,6 +38,7 @@
 #include "types/NiVisibleArray.h"
 #include "types/BSCullingProcess.h"
 #include "layout/BSTScatterTableKernel_NiAVObject_bool.h"
+#include "BSTArray.inl"
 
 // @f4 0x141ccb850  bsmain/BSCullingProcess.cpp:1119
 namespace ns_CullingJob_QBatchEnabled {
@@ -114,9 +116,8 @@ namespace ns_BSCuller_SetClipPlanes {
 void BSCuller_SetClipPlanes(__m128* dst, const __m128* apPlanes) {
     // Byte distance from the advancing source pointer to the destination block.
     ptrdiff_t dstOffset = (char*)dst - (const char*)apPlanes;
-    size_t remaining = 6;
 
-    while (remaining--) {
+    for (size_t remaining = 6; remaining != 0; --remaining) {
         __m128 chunk = _mm_loadu_ps((const float*)apPlanes);
         ++apPlanes;
         *(__m128*)((char*)apPlanes + dstOffset - 16) = chunk;
@@ -2020,14 +2021,13 @@ void BSCullingProcess_AppendNonAccum(BSCullingProcess*)
 
 // @f4 0x141cce570  bsmain/BSCullingProcess.cpp:1992
 namespace ns_BSCullingProcess_PushCullMode {
-uint32_t BSCullingProcess_PushCullMode(BSCullingProcess* self, uint64_t aeType)
+void BSCullingProcess_PushCullMode(BSCullingProcess* self, uint64_t aeType)
 {
     const uint32_t value1 = self->iCTStackIndex;
     const uint32_t value2 = self->kCullMode;
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(value1) * 4) + 0x15c) = value2;
     self->iCTStackIndex = (self->iCTStackIndex + 1);
     self->kCullMode = static_cast<uint32_t>(aeType);
-    return value2;
 }
 }   // namespace ns_BSCullingProcess_PushCullMode
 
@@ -2864,8 +2864,7 @@ void BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableHeapAllocator(BSTSc
     BSTScatterTableEntry_NiAVObject_ptr_bool* pentry = self->pTable;
     if (pentry)
     {
-        int uisize = self->uiSize;
-        while (uisize--)
+        for (unsigned int uisize = self->uiSize; uisize-- != 0;)
         {
             if (pentry->pNext)
             {
@@ -3276,8 +3275,7 @@ void BSTScatterTableBase_dtor_NiAVObject_bool(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_NiAVObject_bool(entry, &entry->owner);
                 entry->data = 0;
@@ -3743,20 +3741,11 @@ uint32_t BatchParamArray::Add()
 
 // @f4 0x141cd0840  bscore/BSTArray.inl:616
 namespace ns_BSTArray_CullingJob_BatchCull_CullParam_BSTArrayHeapAllocator_Add {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_CullingJob_BatchCull_CullParam_BSTArrayHeapAllocator_Add();
+struct CullParam {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_CullingJob_BatchCull_CullParam_BSTArrayHeapAllocator_Add()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 40);
-}
 }   // namespace ns_BSTArray_CullingJob_BatchCull_CullParam_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_CullingJob_BatchCull_CullParam_BSTArrayHeapAllocator_Add::CullParam, BSTArrayHeapAllocator>::Add();
 
 // @f4 0x141cd0880  bsmain/BSCullingProcess.cpp:883
 namespace ns_CullingJob_BatchCull_AddGroupToBatch {
@@ -3868,39 +3857,19 @@ void BSCullingGroup_AddP1Node(BSCullingGroup* self, NiNode* apNode, void* apSubG
 
 // @f4 0x141cd0a10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BatchParam {
-struct CullingJob_BatchCull_BatchParam;  // CullingJob::BatchCull::BatchParam
-
-// BSTArray<CullingJob::BatchCull::BatchParam, BSTArrayHeapAllocator>
-struct CullingJob_BatchCull_BatchParamArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BatchParam {
+    uint64_t f[13];   // size 0x68
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CullingJob_BatchCull_BatchParamArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 104  /* sizeof(CullingJob::BatchCull::BatchParam) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BatchParam
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BatchParam::BatchParam, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141cd0a50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CullParam {
-struct CullingJob_BatchCull_CullParam;  // CullingJob::BatchCull::CullParam
-
-// BSTArray<CullingJob::BatchCull::CullParam, BSTArrayHeapAllocator>
-struct CullingJob_BatchCull_CullParamArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CullParam {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CullingJob_BatchCull_CullParamArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(CullingJob::BatchCull::CullParam) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_CullParam
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_CullParam::CullParam, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141cd0a90  bscore/BSTObjectArena.h:160
 namespace ns_BSTObjectArena_Allocate_CullingJob {
@@ -4800,24 +4769,11 @@ template void BSTArray<CullingJob::BatchCull::BatchParam, BSTArrayHeapAllocator>
 
 // @f4 0x141cd16c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CullingJob_BatchCull_CullParam_BSTArrayHeapAllocator_Clear {
-struct CullingJob_BatchCull_CullParam;  // CullingJob::BatchCull::CullParam
-
-// BSTArray<CullingJob::BatchCull::CullParam, BSTArrayHeapAllocator>
-struct CullingJob_BatchCull_CullParamArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CullParam {
+    uint64_t f[5];   // size 0x28
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CullingJob_BatchCull_CullParamArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_CullingJob_BatchCull_CullParam_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_CullingJob_BatchCull_CullParam_BSTArrayHeapAllocator_Clear::CullParam, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141cd1710  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Clear {
@@ -5470,43 +5426,19 @@ void BSTSingletonSDMBase_InitSDM_SubGroupScrapHeap()
 
 // @f4 0x141cd2900  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BatchParam {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_BatchParam(uint32_t count);
+struct BatchParam {
+    uint64_t f[13];   // size 0x68
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BatchParam(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 104);
-}
 }   // namespace ns_BSTArray_InitialReserve_BatchParam
+template bool BSTArray<ns_BSTArray_InitialReserve_BatchParam::BatchParam, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141cd2940  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_CullParam {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_CullParam(uint32_t count);
+struct CullParam {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_CullParam(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 40);
-}
 }   // namespace ns_BSTArray_InitialReserve_CullParam
+template bool BSTArray<ns_BSTArray_InitialReserve_CullParam::CullParam, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141cd29d0  bscore/bstsingleton.h:197
 extern void* BSTSingletonSDMBase_pinstanceS_BatchCull;

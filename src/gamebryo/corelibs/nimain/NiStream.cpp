@@ -716,7 +716,7 @@ int NiStream_ReadMultipleLinkIDs(layout::NiStream* self)
     __int64 v1046;
     __int64 v1047;
     unsigned int v1048;
-    int uiNum;
+    unsigned int uiNum;
     unsigned int v1049;
     unsigned int ui;
     layout::NiStream* v1051;
@@ -1335,7 +1335,7 @@ public:
 // src: CommonLibF4 NiStream slot 0x0D and BSStreamHeader fields, Gamebryo header string.
 void NiStream::SaveHeader()
 {
-    uint8_t m_bSaveLittleEndian = 1;
+    bool m_bSaveLittleEndian = true;
     NiBinaryStream_PutS(m_pkOstr, "Gamebryo File Format, Version 20.2.0.7\n");
     m_pkOstr->Write(NiStream_ms_uiNifMaxVersion);
     m_pkOstr->Write(m_bSaveLittleEndian);
@@ -1772,8 +1772,7 @@ bool NiStream_SaveStream(NiStream* stream)
     NiStream_UpdateObjectGroups(stream);
     NiStream_SaveObjectGroups(stream);
 
-    uint32_t i = 0;
-    while (i < stream->m_kObjects_m_uiSize)
+    for (uint32_t i = 0; i < stream->m_kObjects_m_uiSize; ++i)
     {
         NiObject* object = stream->m_kObjects_m_pBase[i];
         uint64_t before = stream->m_pkOstr->GetPosition();
@@ -1802,14 +1801,12 @@ bool NiStream_SaveStream(NiStream* stream)
             }
         }
         sizes->m_pBase[i] = delta;
-        ++i;
     }
 
     stream->SaveTopLevelObjects();
     stream->SaveObjectSizeTable(link);
 
-    uint32_t j = 0;
-    while (j < stream->m_kObjects_m_uiSize)
+    for (uint32_t j = 0; j < stream->m_kObjects_m_uiSize; ++j)
     {
         NiObject* object = stream->m_kObjects_m_pBase[j];
         if (object)
@@ -1819,7 +1816,6 @@ bool NiStream_SaveStream(NiStream* stream)
             if (count0 == 0)
                 object->DeleteThis();
         }
-        ++j;
     }
 
     stream->m_kObjects_m_uiSize = 0;
@@ -2222,7 +2218,7 @@ void NiStream::SetSelectiveUpdateFlagsTTTFRecursive(NiAVObject* pkAVObject)
 
 // @f4 0x141bbb960  gamebryo/corelibs/nimain/NiStream.cpp:1517
 
-uint32_t NiStream_LoadRTTIString(layout::NiStream* self, uint64_t pcString)
+void NiStream_LoadRTTIString(layout::NiStream* self, uint64_t pcString)
 {
     uint32_t uiLength;
     self->m_pkIstr->Read(&uiLength, 4);
@@ -2230,7 +2226,6 @@ uint32_t NiStream_LoadRTTIString(layout::NiStream* self, uint64_t pcString)
     self->m_pkIstr->Read(reinterpret_cast<void*>(pcString), value6);
     const uint32_t value10 = uiLength;
     *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value10) + pcString) = 0;
-    return value10;
 }
 
 // @f4 0x141bbc240  gamebryo/corelibs/nimain/NiStream.cpp:707
@@ -3643,17 +3638,13 @@ extern "C" void NiTStringTemplateMap_dtor_NiObject(NiTStringTemplateMap* self)
 {
     self->vtable = &NiTStringTemplateMap_vftable_NiObject;
     if (self->m_bCopy != 0) {
-        uint32_t i = 0;
-        if (self->m_uiHashSize > 0) {
-            do {
-                NiTMapItem_char_ptr_NiObject_void* pkItem = self->m_ppkHashTable[i];
-                while (pkItem != nullptr) {
-                    void* p = pkItem->m_key;
-                    pkItem = pkItem->m_pkNext;
-                    NiFree_NiMemoryDefines(p);
-                }
-                ++i;
-            } while (i < self->m_uiHashSize);
+        for (uint32_t i = 0; i < self->m_uiHashSize; ++i) {
+            NiTMapItem_char_ptr_NiObject_void* pkItem = self->m_ppkHashTable[i];
+            while (pkItem != nullptr) {
+                void* p = pkItem->m_key;
+                pkItem = pkItem->m_pkNext;
+                NiFree_NiMemoryDefines(p);
+            }
         }
     }
     self->vtable = &NiTPointerMap_char_NiObject_cdecl_void_vftable;
@@ -4914,7 +4905,7 @@ struct Node_141bbe540 {
 extern "C" bool NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_short_GetAt(Cls_141bbe540* self, void* key, uint16_t* val)
 {
     uint32_t uiIndex = reinterpret_cast<uint32_t(*)(Cls_141bbe540*)>(self->vtable[1])(self);
-    Node_141bbe540* pkItem = static_cast<Node_141bbe540*>(self->m_ppkHashTable[uiIndex]);
+    NiTMapItem<char *,unsigned short>* pkItem = static_cast<NiTMapItem<char *,unsigned short> *>(self->m_ppkHashTable[uiIndex]);
     if (pkItem != nullptr) {
         do {
             bool match = reinterpret_cast<bool(*)(Cls_141bbe540*, void*, void*)>(self->vtable[2])(self, key, pkItem->m_key);

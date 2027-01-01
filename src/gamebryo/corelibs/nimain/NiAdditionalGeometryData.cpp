@@ -39,7 +39,7 @@ class NiStream{public:void*f0;void*f8;void*f10;void*f18;void*f20;void*f28;void*f
 inline void WriteBytes(NiStream&stream,const void*data,unsigned n){NiBinaryStream*writer=stream.m_pkOstr;writer->m_uiAbsoluteCurrentPos+=writer->DoWrite(data,n);}
 class NiObject{public:virtual void SaveBinary(NiStream&);void*f8;};
 class NiAdditionalGeometryData:public NiObject{public:class NiAGDDataStream{public:unsigned field0,m_uiTotalSize,m_uiBlockOffset;void SaveBinary(NiStream&);};class NiAGDDataBlock{public:unsigned m_uiDataBlockSize,field4;void*m_pucDataBlock;void*field10;void SaveBinary(NiStream&,NiAGDDataStream*,unsigned,unsigned short);};unsigned m_uiRevID;unsigned short m_usVertexCount;unsigned char m_uiDataStreamCount;bool bIsBSPackedAGD;NiAGDDataStream*m_pkDataStreamEntries;NiAGDDataBlock DataBlock;virtual void SaveBinary(NiStream&);};
-void NiAdditionalGeometryData::SaveBinary(NiStream&kStream){NiObject::SaveBinary(kStream);WriteBytes(kStream,&m_usVertexCount,2);unsigned uivalue=m_uiDataStreamCount;WriteBytes(kStream,&uivalue,4);for(unsigned ui=0;ui<m_uiDataStreamCount;++ui)m_pkDataStreamEntries[ui].SaveBinary(kStream);uivalue=1;WriteBytes(kStream,&uivalue,4);bool bValid=DataBlock.m_pucDataBlock!=0;WriteBytes(kStream,&bValid,1);if(bValid)DataBlock.SaveBinary(kStream,m_pkDataStreamEntries,m_uiDataStreamCount,m_usVertexCount);}
+void NiAdditionalGeometryData::SaveBinary(NiStream&kStream){NiObject::SaveBinary(kStream);WriteBytes(kStream,&m_usVertexCount,2);unsigned uivalue=m_uiDataStreamCount;WriteBytes(kStream,&uivalue,4);for(unsigned ui=0;ui<m_uiDataStreamCount;++ui)m_pkDataStreamEntries[ui].SaveBinary(kStream);uivalue=1;WriteBytes(kStream,&uivalue,4);unsigned char bValid=DataBlock.m_pucDataBlock!=0;WriteBytes(kStream,&bValid,1);if(bValid)DataBlock.SaveBinary(kStream,m_pkDataStreamEntries,m_uiDataStreamCount,m_usVertexCount);}
 }   // namespace ns_NiAdditionalGeometryData_SaveBinary
 
 // @f4 0x141bd90d0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:996
@@ -348,7 +348,7 @@ struct NiAGDDataStream   // the members used here
 };
 
 
-uint64_t NiAdditionalGeometryData_NiAGDDataStream_LoadBinary(NiAGDDataStream* self, NiStream* kStream)
+void NiAdditionalGeometryData_NiAGDDataStream_LoadBinary(NiAGDDataStream* self, NiStream* kStream)
 {
     uint8_t uivalue;
     kStream->m_pkIstr->Read(&uivalue, 4);
@@ -363,8 +363,7 @@ uint64_t NiAdditionalGeometryData_NiAGDDataStream_LoadBinary(NiAGDDataStream* se
     self->m_uiStride = static_cast<uint8_t>(static_cast<uint32_t>(value21));
     kStream->m_pkIstr->Read(&uivalue, 4);
     kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x8, 4);
-    const uint64_t callResult7 = kStream->m_pkIstr->Read(reinterpret_cast<void*>(reinterpret_cast<uint64_t>(self)), 1);
-    return callResult7;
+    kStream->m_pkIstr->Read(reinterpret_cast<void*>(reinterpret_cast<uint64_t>(self)), 1);
 }
 }   // namespace ns_NiAdditionalGeometryData_NiAGDDataStream_LoadBinary
 

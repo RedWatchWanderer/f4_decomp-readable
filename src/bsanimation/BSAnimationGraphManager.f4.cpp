@@ -1,4 +1,5 @@
 // Functions of bsanimation/BSAnimationGraphManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -177,15 +178,6 @@ namespace BSStringPool
     struct Entry;
 }
 
-// src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 // src: PC_PDB_2019
 template <class First, class Second>
@@ -609,7 +601,7 @@ extern "C" uint64_t __fastcall BSFixedString_QString(void* p);
 extern "C" uint8_t __fastcall BShkbAnimationGraph_SaveImpl(void* item, IAnimationStreamWrite* s, uint8_t flag);
 
 uint8_t __fastcall LocalTarget(BSAnimationGraphManager* self, IAnimationStreamWrite* s, uint8_t abSaveClipInfo) {
-    uint8_t breturnVal = 1;
+    bool breturnVal = true;
     LockGuard guard(&self->slUpdateLock);
     uint32_t sz = self->spGraphA_iSize;
     s->WriteImpl(&sz);
@@ -617,9 +609,9 @@ uint8_t __fastcall LocalTarget(BSAnimationGraphManager* self, IAnimationStreamWr
         uint64_t val = BSFixedString_QString(BShkbAnimationGraph_GetGraphTypeImpl(self->at(uigraph)));
         s->v70(&val);
         if (BShkbAnimationGraph_SaveImpl(self->at(uigraph), s, abSaveClipInfo) && breturnVal) {
-            breturnVal = 1;
+            breturnVal = true;
         } else {
-            breturnVal = 0;
+            breturnVal = false;
         }
     }
     return breturnVal;

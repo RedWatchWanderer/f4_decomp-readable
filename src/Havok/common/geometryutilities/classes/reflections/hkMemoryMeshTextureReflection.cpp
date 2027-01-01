@@ -183,12 +183,11 @@ extern void* hkMemoryMeshTexture_Members_2_m_enum;
 extern void* hkMemoryMeshTexture_Members_4_m_enum;
 extern void* hkMemoryMeshTexture_Members_5_m_enum;
 
-void* init_hkMemoryMeshTexture_Members()
+void init_hkMemoryMeshTexture_Members()
 {
     hkMemoryMeshTexture_Members_2_m_enum = hkMeshTextureFormatEnum;
     hkMemoryMeshTexture_Members_4_m_enum = hkMeshTextureFilterModeEnum;
     hkMemoryMeshTexture_Members_5_m_enum = hkMeshTextureTextureUsageTypeEnum;
-    return hkMeshTextureTextureUsageTypeEnum;
 }
 
 // @f4 0x142b06150  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshTextureReflection.cpp:68

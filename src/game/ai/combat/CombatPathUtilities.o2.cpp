@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatPathUtilities in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -202,7 +204,6 @@ template CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestStan
 
 // @f4 0x14120a070  game/ai/combat/CombatPath.h:252
 namespace ns_CombatPathT_ctor_CombatPathUtilities_9 {
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -1133,12 +1134,6 @@ namespace ns_CombatPathT_ctor_CombatPathUtilities_17 {
 // CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>). Constructor: the path base, then the request
 // part's fields (no target, position from the global default point, flags 0/1), then the final vtable.
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-    float x, y, z;
-};
-
 extern const NiPoint3 NiPoint3_ZERO;   // default point
 
 class CombatPath;
@@ -1293,9 +1288,6 @@ namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlig
 // vftable of CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestFlight, CombatPathDestinationLocation>.  src: RTTI
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation[];
 
-struct NiPoint3 {
-    float x, y, z;
-};
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 extern float CombatPath_DEFAULT_RADIUS;           // default search radius
 
@@ -1679,9 +1671,6 @@ namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestLand
 // vftable of CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestLanding, CombatPathDestinationLocation>.  src: RTTI
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestLanding[];
 
-struct NiPoint3 {
-    float x, y, z;
-};
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 extern float CombatPath_DEFAULT_RADIUS;           // default search radius
 
@@ -2433,7 +2422,6 @@ CombatPathT* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStan
 
 // @f4 0x14120b410  game/ai/combat/CombatPath.h:252
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_CombatPathUtilities {
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -3182,12 +3170,6 @@ namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestGeneric_CombatP
 // CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>). Constructor: the covered-path base, then the
 // request part's fields (no target, position from the global default point, flags 0/1), then the final vtable.
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-    float x, y, z;
-};
-
 extern const NiPoint3 NiPoint3_ZERO;   // default point
 
 class CombatCoveredPath;
@@ -3330,15 +3312,6 @@ template CombatPathT<CombatCoveredPath, CombatPathRequestFlight, CombatPathDesti
 
 // @f4 0x14120bb10  game/ai/combat/CombatPath.h:252
 namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
-// src: RTTI (CombatPathT<CombatCoveredPath, CombatPathRequestFlight, CombatPathDestinationLocation>). Constructor:
-// covered-path base, flight request, destination location (default point, no reference, default radius), then the
-// final vtable.
-
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-    float x, y, z;
-};
 
 extern const NiPoint3 NiPoint3_ZERO;   // default point
 extern const float CombatPath_DEFAULT_RADIUS;      // default destination radius
@@ -4291,7 +4264,6 @@ template CombatPathT<CombatCoveredPath, CombatPathRequestStandard, CombatPathDes
 namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -4459,7 +4431,6 @@ template CombatPathT<CombatCoveredPath, CombatPathRequestStandard, CombatPathDes
 namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 

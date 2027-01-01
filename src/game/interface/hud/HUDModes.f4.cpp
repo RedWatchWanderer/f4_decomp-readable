@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDModes in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
@@ -6,20 +7,10 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x140a4eef0  game/interface/hud/HUDModes.cpp:491
 namespace ns_HUDModes_ctor_HUDModeInitParams {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-
-    const char* QString() const;
-
-    const char* pData;
-};
 
 // A HUD mode: its name.  src: PC_PDB_2019 (HUDModeType layout)
 class HUDModeType {
@@ -113,17 +104,6 @@ namespace ns_HUDModes_Init {
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* QString() const;
-
-    const char* pData;
-};
 
 // A named HUD mode.  src: PC_PDB_2019 (HUDModeType layout)
 class HUDModeType {
@@ -308,14 +288,6 @@ bool HUDModes::PowerArmorCanBeVisible(const HUDModeArray& arModesA)
 
 // @f4 0x140a4f260  game/interface/hud/HUDModes.cpp:522
 namespace ns_HUDModes_HiddenByDialogueCamera {
-// src: PC_PDB_2019 (BSFixedString::BSFixedString(const char*))
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-
-    void* pData;
-};
 
 // src: PC_PDB_2019 (HUDModeType: a mode name)
 class HUDModeType
@@ -383,14 +355,6 @@ bool HUDModes::HiddenByDialogueCamera(const BSTArray<HUDModeType>& arModesA) con
 
 // @f4 0x140a4f390  game/interface/hud/HUDModes.cpp:536
 namespace ns_HUDModes_OnHUDModesChanged {
-// src: PC_PDB_2019 (BSFixedString::BSFixedString(const char*))
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-
-    void* pData;
-};
 
 // src: PC_PDB_2019 (HUDModeType: a mode name)
 class HUDModeType
@@ -497,14 +461,6 @@ public:
     uint32_t Add(T&& value);
 };
 
-// src: PC_PDB_2019
-class BSFixedString {
-public:
-    // src: PC_PDB_2019
-    BSFixedString(const BSFixedString& other);
-
-    uint64_t pData;
-};
 
 // src: PC_PDB_2019
 class HUDModeType {

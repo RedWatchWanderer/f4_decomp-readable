@@ -16760,24 +16760,11 @@ bool BSScript::Internal::VirtualMachine::LoadEventRelays(BSStorage const& akStor
 
 // @f4 0x14274b470  bsscript/BSScriptInternalVirtualMachine.cpp:775
 namespace ns_BSScript_Internal_WriteSingleObjectFunctor_WriteObjectToDisk {
-class BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_ctor_char(BSFixedString *, const char *);
 void BSFixedString_dtor(BSFixedString *);
 extern BSFixedString &BSFixedString_operator_assign(BSFixedString *, const BSFixedString &);
 extern const char *BSFixedString_QString(const BSFixedString *);
-
-class BSFixedString {
-public:
-  const char *pData;
-  BSFixedString() { BSFixedString_ctor(this); }
-  explicit BSFixedString(const char *text) { BSFixedString_ctor_char(this, text); }
-  ~BSFixedString() { BSFixedString_dtor(this); }
-  BSFixedString &operator=(const BSFixedString &rhs) {
-    return BSFixedString_operator_assign(this, rhs);
-  }
-  const char *QString() const { return BSFixedString_QString(this); }
-};
 
 namespace BSScript {
 class ICachedErrorMessage;
@@ -20194,7 +20181,7 @@ struct WriteObjectTableEntryFunctor {
 };
 int WriteObjectTableEntryFunctor::BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(const AttachedScript& attached) {
     BSFixedString typeName;
-    bool ucloadedFromDisk = false;
+    unsigned char ucloadedFromDisk = 0;
     uint64_t uiscriptHandle = 0;
     if (attached.Object()) {
         uiscriptHandle = kSaveLoadInterface->ops->GetID(kSaveLoadInterface, attached.Object());

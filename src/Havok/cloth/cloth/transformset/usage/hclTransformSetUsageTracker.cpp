@@ -561,50 +561,7 @@ ComponentTransformTrackers* ComponentTransformTrackers::hclTransformSetUsageTrac
 }   // namespace ns_hclTransformSetUsageTracker_ComponentTransformTrackers_scalar_deleting_dtor
 
 // @f4 0x141fb20d0  Havok/common/base/container/array/hkarray.inl:76
-namespace ns_hkArrayBase_reserve_hclTransformSetUsageTracker {
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-
-
-
-
-// class key unknown (no RTTI)
-class hclTransformSetUsageTracker {
-public:
-    // class key unknown (no RTTI)
-    struct ComponentTransformTrackers {
-        uint8_t data[0x90];  // src: reasoned (the size the code uses)
-    };
-};
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    hkResult _reserve(hkMemoryAllocator& allocator, int n);
-    T& _expandOne(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Grows the block to room for at least n items (doubling).  src: modding community (Buffout 4 PDB)
-template <>
-hkResult hkArrayBase<hclTransformSetUsageTracker::ComponentTransformTrackers>::_reserve(hkMemoryAllocator& alloc, int n)
-{
-    int capacity = getCapacity();
-    if (capacity < n) {
-        int doubled = capacity * 2;
-        int newCapacity = n < doubled ? doubled : n;
-        return hkArrayUtil::_reserve(alloc, this, newCapacity, sizeof(hclTransformSetUsageTracker::ComponentTransformTrackers));
-    }
-    return HK_SUCCESS;
-}
-}   // namespace ns_hkArrayBase_reserve_hclTransformSetUsageTracker
+template hkResult hkArrayBase<hclTransformSetUsageTracker::ComponentTransformTrackers>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141fb23d0  Havok/cloth/cloth/transformset/usage/hclTransformSetUsage.inl:78
 void hkBitFieldBase_setSizeAndFill(void* array, int value, int count, int flags);

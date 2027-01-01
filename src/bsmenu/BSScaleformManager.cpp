@@ -1,4 +1,5 @@
 // Functions of bsmenu/BSScaleformManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
@@ -15,6 +16,7 @@
 #include "BSTEventSink.h"
 #include "types/BSStreamParserData.h"
 #include "types/BSFixedStringWCS.h"
+#include "BSTEventSource.inl"
 
 // @f4 0x142110970  bsmenu/BSScaleformManager.cpp:278
 namespace ns_BSScaleformManager_dtor {
@@ -178,7 +180,7 @@ bool BSScaleformManager::IsNameValid(const char* apName)
     const char* ptext = apName;
     if (ptext)
     {
-        int uinextChar = *ptext;
+        unsigned long uinextChar = *ptext;
         unsigned long c = DecodeNextChar(&ptext);
         bool done = false;
         if (c == 0 && uinextChar != 0)
@@ -2143,84 +2145,8 @@ bool BSScaleformAllocatorPaged::ReallocInPlace(void* apOldPtr, unsigned __int64 
 }   // namespace ns_BSScaleformAllocatorPaged_ReallocInPlace
 
 // @f4 0x142113680  bscore/bstevent.h:131
-namespace ns_BSTEventSource_SFRendererInitializedEvent_RegisterSink {
-
-template <typename T, typename Alloc>
-class BSTArray {
-public:
-    Alloc alloc;
-    BSTArrayBase base;
-
-    uint32_t Find(const T& item) const {
-        uint32_t count = base.size;
-        uint32_t found = 0xFFFFFFFFu;
-        for (uint32_t i = 0; i < count; ++i) {
-            if (found != 0xFFFFFFFFu) {
-                break;
-            }
-            if (((const T*)alloc.data)[i] == item) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    uint32_t Add(const T& item) {
-        BSTArrayAllocatorFunctor<Alloc> functor(&alloc);
-        uint32_t idx = base.AddUninitialized(functor, alloc.capacity, sizeof(T));
-        if (idx != 0xFFFFFFFFu) {
-            T* slot = (T*)alloc.data + idx;
-            if (slot) {
-                *slot = item;
-            }
-        }
-        return idx;
-    }
-
-    void Remove(uint32_t idx, uint32_t count) {
-        uint32_t avail = base.size - idx - 1;
-        uint32_t moveCount = (avail < count) ? avail : count;
-        base.MoveItems(alloc.data, idx, base.size - moveCount, moveCount, sizeof(T));
-        base.size -= 1;
-    }
-};
-
 struct SFRendererInitializedEvent;
-
-template <typename T>
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pSinksA;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pPendingRegistersA;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    void RegisterSink(BSTEventSink<T>* sink);
-};
-
-template <>
-void BSTEventSource<SFRendererInitializedEvent>::RegisterSink(BSTEventSink<SFRendererInitializedEvent>* pSink) {
-    if (!pSink) {
-        return;
-    }
-    mLock.Lock();
-    if (cNotifying > 0) {
-        if (pPendingRegistersA.Find(pSink) == 0xFFFFFFFFu) {
-            pPendingRegistersA.Add(pSink);
-        }
-    } else {
-        if (pSinksA.Find(pSink) == 0xFFFFFFFFu) {
-            pSinksA.Add(pSink);
-        }
-    }
-    uint32_t remIdx = pPendingUnregistersA.Find(pSink);
-    if (remIdx != 0xFFFFFFFFu) {
-        pPendingUnregistersA.Remove(remIdx, 1);
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_SFRendererInitializedEvent_RegisterSink
+template void BSTEventSource<SFRendererInitializedEvent>::RegisterSink(BSTEventSink<SFRendererInitializedEvent>*);
 
 // @f4 0x142113830  bsmenu/BSScaleformManager.cpp:116
 bool BSScaleformSysMemMapper_ReleaseAddrSpace(void* unused, void* address)
@@ -2395,78 +2321,8 @@ bool BSScaleformSysMemMapper_UnmapPages(void* object, void* apPtr, SIZE_T auiSiz
 }
 
 // @f4 0x142113950  bscore/bstevent.h:166
-namespace ns_BSTEventSource_SFRendererInitializedEvent_UnregisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_SFRendererInitializedEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pPendingRegistersA;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSTArray_RemoveFast_SFRendererInitializedEvent(SinkArray* list, uint32_t index, uint32_t count);
-
-// Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_SFRendererInitializedEvent_UnregisterSink(BSTEventSource_SFRendererInitializedEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pPendingUnregistersA;
-        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(pSink);
-        if (found != 0xFFFFFFFF)
-            BSTArray_RemoveFast_SFRendererInitializedEvent(list, found, 1);
-    }
-    uint32_t index = source->pPendingRegistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingRegistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_SFRendererInitializedEvent_UnregisterSink
+struct SFRendererInitializedEvent;
+template void BSTEventSource<SFRendererInitializedEvent>::UnregisterSink(BSTEventSink<SFRendererInitializedEvent>*);
 
 // @f4 0x142c012a0
 namespace ns_atexit_fSafeZoneX {

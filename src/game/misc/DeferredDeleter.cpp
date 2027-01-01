@@ -1,4 +1,5 @@
 // Functions of game/misc/DeferredDeleter in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <type_traits>
@@ -59,6 +60,7 @@
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/NiPointer_QueuedFile.h"
 #include "layout/QueuedFile.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace DeferredDeleter { class QueueStatusEvent; }
@@ -7307,27 +7309,8 @@ void* MuzzleFlash_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_MuzzleFlash_scalar_deleting_dtor
 
 // @f4 0x140d2b690  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_DeferredDeleter {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_DeferredDeleter(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_DeferredDeleter
+namespace DeferredDeleter { class QueueStatusEvent; }
+template unsigned int BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<DeferredDeleter::QueueStatusEvent>* const&);
 
 // @f4 0x140d2b6f0  bscore/BSTObjectArena.h:176
 char* BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Reserve();
@@ -7883,7 +7866,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_ptr_128_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_ptr_128_0::BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
@@ -7892,7 +7875,7 @@ void BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_ptr_128_0::BSTLocklessQueu
         }
     }
     QueueA[i & 0x7f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -7970,7 +7953,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_ptr_64_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_ptr_64_0::BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x3f) == 0) {
             Sleep(0);
@@ -7979,7 +7962,7 @@ void BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_ptr_64_0::BSTLocklessQueue_Pt
         }
     }
     QueueA[i & 0x3f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x3f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8065,7 +8048,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0::BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7) == 0) {
             Sleep(0);
@@ -8074,7 +8057,7 @@ void BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0::BSTLocklessQueue_PtrMu
         }
     }
     QueueA[i & 0x7] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8152,7 +8135,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0xfff) == 0) {
             Sleep(0);
@@ -8161,7 +8144,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BS
         }
     }
     QueueA[i & 0xfff] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0xfff]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8239,7 +8222,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
@@ -8248,7 +8231,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BS
         }
     }
     QueueA[i & 0x7f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8326,7 +8309,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BSAnimationGraphManager(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
@@ -8335,7 +8318,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BS
         }
     }
     QueueA[i & 0x7f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8413,7 +8396,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
@@ -8422,7 +8405,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_Bi
         }
     }
     QueueA[i & 0x7f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8500,7 +8483,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
@@ -8509,7 +8492,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_NiPoin
         }
     }
     QueueA[i & 0x7f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8587,7 +8570,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0xfff) == 0) {
             Sleep(0);
@@ -8596,7 +8579,7 @@ void BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0::BSTLockles
         }
     }
     QueueA[i & 0xfff] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0xfff]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8674,7 +8657,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x1f) == 0) {
             Sleep(0);
@@ -8683,7 +8666,7 @@ void BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0::BSTLocklessQ
         }
     }
     QueueA[i & 0x1f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x1f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8761,7 +8744,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
@@ -8770,7 +8753,7 @@ void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0::BSTLocklessQu
         }
     }
     QueueA[i & 0x7f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8848,7 +8831,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0::BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
@@ -8857,7 +8840,7 @@ void BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0::BSTLocklessQu
         }
     }
     QueueA[i & 0x7f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8873,24 +8856,8 @@ void BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0::BSTLocklessQu
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Add
 
 // @f4 0x140d2c580  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_DeferredDeleter {
-// Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_DeferredDeleter(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_DeferredDeleter
+namespace DeferredDeleter { class QueueStatusEvent; }
+template unsigned int BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140d2c5c0  bscore/bstlocklessqueue.h:358
 namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_TESBoundObject {
@@ -9824,46 +9791,11 @@ void MuzzleFlashCleanupQueue::CleanupQueue_CleanupNow_MuzzleFlashQueuePolicy(con
 }   // namespace ns_CleanupQueue_CleanupNow_MuzzleFlashQueuePolicy
 
 // @f4 0x140d2d6a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_DeferredDeleter {
-struct BSTEventSinkDeferredDeleter_QueueStatusEvent;  // BSTEventSink<DeferredDeleter::QueueStatusEvent>
-
-// BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_DeferredDeleter
+namespace DeferredDeleter { class QueueStatusEvent; }
+template void BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d2d6d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_IGCQueue_BSTArrayHeapAllocator_Clear {
-struct IGCQueue;  // IGCQueue
-
-// BSTArray<IGCQueue*, BSTArrayHeapAllocator>
-struct IGCQueuePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void IGCQueuePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_IGCQueue_BSTArrayHeapAllocator_Clear
+template void BSTArray<IGCQueue*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d2d700  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Clear {

@@ -446,7 +446,7 @@ bhkPhysicsSystem::CreateUniqueSystem(const BSScrapArray<unsigned int> &arBodyIdx
     hknpPhysicsSystemData *pdata = new hknpPhysicsSystemData();
     hkArray<hknpBodyCinfo> &bodies = pdata->m_bodyCinfos;
     bodies.setSize(arBodyIdxA.QSize());
-    for (uint32_t i = 0; i < arBodyIdxA.QSize(); ++i)
+    for (int i = 0; i < arBodyIdxA.QSize(); ++i)
       bodies[i] = spSystemData->m_bodyCinfos[arBodyIdxA[i]];
 
     {
@@ -455,7 +455,7 @@ bhkPhysicsSystem::CreateUniqueSystem(const BSScrapArray<unsigned int> &arBodyIdx
         if (pdata->m_bodyCinfos[i].m_motionId.isValid())
           oldMotionIdA.AddUnique(pdata->m_bodyCinfos[i].m_motionId);
       }
-      for (uint32_t i = 0; i < oldMotionIdA.QSize(); ++i) {
+      for (int i = 0; i < oldMotionIdA.QSize(); ++i) {
         hknpMotionCinfo &motion = pdata->m_motionCinfos.expandOne();
         motion = spSystemData->m_motionCinfos[oldMotionIdA[i].value()];
       }
@@ -474,7 +474,7 @@ bhkPhysicsSystem::CreateUniqueSystem(const BSScrapArray<unsigned int> &arBodyIdx
         if (motions[i].m_motionPropertiesId.isValid())
           oldMotionPropIdA.AddUnique(motions[i].m_motionPropertiesId);
       }
-      for (uint32_t i = 0; i < oldMotionPropIdA.QSize(); ++i) {
+      for (int i = 0; i < oldMotionPropIdA.QSize(); ++i) {
         hknpMotionProperties &properties = pdata->m_motionProperties.expandOne();
         properties = spSystemData->m_motionProperties[oldMotionPropIdA[i].value()];
       }
@@ -492,7 +492,7 @@ bhkPhysicsSystem::CreateUniqueSystem(const BSScrapArray<unsigned int> &arBodyIdx
         if (pdata->m_bodyCinfos[i].m_materialId.isValid())
           oldMaterialIdA.AddUnique(pdata->m_bodyCinfos[i].m_materialId);
       }
-      for (uint32_t i = 0; i < oldMaterialIdA.QSize(); ++i) {
+      for (int i = 0; i < oldMaterialIdA.QSize(); ++i) {
         hknpMaterial &material = pdata->m_materials.expandOne();
         material = spSystemData->m_materials[oldMaterialIdA[i].value()];
       }
@@ -1188,112 +1188,9 @@ hkbnpRagdollInterface* bhkRagdollSystem::CreateRagdollInterface() const
 
 // @f4 0x141d888d0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpBodyCinfo_setSize {
-typedef uint16_t hkUint16;
-typedef uint32_t hkUint32;
-
-
-
-
-
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // (Havok declares these HK_FORCE_INLINE.)
-    template<typename T>
-    static __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-
-    template<typename T>
-    static __forceinline void construct(T* t, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T();
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // Resizes to n elements, destroying removed ones and default-constructing new ones.
-    // src: PC_PDB_2019 0x141d888d0
-    void _setSize(hkMemoryAllocator& alloc, int n)
-    {
-        _reserve(alloc, n);
-        hkArrayUtil::destruct(m_data + n, m_size - n);
-        hkArrayUtil::construct(m_data + m_size, n - m_size);
-        m_size = n;
-    }
-
-    // Destroys the elements and frees the buffer (unless it is not owned).
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-
-
-
-
-
-
 class hkLocalFrame : public hkReferencedObject
 {
 };
-
-
-
-
-
 struct hknpBodyCinfo
 {
     hknpBodyCinfo();
@@ -1313,127 +1210,14 @@ struct hknpBodyCinfo
     unsigned char          m_spuFlags;
     hkRefPtr<hkLocalFrame> m_localFrame;
 };
-
-template void hkArrayBase<hknpBodyCinfo>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hknpBodyCinfo_setSize
+template void hkArrayBase<ns_hkArrayBase_hknpBodyCinfo_setSize::hknpBodyCinfo>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141d88bf0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_setSize {
-typedef uint16_t hkUint16;
-typedef uint32_t hkUint32;
-
-
-
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
-
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // (Havok declares these HK_FORCE_INLINE.)
-    template<typename T>
-    static __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-
-    template<typename T>
-    static __forceinline void construct(T* t, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T();
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // Resizes to n elements, destroying removed ones and default-constructing new ones.
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void _setSize(hkMemoryAllocator& alloc, int n)
-    {
-        _reserve(alloc, n);
-        hkArrayUtil::destruct(m_data + n, m_size - n);
-        hkArrayUtil::construct(m_data + m_size, n - m_size);
-        m_size = n;
-    }
-
-    // Destroys the elements and frees the buffer (unless it is not owned).
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-
-
-
-
-
-
 class hkLocalFrame : public hkReferencedObject
 {
 };
-
-
-
-
-
 struct hknpBodyCinfo
 {
     hknpBodyCinfo();
@@ -1453,34 +1237,5 @@ struct hknpBodyCinfo
     unsigned char          m_spuFlags;
     hkRefPtr<hkLocalFrame> m_localFrame;
 };
-
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*);
-};
-
-// hkContainerHeapAllocator::s_alloc
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    // src: PC_PDB_2019 0x141d88bf0
-    void setSize(int size)
-    {
-        this->_setSize(Allocator::get(this), size);
-    }
-};
-
-template void hkArray<hknpBodyCinfo, hkContainerHeapAllocator>::setSize(int n);
 }   // namespace ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_setSize
+template void hkArray<ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_setSize::hknpBodyCinfo, hkContainerHeapAllocator>::setSize(int);

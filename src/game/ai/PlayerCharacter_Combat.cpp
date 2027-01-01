@@ -1,4 +1,5 @@
 // Functions of game/ai/PlayerCharacter_Combat in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -48,6 +49,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 // @f4 0x140efaff0  bsmain/BSModelDB.h:365
 TwoPointers* PlayerCharacter_Combat_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -3004,34 +3006,26 @@ static inline bool AcceptGroup(__int64 a1, __int64 group)
 
 void CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor(__int64 self, __int64 arFunctor)
 {
-    uint32_t i = 0;
-    if (0 < ((fields::CombatManager *)self)->CombatGroups_m_usSize) {
-        do {
-            __int64* arr = *(__int64* *)&((fields::CombatManager *)self)->CombatGroups_m_pBase;
-            __int64 group = arr[i];
-            if (group != 0) {
-                if (AcceptGroup(arFunctor, group)) {
-                    uint32_t j = 0;
-                    if (*(uint32_t*)(group + 0x30) > j) {
-                        do {
-                            __int64 members = *(__int64*)(group + 0x20);
-                            uint32_t handle = *(uint32_t*)(members + (__int64)j * 0x18);
-                            int64_t spmember = GetSmartPointer(handle);
-                            if (spmember != 0) {
-                                PlayerEvaluateCombatFunctor_operator_call_Actor((void*)arFunctor, (void*)spmember);
-                                __int64 ref = spmember + 0x20;
-                                long n = _InterlockedDecrement((long*)(ref + 8));
-                                if ((n & 0x3ff) == 0) {
-                                    ((NiRefObject*)ref)->DeleteThis();
-                                }
-                            }
-                            j++;
-                        } while (j < *(uint32_t*)(group + 0x30));
+    for (uint32_t i = 0; i < ((fields::CombatManager *)self)->CombatGroups_m_usSize; ++i) {
+        __int64* arr = *(__int64* *)&((fields::CombatManager *)self)->CombatGroups_m_pBase;
+        __int64 group = arr[i];
+        if (group != 0) {
+            if (AcceptGroup(arFunctor, group)) {
+                for (uint32_t j = 0; j < *(uint32_t*)(group + 0x30); ++j) {
+                    __int64 members = *(__int64*)(group + 0x20);
+                    uint32_t handle = *(uint32_t*)(members + (__int64)j * 0x18);
+                    int64_t spmember = GetSmartPointer(handle);
+                    if (spmember != 0) {
+                        PlayerEvaluateCombatFunctor_operator_call_Actor((void*)arFunctor, (void*)spmember);
+                        __int64 ref = spmember + 0x20;
+                        long n = _InterlockedDecrement((long*)(ref + 8));
+                        if ((n & 0x3ff) == 0) {
+                            ((NiRefObject*)ref)->DeleteThis();
+                        }
                     }
                 }
             }
-            i++;
-        } while (i < ((fields::CombatManager *)self)->CombatGroups_m_usSize);
+        }
     }
 }
 }   // namespace ns_CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor
@@ -3219,21 +3213,11 @@ uint32_t BSTArray_EquippedItem::BSTArray_EquippedItem_BSTArrayHeapAllocator_Add(
 
 // @f4 0x140f014b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_AddUninitialized {
-struct EquippedItem;  // EquippedItem
-
-// BSTArray<EquippedItem, BSTArrayHeapAllocator>
-struct EquippedItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct EquippedItem {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t EquippedItemArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(EquippedItem) */);
-}
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_AddUninitialized::EquippedItem, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142aabd40  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCharacter_Combat {
@@ -3242,7 +3226,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pla
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCharacter_Combat() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCharacter_Combat() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3251,7 +3235,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Player
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCharacter_Combat);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCharacter_Combat);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCharacter_Combat
 
@@ -3396,10 +3380,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_PlayerCharacter_Combat {
 extern float fHk2BSScaleSC_PlayerCharacter_Combat;
 extern float fBS2HkScaleSC_PlayerCharacter_Combat;
 
-float init_bhkConvert_fBS2HkScaleSC_PlayerCharacter_Combat()
+void init_bhkConvert_fBS2HkScaleSC_PlayerCharacter_Combat()
 {
     fBS2HkScaleSC_PlayerCharacter_Combat = 1.0f / fHk2BSScaleSC_PlayerCharacter_Combat;
-    return 1.0f / fHk2BSScaleSC_PlayerCharacter_Combat;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PlayerCharacter_Combat
 

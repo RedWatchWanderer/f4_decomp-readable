@@ -1732,26 +1732,22 @@ extern "C" void Scaleform_ArrayDataBase_dtor_IndirectTransPair(Scaleform_ArrayDa
 {
     Elem* elem = reinterpret_cast<Elem*>(
         reinterpret_cast<uint8_t*>(self->Data) - 0x20 + (self->Size << 5));
-    uint64_t n = self->Size;
-    if (n != 0) {
-        do {
-            void* p10 = elem->unk10;
-            if (p10 != nullptr) {
-                Scaleform_RefCountNTSImpl_Release(p10);
+    for (uint64_t n = self->Size; n != 0; --n) {
+        void* p10 = elem->unk10;
+        if (p10 != nullptr) {
+            Scaleform_RefCountNTSImpl_Release(p10);
+        }
+        void* p08 = elem->unk08;
+        if (p08 != nullptr) {
+            Scaleform_RefCountNTSImpl_Release(p08);
+        }
+        void* p00 = elem->unk00;
+        if (p00 != nullptr) {
+            if (--*reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(p00) + 8) == 0) {
+                Scaleform_Render_ContextImpl_Entry_destroyHelper(p00);
             }
-            void* p08 = elem->unk08;
-            if (p08 != nullptr) {
-                Scaleform_RefCountNTSImpl_Release(p08);
-            }
-            void* p00 = elem->unk00;
-            if (p00 != nullptr) {
-                if (--*reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(p00) + 8) == 0) {
-                    Scaleform_Render_ContextImpl_Entry_destroyHelper(p00);
-                }
-            }
-            elem = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(elem) - 0x20);
-            --n;
-        } while (n != 0);
+        }
+        elem = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(elem) - 0x20);
     }
     void* obj = Scaleform_Memory_pGlobalHeap;
     void* arg = self->Data;
@@ -8677,9 +8673,21 @@ float Scaleform_GFx_MovieImpl_GetBackgroundAlpha(MovieImpl* thisPtr)
 // @f4 0x1421003c0  Scaleform/gfx/GFx_MovieDef.h:1113
 // mov rax, qword ptr [rcx + 0x10]. // src: reasoned name
 
+namespace Scaleform
+{
+    namespace GFx
+    {
+        struct LoadStates
+        {
+            char pad0[0x10];
+            void* pBindStates; // +0x10
+        };
+    }
+}
+
 void* Scaleform_GFx_LoadStates_GetBindStates(void* self, void* a2)
 {
-    return *(void**)((char*)self + 0x10);
+    return ((Scaleform::GFx::LoadStates*)self)->pBindStates;
 }
 
 // @f4 0x1421003d0  Scaleform/kernel/sf_hash.h:162
@@ -8972,9 +8980,21 @@ uint32_t MouseState::GetCursorType() const
 // @f4 0x142100530  Scaleform/gfx/GFx_LoaderImpl.h:280
 // mov rax, qword ptr [rcx + 0x20]. // src: reasoned name
 
+namespace Scaleform
+{
+    namespace GFx
+    {
+        struct StateBagImpl
+        {
+            char pad0[0x20];
+            void* pDelegate; // +0x20
+        };
+    }
+}
+
 void* Scaleform_GFx_StateBagImpl_GetDelegate(void* self, void* a2)
 {
-    return *(void**)((char*)self + 0x20);
+    return ((Scaleform::GFx::StateBagImpl*)self)->pDelegate;
 }
 
 // @f4 0x142100540  Scaleform/gfx/GFx_DisplayObject.h:271
@@ -9241,9 +9261,21 @@ extern "C" uint64_t Scaleform_GFx_MovieImpl_GetFocusGroup_GFx_PlayerImpl(Scalefo
 // @f4 0x142100790  Scaleform/gfx/GFx_FontResource.h:578
 // mov rax, qword ptr [rcx + 0x18]. // src: reasoned name
 
+namespace Scaleform
+{
+    namespace GFx
+    {
+        struct FontResource
+        {
+            char pad0[0x18];
+            void* pFont; // +0x18
+        };
+    }
+}
+
 void* Scaleform_GFx_FontResource_GetFont(void* self, void* a2)
 {
-    return *(void**)((char*)self + 0x18);
+    return ((Scaleform::GFx::FontResource*)self)->pFont;
 }
 
 // @f4 0x1421007a0  Scaleform/render/Render_Font.h:300
@@ -9400,9 +9432,22 @@ uint64_t Scaleform_GFx_StateBag_GetGeolocationInterface(uint64_t arg1, uint64_t 
 // @f4 0x142100850  Scaleform/gfx/GFx_PlayerImpl.h:905
 // mov rax, qword ptr [rcx + 0x40]. // src: reasoned name
 
+namespace Scaleform
+{
+    namespace GFx
+    {
+        struct MovieImpl
+        {
+            char pad0[0x40];
+            void* pHeap; // +0x40
+            void* pMainMovieDef; // +0x48
+        };
+    }
+}
+
 void* Scaleform_GFx_MovieImpl_GetHeap(void* self, void* a2)
 {
-    return *(void**)((char*)self + 0x40);
+    return ((Scaleform::GFx::MovieImpl*)self)->pHeap;
 }
 
 // @f4 0x142100860  Scaleform/gfx/GFx_PlayerImpl.cpp:4844
@@ -9851,7 +9896,7 @@ void MovieImpl::GetMouseState(unsigned mouseIndex, float* x, float* y, unsigned*
 
 void* Scaleform_GFx_MovieImpl_GetMovieDef(void* self, void* a2)
 {
-    return *(void**)((char*)self + 0x48);
+    return ((Scaleform::GFx::MovieImpl*)self)->pMainMovieDef;
 }
 
 // @f4 0x142101430  Scaleform/gfx/GFx_PlayerImpl.cpp:5583
@@ -18183,15 +18228,11 @@ extern "C" void Scaleform_ArrayBase_Resize_InteractiveObject(Scaleform_ArrayBase
     Scaleform_ArrayDataBase_ResizeNoConstruct_InteractiveObject_AllocatorDH_327(self, self->Data_pHeap, reinterpret_cast<void*>(newSize));
     if (newSize > oldCount) {
         uint64_t* p = reinterpret_cast<uint64_t*>(self->Data_Data) + oldCount;
-        uint64_t n = newSize - oldCount;
-        if (n != 0) {
-            do {
-                if (p != nullptr) {
-                    *p = 0;
-                }
-                ++p;
-                --n;
-            } while (n != 0);
+        for (uint64_t n = newSize - oldCount; n != 0; --n) {
+            if (p != nullptr) {
+                *p = 0;
+            }
+            ++p;
         }
     }
 }
@@ -18214,18 +18255,14 @@ extern "C" void Scaleform_ArrayData_Resize_FontDesc(Scaleform_ArrayData* self, u
     if (newSize > oldSize)
     {
         uint64_t* p = (uint64_t*)(self->Data + (oldSize << 4));
-        uint64_t n = newSize - oldSize;
-        if (n != 0)
+        for (uint64_t n = newSize - oldSize; n != 0; --n)
         {
-            do
+            if (p != nullptr)
             {
-                if (p != nullptr)
-                {
-                    p[0] = 0;
-                    p[1] = 0;
-                }
-                p += 2;
-            } while (--n);
+                p[0] = 0;
+                p[1] = 0;
+            }
+            p += 2;
         }
     }
 }

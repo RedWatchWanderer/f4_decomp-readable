@@ -1,4 +1,5 @@
 // Functions of bsmain/BSBehaviorGraphExtraData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -208,13 +209,6 @@ BehaviorGraphExtraData* BSBehaviorGraphExtraData_CreateObject()
 
 // @f4 0x141ccb730  bsmain/BSBehaviorGraphExtraData.cpp:31
 namespace ns_BSBehaviorGraphExtraData_dtor {
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-
-    const char* data;
-};
 
 // Stand-in for BSExtraData; its destructor is NiExtraData_dtor.
 class ExtraDataBase_NiExtraData_dtor

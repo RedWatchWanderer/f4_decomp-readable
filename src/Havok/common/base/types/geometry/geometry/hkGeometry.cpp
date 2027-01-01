@@ -33,15 +33,14 @@ struct hkGeometry
     int m_vertices_m_size; // +0x18
     uint8_t pad1c[0xc];
     int m_triangles_m_size; // +0x28
-    int clear();
+    void clear();
 };
 
 
-int hkGeometry::clear()
+void hkGeometry::clear()
 {
     m_triangles_m_size = 0;
     m_vertices_m_size = 0;
-    return 0;
 }
 }   // namespace ns_hkGeometry_clear
 

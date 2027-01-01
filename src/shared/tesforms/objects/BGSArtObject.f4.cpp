@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/BGSArtObject in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
@@ -11,6 +12,7 @@
 #include "shared/QueuedFile.h"
 #include "NiPointer.h"
 #include "types/NiNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402e53c0  shared/tesforms/objects/BGSArtObject.cpp:57
 extern "C" {
@@ -425,14 +427,6 @@ template void ConcreteFormFactory<BGSArtObject, 129>::ConcreteObjectFormFactory_
 
 // @f4 0x1402e6710  bsmain/BSQueuedResourceCollection.h:150
 namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add {
-class BSFixedString
-{
-public:
-    BSFixedString(BSFixedString&& amOther);
-    ~BSFixedString();
-
-    struct BSStringPoolEntry* pData;
-};
 
 
 
@@ -744,11 +738,6 @@ uint32_t BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTr
 
 // @f4 0x1402e6910  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSModelDB_1 {
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSModelDB { struct DBTraits {}; }
 
@@ -855,11 +844,6 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abFreeMemor
 // @f4 0x1402e6a40  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSModelDB_1 {
 namespace BSModelDB { struct DBTraits; }
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 
 namespace BSResource {
     struct EntryBase;

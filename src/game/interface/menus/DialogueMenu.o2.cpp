@@ -1,4 +1,9 @@
 // Functions of game/interface/menus/DialogueMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <memory>
@@ -19,6 +24,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTEventSource.inl"
 
 // @f4 0x14126b0e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DialogueMenu_lambda_3917b636_operator_call {
@@ -670,14 +676,14 @@ LazyTableEntry* BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAn
 void* BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(void* data, void* argument);
 
 // src: reasoned name (resolves and caches a table entry on first use, then forwards to it)
-void* ForwardToCachedEntry(void* apSink)
+void ForwardToCachedEntry(void* apSink)
 {
     LazyTableEntry* entry = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;
     if (!entry) {
         entry = BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->key);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim = entry;
     }
-    return BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(entry->data, apSink);
+    BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(entry->data, apSink);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_DialogueMenu
 
@@ -916,146 +922,8 @@ void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(BSTVa
 }   // namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent
 
 // @f4 0x14126c8e0  bscore/bstevent.h:207
-namespace ns_BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent;
-class BSTEventSource_ShowingDialogueSpeechChallengeAnim;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink {
-public:
-    virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ShowingDialogueSpeechChallengeAnim* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource_ShowingDialogueSpeechChallengeAnim {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink*> pSinksA;
-    BSTArray<UnknownSink*> pPendingRegistersA;
-    BSTArray<UnknownSink*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(const UnknownEvent* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ShowingDialogueSpeechChallengeAnim::BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(const UnknownEvent* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify
+class ShowingDialogueSpeechChallengeAnim;
+template void BSTEventSource<ShowingDialogueSpeechChallengeAnim>::Notify(const ShowingDialogueSpeechChallengeAnim&);
 
 // @f4 0x14126cc80  bsdevices/UserEventDefines.h:137
 namespace ns_UserEvents_QMultiActivateA {
@@ -1389,10 +1257,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_DialogueMenu {
 extern float fHk2BSScaleSC_DialogueMenu;
 extern float fBS2HkScaleSC_DialogueMenu;
 
-float init_bhkConvert_fBS2HkScaleSC_DialogueMenu()
+void init_bhkConvert_fBS2HkScaleSC_DialogueMenu()
 {
     fBS2HkScaleSC_DialogueMenu = 1.0f / fHk2BSScaleSC_DialogueMenu;
-    return 1.0f / fHk2BSScaleSC_DialogueMenu;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DialogueMenu
 
@@ -1435,14 +1302,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_CreateMenu();
 
-uint64_t init_g_DialogueMenuFactory()
+void init_g_DialogueMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "DialogueMenu", (void*)&TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "DialogueMenu", (void*)&TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_DialogueMenuFactory
 

@@ -1,4 +1,5 @@
 // Functions of bsanimation/AnimationClipDataSingleton in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1355,15 +1356,6 @@ __forceinline MemoryManager *MemoryManager::GetSingleton() {
   return (MemoryManager *)MemoryManager_Instance_cbuffer;
 }
 
-class BSFixedString {
-public:
-  BSFixedString();
-  BSFixedString(const BSFixedString &aRhs);
-  ~BSFixedString();
-  BSFixedString &operator=(const BSFixedString &aRhs);
-  const char *pData;
-};
-
 template <class T1, class T2> struct BSTTuple {
   T1 first;
   T2 second;
@@ -1494,13 +1486,6 @@ namespace ns_BoundAnimationData_Create {
 namespace BSStringPool {
     class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arOther);
-    BSStringPool::Entry* pData;
-};
-
 
 template <class T, class U>
 struct BSTTuple {
@@ -1712,15 +1697,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;    // 0x00
-};
 
 // src: PC_PDB_2019 (BSTScatterTable: the kernel's counts, sentinel and entry block)
 class BSTScatterTableKernelData
@@ -1819,14 +1795,6 @@ namespace BSStringPool {
 	class Entry;
 }
 
-// The engine's interned string handle (the kit header does not declare its destructor yet).  src: PC_PDB_2019 (layout)
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	BSStringPool::Entry* pData;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -1899,14 +1867,6 @@ void AnimBoundDataTemp_dtor_ref(AnimBoundDataTemp* p) { p->~AnimBoundDataTemp();
 // @f4 0x1416182e0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_LoadedGraphData {
 // Placement-constructs a named entry: a BSFixedString name, a copied 8-byte value and an owner pointer.
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& a_rhs);
-
-    const char* pData;
-};
 
 struct NamedEntry
 {

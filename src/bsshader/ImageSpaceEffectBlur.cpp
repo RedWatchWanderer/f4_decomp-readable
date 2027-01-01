@@ -1,4 +1,5 @@
 // Functions of bsshader/ImageSpaceEffectBlur in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <math.h>
@@ -6,6 +7,7 @@
 #include "types/ImageSpaceTexture.h"
 #include "types/MemoryManager.h"
 #include "enums/BSGraphics.h"
+#include "NiPoint3.h"
 
 // @f4 0x142897730  bsshader/ImageSpaceEffectBlur.cpp:176
 namespace ns_ImageSpaceEffectBlur_ctor {
@@ -226,12 +228,10 @@ extern "C" void ImageSpaceEffectFullScreenBlur_dtor(ImageSpaceEffectFullScreenBl
     } while (static_cast<int>(i) < 0x12);
 
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x128;
-    int esi = 2;
-    do {
+    for (int esi = 2; esi >= 0; --esi) {
         p -= 0x28;
         ImageSpaceTexture_dtor(p);
-        --esi;
-    } while (esi >= 0);
+    }
 
     ImageSpaceEffect_dtor(self);
 }
@@ -492,16 +492,6 @@ void ImageSpaceEffectFullScreenBlur::ReturnTextures()
 
 // @f4 0x1428992d0  bsshader/ImageSpaceEffectBlur.cpp:640
 namespace ns_ImageSpaceEffectFullScreenBlur_CheckCamera {
-// src: PDB 1.10.155
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-};
 
 struct NiPoint4
 {

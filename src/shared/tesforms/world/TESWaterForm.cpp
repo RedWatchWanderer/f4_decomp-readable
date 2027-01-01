@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESWaterForm in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -26,6 +27,7 @@
 #include "types/TESImageSpace.h"
 #include "types/TESTexture.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "BSFixedString.h"
 
 // @f4 0x1404883f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1231,13 +1233,6 @@ namespace ns_TESWaterForm_SetNoiseTextureName {
 
 
 
-
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char*);
-private:
-    const char* pData;
-};
 
 class TESTexture : public BaseFormComponent {
 public:

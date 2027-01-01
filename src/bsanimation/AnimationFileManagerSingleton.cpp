@@ -33,6 +33,7 @@
 #include "enums/BSContainer.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSTSmartPointer_BSAnimationGraphManager.h"
+#include "BSTArray.inl"
 
 // @f4 0x1416a65b0  bsanimation/AnimationFileManagerSingleton.cpp:403
 namespace ns_AnimationFileManagerSingleton_ctor {
@@ -354,10 +355,10 @@ uint64_t BSAnimationGraphManager_ForEachAnimationGraph_lambda_1638893e(uint64_t,
 
 uint32_t AnimationFileManagerSingleton_ClearAllLoadedIdlesForGraphManager(uint64_t self, uint64_t arManagerC)
 {
-    uint8_t breturnVal;
+    bool breturnVal;
     uint64_t outputValue2;
     outputValue2 = reinterpret_cast<uintptr_t>(&breturnVal);
-    breturnVal = 0;
+    breturnVal = false;
     BSAnimationGraphManager_ForEachAnimationGraph_lambda_1638893e(arManagerC, reinterpret_cast<uintptr_t>(&outputValue2));
     const uint8_t value4 = breturnVal;
     return static_cast<uint32_t>(value4);
@@ -1128,10 +1129,10 @@ uint32_t SendEventForLoadedIdles(uint64_t arSendEventA)
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    uint8_t bsent;
+    bool bsent;
     localState1.value1 = arSendEventA;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arSendEventA + 0x20);
-    bsent = 0;
+    bsent = false;
     localState1.value2 = reinterpret_cast<uintptr_t>(&bsent);
     BSAnimationGraphManager_VisitActiveGraph_lambda_24438e4e(value2, reinterpret_cast<uintptr_t>(&localState1));
     const uint8_t value6 = bsent;
@@ -1476,8 +1477,8 @@ int BSTArray_Add_LoadingIdleAnimData(BSTArray_LoadingIdleAnimData* apArg1, void*
     int value = apArg1->iAllocSize;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    int iindex = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 0x28);
-    if (iindex != -1)
+    unsigned int iindex = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 0x28);
+    if (iindex != 0xFFFFFFFF)
     {
         BSTArray_ConstructItems_BSAnimationGraphManager(apArg1, iindex, 1, aP0, aP1, aP2, aP3, aP4);
     }
@@ -2271,59 +2272,7 @@ void hkRefPtr_hkaAnimationBinding_operator_assign(SharedObject** slot, SharedObj
 }
 
 // @f4 0x1416aa3d0  Havok/common/base/types/hkrefptr.inl:73
-namespace ns_hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton {
-struct hkReferencedObject {
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-
-    uint16_t refCount;
-    uint16_t flags;
-};
-
-static inline void IncRef(hkReferencedObject* obj)
-{
-    long* word = (long*)&obj->refCount;
-    long oldValue;
-    long newValue;
-    do {
-        oldValue = *word;
-        newValue = (oldValue & 0xFFFF0000) | ((oldValue + 1) & 0xFFFF);
-    } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
-}
-
-static inline uint16_t DecRef(hkReferencedObject* obj)
-{
-    long* word = (long*)&obj->refCount;
-    long oldValue;
-    long newValue;
-    do {
-        oldValue = *word;
-        newValue = (oldValue & 0xFFFF0000) | ((oldValue - 1) & 0xFFFF);
-    } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
-    return (uint16_t)newValue;
-}
-
-struct hkRefPtr_hkbAnimationBindingWithTriggers {
-    hkReferencedObject* m_pntr;
-};
-
-void hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton(hkRefPtr_hkbAnimationBindingWithTriggers* self, hkRefPtr_hkbAnimationBindingWithTriggers* rp)
-{
-    hkReferencedObject* incoming = rp->m_pntr;
-    if (incoming && incoming->flags) {
-        IncRef(incoming);
-    }
-    hkReferencedObject* old = self->m_pntr;
-    if (old && old->flags) {
-        if (DecRef(old) == 0) {
-            old->deleteThisReferencedObject();
-        }
-    }
-    self->m_pntr = rp->m_pntr;
-}
-}   // namespace ns_hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton
+template void hkRefPtr<hkbAnimationBindingWithTriggers>::operator=(const hkRefPtr<hkbAnimationBindingWithTriggers>&);
 
 // @f4 0x1416aa470  Havok/common/base/types/hkrefptr.inl:109
 void hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton_2(SharedObject** slot, SharedObject* object)
@@ -2486,39 +2435,14 @@ uint32_t InsertHeapArrayValueOfSize28(uint8_t* fields, const void* aValue) {
 
 // @f4 0x1416aa910  bscore/BSTArray.inl:731
 namespace ns_BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_AddUninitialized {
-struct LoadedIdleAnimData;  // LoadedIdleAnimData
-
-// BSTArray<LoadedIdleAnimData, BSTArrayHeapAllocator>
-struct LoadedIdleAnimDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct LoadedIdleAnimData {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t LoadedIdleAnimDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(LoadedIdleAnimData) */);
-}
 }   // namespace ns_BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_AddUninitialized::LoadedIdleAnimData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1416aa950  bscore/BSTArray.inl:731
-namespace ns_BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_AddUninitialized {
-struct LoadingIdleAnimData;  // LoadingIdleAnimData
-
-// BSTArray<LoadingIdleAnimData, BSTArrayHeapAllocator>
-struct LoadingIdleAnimDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t LoadingIdleAnimDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(LoadingIdleAnimData) */);
-}
-}   // namespace ns_BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<LoadingIdleAnimData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1416aa990  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_Clear {
@@ -2776,35 +2700,14 @@ void AnimationFileManagerSingletonSDMBase::KillSDM()
 
 // @f4 0x1416aac70  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_MoveItems {
-struct LoadedIdleAnimData;  // LoadedIdleAnimData
-
-// BSTArray<LoadedIdleAnimData, BSTArrayHeapAllocator>
-struct LoadedIdleAnimDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct LoadedIdleAnimData {
+    uint64_t f[5];   // size 0x28
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void LoadedIdleAnimDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 40  /* sizeof(LoadedIdleAnimData) */);
-}
 }   // namespace ns_BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_MoveItems::LoadedIdleAnimData, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1416aaca0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_MoveItems {
-struct LoadingIdleAnimData;  // LoadingIdleAnimData
-
-// BSTArray<LoadingIdleAnimData, BSTArrayHeapAllocator>
-struct LoadingIdleAnimDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void LoadingIdleAnimDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 40  /* sizeof(LoadingIdleAnimData) */);
-}
-}   // namespace ns_BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<LoadingIdleAnimData, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1416aacd0  bsanimation/AnimationFileManagerSingleton.cpp:171
 namespace ns_LoadingHandleQueue_PopAllForManager {
@@ -3185,23 +3088,7 @@ bool LoadingHandleQueue::LoadingHandleQueue_RemoveLoadingIdle(const void* const&
 }   // namespace ns_LoadingHandleQueue_RemoveLoadingIdle
 
 // @f4 0x1416ab390  bscore/BSTArray.inl:451
-namespace ns_BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 40);
-}
-}   // namespace ns_BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<LoadingIdleAnimData, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1416ab4c0  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkbAnimationBindingWithTriggers_setAndDontIncrementRefCount {

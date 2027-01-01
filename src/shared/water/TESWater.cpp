@@ -1,4 +1,5 @@
 // Functions of shared/water/TESWater in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include <float.h>
@@ -81,6 +82,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_NiProperty.h"
+#include "BSTArray.inl"
 
 // @f4 0x1407db450  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2714,16 +2716,12 @@ struct NiAVObject {
 
 extern "C" void TESWaterSystem_HideAllDisplacementWater(TESWaterSystem* self)
 {
-    uint32_t i = 0;
-    if (self->WaterDisplacements_iSize > 0) {
-        do {
-            void* pdisplacement = self->WaterDisplacements_pBuffer[i];
-            void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pdisplacement) + 0x30);
-            typedef void (*Fn)(void*, uint8_t);
-            reinterpret_cast<NiAVObject*>(obj)->SetAppCulled(1);
-            reinterpret_cast<uint8_t*>(pdisplacement)[0x28] &= 0xFE;
-            ++i;
-        } while (i < self->WaterDisplacements_iSize);
+    for (uint32_t i = 0; i < self->WaterDisplacements_iSize; ++i) {
+        void* pdisplacement = self->WaterDisplacements_pBuffer[i];
+        void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pdisplacement) + 0x30);
+        typedef void (*Fn)(void*, uint8_t);
+        reinterpret_cast<NiAVObject*>(obj)->SetAppCulled( 1);
+        reinterpret_cast<uint8_t*>(pdisplacement)[0x28] &= 0xFE;
     }
 }
 }   // namespace ns_TESWaterSystem_HideAllDisplacementWater
@@ -6014,112 +6012,21 @@ uint32_t NiAVObjectNiPtrArray::BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapA
 }   // namespace ns_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Add
 
 // @f4 0x1407e49a0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_Add {
-
-
-
-// BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>
-struct TESWaterDisplacementNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const NiPointer<TESWaterDisplacement>& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t TESWaterDisplacementNiPtrArray::Add(const NiPointer<TESWaterDisplacement>& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<TESWaterDisplacement>));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<NiPointer<TESWaterDisplacement>*>(data)[iindex]) NiPointer<TESWaterDisplacement>(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>::Add(const NiPointer<TESWaterDisplacement>&);
 
 // @f4 0x1407e4a10  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_Add {
-
-// src: RTTI (class key)
-class TESWaterNormals : public NiRefObject {
-};
-
-
-// BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>
-struct TESWaterNormalsNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const NiPointer<TESWaterNormals>& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t TESWaterNormalsNiPtrArray::Add(const NiPointer<TESWaterNormals>& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<TESWaterNormals>));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<NiPointer<TESWaterNormals>*>(data)[iindex]) NiPointer<TESWaterNormals>(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>::Add(const NiPointer<TESWaterNormals>&);
 
 // @f4 0x1407e4a80  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_Add {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
-
-// src: RTTI (class key)
-class TESWaterReflections : public NiRefObject {
-};
-
-
-// BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>
-struct TESWaterReflectionsNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const NiPointer<TESWaterReflections>& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t TESWaterReflectionsNiPtrArray::Add(const NiPointer<TESWaterReflections>& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<TESWaterReflections>));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<NiPointer<TESWaterReflections>*>(data)[iindex]) NiPointer<TESWaterReflections>(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>::Add(const NiPointer<TESWaterReflections>&);
 
 // @f4 0x1407e4af0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
+struct NiPoint2 {
+    uint64_t f[1];   // size 0x8
 };
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_NiPoint2_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_Add::NiPoint2, BSTArrayHeapAllocator>::Add(const ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_Add::NiPoint2&);
 
 // @f4 0x1407e4b50  bsshader/BSCubeMapCamera.h:70
 namespace ns_BSCubeMapCamera_AddCubeMapScene {
@@ -6167,40 +6074,10 @@ void __fastcall BSCubeMapCamera_AddCubeMapScene(BSCubeMapCamera* pThis, NiAVObje
 }   // namespace ns_BSCubeMapCamera_AddCubeMapScene
 
 // @f4 0x1407e4bc0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_TESWaterDisplacement {
-struct NiPointerTESWaterDisplacement;  // NiPointer<TESWaterDisplacement>
-
-// BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>
-struct NiPointerTESWaterDisplacementArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerTESWaterDisplacementArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<TESWaterDisplacement>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_TESWaterDisplacement
+template unsigned int BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407e4c00  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_TESWaterNormals {
-struct NiPointerTESWaterNormals;  // NiPointer<TESWaterNormals>
-
-// BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>
-struct NiPointerTESWaterNormalsArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerTESWaterNormalsArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<TESWaterNormals>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_TESWaterNormals
+template unsigned int BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407e4c40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_AddUninitialized {
@@ -6221,122 +6098,21 @@ uint32_t NiPointerTESWaterObjectArray::AddUninitialized()
 }   // namespace ns_BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x1407e4c80  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_TESWaterReflections {
-struct NiPointerTESWaterReflections;  // NiPointer<TESWaterReflections>
-
-// BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>
-struct NiPointerTESWaterReflectionsArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerTESWaterReflectionsArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<TESWaterReflections>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_TESWaterReflections
+template unsigned int BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407e4cc0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_AddUninitialized {
-struct NiPoint2;  // NiPoint2
-
-// BSTArray<NiPoint2, BSTArrayHeapAllocator>
-struct NiPoint2Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct NiPoint2 {
+    uint64_t f[1];   // size 0x8
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPoint2Array::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPoint2) */);
-}
 }   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_AddUninitialized::NiPoint2, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407e4d40  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_Clear {
-struct NiPointer_TESWaterDisplacement {
-    RefBase* m_pObject;
-};
-struct Elem16 {
-    RefBase* obj;
-    uint64_t unk08;
-};
-
-struct BSTArray_NiPointer_TESWaterDisplacement {
-    NiPointer_TESWaterDisplacement* pBuffer;
-    uint64_t cap;
-    uint32_t iSize;
-
-    void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_Clear(bool freeMem);
-};
-
-// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void BSTArray_NiPointer_TESWaterDisplacement::BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    NiPointer_TESWaterDisplacement* p = pBuffer;
-    if (p) {
-        if (iSize) {
-            size_t i = iSize;
-            do {
-                if (p->m_pObject) {
-                    p->m_pObject->DecRefCount();
-                }
-                ++p;
-                --i;
-            } while (i);
-        }
-        if (abFreeMemory) {
-            BSTArrayHeapAllocator_Deallocate();
-        }
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1407e4dc0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_Clear {
-struct NiPointer_TESWaterNormals {
-    RefBase* m_pObject;
-};
-struct Elem16 {
-    RefBase* obj;
-    uint64_t unk08;
-};
-
-struct BSTArray_NiPointer_TESWaterNormals {
-    NiPointer_TESWaterNormals* pBuffer;
-    uint64_t cap;
-    uint32_t iSize;
-
-    void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_Clear(bool freeMem);
-};
-
-// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void BSTArray_NiPointer_TESWaterNormals::BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    NiPointer_TESWaterNormals* p = pBuffer;
-    if (p) {
-        if (iSize) {
-            size_t i = iSize;
-            do {
-                if (p->m_pObject) {
-                    p->m_pObject->DecRefCount();
-                }
-                ++p;
-                --i;
-            } while (i);
-        }
-        if (abFreeMemory) {
-            BSTArrayHeapAllocator_Deallocate();
-        }
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1407e4e40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_Clear {
@@ -6380,45 +6156,7 @@ void BSTArray_NiPointer_TESWaterObject::BSTArray_NiPointer_TESWaterObject_BSTArr
 }   // namespace ns_BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1407e4ec0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_Clear {
-struct NiPointer_TESWaterReflections {
-    RefBase* m_pObject;
-};
-struct Elem16 {
-    RefBase* obj;
-    uint64_t unk08;
-};
-
-struct BSTArray_NiPointer_TESWaterReflections {
-    NiPointer_TESWaterReflections* pBuffer;
-    uint64_t cap;
-    uint32_t iSize;
-
-    void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_Clear(bool freeMem);
-};
-
-// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void BSTArray_NiPointer_TESWaterReflections::BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    NiPointer_TESWaterReflections* p = pBuffer;
-    if (p) {
-        if (iSize) {
-            size_t i = iSize;
-            do {
-                if (p->m_pObject) {
-                    p->m_pObject->DecRefCount();
-                }
-                ++p;
-                --i;
-            } while (i);
-        }
-        if (abFreeMemory) {
-            BSTArrayHeapAllocator_Deallocate();
-        }
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1407e4f40  gamebryo/corelibs/nimain/nitmapbase.inl:197
 // Empty stub: performs no work and returns to the caller.
@@ -6482,46 +6220,10 @@ void BSTSingletonSDMOpStaticBuffer_BGSWaterAudio_Destroy(void)
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_BGSWaterAudio_Destroy
 
 // @f4 0x1407e4fa0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_TESWaterDisplacement {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
-
-void BSTArray_DestructItems_TESWaterDisplacement(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
-{
-	NiRefObject** ppEntry = *apThis + aiStartIndex;
-	for (unsigned int i = 0; i < aiCount; ++i)
-	{
-		NiRefObject* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
-			pObject->DeleteThis();
-	}
-}
-}   // namespace ns_BSTArray_DestructItems_TESWaterDisplacement
+template void BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1407e4ff0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_DestructItems {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
-
-void BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_DestructItems(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
-{
-	NiRefObject** ppEntry = *apThis + aiStartIndex;
-	for (unsigned int i = 0; i < aiCount; ++i)
-	{
-		NiRefObject* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
-			pObject->DeleteThis();
-	}
-}
-}   // namespace ns_BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1407e5040  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_DestructItems {
@@ -6545,25 +6247,7 @@ void BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_DestructItems(NiRef
 }   // namespace ns_BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1407e5090  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_TESWaterReflections {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
-
-void BSTArray_DestructItems_TESWaterReflections(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
-{
-	NiRefObject** ppEntry = *apThis + aiStartIndex;
-	for (unsigned int i = 0; i < aiCount; ++i)
-	{
-		NiRefObject* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
-			pObject->DeleteThis();
-	}
-}
-}   // namespace ns_BSTArray_DestructItems_TESWaterReflections
+template void BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1407e50e0  bsshader/ImageSpaceEffectDepthOfField.h:116
 // src: PC_PDB_2019 0x1407e50e0 (declaration types; members are read and written at byte offsets)
@@ -6691,36 +6375,10 @@ uint32_t NiFrustumPlanes_GetActivePlaneState(const UnkHolder* object)
 }
 
 // @f4 0x1407e5350  bscore/BSTArray.inl:481
-namespace ns_BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_GetAt {
-// BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_GetAt: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct BSTArray_NiPointer_TESWaterDisplacement {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
-};
-
-uint64_t* BSTArray_NiPointer_TESWaterDisplacement::BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex)
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_GetAt
+template const NiPointer<TESWaterDisplacement>& BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 
 // @f4 0x1407e5360  bscore/BSTArray.inl:481
-namespace ns_BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_GetAt {
-// BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_GetAt: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct BSTArray_NiPointer_TESWaterNormals {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
-};
-
-uint64_t* BSTArray_NiPointer_TESWaterNormals::BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex)
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_GetAt
+template const NiPointer<TESWaterNormals>& BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 
 // @f4 0x1407e5370  bscore/BSTArray.inl:481
 namespace ns_BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_GetAt {
@@ -6739,20 +6397,7 @@ uint64_t* BSTArray_NiPointer_TESWaterObject::BSTArray_NiPointer_TESWaterObject_B
 }   // namespace ns_BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_GetAt
 
 // @f4 0x1407e5380  bscore/BSTArray.inl:481
-namespace ns_BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_GetAt {
-// BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_GetAt: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct BSTArray_NiPointer_TESWaterReflections {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
-};
-
-uint64_t* BSTArray_NiPointer_TESWaterReflections::BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex)
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_GetAt
+template const NiPointer<TESWaterReflections>& BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 
 // @f4 0x1407e5390  gamebryo/corelibs/nimain/nitmapbase.inl:148
 namespace ns_NiTMapBase_GetAt_BSPointerHandle {
@@ -6967,36 +6612,10 @@ void BSTSingletonSDMBase_KillSDM_BGSWaterAudio()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSWaterAudio
 
 // @f4 0x1407e5760  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_MoveItems {
-struct NiPointerTESWaterDisplacement;  // NiPointer<TESWaterDisplacement>
-
-// BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>
-struct NiPointerTESWaterDisplacementArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void NiPointerTESWaterDisplacementArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<TESWaterDisplacement>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1407e5790  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_MoveItems {
-struct NiPointerTESWaterNormals;  // NiPointer<TESWaterNormals>
-
-// BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>
-struct NiPointerTESWaterNormalsArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void NiPointerTESWaterNormalsArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<TESWaterNormals>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1407e57c0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_MoveItems {
@@ -7015,20 +6634,7 @@ void NiPointerTESWaterObjectArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSr
 }   // namespace ns_BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1407e57f0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_MoveItems {
-struct NiPointerTESWaterReflections;  // NiPointer<TESWaterReflections>
-
-// BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>
-struct NiPointerTESWaterReflectionsArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void NiPointerTESWaterReflectionsArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<TESWaterReflections>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1407e5820  gamebryo/corelibs/nimain/nitpointermap.inl:27
 namespace ns_NiTPointerMap_NewItem {
@@ -8491,7 +8097,7 @@ void SettingT_INISettingCollection_InitCollection();
 int atexit_atonexit(void (*callback)());
 void atexit_TESWaterSystem_bAutoWaterSilhouetteReflections();
 
-int init_TESWaterSystem_bAutoWaterSilhouetteReflections()
+void init_TESWaterSystem_bAutoWaterSilhouetteReflections()
 {
     int32_t* context = &etMemContextS;
     const int32_t previousContext = etMemContextS;
@@ -8499,7 +8105,7 @@ int init_TESWaterSystem_bAutoWaterSilhouetteReflections()
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&TESWaterSystem_bAutoWaterSilhouetteReflections);
     *context = previousContext;
-    return atexit_atonexit(atexit_TESWaterSystem_bAutoWaterSilhouetteReflections);
+    atexit_atonexit(atexit_TESWaterSystem_bAutoWaterSilhouetteReflections);
 }
 }   // namespace ns_init_TESWaterSystem_bAutoWaterSilhouetteReflections
 
@@ -8986,7 +8592,7 @@ void SettingT_INIPrefSettingCollection_InitCollection();
 void atexit_TESWaterSystem_bUseWaterReflections();
 int atexit_atonexit(void (*cleanup)());
 
-int init_TESWaterSystem_bUseWaterReflections()
+void init_TESWaterSystem_bUseWaterReflections()
 {
     int32_t* context = &etMemContextS;
     int32_t previous = etMemContextS;
@@ -8995,7 +8601,7 @@ int init_TESWaterSystem_bUseWaterReflections()
     SettingT_INIPrefSettingCollection_pCollection->Add(&TESWaterSystem_bUseWaterReflections);
     *context = previous;
 
-    return atexit_atonexit(atexit_TESWaterSystem_bUseWaterReflections);
+    atexit_atonexit(atexit_TESWaterSystem_bUseWaterReflections);
 }
 }   // namespace ns_init_TESWaterSystem_bUseWaterReflections
 
@@ -9200,8 +8806,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESWater()
 extern uint8_t NiAnimationSDMObject;
 void* NiAnimationSDM_ctor(void*);
 
-void* init_NiAnimationSDMObject(void) {
-    return NiAnimationSDM_ctor(&NiAnimationSDMObject);
+void init_NiAnimationSDMObject(void) {
+    NiAnimationSDM_ctor(&NiAnimationSDMObject);
 }
 
 // @f4 0x142a69470  bshavok/bhkconvert.h:58

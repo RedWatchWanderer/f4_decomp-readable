@@ -1,4 +1,5 @@
 // Functions of bsshader/BSShaderResourceManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
 #include <windows.h>
@@ -96,8 +97,8 @@ namespace ns_BSShaderResourceManager_IncRefTriShape {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_IncRef_TriShape(void*);
 
-void* BSShaderResourceManager_IncRefTriShape(void) {
-    return BSGraphics_Renderer_IncRef_TriShape(&BSGraphics_gRenderer);
+void BSShaderResourceManager_IncRefTriShape(void) {
+    BSGraphics_Renderer_IncRef_TriShape(&BSGraphics_gRenderer);
 }
 }   // namespace ns_BSShaderResourceManager_IncRefTriShape
 
@@ -106,8 +107,8 @@ namespace ns_BSShaderResourceManager_DecRefTriShape {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DecRef_TriShape(void*);
 
-void* BSShaderResourceManager_DecRefTriShape(void) {
-    return BSGraphics_Renderer_DecRef_TriShape(&BSGraphics_gRenderer);
+void BSShaderResourceManager_DecRefTriShape(void) {
+    BSGraphics_Renderer_DecRef_TriShape(&BSGraphics_gRenderer);
 }
 }   // namespace ns_BSShaderResourceManager_DecRefTriShape
 
@@ -149,8 +150,8 @@ namespace ns_BSShaderResourceManager_IncRefDynamicTriShape {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_IncRef_DynamicTriShape(void*);
 
-void* BSShaderResourceManager_IncRefDynamicTriShape(void) {
-    return BSGraphics_Renderer_IncRef_DynamicTriShape(&BSGraphics_gRenderer);
+void BSShaderResourceManager_IncRefDynamicTriShape(void) {
+    BSGraphics_Renderer_IncRef_DynamicTriShape(&BSGraphics_gRenderer);
 }
 }   // namespace ns_BSShaderResourceManager_IncRefDynamicTriShape
 
@@ -159,8 +160,8 @@ namespace ns_BSShaderResourceManager_DecRefDynamicTriShape {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DecRef_DynamicTriShape(void*);
 
-void* BSShaderResourceManager_DecRefDynamicTriShape(void) {
-    return BSGraphics_Renderer_DecRef_DynamicTriShape(&BSGraphics_gRenderer);
+void BSShaderResourceManager_DecRefDynamicTriShape(void) {
+    BSGraphics_Renderer_DecRef_DynamicTriShape(&BSGraphics_gRenderer);
 }
 }   // namespace ns_BSShaderResourceManager_DecRefDynamicTriShape
 
@@ -251,8 +252,8 @@ namespace ns_BSShaderResourceManager_SetTriShapeStreamDynamicFlags {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_SetTriShapeStreamDynamicFlags(void*);
 
-void* BSShaderResourceManager_SetTriShapeStreamDynamicFlags(void) {
-    return BSGraphics_Renderer_SetTriShapeStreamDynamicFlags(&BSGraphics_gRenderer);
+void BSShaderResourceManager_SetTriShapeStreamDynamicFlags(void) {
+    BSGraphics_Renderer_SetTriShapeStreamDynamicFlags(&BSGraphics_gRenderer);
 }
 }   // namespace ns_BSShaderResourceManager_SetTriShapeStreamDynamicFlags
 
@@ -354,8 +355,8 @@ namespace ns_BSShaderResourceManager_IncRefLines {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_IncRef_LineShape(void*);
 
-void* BSShaderResourceManager_IncRefLines(void) {
-    return BSGraphics_Renderer_IncRef_LineShape(&BSGraphics_gRenderer);
+void BSShaderResourceManager_IncRefLines(void) {
+    BSGraphics_Renderer_IncRef_LineShape(&BSGraphics_gRenderer);
 }
 }   // namespace ns_BSShaderResourceManager_IncRefLines
 
@@ -364,8 +365,8 @@ namespace ns_BSShaderResourceManager_DecRefLines {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DecRef_LineShape(void*);
 
-void* BSShaderResourceManager_DecRefLines(void) {
-    return BSGraphics_Renderer_DecRef_LineShape(&BSGraphics_gRenderer);
+void BSShaderResourceManager_DecRefLines(void) {
+    BSGraphics_Renderer_DecRef_LineShape(&BSGraphics_gRenderer);
 }
 }   // namespace ns_BSShaderResourceManager_DecRefLines
 
@@ -374,8 +375,8 @@ namespace ns_BSShaderResourceManager_IncRefDynamicLines {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_IncRef_DynamicLineShape(void*);
 
-void* BSShaderResourceManager_IncRefDynamicLines(void) {
-    return BSGraphics_Renderer_IncRef_DynamicLineShape(&BSGraphics_gRenderer);
+void BSShaderResourceManager_IncRefDynamicLines(void) {
+    BSGraphics_Renderer_IncRef_DynamicLineShape(&BSGraphics_gRenderer);
 }
 }   // namespace ns_BSShaderResourceManager_IncRefDynamicLines
 
@@ -383,8 +384,8 @@ void* BSShaderResourceManager_IncRefDynamicLines(void) {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DecRef_DynamicLineShape(void*);
 
-void* BSShaderResourceManager_DecRefDynamicLines(void) {
-    return BSGraphics_Renderer_DecRef_DynamicLineShape(&BSGraphics_gRenderer);
+void BSShaderResourceManager_DecRefDynamicLines(void) {
+    BSGraphics_Renderer_DecRef_DynamicLineShape(&BSGraphics_gRenderer);
 }
 
 // @f4 0x1428e0f70  bsshader/BSShaderResourceManager.cpp:214
@@ -626,8 +627,8 @@ namespace ns_BSShaderResourceManager_IncRefTexture {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_IncRef_Texture(void*);
 
-void* BSShaderResourceManager_IncRefTexture(void) {
-    return BSGraphics_Renderer_IncRef_Texture(&BSGraphics_gRenderer);
+void BSShaderResourceManager_IncRefTexture(void) {
+    BSGraphics_Renderer_IncRef_Texture(&BSGraphics_gRenderer);
 }
 }   // namespace ns_BSShaderResourceManager_IncRefTexture
 
@@ -636,8 +637,8 @@ namespace ns_BSShaderResourceManager_DecRefTexture {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DecRef_Texture(void*);
 
-void* BSShaderResourceManager_DecRefTexture(void) {
-    return BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer);
+void BSShaderResourceManager_DecRefTexture(void) {
+    BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer);
 }
 }   // namespace ns_BSShaderResourceManager_DecRefTexture
 
@@ -948,8 +949,8 @@ namespace ns_BSShaderResourceManager_DecRefVertexBuffer {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DecRef_VertexBuffer(void*);
 
-void* BSShaderResourceManager_DecRefVertexBuffer(void) {
-    return BSGraphics_Renderer_DecRef_VertexBuffer(&BSGraphics_gRenderer);
+void BSShaderResourceManager_DecRefVertexBuffer(void) {
+    BSGraphics_Renderer_DecRef_VertexBuffer(&BSGraphics_gRenderer);
 }
 }   // namespace ns_BSShaderResourceManager_DecRefVertexBuffer
 
@@ -1228,14 +1229,14 @@ void* BSGraphics_Utility_CreateTangentSpace(uint32_t a_first, void* a_second, ui
 class BSShaderResourceManager  // src: RTTI
 {
 public:
-	void* CreateTangentSpace(uint32_t a_first, void* a_second, uint32_t a_third, NiPoint3* a_fourth, NiPoint2* a_fifth,
+	void CreateTangentSpace(uint32_t a_first, void* a_second, uint32_t a_third, NiPoint3* a_fourth, NiPoint2* a_fifth,
 	                    NiPoint3* a_sixth, NiPoint3* a_seventh, NiPoint3* a_eighth);
 };
 
-void* BSShaderResourceManager::CreateTangentSpace(uint32_t auiNumTriangles, void* apIndices, uint32_t auiNumVertices, NiPoint3* apPositions,
+void BSShaderResourceManager::CreateTangentSpace(uint32_t auiNumTriangles, void* apIndices, uint32_t auiNumVertices, NiPoint3* apPositions,
                                              NiPoint2* apTexCoords, NiPoint3* apNormals, NiPoint3* apBinormals_out, NiPoint3* apTangents_out)
 {
-	return BSGraphics_Utility_CreateTangentSpace(auiNumTriangles, apIndices, auiNumVertices, apPositions, apTexCoords, apNormals, apBinormals_out, apTangents_out);
+	BSGraphics_Utility_CreateTangentSpace(auiNumTriangles, apIndices, auiNumVertices, apPositions, apTexCoords, apNormals, apBinormals_out, apTangents_out);
 }
 }   // namespace ns_BSShaderResourceManager_CreateTangentSpace
 
@@ -1338,14 +1339,6 @@ void GetSettings(BSShaderResourceManager* manager, IRendererResourceManager_Fade
 
 // @f4 0x1428e19c0  bsshader/BSShaderResourceManager.cpp:533
 namespace ns_BSShaderResourceManager_GetCameraVectors {
-// src: modding community (NiPoint3)
-struct NiPoint3 {
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: reasoned layout. Part of the renderer's shared state: three direction vectors, 16 bytes apart.
 struct ShaderRendererState {

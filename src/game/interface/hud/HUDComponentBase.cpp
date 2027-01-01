@@ -542,7 +542,7 @@ extern ReferenceSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEn
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDComponentBase();
 int atexit_atonexit(void (*cleanup)());
 
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDComponentBase()
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDComponentBase()
 {
     int32_t remaining = 0x1fffff;
     ReferenceSlot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject;
@@ -551,7 +551,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCom
         slot->object = 0;
         ++slot;
     } while (remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDComponentBase);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDComponentBase);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDComponentBase
 
@@ -645,10 +645,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDComponentBase {
 extern float fHk2BSScaleSC_HUDComponentBase;
 extern float fBS2HkScaleSC_HUDComponentBase;
 
-float init_bhkConvert_fBS2HkScaleSC_HUDComponentBase()
+void init_bhkConvert_fBS2HkScaleSC_HUDComponentBase()
 {
     fBS2HkScaleSC_HUDComponentBase = 1.0f / fHk2BSScaleSC_HUDComponentBase;
-    return 1.0f / fHk2BSScaleSC_HUDComponentBase;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDComponentBase
 

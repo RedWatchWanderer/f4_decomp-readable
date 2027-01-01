@@ -1,4 +1,6 @@
 // Functions of bspathfinding/MovementHandlerArbiter in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <new>
@@ -23,6 +25,7 @@
 #include "types/ScrapHeap.h"
 #include "types/NiNode.h"
 #include "shared/BSPathingStreamRead.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -262,11 +265,6 @@ void MovementHandlerArbiter_Activate(MovementHandlerArbiter* object)
 
 // @f4 0x1424e7f70  bspathfinding/MovementHandlerArbiter.cpp:200
 namespace ns_MovementHandlerArbiter_Init {
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-    const char* pData;
-};
 
 struct BSScrapArrayAllocator {
     void Deallocate() throw();
@@ -1677,64 +1675,13 @@ void* MovementHandlerArbiter_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_MovementHandlerArbiter_scalar_deleting_dtor
 
 // @f4 0x1424e90e0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_Add {
-struct IMovementHandlerAgent;  // IMovementHandlerAgent
-
-// BSTArray<IMovementHandlerAgent*, BSTArrayHeapAllocator>
-struct IMovementHandlerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(IMovementHandlerAgent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t IMovementHandlerAgentPtrArray::Add(IMovementHandlerAgent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(IMovementHandlerAgent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<IMovementHandlerAgent**>(data)[iindex]) IMovementHandlerAgent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<IMovementHandlerAgent*, BSTArrayHeapAllocator>::Add(IMovementHandlerAgent* const&);
 
 // @f4 0x1424e9140  bscore/BSTArray.inl:731
-namespace ns_BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_AddUninitialized {
-struct IMovementHandlerAgent;  // IMovementHandlerAgent
-
-// BSTArray<IMovementHandlerAgent*, BSTArrayHeapAllocator>
-struct IMovementHandlerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t IMovementHandlerAgentPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(IMovementHandlerAgent*));
-}
-}   // namespace ns_BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<IMovementHandlerAgent*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1424e9190  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_Clear {
-struct IMovementHandlerAgent;  // IMovementHandlerAgent
-
-// BSTArray<IMovementHandlerAgent*, BSTArrayHeapAllocator>
-struct IMovementHandlerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void IMovementHandlerAgentPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_Clear
+template void BSTArray<IMovementHandlerAgent*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1424e91c0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_MovementArbiter {
@@ -1747,7 +1694,7 @@ void BSTScatterTableKernel_ConstructEntry_MovementArbiter(ChainTarget* apEntry, 
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_MovementArbiter
 
@@ -1797,9 +1744,7 @@ void BSTDerivedCreator_MovementHandlerArbiter_MovementArbiter_Destroy(void*, Mov
 
 // @f4 0x1424e9280  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<IMovementHandlerAgent*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1424e9290  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementArbiter>*>: one slot of the hash table.
@@ -1838,17 +1783,7 @@ BSFixedStringIBSTCreatorMovementArbiterEntry* BSFixedStringIBSTCreatorMovementAr
 }
 
 // @f4 0x1424e9330  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<IMovementHandlerAgent*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1424e93a0  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_QInstance_MovementHandlerOutputDataSmallDelta {
@@ -1974,13 +1909,9 @@ extern "C" bool BSPathingStream_Trait_BSTArray_BSFixedString_BSScrapArrayAllocat
     uint32_t isize;
     reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(self->vtable[4])(self, &isize);
     BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(arRetVal, isize);
-    uint32_t i = 0;
-    if (isize > 0) {
-        do {
-            void** data = arRetVal->pBuffer;
-            reinterpret_cast< ::BSPathingStreamRead*>(self)->DoRead(*reinterpret_cast<BSFixedString*>(&data[i]));
-            ++i;
-        } while (i < isize);
+    for (uint32_t i = 0; i < isize; ++i) {
+        void** data = arRetVal->pBuffer;
+        reinterpret_cast< ::BSPathingStreamRead*>(self)->DoRead(*reinterpret_cast<BSFixedString*>(&data[i]));
     }
     return true;
 }
@@ -2051,28 +1982,7 @@ void BSTScatterTableBase_Rehash_MovementArbiter(void* self)
 }
 
 // @f4 0x1424e9660  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_Remove {
-// A BSTArray of 8-byte elements on the heap allocator.
-struct BSTPointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Removes count elements at index, keeping the order of the rest
-// src: reasoned name (BSTArray RemoveItems pattern)
-void BSTPointerArrayRemoveItems(BSTPointerArray* array, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t size = array->base.size;
-    if (aiHowMany == size) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-        return;
-    }
-    array->base.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, 8);
-    array->base.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_Remove
+template void BSTArray<IMovementHandlerAgent*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1424e96d0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter_2 {

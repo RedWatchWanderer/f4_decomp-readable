@@ -239,11 +239,9 @@ void EntryCollection::BGSPerkRankArray_ForEachPerk(EntryVisitor& arVisitor)
     if (entries)
     {
         int status = 1;
-        uint32_t i = 0;
-        while (i < uiPerkCount && status == 1)
+        for (uint32_t i = 0; i < uiPerkCount && status == 1; ++i)
         {
             status = arVisitor.Visit(entries[i]);
-            ++i;
         }
     }
 }
@@ -399,8 +397,8 @@ void* BGSPerkRankArray::BGSPerkRankArray_scalar_deleting_dtor(uint32_t flags)
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPerkRankArray;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSPerkRankArray(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPerkRankArray);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSPerkRankArray(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPerkRankArray);
 }
 
 // @f4 0x142b57580

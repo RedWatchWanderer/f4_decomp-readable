@@ -23,6 +23,7 @@
 #include "layout/NiNode.h"
 #include "layout/NiPointer_NiProperty.h"
 #include "layout/NiTObjectArray_NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140265b30  shared/nvflex/DebrisNode.cpp:37
 namespace ns_NVFlex_DebrisNode_CreateClone {
@@ -272,8 +273,7 @@ int NiNode_ForEachChild_lambda_e306b361(layout::NiNode* self, lambda_e306b361* a
 {
     lambda_e306b361* functor = aFunctor;
     layout::NiNode* node = self;
-    uint32_t uicurChild = 0;
-    while (HasMoreChildren(uicurChild, node->m_kChildren.m_usSize))
+    for (uint32_t uicurChild = 0; HasMoreChildren(uicurChild, node->m_kChildren.m_usSize); ++uicurChild)
     {
         layout::NiPointer_NiAVObject* children = node->m_kChildren.m_pBase;
         uint64_t pchild = reinterpret_cast<uint64_t*>(children)[uicurChild];
@@ -283,7 +283,6 @@ int NiNode_ForEachChild_lambda_e306b361(layout::NiNode* self, lambda_e306b361* a
             DebrisInstanceManager* target = holder->m_instanceManager.m_pObject;
             NVFlex_DebrisInstanceManager_RemoveDebrisInstance((__int64)target, (__int64)pchild);
         }
-        ++uicurChild;
     }
     return BSContainer::Continue;
 }
@@ -306,8 +305,6 @@ public:
     virtual class NiGeometry* IsNiGeometry();
     virtual BSGeometry* IsGeometry();
 };
-
-template<class T> struct NiPointer { T* m_pObject; };
 
 class NiObjectNET : public NiObject {
 public:
@@ -375,7 +372,7 @@ enum BSVisitControl { Continue, Stop };
 namespace BSVisit {
 struct DebrisGeometryVisitor {
     BSVisitControl operator()(BSGeometry* geometry) const {
-        NiProperty* property = geometry->spProperties[1].m_pObject;
+        NiProperty* property = geometry->spProperties[1];
         if (property && property->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
             static_cast<BSLightingShaderProperty*>(property)->uiStencilRef = 1;
         return Continue;
@@ -393,7 +390,7 @@ BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, const Visito
         } else if (NiNode* pnode = apAVObject->IsNode()) {
             const unsigned int icount = pnode->m_kChildren.m_usSize;
             for (unsigned int i = 0; i < icount && econtrol != BSVisit::Stop; ++i) {
-                NiAVObject* child = pnode->m_kChildren.m_pBase[i].m_pObject;
+                NiAVObject* child = pnode->m_kChildren.m_pBase[i];
                 econtrol = TraverseScenegraphGeometries(child, visitor);
             }
         }

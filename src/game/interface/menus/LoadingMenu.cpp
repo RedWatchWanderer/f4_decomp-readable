@@ -1,4 +1,10 @@
 // Functions of game/interface/menus/LoadingMenu in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSoundHandle.h"
@@ -46,6 +52,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -834,12 +842,6 @@ namespace ns_LoadingMenu_InitLighting {
 struct Scene;
 struct MenuInterface;
 struct SceneNode;
-
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
-};
 
 struct NiColor {
     float red, green, blue;
@@ -1779,46 +1781,13 @@ int BSVisit_TraverseScenegraphGeometries_lambda_b09249c7(NiAVObject* apAVObject,
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_b09249c7
 
 // @f4 0x14129b5e0  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_TESLoadScreen_ctor {
-void BSTArrayBase_ctor(void* child);
-
-InitializedOwner* BSScrapArray_TESLoadScreen_ctor(InitializedOwner* self)
-{
-    self->first = nullptr;
-    self->second = nullptr;
-    self->count = 0;
-    BSTArrayBase_ctor(&self->childStorage);
-    return self;
-}
-}   // namespace ns_BSScrapArray_TESLoadScreen_ctor
+template BSScrapArray<TESLoadScreen*>::BSScrapArray();
 
 // @f4 0x14129b610  bscore/BSTArray.inl:43
-void BSTArrayBase_ctor(void* child);
-
-InitializedOwner* BSTArray_TESLoadScreen_BSScrapArrayAllocator_ctor(InitializedOwner* self)
-{
-    self->first = nullptr;
-    self->second = nullptr;
-    self->count = 0;
-    BSTArrayBase_ctor(&self->childStorage);
-    return self;
-}
+template BSTArray<TESLoadScreen*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x14129b640  bscore/BSTArray.inl:43
-namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_ctor {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_TESLoadScreen_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_TESLoadScreen_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_ctor
+template BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14129b660  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_ctor {
@@ -1845,81 +1814,13 @@ Registration* TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_ctor(Registration* re
 }   // namespace ns_TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_ctor
 
 // @f4 0x14129b6e0
-namespace ns_BSScrapArray_TESLoadScreen_dtor {
-struct BSScrapArray_TESLoadScreen_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_TESLoadScreen_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_TESLoadScreen_ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_TESLoadScreen_ptr::BSScrapArray_TESLoadScreen_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_TESLoadScreen_dtor
+template BSScrapArray<TESLoadScreen*>::~BSScrapArray();
 
 // @f4 0x14129b710  bscore/BSTArray.inl:155
-namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_dtor {
-struct BSTArray_TESLoadScreen_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_TESLoadScreen_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_TESLoadScreen_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_TESLoadScreen_ptr_BSScrapArrayAllocator::BSTArray_TESLoadScreen_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_dtor
+template BSTArray<TESLoadScreen*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x14129b740  bscore/BSTArray.inl:155
-namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_dtor {
-struct TESLoadScreen;  // TESLoadScreen
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>
-struct TESLoadScreenPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_TESLoadScreen_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void TESLoadScreenPtrArray::BSTArray_TESLoadScreen_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_dtor
+template BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14129b7c0  game/interface/menus/LoadingMenu.cpp:600
 namespace ns_CollectGoodLoadingScreensFunctor_operator_call {
@@ -2122,159 +2023,25 @@ void *LoadingMenu::LoadingMenu_scalar_deleting_dtor(unsigned int flag)
 }   // namespace ns_LoadingMenu_scalar_deleting_dtor
 
 // @f4 0x14129b9f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_TESLoadScreen_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<TESLoadScreen*, BSScrapArrayAllocator>::Add(TESLoadScreen* const&);
 
 // @f4 0x14129ba50  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Add {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>::Add(TESLoadScreen* const&);
 
 // @f4 0x14129bab0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_AddUninitialized {
-struct TESLoadScreen;  // TESLoadScreen
-class ScrapHeap;
-
-// BSTArray<TESLoadScreen*, BSScrapArrayAllocator>
-struct TESLoadScreenPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESLoadScreenPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESLoadScreen*));
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<TESLoadScreen*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14129baf0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_AddUninitialized {
-struct TESLoadScreen;  // TESLoadScreen
-
-// BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>
-struct TESLoadScreenPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESLoadScreenPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESLoadScreen*));
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14129bb30  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_TESLoadScreen_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_TESLoadScreen_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_Clear
+template void BSTArray<TESLoadScreen*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14129bb60  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Clear {
-struct TESLoadScreen;  // TESLoadScreen
-
-// BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>
-struct TESLoadScreenPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESLoadScreenPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Clear
+template void BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14129bc90  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_MoveItems {
-struct TESLoadScreen;  // TESLoadScreen
-
-// BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>
-struct TESLoadScreenPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void TESLoadScreenPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(TESLoadScreen*));
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14129bd70  bsdevices/UserEventDefines.h:212
 namespace ns_UserEvents_QVATS {
@@ -2297,23 +2064,7 @@ void* UserEvents_QVATS()
 }   // namespace ns_UserEvents_QVATS
 
 // @f4 0x14129bdd0  bscore/BSTArray.inl:1040
-void BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x142acb660  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu {
@@ -2322,7 +2073,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Loa
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2331,7 +2082,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Loadin
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu
 
@@ -2481,10 +2232,9 @@ void init_LoadingMenuZoomTargetName()
 extern float fHk2BSScaleSC_LoadingMenu;
 extern float fBS2HkScaleSC_LoadingMenu;
 
-float init_bhkConvert_fBS2HkScaleSC_LoadingMenu()
+void init_bhkConvert_fBS2HkScaleSC_LoadingMenu()
 {
     fBS2HkScaleSC_LoadingMenu = 1.0f / fHk2BSScaleSC_LoadingMenu;
-    return 1.0f / fHk2BSScaleSC_LoadingMenu;
 }
 
 // @f4 0x142accb70  bspathfinding/MovementDefines.h:247
@@ -2527,14 +2277,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_CreateMenu();
 
-uint64_t init_g_LoadingMenuFactory()
+void init_g_LoadingMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LoadingMenu", (void*)&TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LoadingMenu", (void*)&TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_CreateMenu, 0);
 }
 
 // @f4 0x142acccd0  game/interface/menus/LoadingMenu.cpp:139
@@ -2547,10 +2297,10 @@ extern void atexit_nsLoadingMenu_strBackPCKey();
 FixedString* BSFixedStringCS_ctor(FixedString* destination);
 int atexit_atonexit(void (*cleanup)());
 
-int init_nsLoadingMenu_strBackPCKey()
+void init_nsLoadingMenu_strBackPCKey()
 {
     BSFixedStringCS_ctor(&nsLoadingMenu_strBackPCKey);
-    return atexit_atonexit(atexit_nsLoadingMenu_strBackPCKey);
+    atexit_atonexit(atexit_nsLoadingMenu_strBackPCKey);
 }
 }   // namespace ns_init_nsLoadingMenu_strBackPCKey
 

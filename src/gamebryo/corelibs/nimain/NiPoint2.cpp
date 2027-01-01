@@ -25,7 +25,7 @@ public:
     virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiPoint2_LoadBinary(uint64_t self, uint64_t stream)
+void NiPoint2_LoadBinary(uint64_t self, uint64_t stream)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
     const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(self, 4);
@@ -33,7 +33,6 @@ uint64_t NiPoint2_LoadBinary(uint64_t self, uint64_t stream)
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface141ba6330_49*>(value5)->DoRead(self + 0x4, 4);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
-    return callResult2;
 }
 
 // @f4 0x141ba63a0  gamebryo/corelibs/nimain/NiPoint2.cpp:30

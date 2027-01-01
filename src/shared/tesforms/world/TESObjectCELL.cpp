@@ -2344,7 +2344,7 @@ int __fastcall BGSLightingTemplate_GetDataDirectional(BGSLightingTemplate* thisP
 // Fills the cell's directional colour, each byte channel scaled from 0..255 to 0..1.
 void __fastcall TESObjectCELL::GetDataDirectionalColor(NiColor* acolColor)
 {
-    int iColor;
+    unsigned int iColor;
 
     if ((this->sCellFlags & 1) != 0 && this->___u10.pCellData != nullptr)
     {
@@ -2360,7 +2360,7 @@ void __fastcall TESObjectCELL::GetDataDirectionalColor(NiColor* acolColor)
 
     acolColor->r = (float)(unsigned __int8)iColor * 0.003921569f;
     acolColor->g = (float)(unsigned __int8)((unsigned __int16)iColor >> 8) * 0.003921569f;
-    acolColor->b = (float)(unsigned __int8)((unsigned int)iColor >> 16) * 0.003921569f;
+    acolColor->b = (float)(unsigned __int8)(iColor >> 16) * 0.003921569f;
 }
 }   // namespace ns_TESObjectCELL_GetDataDirectionalColor
 
@@ -9696,23 +9696,19 @@ extern "C" void TESObjectCELL_ClearWaterObjects(TESObjectCELL* self)
 
     void* rbx = self->WaterSet_pTable;
     if (rbx != nullptr) {
-        uint32_t edi = self->WaterSet_uiSize;
-        if (edi != 0) {
-            do {
-                --edi;
-                if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 8) != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSWaterCollisionManager(rbx, rbx);
-                    void* rcx = *reinterpret_cast<void**>(rbx);
-                    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 8) = nullptr;
-                    if (rcx != nullptr) {
-                        if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rcx)->refCount) == 0) {
-                            void** vtbl = *reinterpret_cast<void***>(rcx);
-                            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
-                        }
+        for (uint32_t edi = self->WaterSet_uiSize; edi-- != 0;) {
+            if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 8) != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_BGSWaterCollisionManager(rbx, rbx);
+                void* rcx = *reinterpret_cast<void**>(rbx);
+                *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 8) = nullptr;
+                if (rcx != nullptr) {
+                    if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rcx)->refCount) == 0) {
+                        void** vtbl = *reinterpret_cast<void***>(rcx);
+                        reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
                     }
                 }
-                rbx = reinterpret_cast<uint8_t*>(rbx) + 0x10;
-            } while (edi != 0);
+            }
+            rbx = reinterpret_cast<uint8_t*>(rbx) + 0x10;
         }
     } else {
         self->WaterSet_uiSize = 0;
@@ -10166,12 +10162,6 @@ unsigned int TESObjectCELL::FindTeleportDoorsForLocation(const NiPoint3 &arLocat
 
 // @f4 0x1403bafb0  shared/tesforms/world/TESObjectCELL.cpp:6966
 namespace ns_TESObjectCELL_GetCOCPlacementInfo {
-// A three-component vector.  src: reasoned name
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 // The sub-object the reference's position is read from.  src: reasoned name
 struct EXTERIOR_DATA {
@@ -10849,8 +10839,7 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
             pcurrent = pcurrent->GetNext();
             continue;
         }
-        pcurrentRPL = pcurrent->GetItem()->GetBoundaries();
-        while (pcurrentRPL && pcurrentRPL->GetItem())
+        for (pcurrentRPL = pcurrent->GetItem()->GetBoundaries(); pcurrentRPL && pcurrentRPL->GetItem(); pcurrentRPL = pcurrentRPL->GetNext())
         {
             if (fscaleRegion > 0.0)
                 break;
@@ -10858,7 +10847,6 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
             if (ftemp > 1.0)
                 ftemp = 1.0f;
             fscaleRegion = MaximumWeight(fscaleRegion, ftemp);
-            pcurrentRPL = pcurrentRPL->GetNext();
         }
         if (!(fscaleRegion > 0.0f))
         {
@@ -11726,8 +11714,8 @@ unsigned char TESObjectCELL_FindInFileFast(TESObjectCELL* apThis, TESFile* apFil
 	if (uc82)
 	{
 	EXTERIOR_DATA* p502 = apThis->pCellData;
-	unsigned int icellY;
-	unsigned int icellX;
+	int icellY;
+	int icellX;
 	if (p502)
 	{
 	icellX = p502->iCellX;
@@ -11795,13 +11783,8 @@ void TESObjectCELL::TESObjectCELL_SetHasTempData(bool abVal)
 // @f4 0x1403be490  shared/tesforms/world/TESObjectCELL.cpp:8933
 namespace ns_TESObjectCELL_GetVisibilityFilename {
 class TESFile;
-class TESForm;
 class TESObjectCELL;
 int BSsprintf(char *, unsigned __int64, char const *, ...);
-class TESForm {
-public:
-    TESFile * GetFile(int);
-};
 class TESObjectCELL {
 public:
     void GetVisibilityFilename(char * apOutBuffer, unsigned int auiBufferSize) const;
@@ -13181,7 +13164,7 @@ static inline int CellCoordinate(float value) {
     return static_cast<int>(whole) >> 12;
 }
 unsigned TESObjectCELL_GetSeenValue(const NiPoint3& aCoord) {
-    unsigned iretval = 0;
+    int iretval = 0;
     Grid* grid = tes->pInteriorCell;
     if (grid) {
         int cellX = (static_cast<int>(aCoord.x) - 2048) >> 12;
@@ -14944,8 +14927,6 @@ struct TESObjectCELL {
     void* strFullName; void* f30; void* f38; void* f40; void* spExtraList;
 };
 
-struct NiPoint3 { float x; float y; float z; };
-
 NiPoint3* TESObjectCELL_GetAutoWaterLinearVelocity(TESObjectCELL* self, NiPoint3* out)
 {
     out->x = NiPoint3_ZERO;
@@ -14967,8 +14948,6 @@ struct TESObjectCELL {
     void* f00; void* SourceFiles; void* f10; void* f18; void* f20;
     void* strFullName; void* f30; void* f38; void* f40; void* spExtraList;
 };
-
-struct NiPoint3 { float x; float y; float z; };
 
 NiPoint3* TESObjectCELL_GetAutoWaterRotationalVelocity(TESObjectCELL* self, NiPoint3* out)
 {

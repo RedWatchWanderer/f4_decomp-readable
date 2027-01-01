@@ -1,4 +1,6 @@
 // Functions of game/interface/Inventory3DManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
@@ -86,6 +88,8 @@
 #include "layout/Inventory3DManager.h"
 #include "layout/NiPointer_NewInventoryMenuItemLoadTask.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x141289b70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Inventory3DManager_lambda_3917b636_operator_call {
@@ -2448,12 +2452,8 @@ struct Inventory3DManager {
 
 extern "C" void Inventory3DManager_UpdateItemTransition(Inventory3DManager* self)
 {
-    uint32_t uiindex = 0;
-    if (self->LoadedModelsA_iSize > 0) {
-        do {
-            LoadedInventoryModel_Update(reinterpret_cast<uint8_t*>(self->LoadedModelsA_pBuffer) + (static_cast<uint64_t>(uiindex) * 0xA0));
-            ++uiindex;
-        } while (uiindex < self->LoadedModelsA_iSize);
+    for (uint32_t uiindex = 0; uiindex < self->LoadedModelsA_iSize; ++uiindex) {
+        LoadedInventoryModel_Update(reinterpret_cast<uint8_t*>(self->LoadedModelsA_pBuffer) + (static_cast<uint64_t>(uiindex) * 0xA0));
     }
 }
 }   // namespace ns_Inventory3DManager_UpdateItemTransition
@@ -3881,17 +3881,6 @@ int32_t EntryVisitor::Inventory3DManager_lambda_1eff7c84_operator_call(const BGS
 
 // @f4 0x141290610  bsmenu/bstinterpolator.h:139
 namespace ns_GetCurrentRotationPositionFunctor_RotationPositionInfo_operator_call {
-// src: PC_PDB_2019 0x141290610
-class NiPoint3
-{
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3 operator+(const NiPoint3& p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
-    NiPoint3 operator-(const NiPoint3& p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
-    NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
-};
 
 
 struct RotationPositionInfo
@@ -4931,16 +4920,21 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_1eff7c84(BGSObjectInstanc
 parse_loop:
     {
         uint8_t tag = cursor[3];
-        if (tag == 0)
-            goto parse_zero;
-        if (tag == 0xff)
-            goto empty;
-        uint32_t word = *(uint32_t*)cursor;
-        ++passes;
-        cursor += 4;
-        sum += word & 0xffffff;
-        if (passes < 1)
-            goto parse_loop;
+        if (tag == 0) {
+            uint32_t packed = *(uint32_t*)cursor;
+            uint32_t shifted = packed >> 3;
+            items = (uint8_t*)((uintptr_t)sum + (uintptr_t)base);
+            count = shifted & 0x1fffff;
+            goto loop_check;
+        }
+        if (tag != 0xff) {
+            uint32_t word = *(uint32_t*)cursor;
+            ++passes;
+            cursor += 4;
+            sum += word & 0xffffff;
+            if (passes < 1)
+                goto parse_loop;
+        }
     }
 
 empty:
@@ -4955,32 +4949,21 @@ loop_check:
             uint32_t value = *(uint32_t*)entry;
             void* resolved = BGSObjectInstanceExtra_GetModFromID(value);
             if (!resolved)
-                goto next_item;
+                continue;
             void** node = (void**)*arFunctor;
             if (cur[2] != 0)
-                goto next_item;
+                continue;
             if (*(uint8_t*)node[0] != 0) {
                 uint32_t flags = *(uint32_t*)((uint8_t*)resolved + 0x10);
                 bool check = (flags >> 7) & 1;
                 if (check)
-                    goto next_item;
+                    continue;
             }
             if (!Inventory3DManager_lambda_69226b11_operator_call(node[1], resolved, cur[0]))
                 return;
-        next_item:
-            ;
         }
     }
     return;
-
-parse_zero:
-    {
-        uint32_t packed = *(uint32_t*)cursor;
-        uint32_t shifted = packed >> 3;
-        items = (uint8_t*)((uintptr_t)sum + (uintptr_t)base);
-        count = shifted & 0x1fffff;
-        goto loop_check;
-    }
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_1eff7c84
 
@@ -5095,16 +5078,12 @@ void BSTScatterTableBase_KillTable_Inventory3DManager(EntryTable* table, void (*
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -6286,7 +6265,7 @@ InitObject* BSTScrapHashMap_NiPointer_NiAVObject_NiNode_ctor(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6718,16 +6697,12 @@ void BSTScatterTableBase_dtor_Inventory3DManager(BSTScatterTableBase* container)
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_Inventory3DManager(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_Inventory3DManager(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -7661,22 +7636,7 @@ uint32_t BSTArray_Add_BSMaterialDB_24(BSTArray* aArray, HandleEntry* amValue)
 }   // namespace ns_BSTArray_Add_BSMaterialDB_24
 
 // @f4 0x141294850  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSFixedString_bool {
-struct BSTTupleBSFixedStringBool;  // BSTTuple<BSFixedString,bool>
-
-// BSTArray<BSTTuple<BSFixedString,bool>, BSTArrayHeapAllocator>
-struct BSTTupleBSFixedStringBoolArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleBSFixedStringBoolArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<BSFixedString,bool>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSFixedString_bool
+template unsigned int BSTArray<BSTTuple<BSFixedString,bool>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141294890  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSMaterialDB_1 {
@@ -7733,22 +7693,7 @@ uint32_t Array::BSTArray_AddUninitialized_BSTextureDB_1()
 }   // namespace ns_BSTArray_AddUninitialized_BSTextureDB_1
 
 // @f4 0x141294910  bscore/BSTArray.inl:731
-namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_AddUninitialized {
-struct LoadedInventoryModel;  // LoadedInventoryModel
-
-// BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>
-struct LoadedInventoryModelArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t LoadedInventoryModelArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 160  /* sizeof(LoadedInventoryModel) */);
-}
-}   // namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141294950  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_Inventory3DManager {
@@ -8485,40 +8430,10 @@ uint32_t BSTScatterTableDefaultHashPolicy_Inventory3DManager_Hash(void* unused, 
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_Inventory3DManager_Hash
 
 // @f4 0x1412956a0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 160);
-}
-}   // namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141295740  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_MoveItems {
-struct LoadedInventoryModel;  // LoadedInventoryModel
-
-// BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>
-struct LoadedInventoryModelArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void LoadedInventoryModelArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 160  /* sizeof(LoadedInventoryModel) */);
-}
-}   // namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141295770  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_Inventory3DManager {
@@ -9313,7 +9228,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Inv
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Inventory3DManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Inventory3DManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -9322,7 +9237,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Invent
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Inventory3DManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Inventory3DManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Inventory3DManager
 
@@ -9455,10 +9370,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_Inventory3DManager {
 extern float fHk2BSScaleSC_Inventory3DManager;
 extern float fBS2HkScaleSC_Inventory3DManager;
 
-float init_bhkConvert_fBS2HkScaleSC_Inventory3DManager()
+void init_bhkConvert_fBS2HkScaleSC_Inventory3DManager()
 {
     fBS2HkScaleSC_Inventory3DManager = 1.0f / fHk2BSScaleSC_Inventory3DManager;
-    return 1.0f / fHk2BSScaleSC_Inventory3DManager;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Inventory3DManager
 

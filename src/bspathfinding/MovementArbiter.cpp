@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementArbiter in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <new>
@@ -7,6 +8,7 @@
 #include "shared/FixedStr.h"
 #include "MemoryManager.h"
 #include "shared/ScatterEntry.h"
+#include "BSFixedString.h"
 
 // @f4 0x14253a2b0  bspathfinding/MovementArbiter.cpp:23
 namespace ns_MovementArbiter_ctor {
@@ -445,11 +447,6 @@ void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uc
 
 // @f4 0x14253a950  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uchar_6 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* pData;
-};
 
 struct Entry {
     void* key;           // 00
@@ -746,7 +743,7 @@ void BSTScatterTableBase_Rehash_uchar_6(BSTScatterTableBase* table)
     }
     if (oldData && oldCapacity)
     {
-        int32_t uioldsize = oldCapacity;
+        unsigned int uioldsize = oldCapacity;
         do
         {
             --uioldsize;

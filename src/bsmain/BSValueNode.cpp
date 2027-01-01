@@ -292,7 +292,7 @@ public:
 void BSValueNode::BSValueNode_SaveBinary(NiStream& arStream)
 {
     NiNode_SaveBinary(&arStream);
-    uint32_t ival = iValue;
+    int ival = iValue;
     NiBinaryStream* out = arStream.m_pkOstr;
     out->Write(&ival, 4);
     out = arStream.m_pkOstr;
@@ -888,13 +888,11 @@ static bool HasNext(NiNode const* self, uint32_t index)
 BSContainer::ForEachResult NiNode_ForEachChild_lambda_314b56da(NiNode* self,
                                          lambda_314b56da7c7a3f16916a0c129823dea9 const& aFunctor)
 {
-    uint32_t uicurChild = 0;
-    while (HasNext(self, uicurChild))
+    for (uint32_t uicurChild = 0; HasNext(self, uicurChild); ++uicurChild)
     {
         NiAVObject* pchild = self->m_kChildren.m_kChildren_m_pBase[uicurChild];
         if (pchild != nullptr && pchild->vtable->IsLight(pchild) != nullptr)
             pchild->vtable->SetAppCulled(pchild, *aFunctor.bAppCulled);
-        ++uicurChild;
     }
     return BSContainer::Continue;
 }

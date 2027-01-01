@@ -182,7 +182,7 @@ public:
     virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiTCBPosKey_SaveBinary(uint64_t stream, uint64_t pkKey)
+void NiTCBPosKey_SaveBinary(uint64_t stream, uint64_t pkKey)
 {
     NiPosKey_SaveBinary();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
@@ -194,7 +194,6 @@ uint64_t NiTCBPosKey_SaveBinary(uint64_t stream, uint64_t pkKey)
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_6d*>(value10)->DoWrite(pkKey + 0x18, 4);
     *reinterpret_cast<uint64_t*>(value10 + 0x8) = (*reinterpret_cast<const uint64_t*>(value10 + 0x8) + callResult4);
-    return callResult4;
 }
 }   // namespace ns_NiTCBPosKey_SaveBinary
 
@@ -322,15 +321,6 @@ void NiTCBPosKey::InterpolateD1(float fTime, const NiAnimationKey* pKey0, const 
 
 // @f4 0x141c538a0  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:105
 namespace ns_NiTCBPosKey_InterpolateD2 {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3 operator+(const NiPoint3& pt) const { return NiPoint3(x + pt.x, y + pt.y, z + pt.z); }
-    NiPoint3 operator*(float fScalar) const { return NiPoint3(fScalar * x, fScalar * y, fScalar * z); }
-    NiPoint3& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
-    float x, y, z;
-};
 
 
 class NiTCBPosKey : public NiPosKey {
@@ -355,29 +345,6 @@ void NiTCBPosKey::InterpolateD2(float fTime, const NiAnimationKey* pKey0, const 
 
 // @f4 0x141c53a20  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:146
 namespace ns_NiTCBPosKey_FillDerivedVals {
-struct NiPoint3 {
-    float x, y, z;
-
-    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3 &operator=(const NiPoint3 &other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3 operator-(const NiPoint3 &other) const {
-        return NiPoint3(x - other.x, y - other.y, z - other.z);
-    }
-
-    NiPoint3 operator+(const NiPoint3 &other) const {
-        return NiPoint3(x + other.x, y + other.y, z + other.z);
-    }
-
-    NiPoint3 operator*(float scale) const { return NiPoint3(scale * x, scale * y, scale * z); }
-};
 
 struct NiTCBPosKey {
     float m_fTime;

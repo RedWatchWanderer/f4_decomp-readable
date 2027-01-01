@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/BGSMod_Object in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
@@ -67,6 +68,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "BSTArray.inl"
 
 // @f4 0x1402f1550  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -5096,8 +5098,7 @@ void BSTScatterTableBase_dtor_TESObjectMISC(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESObjectMISC(entry, &entry->owner);
                 entry->data = 0;
@@ -5460,43 +5461,12 @@ void* BGSMod_Attachment_Mod_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BGSMod_Attachment_Mod_scalar_deleting_dtor
 
 // @f4 0x1402f5f50  bscore/BSTArray.inl:584
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_BGSMod_Object(ScrapArray* array, void** element)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *element;
-        }
-    }
-    return iindex;
-}
+namespace BGSMod { namespace Attachment { class Mod; } }
+template unsigned int BSTArray<BGSMod::Attachment::Mod*, BSScrapArrayAllocator>::Add(BGSMod::Attachment::Mod* const&);
 
 // @f4 0x1402f6010  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_AddUninitialized_BGSMod_Object {
-
-// An array of 8-byte items grown on demand; the element count lives in its base.
-class ItemArray : public BSScrapArrayAllocator
-{
-public:
-    BSTArrayBase base;  // 0x18
-};
-
-// Adds one uninitialised element and returns its index.
-uint32_t BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_AddUninitialized(ItemArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->base.AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_AddUninitialized_BGSMod_Object
+namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_AddUninitialized_BGSMod_Object { class Mod; }   // BGSMod::Attachment::Mod
+template unsigned int BSTArray<ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_AddUninitialized_BGSMod_Object::Mod*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1402f6050  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSTypedKeywordValueArray {
@@ -5725,16 +5695,12 @@ struct BGSTypedKeywordValueArray_2 {
 extern "C" uint32_t BGSTypedKeywordValueArray_2_FindKeyword(BGSTypedKeywordValueArray_2* self, void* apKeyword)
 {
     uint32_t uiindex = 0xFFFFFFFF;
-    uint32_t i = 0;
-    if (self->uiSize > i) {
-        do {
-            uint16_t id = self->pArray[i];
-            if (BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, id) == apKeyword) {
-                uiindex = i;
-                i = self->uiSize;
-            }
-            ++i;
-        } while (i < self->uiSize);
+    for (uint32_t i = 0; i < self->uiSize; ++i) {
+        uint16_t id = self->pArray[i];
+        if (BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, id) == apKeyword) {
+            uiindex = i;
+            i = self->uiSize;
+        }
     }
     return uiindex;
 }
@@ -5752,17 +5718,13 @@ struct BGSTypedKeywordValueArray_4 {
 extern "C" uint32_t BGSTypedKeywordValueArray_4_FindKeyword(BGSTypedKeywordValueArray_4* self, void* apKeyword)
 {
     uint32_t uiindex = 0xFFFFFFFFU;
-    uint32_t i = 0;
-    if (self->uiSize > 0) {
-        do {
-            uint16_t v = self->pArray[i];
-            void* r = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::InstantiationFilter, v);
-            if (r == apKeyword) {
-                uiindex = i;
-                i = self->uiSize;
-            }
-            ++i;
-        } while (i < self->uiSize);
+    for (uint32_t i = 0; i < self->uiSize; ++i) {
+        uint16_t v = self->pArray[i];
+        void* r = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::InstantiationFilter, v);
+        if (r == apKeyword) {
+            uiindex = i;
+            i = self->uiSize;
+        }
     }
     return uiindex;
 }
@@ -6154,16 +6116,12 @@ struct BGSTypedKeywordValueArray_2 {
 extern "C" bool BGSTypedKeywordValueArray_2_HasKeyword(BGSTypedKeywordValueArray_2* self, void* apKeyword)
 {
     uint32_t idx = 0xFFFFFFFF;
-    uint32_t i = 0;
-    if (self->uiSize > i) {
-        do {
-            uint16_t value = self->pArray[i];
-            if (BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, value) == apKeyword) {
-                idx = i;
-                i = self->uiSize;
-            }
-            ++i;
-        } while (i < self->uiSize);
+    for (uint32_t i = 0; i < self->uiSize; ++i) {
+        uint16_t value = self->pArray[i];
+        if (BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, value) == apKeyword) {
+            idx = i;
+            i = self->uiSize;
+        }
     }
     return idx != 0xFFFFFFFF;
 }

@@ -1,25 +1,16 @@
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "stddef.h"
 #include "BSFixedString.h"
 #include "shared/HandleManager.h"
 #include "hkbContext.h"
+#include "NiPoint3.h"
 
 class TESObjectREFR;
 class Actor;
 class NiAVObject;
-
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator*(float scalar) const { return NiPoint3(x * scalar, scalar * y, scalar * z); }
-
-    float x;
-    float y;
-    float z;
-};
 
 struct NiPoint3A
 {

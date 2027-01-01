@@ -48,7 +48,7 @@ struct NiRefObject {
 
 void BSShaderProperty_CopyMembers();
 
-int BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 pDest)
+void BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 pDest)
 {
     __int64 ptr2;
     __int64 ptr3;
@@ -78,7 +78,6 @@ int BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 pDest)
     *(int *)&((fields::BSSkyShaderProperty *)pDest)->fBlendValue = (unsigned int)*(int *)&((fields::BSSkyShaderProperty *)obj)->fBlendValue;
     unsigned int result = ((fields::BSSkyShaderProperty *)obj)->SkyObjectType;
     ((fields::BSSkyShaderProperty *)pDest)->SkyObjectType = result;
-    return result;
 }
 }   // namespace ns_BSSkyShaderProperty_CopyMembers
 
