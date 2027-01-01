@@ -4966,14 +4966,12 @@ const char* BSFixedString_QString(void* self);
 bool ValidateUserLogName(void* asLogName)
 {
     bool bretVal = true;
-    const char* s = BSFixedString_QString(asLogName);
-    while (*s && bretVal) {
+    for (const char* s = BSFixedString_QString(asLogName); *s && bretVal; ++s) {
         char ccurChar = *s;
         if (isalnum(ccurChar) || ccurChar == ' ' || ccurChar == '_')
             bretVal = true;
         else
             bretVal = false;
-        ++s;
     }
     return bretVal;
 }

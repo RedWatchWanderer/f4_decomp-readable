@@ -3198,15 +3198,11 @@ extern "C" void NiControllerManager_PostLinkObject(NiControllerManager* self)
 {
     NiObject_PostLinkObject(self);
     void* pkRoot = self->m_pkTarget;
-    uint32_t ui = 0;
-    if (ui < self->m_kSequenceArray_m_usSize) {
-        do {
-            void* pkSequence = self->m_kSequenceArray_m_pBase[ui];
-            if (pkSequence != nullptr) {
-                NiControllerSequence_StoreTargets(pkSequence, pkRoot);
-            }
-            ui = ui + 1;
-        } while (ui < self->m_kSequenceArray_m_usSize);
+    for (uint32_t ui = 0; ui < self->m_kSequenceArray_m_usSize; ui = ui + 1) {
+        void* pkSequence = self->m_kSequenceArray_m_pBase[ui];
+        if (pkSequence != nullptr) {
+            NiControllerSequence_StoreTargets(pkSequence, pkRoot);
+        }
     }
 }
 }   // namespace ns_NiControllerManager_PostLinkObject
@@ -3235,52 +3231,48 @@ struct Inner {
 
 extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager* self, NiInterpolator* apInterpolator, bool abActiveOnly)
 {
-    uint32_t n = 0;
-    if (n < self->m_kSequenceArray_m_usSize) {
-        do {
-            void** arr = self->m_kSequenceArray_m_pBase;
-            void* rbx = arr[n];
-            if (rbx != nullptr) {
-                RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rbx) + 8);
-                _InterlockedIncrement(&rc->refCount);
-                bool skip = false;
-                if (abActiveOnly != 0) {
-                    Inner* inner = reinterpret_cast<Inner*>(rbx);
-                    if (inner->unk68 == 0) {
-                        skip = true;
-                    }
-                }
-                if (!skip) {
-                    Inner* inner = reinterpret_cast<Inner*>(rbx);
-                    uint32_t count = inner->unk18;
-                    uint32_t i = 0;
-                    if (count != 0) {
-                        uint8_t* rax = inner->unk20;
-                        do {
-                            void* pint = *reinterpret_cast<void**>(rax);
-                            if (pint != nullptr) {
-                                if (pint == apInterpolator) {
-                                    long old = _InterlockedDecrement(&rc->refCount);
-                                    if (old == 0) {
-                                        void** vtbl = *reinterpret_cast<void***>(rbx);
-                                        reinterpret_cast<void(*)(void*)>(vtbl[1])(rbx);
-                                    }
-                                    return rbx;
-                                }
-                            }
-                            ++i;
-                            rax += 0x20;
-                        } while (i < count);
-                    }
-                }
-                long old = _InterlockedDecrement(&rc->refCount);
-                if (old == 0) {
-                    void** vtbl = *reinterpret_cast<void***>(rbx);
-                    reinterpret_cast<void(*)(void*)>(vtbl[1])(rbx);
+    for (uint32_t n = 0; n < self->m_kSequenceArray_m_usSize; ++n) {
+        void** arr = self->m_kSequenceArray_m_pBase;
+        void* rbx = arr[n];
+        if (rbx != nullptr) {
+            RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rbx) + 8);
+            _InterlockedIncrement(&rc->refCount);
+            bool skip = false;
+            if (abActiveOnly != 0) {
+                Inner* inner = reinterpret_cast<Inner*>(rbx);
+                if (inner->unk68 == 0) {
+                    skip = true;
                 }
             }
-            ++n;
-        } while (n < self->m_kSequenceArray_m_usSize);
+            if (!skip) {
+                Inner* inner = reinterpret_cast<Inner*>(rbx);
+                uint32_t count = inner->unk18;
+                uint32_t i = 0;
+                if (count != 0) {
+                    uint8_t* rax = inner->unk20;
+                    do {
+                        void* pint = *reinterpret_cast<void**>(rax);
+                        if (pint != nullptr) {
+                            if (pint == apInterpolator) {
+                                long old = _InterlockedDecrement(&rc->refCount);
+                                if (old == 0) {
+                                    void** vtbl = *reinterpret_cast<void***>(rbx);
+                                    reinterpret_cast<void(*)(void*)>(vtbl[1])(rbx);
+                                }
+                                return rbx;
+                            }
+                        }
+                        ++i;
+                        rax += 0x20;
+                    } while (i < count);
+                }
+            }
+            long old = _InterlockedDecrement(&rc->refCount);
+            if (old == 0) {
+                void** vtbl = *reinterpret_cast<void***>(rbx);
+                reinterpret_cast<void(*)(void*)>(vtbl[1])(rbx);
+            }
+        }
     }
     return nullptr;
 }
@@ -3303,18 +3295,14 @@ struct NiControllerSequence {
 
 extern "C" bool NiControllerManager_StopTransSourceSequence(NiControllerManager* self, float fEaseOutTime)
 {
-    uint32_t ui = 0;
-    if (self->m_kActiveSequences_m_uiUsed > 0) {
-        do {
-            NiControllerSequence* pkSequence = static_cast<NiControllerSequence*>(self->m_kActiveSequences_m_pBase[ui]);
-            if (pkSequence->m_eState == 4) {
-                void** vt = static_cast<void**>(pkSequence->vtable);
-                typedef void (*Fn)(NiControllerSequence*, float, int);
-                Fn fn = reinterpret_cast<Fn>(vt[0x140 / 8]);
-                fn(pkSequence, fEaseOutTime, 0);
-            }
-            ++ui;
-        } while (ui < self->m_kActiveSequences_m_uiUsed);
+    for (uint32_t ui = 0; ui < self->m_kActiveSequences_m_uiUsed; ++ui) {
+        NiControllerSequence* pkSequence = static_cast<NiControllerSequence*>(self->m_kActiveSequences_m_pBase[ui]);
+        if (pkSequence->m_eState == 4) {
+            void** vt = static_cast<void**>(pkSequence->vtable);
+            typedef void (*Fn)(NiControllerSequence*, float, int);
+            Fn fn = reinterpret_cast<Fn>(vt[0x140 / 8]);
+            fn(pkSequence, fEaseOutTime, 0);
+        }
     }
     return false;
 }

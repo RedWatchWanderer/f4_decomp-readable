@@ -7681,10 +7681,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_3d2fbbf5<AddStacks3d2fbbf5>(AddStacks3d2fbbf5& arFunctor)
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
-    Stack* pstack = spStackData;
-    while (result == BSContainer::Continue && pstack) {
+    for (Stack* pstack = spStackData; result == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
         result = arFunctor(*pstack);
-        pstack = pstack->spNextStack;
     }
     return result;
 }
@@ -7887,10 +7885,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_f61abdd6<AddStacksF61abdd6>(AddStacksF61abdd6& arFunctor)
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
-    Stack* pstack = spStackData;
-    while (result == BSContainer::Continue && pstack) {
+    for (Stack* pstack = spStackData; result == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
         result = arFunctor(*pstack);
-        pstack = pstack->spNextStack;
     }
     return result;
 }

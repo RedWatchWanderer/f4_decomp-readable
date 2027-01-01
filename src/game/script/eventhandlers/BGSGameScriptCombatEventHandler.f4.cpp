@@ -1715,8 +1715,7 @@ bool GameScript::HitFilterSet::Load(
 
     filters.Clear();
 
-    uint32_t index = 0;
-    while (retVal && index < count)
+    for (uint32_t index = 0; retVal && index < count; ++index)
     {
         HitFilter newFilter;
         retVal = GameScript_HitFilter_Load(&newFilter, aHandleReaderWriter, aStorage);
@@ -1724,7 +1723,6 @@ bool GameScript::HitFilterSet::Load(
         {
             filters.PushBack(newFilter);
         }
-        ++index;
     }
     return retVal;
 }

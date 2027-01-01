@@ -4001,10 +4001,8 @@ struct Ctx {
 // Inserts a cell's location and all parent locations into the location scatter set.
 // src: PC_PDB_2019 0x140cf4260
 uint32_t CollectLocations(Ctx* pCtx, void* arCell) {
-    BGSLocation* pLoc = TESObjectCELL_GetLocation(arCell);
-    while (pLoc) {
+    for (BGSLocation* pLoc = TESObjectCELL_GetLocation(arCell); pLoc; pLoc = pLoc->pParentLoc) {
         pCtx->loadlocations->Insert(pLoc);
-        pLoc = pLoc->pParentLoc;
     }
     return BSContainer::Continue;
 }

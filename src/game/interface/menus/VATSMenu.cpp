@@ -3558,12 +3558,10 @@ struct Finder
 
 int Finder::VATSMenu_lambda_b157552f_operator_call(BSTSmallArray_VATSMenuPrivate_ActionInfo_3* arActionGroup)
 {
-    uint32_t uiactionIndex = 0;
-    while (!*btargeted && uiactionIndex < arActionGroup->iSize)
+    for (uint32_t uiactionIndex = 0; !*btargeted && uiactionIndex < arActionGroup->iSize; ++uiactionIndex)
     {
         Element* data = (arActionGroup->capacityAndFlags & 0x80000000) ? (Element*)&arActionGroup->heapData : arActionGroup->heapData;
         *btargeted = data[uiactionIndex].key == arREFR;
-        ++uiactionIndex;
     }
     return !*btargeted;
 }

@@ -4698,14 +4698,9 @@ void NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_Realloc(NiTSet_unsigned
     {
         uint64_t bytes = (uint64_t)uiNewSize << 2;
         pNewBase = (uint32_t*)NiMalloc_uint64(bytes);
-        uint32_t i = 0;
-        if (array->m_uiUsed > 0)
+        for (uint32_t i = 0; i < array->m_uiUsed; ++i)
         {
-            do
-            {
-                pNewBase[i] = array->m_pBase[i];
-                ++i;
-            } while (i < array->m_uiUsed);
+            pNewBase[i] = array->m_pBase[i];
         }
     }
     else

@@ -1004,11 +1004,10 @@ extern "C" void PipboyDataGroup_LockDataGroup(void* ptr);
 extern "C" void PipboyDataManager_LockData(PipboyDataManager* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0xCC0;
-    uint64_t count = 0xB;
-    do {
+    for (uint64_t count = 0xB; count != 0; --count) {
         PipboyDataGroup_LockDataGroup(*reinterpret_cast<void**>(p));
         p += 8;
-    } while (--count);
+    }
 }
 }   // namespace ns_PipboyDataManager_LockData
 
@@ -1020,11 +1019,10 @@ extern "C" void PipboyDataGroup_UnlockDataGroup(void* ptr);
 extern "C" void PipboyDataManager_UnlockData(PipboyDataManager* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0xCC0;
-    uint64_t count = 0xB;
-    do {
+    for (uint64_t count = 0xB; count != 0; --count) {
         PipboyDataGroup_UnlockDataGroup(*reinterpret_cast<void**>(p));
         p += 8;
-    } while (--count);
+    }
 }
 }   // namespace ns_PipboyDataManager_UnlockData
 
@@ -1193,11 +1191,10 @@ extern "C" void PipboyDataGroup_DispatchChanges(void* ptr);
 extern "C" void PipboyDataManager_ForEachDataGroup_lambda_1fad7721(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0xCC0;
-    uint64_t count = 0xB;
-    do {
+    for (uint64_t count = 0xB; count != 0; --count) {
         PipboyDataGroup_DispatchChanges(*reinterpret_cast<void**>(p));
         p += 8;
-    } while (--count);
+    }
 }
 }   // namespace ns_PipboyDataManager_ForEachDataGroup_lambda_1fad7721
 
@@ -1218,12 +1215,11 @@ struct PipboyDataManager
 void PipboyDataManager::PipboyDataManager_ForEachDataGroup_lambda_6c5ff0d6()
 {
     void** entry = entries;
-    size_t count = 11;
-    do
+    for (size_t count = 11; count != 0; --count)
     {
         PipboyDataGroup_LockDataGroup(*entry);
         ++entry;
-    } while (--count);
+    }
 }
 }   // namespace ns_PipboyDataManager_ForEachDataGroup_lambda_6c5ff0d6
 
@@ -1243,11 +1239,10 @@ struct SlotOwner {
 void DestroySlots(SlotOwner* self)
 {
     void** slot = self->slots;
-    uint64_t remaining = 0xb;
-    do {
+    for (uint64_t remaining = 0xb; remaining != 0; --remaining) {
         PipboyDataGroup_UnlockDataGroup(*slot);
         ++slot;
-    } while (--remaining);
+    }
 }
 }   // namespace ns_PipboyDataManager_ForEachDataGroup_lambda_6fc0900b
 
@@ -1262,8 +1257,7 @@ extern "C" void PipboyDataManager_ForEachDataGroup_lambda_f8f713aa(void* self, v
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     Sub** arr = reinterpret_cast<Sub**>(p + 0xCC0);
     uint8_t* s = reinterpret_cast<uint8_t*>(src);
-    uint64_t count = 0xB;
-    do {
+    for (uint64_t count = 0xB; count != 0; --count) {
         Sub* obj = *arr;
         uint8_t* sp = *reinterpret_cast<uint8_t**>(s);
         void** vt = *reinterpret_cast<void***>(obj);
@@ -1272,7 +1266,7 @@ extern "C" void PipboyDataManager_ForEachDataGroup_lambda_f8f713aa(void* self, v
         Fn fn = reinterpret_cast<Fn>(vt[1]);
         fn(obj, value);
         ++arr;
-    } while (--count);
+    }
 }
 
 // @f4 0x140c06b70  game/interface/PipboyDataManager.h:211

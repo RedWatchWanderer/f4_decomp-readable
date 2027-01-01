@@ -1244,16 +1244,14 @@ int UIUtils_GetSPECIALIndex(const ActorValueInfo* apInfo)
 {
     int result = -1;
     void** array = pSPECIAL_ActorValues;
-    uint32_t i = 0;
-    do
+    for (uint32_t i = 0; i < 7; ++i)
     {
         if (result != -1)
             break;
         if (*array == apInfo)
             result = i;
-        ++i;
         ++array;
-    } while (i < 7);
+    }
     return result;
 }
 }   // namespace ns_UIUtils_GetSPECIALIndex

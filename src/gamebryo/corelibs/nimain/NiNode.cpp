@@ -2220,12 +2220,10 @@ void NiNode_UpdateTransforms(NiNode* table, void* arData)
 {
     NiAVObject_UpdateTransforms(table);
 
-    uint32_t i = 0;
-    while (i < table->m_kChildren_m_usSize) {
+    for (uint32_t i = 0; i < table->m_kChildren_m_usSize; ++i) {
         NiAVObject* pchild = table->m_kChildren_m_pBase[i];
         if (pchild != 0)
             pchild->UpdateTransforms(arData);
-        i++;
     }
 }
 }   // namespace ns_NiNode_UpdateTransforms

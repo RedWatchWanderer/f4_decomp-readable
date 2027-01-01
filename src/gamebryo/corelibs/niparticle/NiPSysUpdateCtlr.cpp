@@ -115,10 +115,8 @@ void NiPSysUpdateCtlr_SetTarget(Node* self, Node* pkTarget)
     if (node == NULL)
         return;
     node = node->parent;
-    Node* next = node->child;
-    while (next != NULL) {
+    for (Node* next = node->child; next != NULL; next = next->child) {
         node = next;
-        next = next->child;
     }
     if (node == self)
         return;

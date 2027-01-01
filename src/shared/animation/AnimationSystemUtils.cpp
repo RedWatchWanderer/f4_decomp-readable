@@ -2906,29 +2906,24 @@ Object* BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_AnimationSyst
         last = (uint8_t*)src + (uint64_t)count * 8;
     }
 
-    if (first != last)
+    for (void* cur = first; cur != last; cur = (uint8_t*)cur + 8)
     {
-        void* cur = first;
-        do
+        uint32_t newCount = aCopy->m0 & 0x7fffffff;
+        functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;
+        functor.allocator = aCopy;
+        uint32_t index = BSTArrayBase_AddUninitialized(&aCopy->m18, *(BSTArrayBase::IAllocatorFunctor*)&functor, newCount, 8);
+        functor.vtable = &BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != 0xffffffff)
         {
-            uint32_t newCount = aCopy->m0 & 0x7fffffff;
-            functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;
-            functor.allocator = aCopy;
-            uint32_t index = BSTArrayBase_AddUninitialized(&aCopy->m18, *(BSTArrayBase::IAllocatorFunctor*)&functor, newCount, 8);
-            functor.vtable = &BSTArrayBase_IAllocatorFunctor_vftable;
-            if (index != 0xffffffff)
-            {
-                void* destBase;
-                if ((aCopy->m0 & 0x80000000) != 0)
-                    destBase = (uint8_t*)aCopy + 8;
-                else
-                    destBase = *(void**)((uint8_t*)aCopy + 8);
-                void* dest = (uint8_t*)destBase + (uint64_t)index * 8;
-                if (dest != 0)
-                    *(void**)dest = *(void**)cur;
-            }
-            cur = (uint8_t*)cur + 8;
-        } while (cur != last);
+            void* destBase;
+            if ((aCopy->m0 & 0x80000000) != 0)
+                destBase = (uint8_t*)aCopy + 8;
+            else
+                destBase = *(void**)((uint8_t*)aCopy + 8);
+            void* dest = (uint8_t*)destBase + (uint64_t)index * 8;
+            if (dest != 0)
+                *(void**)dest = *(void**)cur;
+        }
     }
     return aCopy;
 }

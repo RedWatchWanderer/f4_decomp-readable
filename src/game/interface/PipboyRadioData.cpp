@@ -186,19 +186,14 @@ uint32_t PipboyValue_GetId(void* item);
 void* PipboyRadioData_GetRadioStation(Owner* self, uint32_t key)
 {
     void* result = 0;
-    uint32_t i = 0;
-    if (ReadValue28((const ObjectWithValue28*)self->rRadioStations) != 0)
+    for (uint32_t i = 0; i < ReadValue28((const ObjectWithValue28*)self->rRadioStations); ++i)
     {
-        do
+        void* item = self->rRadioStations->Elements_pBuffer[i];
+        uint32_t v = PipboyValue_GetId(item);
+        if (v == key)
         {
-            void* item = self->rRadioStations->Elements_pBuffer[i];
-            uint32_t v = PipboyValue_GetId(item);
-            if (v == key)
-            {
-                result = item;
-            }
-            ++i;
-        } while (i < ReadValue28((const ObjectWithValue28*)self->rRadioStations));
+            result = item;
+        }
     }
     return result;
 }

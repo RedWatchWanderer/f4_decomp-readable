@@ -4195,15 +4195,13 @@ struct ReleaseSoundFunctor
 
 void ReleaseSoundFunctor::EffectSetting_ForEachCastingSound_ReleaseSoundFunctor()
 {
-    int eid = 0;
-    do
+    for (int eid = 0; eid <= 4; ++eid)
     {
         MagicCaster* t = rCaster;
         SlotEntry* e = t->hSounds_pBuffer + static_cast<uint32_t>(eid);
         if (BSSoundHandle_IsValid(e))
             BSSoundHandle_Release(t->hSounds_pBuffer + static_cast<uint32_t>(eid), 1);
-        ++eid;
-    } while (eid <= 4);
+    }
 }
 }   // namespace ns_EffectSetting_ForEachCastingSound_ReleaseSoundFunctor
 

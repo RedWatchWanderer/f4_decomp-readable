@@ -1787,8 +1787,7 @@ bool NiStream_SaveStream(NiStream* stream)
     NiStream_UpdateObjectGroups(stream);
     NiStream_SaveObjectGroups(stream);
 
-    uint32_t i = 0;
-    while (i < stream->m_kObjects_m_uiSize)
+    for (uint32_t i = 0; i < stream->m_kObjects_m_uiSize; ++i)
     {
         NiObject* object = stream->m_kObjects_m_pBase[i];
         uint64_t before = stream->m_pkOstr->GetPosition();
@@ -1817,14 +1816,12 @@ bool NiStream_SaveStream(NiStream* stream)
             }
         }
         sizes->m_pBase[i] = delta;
-        ++i;
     }
 
     stream->SaveTopLevelObjects();
     stream->SaveObjectSizeTable(link);
 
-    uint32_t j = 0;
-    while (j < stream->m_kObjects_m_uiSize)
+    for (uint32_t j = 0; j < stream->m_kObjects_m_uiSize; ++j)
     {
         NiObject* object = stream->m_kObjects_m_pBase[j];
         if (object)
@@ -1834,7 +1831,6 @@ bool NiStream_SaveStream(NiStream* stream)
             if (count0 == 0)
                 object->DeleteThis();
         }
-        ++j;
     }
 
     stream->m_kObjects_m_uiSize = 0;
@@ -3663,17 +3659,13 @@ extern "C" void NiTStringTemplateMap_dtor_NiObject(NiTStringTemplateMap* self)
 {
     self->vtable = &NiTStringTemplateMap_vftable_NiObject;
     if (self->m_bCopy != 0) {
-        uint32_t i = 0;
-        if (self->m_uiHashSize > 0) {
-            do {
-                NiTMapItem_char_ptr_NiObject_void* pkItem = self->m_ppkHashTable[i];
-                while (pkItem != nullptr) {
-                    void* p = pkItem->m_key;
-                    pkItem = pkItem->m_pkNext;
-                    NiFree_NiMemoryDefines(p);
-                }
-                ++i;
-            } while (i < self->m_uiHashSize);
+        for (uint32_t i = 0; i < self->m_uiHashSize; ++i) {
+            NiTMapItem_char_ptr_NiObject_void* pkItem = self->m_ppkHashTable[i];
+            while (pkItem != nullptr) {
+                void* p = pkItem->m_key;
+                pkItem = pkItem->m_pkNext;
+                NiFree_NiMemoryDefines(p);
+            }
         }
     }
     self->vtable = &NiTPointerMap_char_NiObject_cdecl_void_vftable;

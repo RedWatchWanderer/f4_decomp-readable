@@ -13745,8 +13745,7 @@ void BSInputEventSingleUser::PerformInputProcessing(InputEvent const* apQueueHea
     if (!apQueueHead)
         return;
 
-    InputEvent const* pcurrEvent = apQueueHead;
-    while (pcurrEvent) {
+    for (InputEvent const* pcurrEvent = apQueueHead; pcurrEvent; pcurrEvent = pcurrEvent->pNext) {
         if (pcurrEvent->eHandled != InputEvent::HR_HANDLED_STOP && InputEventHandlingEnabled && receiver.AcceptEvent(pcurrEvent)) {
             switch (pcurrEvent->eEventType) {
             case IET_BUTTON:
@@ -13772,7 +13771,6 @@ void BSInputEventSingleUser::PerformInputProcessing(InputEvent const* apQueueHea
                 break;
             }
         }
-        pcurrEvent = pcurrEvent->pNext;
     }
 }
 }   // namespace ns_BSInputEventSingleUser_PerformInputProcessing

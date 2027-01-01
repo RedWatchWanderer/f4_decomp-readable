@@ -854,19 +854,15 @@ struct List {
 
 extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* self, lambda_29ca3d0a* arFunc)
 {
-    uint32_t i = 0;
-    if (self->ArrayOfForms_iSize > 0) {
-        do {
-            void** arr = self->ArrayOfForms_pBuffer;
-            Sub* pform = static_cast<Sub*>(arr[i]);
-            if (pform != nullptr && pform->unk1a == 4) {
-                void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(arFunc->keywords);
-                if (r != nullptr) {
-                    *static_cast<void**>(r) = pform;
-                }
+    for (uint32_t i = 0; i < self->ArrayOfForms_iSize; ++i) {
+        void** arr = self->ArrayOfForms_pBuffer;
+        Sub* pform = static_cast<Sub*>(arr[i]);
+        if (pform != nullptr && pform->unk1a == 4) {
+            void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(arFunc->keywords);
+            if (r != nullptr) {
+                *static_cast<void**>(r) = pform;
             }
-            ++i;
-        } while (i < self->ArrayOfForms_iSize);
+        }
     }
     List* list = static_cast<List*>(self->pScriptAddedTempFormA);
     if (list != nullptr && list->unk10 > 0) {

@@ -2448,12 +2448,8 @@ struct Inventory3DManager {
 
 extern "C" void Inventory3DManager_UpdateItemTransition(Inventory3DManager* self)
 {
-    uint32_t uiindex = 0;
-    if (self->LoadedModelsA_iSize > 0) {
-        do {
-            LoadedInventoryModel_Update(reinterpret_cast<uint8_t*>(self->LoadedModelsA_pBuffer) + (static_cast<uint64_t>(uiindex) * 0xA0));
-            ++uiindex;
-        } while (uiindex < self->LoadedModelsA_iSize);
+    for (uint32_t uiindex = 0; uiindex < self->LoadedModelsA_iSize; ++uiindex) {
+        LoadedInventoryModel_Update(reinterpret_cast<uint8_t*>(self->LoadedModelsA_pBuffer) + (static_cast<uint64_t>(uiindex) * 0xA0));
     }
 }
 }   // namespace ns_Inventory3DManager_UpdateItemTransition
