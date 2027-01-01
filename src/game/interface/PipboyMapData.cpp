@@ -1594,7 +1594,6 @@ uint64_t PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(uint64_
 void PipboyMapData_UpdateCurrLocationNames(int64_t self)
 
 {
-  int64_t value1;
   uint64_t value2;
   int64_t *value3;
   int64_t *value4;
@@ -1602,7 +1601,7 @@ void PipboyMapData_UpdateCurrLocationNames(int64_t self)
   uint8_t *value6;
   uint8_t auStackX_10 [8];
 
-  value1 = WorldCameraMode_DetermineMapWorld();
+  int64_t value1 = WorldCameraMode_DetermineMapWorld();
   if (value1 != 0) {
     value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESFullName*>(value1 + 0x20)->GetFullName());
     value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),(uint64_t)(value2));
@@ -1614,7 +1613,7 @@ void PipboyMapData_UpdateCurrLocationNames(int64_t self)
     BSFixedStringCS_dtor((uint64_t)(value3));
     pworldMapTextureName = (uint8_t *)TESWorldSpace_GetWorldMapTextureName((uint64_t)(value1));
     value6 = str_empty;
-    if (pworldMapTextureName != (uint8_t *)0x0) {
+    if (pworldMapTextureName != nullptr) {
       value6 = pworldMapTextureName;
     }
     value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),(uint64_t)(value6));
@@ -1636,7 +1635,6 @@ void PipboyMapData_UpdateCurrLocationNames(int64_t self)
     }
     BSFixedStringCS_dtor((uint64_t)(value3));
   }
-  return;
 }
 }   // namespace ns_PipboyMapData_UpdateCurrLocationNames
 
@@ -1946,12 +1944,10 @@ void* PipboyMapData_UpdateMarkerPosition(void*, void*, float);
 
 void PipboyMapData_UpdateMarkerPositionFromRef(void* rMarker, BSPointerHandle_TESObjectREFR* aObjectRefr, int aeScope, float afHeightReference)
 {
-    TESObjectREFR* tmp;
-    int tmp2;
     NiPoint3 tmp3;
     int value = aObjectRefr->iBits;
-    tmp = 0;
-    tmp2 = value;
+    TESObjectREFR* tmp = 0;
+    int tmp2 = value;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&tmp2, &tmp, aeScope);
     tmp3.x = tmp->data_Location_x;
     tmp3.y = tmp->data_Location_y;
@@ -2970,7 +2966,6 @@ PipboyPrimitiveValue_BGSLocalizedString* PipboyObject_CreateMember_BGSLocalizedS
     const BSFixedString* arName,
     const BGSLocalizedString* aValue)
 {
-    void* v6;
     __int64 aRhs[1];
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -2978,7 +2973,7 @@ PipboyPrimitiveValue_BGSLocalizedString* PipboyObject_CreateMember_BGSLocalizedS
         MemoryManager_UpdateInitState((char*)MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
 
-    v6 = MemoryManager_Allocate((char*)MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    void* v6 = MemoryManager_Allocate((char*)MemoryManager_Instance_cbuffer, 0x20, 0, false);
 
     if (v6 != nullptr)
     {
@@ -5253,10 +5248,8 @@ extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
 void PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_dtor(uint64_t *self)
 {
-  int64_t value1;
-
   *self = reinterpret_cast<uint64_t>(PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_vftable);
-  value1 = self[3];
+  int64_t value1 = self[3];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
@@ -5265,7 +5258,6 @@ void PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_dtor(uint6
     self[3] = 0;
   }
   PipboyValue_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_dtor
 
@@ -6902,7 +6894,6 @@ void PipboyValue_SetDirtyToGame();
 void PipboyPrimitiveThrottledValue_unsigned_char_OnValueChanged(void)
 {
     PipboyValue_SetDirtyToGame();
-    return;
 }
 }   // namespace ns_PipboyPrimitiveThrottledValue_unsigned_char_OnValueChanged
 
@@ -6913,7 +6904,6 @@ void PipboyValue_SetDirtyToGame();
 void PipboyPrimitiveThrottledValue_float_OnValueChanged(void)
 {
     PipboyValue_SetDirtyToGame();
-    return;
 }
 }   // namespace ns_PipboyPrimitiveThrottledValue_float_OnValueChanged
 
@@ -6924,7 +6914,6 @@ void PipboyValue_SetDirtyToGame();
 void PipboyPrimitiveThrottledValue_bool_OnValueChanged(void)
 {
     PipboyValue_SetDirtyToGame();
-    return;
 }
 }   // namespace ns_PipboyPrimitiveThrottledValue_bool_OnValueChanged
 
@@ -6935,7 +6924,6 @@ void PipboyValue_SetDirty();
 void PipboyPrimitiveValue_unsigned_char_OnValueChanged(void)
 {
     PipboyValue_SetDirty();
-    return;
 }
 }   // namespace ns_PipboyPrimitiveValue_unsigned_char_OnValueChanged
 
@@ -6946,7 +6934,6 @@ void PipboyValue_SetDirty();
 void PipboyPrimitiveValue_OnValueChanged(void)
 {
     PipboyValue_SetDirty();
-    return;
 }
 }   // namespace ns_PipboyPrimitiveValue_OnValueChanged
 
@@ -6957,7 +6944,6 @@ void PipboyValue_SetDirty();
 void PipboyPrimitiveValue_BGSLocalizedString_OnValueChanged(void)
 {
     PipboyValue_SetDirty();
-    return;
 }
 }   // namespace ns_PipboyPrimitiveValue_BGSLocalizedString_OnValueChanged
 
@@ -7688,24 +7674,22 @@ extern void BSBinarySerializer_Serialize(uint64_t, uint64_t, uint64_t);
 void PipboyPrimitiveValue_SerializeChanges(int64_t self,uint64_t arSerializer)
 {
   uint64_t value1;
-  uint8_t *value2;
 
   PipboyValue_SerializeChanges();
   if (*(uint16_t *)(self + 0x20) == 0xffff) {
     value1 = 0xffffffffffffffff;
     do {
-      value1 = value1 + 1;
+      ++value1;
     } while (*(char *)(*(int64_t *)(self + 0x18) + value1) != '\0');
   }
   else {
     value1 = (uint64_t)*(uint16_t *)(self + 0x20);
   }
-  value2 = str_empty;
-  if (*(uint8_t **)(self + 0x18) != (uint8_t *)0x0) {
+  uint8_t *value2 = str_empty;
+  if (*(uint8_t **)(self + 0x18) != nullptr) {
     value2 = *(uint8_t **)(self + 0x18);
   }
   BSBinarySerializer_Serialize((uint64_t)(arSerializer), (uint64_t)(value2), (uint64_t)(value1 & 0xffffffff));
-  return;
 }
 }   // namespace ns_PipboyPrimitiveValue_SerializeChanges
 

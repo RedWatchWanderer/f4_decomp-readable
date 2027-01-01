@@ -157,7 +157,7 @@ struct AimModelPlayerComponent
 
 void AimModelPlayerComponent_ApplyAimAdjust(AimModelPlayerComponent* state, Point3* arRecoilEulerRad)
 {
-    arRecoilEulerRad->x = arRecoilEulerRad->x + state->SnapAimAdjustRad_x;
+    arRecoilEulerRad->x += state->SnapAimAdjustRad_x;
     arRecoilEulerRad->y = state->SnapAimAdjustRad_y + arRecoilEulerRad->y;
     *(uint64_t*)&state->SnapAimAdjustRad_x = NiPoint2_ZERO;
 }
@@ -1101,7 +1101,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_96_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_96_Deallocate
 

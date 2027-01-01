@@ -86,7 +86,7 @@ extern "C" float CombatAIFormulas_CalcStrafeDistance(Actor* apActor)
     float xmm7 = BSRandom_Float(fCombatStrafeDistanceMin_uValue_str, fCombatStrafeDistanceMax_uValue_str);
     float xmm6 = fCombatStrafeMinDistanceRadiusMult_uValue_str;
     float xmm0 = Actor_GetRadius(apActor);
-    xmm0 = xmm0 * xmm6;
+    xmm0 *= xmm6;
     if (xmm7 > xmm0) {
         xmm0 = xmm7;
     }

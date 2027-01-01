@@ -1132,7 +1132,7 @@ extern "C" int HUDRadiationModel_lambda_dccd9040_operator_call(Cls* self, Player
     *abRemove = static_cast<uint8_t>(eax);
     if (static_cast<uint8_t>(eax) == 0) {
         float* rcx = static_cast<float*>(self->environmentalDamage);
-        *rcx = *rcx + xmm0;
+        *rcx += xmm0;
     }
     return BSContainer::Continue;
 }
@@ -2165,7 +2165,6 @@ void QuickSort_float_BSTSmallArrayHeapAllocator_104(int64_t arArray, Tag)
       ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104(arArray, (uint64_t)&functor, pivot + 1, (uint32_t)last);
     }
   }
-  return;
 }
 }   // namespace ns_QuickSort_float_BSTSmallArrayHeapAllocator_104
 
@@ -3873,7 +3872,6 @@ extern void (*imp_strtod)(void);
 void BSstrtod(void)
 {
     imp_strtod();
-    return;
 }
 }   // namespace ns_BSstrtod
 
@@ -4282,7 +4280,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_104_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_104_Deallocate
 

@@ -112,7 +112,6 @@ void HUDActionPointMeter_dtor(uint64_t *self)
   BSFixedString_dtor((uint64_t)(self + 0x7c));
   BSGFxShaderFXTarget_dtor((uint64_t)(self + 0x66));
   HUDMeterBase_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_HUDActionPointMeter_dtor
 
@@ -1178,17 +1177,16 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_HUDModeType_BSTArrayHeapAllocator_dtor(BSTArray_HUDModeType* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 8;
-        value2 = value2 - 1;
+        value1 += 8;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -1196,7 +1194,6 @@ void BSTArray_HUDModeType_BSTArrayHeapAllocator_dtor(BSTArray_HUDModeType* self)
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_dtor
 
@@ -1531,7 +1528,7 @@ void HUDComponentBase_dtor(HUDComponentBase* apArg1)
             {
                 BSFixedString_dtor(cur);
                 cur = (uint8_t*)cur + 0x8;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }
@@ -1606,17 +1603,16 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void HUDModes_dtor(HUDModes* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->ValidHUDModesA.pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->ValidHUDModesA.pBuffer);
   if (value1 != 0) {
     if (self->ValidHUDModesA.iSize != 0) {
       value2 = (uint64_t)self->ValidHUDModesA.iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 8;
-        value2 = value2 - 1;
+        value1 += 8;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -1624,7 +1620,6 @@ void HUDModes_dtor(HUDModes* self)
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_HUDModes_dtor
 

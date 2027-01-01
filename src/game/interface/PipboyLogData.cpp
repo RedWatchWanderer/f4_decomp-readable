@@ -105,8 +105,6 @@ void* BSFixedString_dtor(void*);
 void PipboyLogData_Populate(PipboyLogData* apThis)
 {
     PipboyLogData_PopulateStatsVisitor populateVisitor;
-    void* result;
-    void* result2;
     void* value4;
     int value5;
     BSTScatterTableEntry_BSFixedString_PipboyObject_ptr* cur;
@@ -114,9 +112,6 @@ void PipboyLogData_Populate(PipboyLogData* apThis)
     void* result3;
     void* result4;
     void* value10;
-    int value13;
-    int64_t count;
-    Object3* cur4;
     void* value16;
     void* result5;
     void* result6;
@@ -129,7 +124,6 @@ void PipboyLogData_Populate(PipboyLogData* apThis)
     void* value28;
     void* result12;
     void* result13;
-    void* result14;
     void* value;
     if (apThis != 0)
     {
@@ -139,8 +133,8 @@ void PipboyLogData_Populate(PipboyLogData* apThis)
     {
         value = 0;
     }
-    result = TESObjectREFR_Events_RegisterForTrackedStatsEvent(value);
-    result2 = PipboyArray_Clear(apThis->rStatTypeArray);
+    void* result = TESObjectREFR_Events_RegisterForTrackedStatsEvent(value);
+    void* result2 = PipboyArray_Clear(apThis->rStatTypeArray);
     BSTScatterTableEntry_BSFixedString_PipboyObject_ptr* value11;
     if (apThis->StatMap_pTable != 0)
     {
@@ -152,7 +146,7 @@ void PipboyLogData_Populate(PipboyLogData* apThis)
             cur2 = value5;
             do
             {
-                cur2 = cur2 - 1;
+                --cur2;
                 if (cur->pNext != 0)
                 {
                     result3 = BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyObject(cur, (uint8_t*)cur + 8);
@@ -170,9 +164,9 @@ void PipboyLogData_Populate(PipboyLogData* apThis)
         apThis->StatMap_uiSize = 0;
         value11 = (BSTScatterTableEntry_BSFixedString_PipboyObject_ptr*)value10;
     }
-    value13 = apThis->StatMap_uiSize;
-    cur4 = (Object3*)&PipboyLogData_VisibleStatTypes;
-    count = 5;
+    int value13 = apThis->StatMap_uiSize;
+    Object3* cur4 = (Object3*)&PipboyLogData_VisibleStatTypes;
+    int64_t count = 5;
     apThis->StatMap_uiFree = value13;
     apThis->StatMap_uiLastFree = value13;
     do
@@ -210,11 +204,11 @@ void PipboyLogData_Populate(PipboyLogData* apThis)
         }
         result13 = PipboyObject_AddMember(value22, PipboyLogData_StatArrayKeySC, value28);
         cur4 = (Object3*)((uint8_t*)cur4 + 4);
-        count = count - 1;
+        --count;
     } while (count != 0);
     populateVisitor.rLogData = apThis;
     populateVisitor.m0 = PipboyLogData_PopulateStatsVisitor_vftable;
-    result14 = MiscStatManager_VisitStats(&populateVisitor);
+    void* result14 = MiscStatManager_VisitStats(&populateVisitor);
 }
 }   // namespace ns_PipboyLogData_Populate
 

@@ -529,14 +529,14 @@ extern uint64_t pPlayer;
 void BGSChargenUtils_CopyToNPC(BGSChargenUtils* self, uint64_t arCopyTo)
 {
     const uint64_t value1 = reinterpret_cast<uint64_t>(self->pTargetNPC);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         TESNPC_CopyMorphAndHeadDataFromNPC(arCopyTo, value1);
         const uint64_t value3 = pPlayer;
         const uint64_t callResult2 = Actor_GetNPC(value3);
-        if (!(arCopyTo != callResult2)) {
+        if (arCopyTo == callResult2) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arCopyTo + 0x300);
             const uint64_t value6 = pPlayer;
-            if (!(value5 == 0)) {
+            if (value5 != 0) {
                 const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + 0xd00);
                 BGSCharacterTint_Entries_CopyFrom(value7, value5);
                 return;
@@ -546,7 +546,6 @@ void BGSChargenUtils_CopyToNPC(BGSChargenUtils* self, uint64_t arCopyTo)
         }
         return;
     }
-    return;
 }
 }   // namespace ns_BGSChargenUtils_CopyToNPC
 
@@ -925,7 +924,6 @@ struct BGSChargenUtils
 
 class TESNPC
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -947,14 +945,13 @@ void TESNPC_SetBodyMorphRegionValue(TESNPC*, unsigned int, float);
 
 void BGSChargenUtils::ResetBodyMorphRegions()
 {
-	unsigned int i;
-	i = 0;
+	unsigned int i = 0;
 	do
 	{
 	TESNPC_SetBodyMorphRegionValue(pTargetNPC, i, 0.0f);
 	pTargetNPC->AddChange(0x4000);
 	bNeedsBodyUpdate = 1;
-	i = i + 1;
+	++i;
 	} while ((i) < 5);
 }
 }   // namespace ns_BGSChargenUtils_ResetBodyMorphRegions
@@ -1802,7 +1799,7 @@ void BGSChargenUtils::RandomizeHead()
             }
             BGSChargenUtils_SetHeadPart(this, i, value13);
         }
-        i = i + 1;
+        ++i;
         cur2 = (Object4*)((uint8_t*)cur2 + 0x18);
     } while (((unsigned int)(i)) < 0xa);
     pTargetNPC->AddChange(0x800);
@@ -1819,9 +1816,9 @@ uint32_t BGSChargenUtils_GetFacialBoneRegionCount(const BGSChargenUtils* self)
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x1b8);
     const uint64_t callResult1 = TESActorBase_GetSex(value1);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult1)))) * 8) + 0x698);
-    if (!(value4 == 0)) {
+    if (value4 != 0) {
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x40);
-        if (!(value5 == 0)) {
+        if (value5 != 0) {
             const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value5 + 0x10);
             return value6;
         }
@@ -4057,8 +4054,6 @@ __int64 BGSCharacterTint_Entries_GetEntryByID(__int64, int);
 
 int BGSChargenUtils_GetSkinToneColorIndex(__int64 obj)
 {
-    __int64 ptr;
-    unsigned int uiindex;
     unsigned int value;
     unsigned int value2;
     __int64 value3;
@@ -4069,8 +4064,8 @@ int BGSChargenUtils_GetSkinToneColorIndex(__int64 obj)
     unsigned int uinumColors;
     __int64 ptr4;
     unsigned int value7;
-    ptr = *(__int64 *)&((fields::BGSChargenUtils *)obj)->pSkinToneCustomizationPalette;
-    uiindex = value | -1;
+    __int64 ptr = *(__int64 *)&((fields::BGSChargenUtils *)obj)->pSkinToneCustomizationPalette;
+    unsigned int uiindex = value | -1;
     if (ptr != 0) {
         value2 = *(unsigned short*)(ptr + 0x1c);
         value3 = *(__int64*)((char*)*(__int64 *)&((fields::BGSChargenUtils *)obj)->pTargetNPC + 0x300);
@@ -4472,7 +4467,7 @@ uint32_t BGSChargenUtils_GetFacePartCustomizationEntrySlot(layout::BGSChargenUti
         if (!(static_cast<uint32_t>(auiEntryIndex) >= value4)) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3);
             const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + (static_cast<uint64_t>(static_cast<uint32_t>(auiEntryIndex)) * 8));
-            if (!(value6 == 0)) {
+            if (value6 != 0) {
                 const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value6 + 0x18);
                 return value7;
             }
@@ -6800,15 +6795,15 @@ extern uint64_t pPlayer;
 uint8_t CopyNPCFaceDataToActor(uint64_t arCopyTo, uint64_t apNPCToCopyFrom)
 {
     const uint64_t callResult131 = Actor_GetNPC(arCopyTo);
-    if (!(callResult131 == 0)) {
-        if (!(apNPCToCopyFrom == 0)) {
+    if (callResult131 != 0) {
+        if (apNPCToCopyFrom != 0) {
             TESNPC_CopyMorphAndHeadDataFromNPC(callResult131, apNPCToCopyFrom);
             const uint64_t value421 = pPlayer;
             const uint64_t callResult491 = Actor_GetNPC(value421);
-            if (!(callResult131 != callResult491)) {
+            if (callResult131 == callResult491) {
                 const uint64_t value591 = *reinterpret_cast<const uint64_t*>(callResult131 + 0x300);
                 const uint64_t value661 = pPlayer;
-                if (!(value591 == 0)) {
+                if (value591 != 0) {
                     const uint64_t value781 = *reinterpret_cast<const uint64_t*>(value661 + 0xd00);
                     BGSCharacterTint_Entries_CopyFrom(value781, value591);
                 } else {
@@ -14333,7 +14328,6 @@ void BGSLocalizedString_QString();
 void BGSCharacterTint_Template_Group_QName(void)
 {
     BGSLocalizedString_QString();
-    return;
 }
 }   // namespace ns_BGSCharacterTint_Template_Group_QName
 

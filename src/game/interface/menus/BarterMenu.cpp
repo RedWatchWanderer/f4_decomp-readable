@@ -441,16 +441,14 @@ void BarterMenu::ClearTradingData()
     int firstType = *(int*)hPlayer;
     Message* toDestroy;
     {   // Q14: address-taken locals live in a block that ends before the final call
-        Message* pinvDataContainer;
-        Message* pinvDataPlayer;
-        pinvDataPlayer = first;
+        Message* pinvDataPlayer = first;
         first->type = firstType;
         __int64 queue = *(__int64*)BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         UIMessageQueue_AddMessage_InventoryUpdateData(queue, InterfaceStrings_QBarterMenu(), UIMT_INVENTORY_UPDATE, &pinvDataPlayer);
 
         Message* second = NewMessage();
         int secondType = self->hContainerRef;
-        pinvDataContainer = second;
+        Message* pinvDataContainer = second;
         second->type = secondType;
         queue = *(__int64*)BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         UIMessageQueue_AddMessage_InventoryUpdateData(queue, InterfaceStrings_QBarterMenu(), UIMT_INVENTORY_UPDATE, &pinvDataContainer);
@@ -2652,10 +2650,9 @@ struct Type3_8
 unsigned int BarterMenu_lambda_90691672_operator_call(Object* apThis, void*, unsigned int aStackID)
 {
 	Type2_0* v0 = apThis->pbarterData->p0;
-	unsigned int partialQuantity;
-	partialQuantity = 0;
+	unsigned int partialQuantity = 0;
 	Get(apThis->pbarterData->p0->k0, (unsigned int)aStackID, partialQuantity);
-	apThis->barterQuantity->u0 = apThis->barterQuantity->u0 + partialQuantity;
+	apThis->barterQuantity->u0 += partialQuantity;
 	return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_90691672_operator_call
@@ -2752,10 +2749,9 @@ struct Type3_8
 unsigned int BarterMenu_lambda_5ead4c7d_operator_call(Object* apThis, void*, unsigned int aStackID)
 {
 	Type2_0* v0 = apThis->pbarterData->p0;
-	unsigned int partialQuantity;
-	partialQuantity = 0;
+	unsigned int partialQuantity = 0;
 	Get(apThis->pbarterData->p0->k0, (unsigned int)aStackID, partialQuantity);
-	apThis->barterQuantity->u0 = apThis->barterQuantity->u0 + partialQuantity;
+	apThis->barterQuantity->u0 += partialQuantity;
 	return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_5ead4c7d_operator_call
@@ -7991,7 +7987,7 @@ void* UserEvents_QCancel()
 {
     if ((UserEvents_QCancel_local_static_guard & 1) == 0)
     {
-        UserEvents_QCancel_local_static_guard = UserEvents_QCancel_local_static_guard | 1;
+        UserEvents_QCancel_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QCancel_CancelStr, "Cancel");
         atexit_atonexit(atexit_UserEvents_QCancel_CancelStr);
     }
@@ -8011,7 +8007,7 @@ void* UserEvents_QL3()
 {
     if ((UserEvents_QL3_local_static_guard & 1) == 0)
     {
-        UserEvents_QL3_local_static_guard = UserEvents_QL3_local_static_guard | 1;
+        UserEvents_QL3_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QL3_L3Str, "L3");
         atexit_atonexit(atexit_UserEvents_QL3_L3Str);
     }
@@ -8031,7 +8027,7 @@ void* UserEvents_QR3()
 {
     if ((UserEvents_QR3_local_static_guard & 1) == 0)
     {
-        UserEvents_QR3_local_static_guard = UserEvents_QR3_local_static_guard | 1;
+        UserEvents_QR3_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QR3_R3Str, "R3");
         atexit_atonexit(atexit_UserEvents_QR3_R3Str);
     }
@@ -8051,7 +8047,7 @@ void* UserEvents_QRShoulder()
 {
     if ((UserEvents_QRShoulder_local_static_guard & 1) == 0)
     {
-        UserEvents_QRShoulder_local_static_guard = UserEvents_QRShoulder_local_static_guard | 1;
+        UserEvents_QRShoulder_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QRShoulder_RShoulderStr, "RShoulder");
         atexit_atonexit(atexit_UserEvents_QRShoulder_RShoulderStr);
     }
@@ -8071,7 +8067,7 @@ void* UserEvents_QXButton()
 {
     if ((UserEvents_QXButton_local_static_guard & 1) == 0)
     {
-        UserEvents_QXButton_local_static_guard = UserEvents_QXButton_local_static_guard | 1;
+        UserEvents_QXButton_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QXButton_XButtonStr, "XButton");
         atexit_atonexit(atexit_UserEvents_QXButton_XButtonStr);
     }
@@ -8091,7 +8087,7 @@ void* UserEvents_QYButton()
 {
     if ((UserEvents_QYButton_local_static_guard & 1) == 0)
     {
-        UserEvents_QYButton_local_static_guard = UserEvents_QYButton_local_static_guard | 1;
+        UserEvents_QYButton_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QYButton_YButtonStr, "YButton");
         atexit_atonexit(atexit_UserEvents_QYButton_YButtonStr);
     }

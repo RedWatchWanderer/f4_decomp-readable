@@ -101,13 +101,10 @@ void SendUIMessage_StartLoadingScreenFade(bool abFadeOut, float afFadeDuration,
 
     if (apCallback)
     {
-
-
         _InterlockedIncrement(&apCallback->uiRefCount);
 
 
-        IFadeDoneCallback* previous;
-        previous = data->spCallback;
+        IFadeDoneCallback* previous = data->spCallback;
         if (apCallback != previous)
         {
             _InterlockedIncrement(&apCallback->uiRefCount);

@@ -126,9 +126,7 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void DetectionManager_Destroy(void)
 
 {
-  int64_t value1;
-
-  value1 = pDetectionManager;
+  int64_t value1 = pDetectionManager;
   if (pDetectionManager != 0) {
     BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_dtor((uint64_t)(pDetectionManager + 0x38));
     BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_dtor((uint64_t)(value1 + 0x20));
@@ -139,7 +137,6 @@ void DetectionManager_Destroy(void)
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
   }
   pDetectionManager = 0;
-  return;
 }
 }   // namespace ns_DetectionManager_Destroy
 

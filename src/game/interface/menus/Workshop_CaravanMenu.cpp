@@ -1867,7 +1867,6 @@ struct Workshop_CaravanMenu
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void CreateArena();
@@ -1900,7 +1899,7 @@ Workshop_CaravanMenu* Workshop_CaravanMenu_scalar_deleting_dtor(Workshop_Caravan
 	SendHUDMessage_PopHudMode(workshopCaravanMode);
 	nsWS_Caravan_MessageData_dtor(&apThis->CurrData);
 	GameMenuBase_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)((unsigned int)auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}

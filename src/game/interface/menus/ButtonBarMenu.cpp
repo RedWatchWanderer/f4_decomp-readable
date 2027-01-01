@@ -804,7 +804,6 @@ void ButtonBarMenu_SetButtonHintData(uint64_t self, uint64_t arSourceButtonBar)
     const uint64_t value33 = localState1.value3;
     const uint64_t value13 = localState1.value1;
     Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value13, reinterpret_cast<uintptr_t>(&localState1), value33);
-    return;
 }
 
 // @f4 0x140b05ed0  game/interface/menus/ButtonBarMenu.cpp:102

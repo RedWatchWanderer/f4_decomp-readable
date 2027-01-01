@@ -370,7 +370,6 @@ void LevelUpMenu_InitTextures();
 void LevelUpMenu_PreDisplay(void)
 {
     LevelUpMenu_InitTextures();
-    return;
 }
 
 // @f4 0x140b38730  game/interface/menus/LevelUpMenu.cpp:427
@@ -2336,7 +2335,7 @@ void* UserEvents_QPipboy()
 {
     if ((UserEvents_QPipboy_local_static_guard & 1) == 0)
     {
-        UserEvents_QPipboy_local_static_guard = UserEvents_QPipboy_local_static_guard | 1;
+        UserEvents_QPipboy_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QPipboy_PipboyStr, "Pipboy");
         atexit_atonexit(atexit_UserEvents_QPipboy_PipboyStr);
     }
@@ -2383,7 +2382,7 @@ void* UserEvents_QZoomOut()
 {
     if ((UserEvents_QZoomOut_local_static_guard & 1) == 0)
     {
-        UserEvents_QZoomOut_local_static_guard = UserEvents_QZoomOut_local_static_guard | 1;
+        UserEvents_QZoomOut_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QZoomOut_ZoomOutStr, "ZoomOut");
         atexit_atonexit(atexit_UserEvents_QZoomOut_ZoomOutStr);
     }

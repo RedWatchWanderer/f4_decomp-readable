@@ -334,9 +334,9 @@ uint64_t BGSPackageDataList_Copy(uint64_t, uint64_t);
 
 void CustomActorPackageData_ResetPackData(uint64_t self, uint64_t apPack)
 {
-    if (!(apPack == 0)) {
+    if (apPack != 0) {
         const uint64_t callResult161 = TESPackage_GetCustomPackageData(apPack);
-        if (!(callResult161 == 0)) {
+        if (callResult161 != 0) {
             BGSPackageDataList_Copy(self + 0x8, callResult161 + 0x8);
         }
     }

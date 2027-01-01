@@ -2659,7 +2659,6 @@ void CombatPathingGoalPolicyInvestigateLocation_Setup(layout::CombatPathingGoalP
     self->GoalLocation.pSearch = reinterpret_cast<CombatNavmeshSearch*>(apSearch);
     CombatPathingRequest* value7 = value5->spRequest.pPtr;
     CombatPathingGoalPolicyLocation_SetupGoal(reinterpret_cast<uint64_t>(&self->GoalLocation), value7);
-    return;
 }
 
 // @f4 0x1411b8e10  game/ai/combat/CombatPath.h:269

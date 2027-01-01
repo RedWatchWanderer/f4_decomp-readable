@@ -2178,7 +2178,7 @@ void init_AudioVolumeSettings()
     {
         AudioPrefSetting_ctor(cur);
         cur = (uint8_t*)cur + 0x50;
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     atexit_atonexit(atexit_AudioVolumeSettings);
 }

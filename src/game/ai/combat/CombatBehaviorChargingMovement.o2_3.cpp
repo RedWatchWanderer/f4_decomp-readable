@@ -3413,16 +3413,16 @@ void CombatSharedPathT_CombatCoveredPath_Update(uint64_t self)
     if (!(static_cast<uint32_t>(static_cast<uint64_t>(value91) - 0x4) <= 2)) {
         CombatPath_SetLastState(self, value91);
         const uint32_t value301 = *reinterpret_cast<const uint32_t*>(self + 0xb8);
-        if (!(value301 != 2)) {
+        if (value301 == 2) {
             CombatSharedPathT_CombatCoveredPath_UpdatePath(self);
         } else {
-            if (!(((value301 + 0xfffffff9u) & 0xfffffffdu) == 0)) {
+            if (((value301 + 0xfffffff9u) & 0xfffffffdu) != 0) {
                 const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x98);
-                if (!(value641 == 0)) {
+                if (value641 != 0) {
                     CombatSharedPathT_CombatCoveredPath_UpdatePartner(self);
                 } else {
                     const uint64_t value841 = *reinterpret_cast<const uint64_t*>(self + 0x78);
-                    if (!(value841 == 0)) {
+                    if (value841 != 0) {
                         CombatSharedPathT_CombatCoveredPath_UpdatePartnerSearch(self);
                     } else {
                         CombatPath_SetState(self, CombatPath::FAILED);
@@ -3434,7 +3434,7 @@ void CombatSharedPathT_CombatCoveredPath_Update(uint64_t self)
             }
         }
     } else {
-        if (!(value91 != 4)) {
+        if (value91 == 4) {
             CombatCoveredPath_Update(self);
         }
     }

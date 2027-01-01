@@ -353,8 +353,7 @@ void BSTEventSource_HoursPassed_Event_Notify(char*, uint8_t*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void HoursPassed_NotifyOfHoursPassed(bool abSleeping)
 {
-    uint8_t out1;
-    out1 = abSleeping;
+    uint8_t out1 = abSleeping;
     char* result1 = HoursPassed_QEventSource();
     BSTEventSource_HoursPassed_Event_Notify(result1, &out1);
 }

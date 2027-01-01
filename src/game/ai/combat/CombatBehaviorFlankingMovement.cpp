@@ -1741,38 +1741,34 @@ void CombatPathingSearchPolicyFlank_operator_assign(uint8_t* self, uint8_t* arPo
 {
     uint64_t v0;
     uint64_t v1;
-    uint64_t t0;
-    uint64_t t1;
-    uint64_t t3;
-    uint64_t t4;
     *(uint64_t*)(self) = *(uint64_t*)(arPolicy);
     *(uint64_t*)(self + 0x8) = *(uint64_t*)(arPolicy + 0x8);
     *(uint64_t*)(self + 0x10) = *(uint64_t*)(arPolicy + 0x10);
-    t0 = *(uint64_t*)(self + 0x20);
-    t1 = *(uint64_t*)(arPolicy + 0x20);
-    if ((t0 != t1)) {
-        if ((t1 != (uint64_t)0)) {
+    uint64_t t0 = *(uint64_t*)(self + 0x20);
+    uint64_t t1 = *(uint64_t*)(arPolicy + 0x20);
+    if (t0 != t1) {
+        if (t1 != (uint64_t)0) {
             _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
             v0 = t1;
         } else {
             v0 = (uint64_t)0;
         }
         *(uint64_t*)(self + 0x20) = v0;
-        if ((t0 != (uint64_t)0)) {
+        if (t0 != (uint64_t)0) {
             ((NiRefObject *)t0)->DecRefCount();
         }
     }
-    t3 = *(uint64_t*)(self + 0x18);
-    t4 = *(uint64_t*)(arPolicy + 0x18);
-    if ((t3 != t4)) {
-        if ((t4 != (uint64_t)0)) {
+    uint64_t t3 = *(uint64_t*)(self + 0x18);
+    uint64_t t4 = *(uint64_t*)(arPolicy + 0x18);
+    if (t3 != t4) {
+        if (t4 != (uint64_t)0) {
             _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
             v1 = t4;
         } else {
             v1 = (uint64_t)0;
         }
         *(uint64_t*)(self + 0x18) = v1;
-        if ((t3 != (uint64_t)0)) {
+        if (t3 != (uint64_t)0) {
             ((NiRefObject *)t3)->DecRefCount();
         }
     }
@@ -2463,8 +2459,7 @@ void CombatBehaviorWatchTarget_ctor(void*, float, float, int);
 
 void* CombatBehaviorStack_Allocate_CombatBehaviorWatchTarget_float(CombatBehaviorStack* apArg1, CombatBehaviorStack_ObjectPtr* __restrict apArg2, Object3* arData1)
 {
-    int value;
-    value = 0x10 + apArg1->uiSize;
+    int value = 0x10 + apArg1->uiSize;
     auto t1 = apArg1->uiSize;
     CombatBehaviorStack_CheckBuffer(apArg1, t1 + 0x10, arData1);
     int value3 = apArg1->uiSize;
@@ -4191,7 +4186,7 @@ int CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyFlank()
 {
     if ((CombatPathBuilderStandard_GetClassType_local_static_guard & 1) == 0)
     {
-        CombatPathBuilderStandard_GetClassType_local_static_guard = CombatPathBuilderStandard_GetClassType_local_static_guard | 1;
+        CombatPathBuilderStandard_GetClassType_local_static_guard |= 1;
         int result;
         BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "CombatPathBuilderStandard", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathBuilderStandard_GetClassType_uiclassType = result;
@@ -4513,13 +4508,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorFlankingMovement(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_18;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -4549,13 +4542,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorFlankingMovement_2(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_14;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -4585,13 +4576,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorFlankingMovement_3(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatBehaviorFlankingMovement();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_16;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -4621,13 +4610,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorFlankingMovement(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_17;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -4657,13 +4644,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorFlankingMovement_2(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_13;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -4693,13 +4678,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorFlankingMovement_3(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_15;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -4729,13 +4712,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_9;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -4765,13 +4746,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_7;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -4863,13 +4842,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatPath_7;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -4899,13 +4876,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatPath_5;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -4935,13 +4910,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatPath_6;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -5005,14 +4978,8 @@ void BSTScatterTableBase_Rehash_CombatObjectBase_512(BSTStaticHashMapBase_Scatte
 void* AutoRegisterCombatObject_CombatFlankingSearchData_ctor(void* self)
 {
     NoOpPreviousValueFunctor keepPreviousValue;
-    unsigned int key;
     unsigned int crc;
-    const void* value;
     unsigned int classType;
-    unsigned int hash;
-    FactoryManager* manager;
-    BSTStaticHashMapBase_ScatterTableType* table;
-    FactoryScatterEntry* entries;
 
     // Class types are generated once and cached.
     if ((CombatFlankingSearchData_GetClassType_local_static_guard & 1) == 0)
@@ -5026,16 +4993,16 @@ void* AutoRegisterCombatObject_CombatFlankingSearchData_ctor(void* self)
         classType = CombatFlankingSearchData_GetClassType_uiclassType;
     }
 
-    key = classType;
-    value = self;
+    unsigned int key = classType;
+    const void* value = self;
     *(void**)self = (void*)AutoRegisterFactory_vftable_CombatFlankingSearchData;
 
-    manager = (FactoryManager*)BSTSingletonImplicit_QInstance_CombatObjectBase();
-    table = &manager->factories;
+    FactoryManager* manager = (FactoryManager*)BSTSingletonImplicit_QInstance_CombatObjectBase();
+    BSTStaticHashMapBase_ScatterTableType* table = &manager->factories;
     BSCRC32_GenerateCRC_2(&crc, classType, 0);
-    hash = crc;
+    unsigned int hash = crc;
 
-    entries = table->pTable;
+    FactoryScatterEntry* entries = table->pTable;
     // Insert the pair, growing the table until a free bucket takes it.
     while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(table, entries, hash, &key, &value, &keepPreviousValue))
     {
@@ -6294,12 +6261,9 @@ extern void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator
 
 void *AutoRegisterCreator_ctor_CombatPathingGoalPolicyFlank(void *thisPtr, unsigned int *arIdentifier)
 {
-	void *factoryManager;
-	void *thisa;
-
 	*(const void **)thisPtr = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlank;
-	thisa = thisPtr;
-	factoryManager = BSTSingletonImplicit_QInstance_BSPathingRequest();
+	void *thisa = thisPtr;
+	void *factoryManager = BSTSingletonImplicit_QInstance_BSPathingRequest();
 	BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2((char *)factoryManager + 8, arIdentifier, (const void **)&thisa);
 	*(const void **)thisPtr = AutoRegisterCreator_vftable_CombatPathingGoalPolicyFlank;
 	return thisPtr;
@@ -7492,9 +7456,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyDist
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathingRequestGeneric_CombatPathingGoalPolicyDistract;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -7534,9 +7497,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFlan
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlank;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -7576,9 +7538,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFlan
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlankDistant;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -7998,9 +7959,8 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyDistract_CombatPathingSea
 {
     CombatNavmeshSearch_ctor(apArg1);
     apArg1->m1d0 = 0;
-    CombatPathingSearchPolicyTunnel* sub;
     apArg1->m1f8 = 0;
-    sub = &apArg1->m200;
+    CombatPathingSearchPolicyTunnel* sub = &apArg1->m200;
     sub->pSearch = 0;
     sub->pRequest = 0;
     sub->m10 = 65536;
@@ -8020,7 +7980,7 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyDistract_CombatPathingSea
     }
     (&apArg1->m1d0)[0] = (CombatNavmeshSearch*)(apArg1);
     auto t1 = apArg1->spRequest;
-    CombatPathingGoalPolicyLocation_SetupGoal(&apArg1->m1d0, ((((t1)))));
+    CombatPathingGoalPolicyLocation_SetupGoal(&apArg1->m1d0, ((t1)));
     CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyDistract_Setup(sub, apArg1);
     return apArg1;
 }
@@ -8130,7 +8090,7 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyDistract_CombatPathingSea
     sub->NodeMap_pTerminator = BSTScatterTableKernel_deadbeef_BSTTuple_uchar;
     sub->NodeMap_pTable = 0;
     apArg1->m0 = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyDistract_CombatPathingSearchPolicyDistract;
-    unsigned char result2 = ((apArg1->spRequest))->SetupSearch(apArg1);
+    unsigned char result2 = (apArg1->spRequest)->SetupSearch(apArg1);
     if (result2 == 0)
     {
         (&apArg1->eState)[0] = 2;
@@ -8797,7 +8757,7 @@ uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement(CombatPath
     CombatPathingRequest* value61 = arg2->spRequest.pPtr;
     self->spRequest.pPtr = value61;
     CombatPathingRequest* value151 = arg2->spRequest.pPtr;
-    if (!(value151 == 0)) {
+    if (value151 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value151)->value);
     }
     CombatNavmeshSearch* value271 = arg2->GoalData.pSearch;
@@ -8815,7 +8775,7 @@ uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement(CombatPath
     layout::CombatFlankingSearchData* value691 = arg2->GoalData.spSearchData.m_pObject;
     self->GoalData.spSearchData.m_pObject = value691;
     layout::CombatFlankingSearchData* value771 = arg2->GoalData.spSearchData.m_pObject;
-    if (!(value771 == 0)) {
+    if (value771 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value771)->value);
     }
     self->GoalData.spSearchData.m_pObject = value771;
@@ -8839,8 +8799,6 @@ void CombatPathingSearchPolicyFlank_ctor(uint64_t, uint64_t);
 uint64_t * CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_2(CombatPathRequestGeneric* self,layout::CombatPathingGoalPolicyDistract* arGoalPolicy,uint64_t arSearchPolicy)
 
 {
-  layout::CombatFlankingSearchData* value1;
-
   self->spRequest.pPtr = nullptr;
   self->GoalData.pSearch = arGoalPolicy->pSearch;
   self->GoalData.Goal.pNavMesh = arGoalPolicy->Goal.pNavMesh;
@@ -8849,7 +8807,7 @@ uint64_t * CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_2(Combat
   *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.y);
   *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.z);
   self->GoalData.spSearchData.m_pObject = arGoalPolicy->spSearchData.m_pObject;
-  value1 = arGoalPolicy->spSearchData.m_pObject;
+  layout::CombatFlankingSearchData* value1 = arGoalPolicy->spSearchData.m_pObject;
   if (value1 != 0) {
         _InterlockedIncrement((long *)((int *)(&value1->m_uiRefCount)));
   }
@@ -8880,7 +8838,7 @@ uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(CombatPa
     CombatPathingRequest* value61 = arg2->spRequest.pPtr;
     self->spRequest.pPtr = value61;
     CombatPathingRequest* value151 = arg2->spRequest.pPtr;
-    if (!(value151 == 0)) {
+    if (value151 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value151)->value);
     }
     CombatNavmeshSearch* value271 = arg2->GoalData.pSearch;
@@ -8898,14 +8856,14 @@ uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(CombatPa
     CombatTargetLocationSearch* value691 = arg2->GoalData.spTargetLocationSearch.m_pObject;
     self->GoalData.spTargetLocationSearch.m_pObject = value691;
     CombatTargetLocationSearch* value771 = arg2->GoalData.spTargetLocationSearch.m_pObject;
-    if (!(value771 == 0)) {
+    if (value771 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value771)->value);
     }
     self->GoalData.spTargetLocationSearch.m_pObject = value771;
     layout::CombatFlankingSearchData* value941 = arg2->GoalData.spSearchData.m_pObject;
     self->GoalData.spSearchData.m_pObject = value941;
     layout::CombatFlankingSearchData* value1021 = arg2->GoalData.spSearchData.m_pObject;
-    if (!(value1021 == 0)) {
+    if (value1021 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1021)->value);
     }
     self->GoalData.spSearchData.m_pObject = value1021;
@@ -8948,14 +8906,14 @@ uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_4(CombatPa
     CombatTargetLocationSearch* value571 = arGoalPolicy->spTargetLocationSearch.m_pObject;
     self->GoalData.spTargetLocationSearch.m_pObject = value571;
     CombatTargetLocationSearch* value651 = arGoalPolicy->spTargetLocationSearch.m_pObject;
-    if (!(value651 == 0)) {
+    if (value651 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value651)->value);
     }
     self->GoalData.spTargetLocationSearch.m_pObject = value651;
     layout::CombatFlankingSearchData* value821 = arGoalPolicy->spSearchData.m_pObject;
     self->GoalData.spSearchData.m_pObject = value821;
     layout::CombatFlankingSearchData* value901 = arGoalPolicy->spSearchData.m_pObject;
-    if (!(value901 == 0)) {
+    if (value901 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value901)->value);
     }
     self->GoalData.spSearchData.m_pObject = value901;
@@ -11800,8 +11758,6 @@ void CombatPathingSearchPolicyFlank_ctor(uint64_t, uint64_t);
 uint64_t * CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement(layout::CombatPathingRequestGeneric_CombatPathingGoalPolicyDistract* self,layout::CombatPathingGoalPolicyDistract* arGoalPolicy,uint64_t arSearchPolicy)
 
 {
-  layout::CombatFlankingSearchData* value1;
-
   CombatPathingRequest_ctor();
   *reinterpret_cast<uint64_t*>(self) = (uint64_t)CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyDistract;
   self->GoalData.pSearch = arGoalPolicy->pSearch;
@@ -11811,7 +11767,7 @@ uint64_t * CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement(layou
   *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.y);
   *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.z);
   self->GoalData.spSearchData.m_pObject = arGoalPolicy->spSearchData.m_pObject;
-  value1 = arGoalPolicy->spSearchData.m_pObject;
+  layout::CombatFlankingSearchData* value1 = arGoalPolicy->spSearchData.m_pObject;
   if (value1 != 0) {
         _InterlockedIncrement((long *)((int *)(&value1->m_uiRefCount)));
   }
@@ -11957,14 +11913,14 @@ uint64_t CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(Comba
     CombatTargetLocationSearch* value981 = arGoalPolicy->spTargetLocationSearch.m_pObject;
     self->GoalData.spTargetLocationSearch.m_pObject = value981;
     CombatTargetLocationSearch* value1091 = arGoalPolicy->spTargetLocationSearch.m_pObject;
-    if (!(value1091 == 0)) {
+    if (value1091 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1091)->value);
     }
     self->GoalData.spTargetLocationSearch.m_pObject = value1091;
     layout::CombatFlankingSearchData* value1291 = arGoalPolicy->spSearchData.m_pObject;
     self->GoalData.spSearchData.m_pObject = value1291;
     layout::CombatFlankingSearchData* value1401 = arGoalPolicy->spSearchData.m_pObject;
-    if (!(value1401 == 0)) {
+    if (value1401 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1401)->value);
     }
     self->GoalData.spSearchData.m_pObject = value1401;
@@ -13119,9 +13075,9 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestG
         CombatPath_Fail();
     }
     const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0xd0);
-    if (!(value341 == 0)) {
+    if (value341 != 0) {
         const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
-        if (!(atomicValue461 != 0)) {
+        if (atomicValue461 == 0) {
             const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value341);
             delete reinterpret_cast<CombatPathingRequest*>(value341);
         }
@@ -13216,9 +13172,9 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_
         CombatPath_Fail();
     }
     const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x98);
-    if (!(value341 == 0)) {
+    if (value341 != 0) {
         const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
-        if (!(atomicValue461 != 0)) {
+        if (atomicValue461 == 0) {
             const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value341);
             delete reinterpret_cast<CombatPathingRequest*>(value341);
         }

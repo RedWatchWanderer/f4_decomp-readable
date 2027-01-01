@@ -87,7 +87,6 @@ void HUDAmmoCountModel_UpdateAmmoCount();
 void HUDAmmoCountModel_UpdateHUDModel(void)
 {
     HUDAmmoCountModel_UpdateAmmoCount();
-    return;
 }
 
 // @f4 0x140a19ee0  game/ai/AIProcess.h:1380

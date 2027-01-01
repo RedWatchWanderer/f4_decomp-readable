@@ -113,7 +113,6 @@ void REFREventCallbacks_IEventCallback_Save();
 void TerminalRunResultsCallback_Save(void)
 {
     REFREventCallbacks_IEventCallback_Save();
-    return;
 }
 
 // @f4 0x140bd31f0  bscore/bsstring.h:717

@@ -1272,8 +1272,7 @@ void* Actor_RemoveFleeTarget(void*, void*);
 
 bool FinishFrenzyFunctor_operator_call(Object* apArg1, void* apArg2)
 {
-    void* tmp;
-    tmp = 0;
+    void* tmp = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(apArg2, &tmp);
     void* value8 = tmp;
     if (tmp != 0)

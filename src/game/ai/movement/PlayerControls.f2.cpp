@@ -2439,14 +2439,12 @@ extern void PlayerCharacter_ToggleControllerSprint(uint64_t);
 
 void SprintHandler_HandleEvent(uint64_t self,int64_t apEvent)
 {
-  char value1;
-
   if ((((fields::ButtonEvent *)apEvent)->fValue == 0.0) || (((fields::ButtonEvent *)apEvent)->fHeldDownSecs != 0.0)) {
     *(uint32_t *)&((fields::ButtonEvent *)apEvent)->eHandled = 2;
     return;
   }
   Actor_StopSneaking((uint64_t)(pPlayer));
-  value1 = Actor_GetWantSprinting((uint64_t)(pPlayer));
+  char value1 = Actor_GetWantSprinting((uint64_t)(pPlayer));
   if (value1 == '\0') {
     value1 = Actor_GetMobilityCrippled((uint64_t)(pPlayer));
     if (value1 != '\0') goto finish;
@@ -2454,7 +2452,6 @@ void SprintHandler_HandleEvent(uint64_t self,int64_t apEvent)
   PlayerCharacter_ToggleControllerSprint((uint64_t)(pPlayer));
 finish:
   *(uint32_t *)&((fields::ButtonEvent *)apEvent)->eHandled = 2;
-  return;
 }
 
 // @f4 0x140f4a270  game/ai/movement/PlayerControls.cpp:2240
@@ -2634,7 +2631,7 @@ struct ToggleRunHandler { char pad00[0x10]; PlayerControlsData* rData; };   // t
 void ToggleRunHandler_HandleEvent(ToggleRunHandler* self, layout::ButtonEvent* apEvent)
 {
     const float value31 = apEvent->fValue;
-    if (!(_mm_cvtss_f32(_mm_setzero_ps()) != value31)) {
+    if (_mm_cvtss_f32(_mm_setzero_ps()) == value31) {
         const float value91 = apEvent->fHeldDownSecs;
         if (!(_mm_cvtss_f32(_mm_setzero_ps()) > value91)) {
             PlayerControlsData* value151 = self->rData;

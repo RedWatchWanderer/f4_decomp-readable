@@ -107,7 +107,6 @@ void CombatBehaviorResource_dtor(uint64_t *self)
   BSFixedString_dtor((uint64_t)(self + 3));
   *self = (uint64_t)NiRefObject_vftable;
   _InterlockedDecrement((long *)(&NiRefObject_ms_uiObjects));
-  return;
 }
 }   // namespace ns_CombatBehaviorResource_dtor
 
@@ -1407,15 +1406,13 @@ extern bool CombatBehaviorResource_ResetResource(uint64_t, uint64_t);
 
 void CombatBehaviorResetResource_Enter(layout::CombatBehaviorResetResource* self)
 {
-  char resetResource;
   uint32_t *value1;
 
-  resetResource = (char)CombatBehaviorResource_ResetResource((uint64_t)(self->spResource.m_pObject), (uint64_t)(*(int64_t *)&CombatBehaviorController_pCurrentThread));
+  char resetResource = (char)CombatBehaviorResource_ResetResource((uint64_t)(self->spResource.m_pObject), (uint64_t)(*(int64_t *)&CombatBehaviorController_pCurrentThread));
   if (resetResource == '\0') {
     value1 = (uint32_t *)(*(int64_t *)&CombatBehaviorController_pCurrentThread + 0x150);
-    *value1 = *value1 | 1;
+    *value1 |= 1;
   }
-  return;
 }
 }   // namespace ns_CombatBehaviorResetResource_Enter
 

@@ -247,18 +247,15 @@ void PipboyQuestMenu_PopulateObjectivesData(PipboyQuestMenu* apThis, Object2* ar
     uint32_t questFlags = arSelectedQuest->Type & 0x8f;
     if ((uint32_t)(questFlags - 8) <= 3)
     {
-        uint32_t equestType;
-        uint32_t tempData2;
-        uint32_t tempData3;
         Locals loc;
 
         loc.tempValue = 0;
         loc.tempFlags = 0;
-        equestType = QTYPE_NONE;
+        uint32_t equestType = QTYPE_NONE;
         Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->pObjectInterface, arSelectedQuest->mValue, "formID", &loc.tempValue, (unsigned char)(questFlags == 0xau));
-        tempData2 = (uint32_t)loc.tempData;
+        uint32_t tempData2 = (uint32_t)loc.tempData;
         Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->pObjectInterface, arSelectedQuest->mValue, "instance", &loc.tempValue, (unsigned char)((arSelectedQuest->Type & 0x8f) == 0xau));
-        tempData3 = (uint32_t)loc.tempData;
+        uint32_t tempData3 = (uint32_t)loc.tempData;
         Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->pObjectInterface, arSelectedQuest->mValue, "type", &loc.tempValue, (unsigned char)((arSelectedQuest->Type & 0x8f) == 0xau));
         equestType = (uint32_t)loc.tempData;
         loc.objectiveData = arObjectiveArray->pObjectInterface->pMovieRoot;

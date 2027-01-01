@@ -757,7 +757,7 @@ uint8_t CombatManager_QCombatMusicStarted(CombatManager* self)
 {
     const float value1 = -FLT_MAX;
     const float value81 = self->fCombatMusicStartedTimeStamp.fTimeStamp;
-    if (!(value1 == value81)) {
+    if (value1 != value81) {
         return 1;
     } else {
         return 0;

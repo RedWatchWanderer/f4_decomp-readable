@@ -140,7 +140,7 @@ void* MovementHandlerAgentStairsHelper_GetAgentType()
 {
     if ((S2_MovementHandlerAgentStairsHelper & 1) == 0)
     {
-        S2_MovementHandlerAgentStairsHelper = S2_MovementHandlerAgentStairsHelper | 1;
+        S2_MovementHandlerAgentStairsHelper |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentStairsHelper, "Stairs Helper");
         atexit_atonexit(atexit_MovementHandlerAgentStairsHelper_QClassAgentType_typeString);
     }
@@ -160,7 +160,7 @@ void* MovementHandlerAgentStairsHelper_QClassAgentType()
 {
     if ((S2_MovementHandlerAgentStairsHelper & 1) == 0)
     {
-        S2_MovementHandlerAgentStairsHelper = S2_MovementHandlerAgentStairsHelper | 1;
+        S2_MovementHandlerAgentStairsHelper |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentStairsHelper, "Stairs Helper");
         atexit_atonexit(atexit_MovementHandlerAgentStairsHelper_QClassAgentType_typeString);
     }

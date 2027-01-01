@@ -513,7 +513,6 @@ void TelekinesisEffect_RemoveSpring();
 void TelekinesisEffect_Finish(void)
 {
     TelekinesisEffect_RemoveSpring();
-    return;
 }
 }   // namespace ns_TelekinesisEffect_Finish
 

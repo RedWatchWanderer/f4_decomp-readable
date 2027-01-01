@@ -698,43 +698,24 @@ namespace ns_HUDAmmoCounter_lambda_ffbf4f07_operator_call {
 uint64_t BSTCachedCalculation_lambda_31be82fb_operator_call(uint64_t);
 
 uint64_t HUDAmmoCounter_lambda_ffbf4f07_operator_call(uint64_t *self)
-
 {
-
-  uint64_t *destination1;
-
   uint64_t *value2;
-
   uint64_t value3;
-
-  destination1 = (uint64_t *)*self;
+  uint64_t *destination1 = (uint64_t *)*self;
 
   if ((char)destination1[1] == '\0') {
-
     value2 = (uint64_t *)BSTCachedCalculation_lambda_31be82fb_operator_call((uint64_t)(destination1[2]));
-
     value3 = *value2 & 0xffffffff;
-
     *destination1 = *value2;
-
     if ((char)destination1[1] == '\0') {
-
       *(uint8_t *)(destination1 + 1) = 1;
-
       return value3;
-
     }
-
   }
-
   else {
-
     value3 = (uint64_t)(uint32_t)*destination1;
-
   }
-
   return value3;
-
 }
 }   // namespace ns_HUDAmmoCounter_lambda_ffbf4f07_operator_call
 
@@ -1017,16 +998,11 @@ struct OutputRecord {
 
 uint32_t * HUDAmmoCounter_lambda_4010ab3c_operator_call(int64_t *argument1,uint32_t *argument2)
 {
-  OutputRecord *out;
-  uint32_t *value1;
-  int64_t value2;
-  uint8_t *foundSlot;
-
-  value2 = *argument1;
-  value1 = (uint32_t *)(value2 + 0x224);
+  int64_t value2 = *argument1;
+  uint32_t *value1 = (uint32_t *)(value2 + 0x224);
   SpinLockGuard guard((BSSpinLock *)(value1));
-  out = (OutputRecord *)argument2;
-  foundSlot = &out->found;
+  OutputRecord *out = (OutputRecord *)argument2;
+  uint8_t *foundSlot = &out->found;
   *foundSlot = 0;
   if (*(char *)(value2 + 0x21c) != '\0') {
     out->value = *(uint32_t *)(value2 + 0x218);

@@ -301,7 +301,6 @@ void CombatState_dtor(layout::CombatState* self)
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_CombatState_dtor
 
@@ -1641,7 +1640,7 @@ bool CombatState::CheckShouldFlee()
                     fconfidence = (float)cCurrentConfidence;
                     if ((cCurrentConfidence & 0xfb) != 0)
                     {
-                        fconfidence = fconfidence + fConfidenceModifier;
+                        fconfidence += fConfidenceModifier;
                     }
                     fconfidenceLevel = TESAIForm_GetConfidenceLevel_float(fconfidence);
                     bresult = (fconfidenceLevel > fThreatRatio);
@@ -1906,7 +1905,7 @@ extern unsigned char BGSWorldLocation_INVALID[];
 uint64_t CombatState_GetUnreachableTargetLocation()
 {
     const uint64_t punreachableTarget = CombatState_GetUnreachableTarget();
-    if (!(punreachableTarget == 0)) {
+    if (punreachableTarget != 0) {
         return (punreachableTarget + 8);
     }
     return reinterpret_cast<uintptr_t>(BGSWorldLocation_INVALID);

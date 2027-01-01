@@ -1842,14 +1842,13 @@ void BSTValueEventSource_ExplosiveIndicatorResultEvent_BroadcastEvent(__int64 ob
         char item17;
         int item18;
     } locals;
-    __int64 ptr;
     __int64 value;
     __int64 value2;
     __int64 value3;
     __int64 value4;
     __int64 value5;
     unsigned int value6;
-    ptr = obj + 40;
+    __int64 ptr = obj + 40;
     BSSpinLock_Lock(ptr, 0);
     if (*(unsigned char*)(obj + 0x20) != 0) {
         value = obj + 8;
@@ -1890,7 +1889,7 @@ void BSTValueEventSource_ExplosiveIndicatorResultEvent_BroadcastEvent(__int64 ob
     done:
     if (ptr != 0) {
         value6 = *(int*)(ptr + 4);
-        if (value6 + -1 == 0) {
+        if (value6 - 1 == 0) {
             *(int*)ptr = 0;
             _mm_mfence();
             _InterlockedCompareExchange((long*)(ptr + 4), (long)0, (long)(int)value6);

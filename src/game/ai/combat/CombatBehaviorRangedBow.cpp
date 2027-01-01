@@ -2324,7 +2324,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBowAttack_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBowAttack & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBowAttack = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBowAttack | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBowAttack |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBowAttack, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBowAttack);
     }
@@ -2379,7 +2379,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBowAttack_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBowAttack & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBowAttack = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBowAttack | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBowAttack |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBowAttack, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBowAttack);
     }

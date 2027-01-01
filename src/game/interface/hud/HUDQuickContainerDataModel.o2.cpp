@@ -854,7 +854,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_128_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_128_Deallocate
 
@@ -3650,7 +3649,7 @@ void* UserEvents_QQCOpenTransferMenu()
 {
     if ((UserEvents_QQCOpenTransferMenu_local_static_guard & 1) == 0)
     {
-        UserEvents_QQCOpenTransferMenu_local_static_guard = UserEvents_QQCOpenTransferMenu_local_static_guard | 1;
+        UserEvents_QQCOpenTransferMenu_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQCOpenTransferMenu_QCOpenTransferMenuStr, "QCOpenTransferMenu");
         atexit_atonexit(atexit_UserEvents_QQCOpenTransferMenu_QCOpenTransferMenuStr);
     }
@@ -3670,7 +3669,7 @@ void* UserEvents_QQCTakeItem()
 {
     if ((UserEvents_QQCTakeItem_local_static_guard & 1) == 0)
     {
-        UserEvents_QQCTakeItem_local_static_guard = UserEvents_QQCTakeItem_local_static_guard | 1;
+        UserEvents_QQCTakeItem_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQCTakeItem_QCTakeItemStr, "QCTakeItem");
         atexit_atonexit(atexit_UserEvents_QQCTakeItem_QCTakeItemStr);
     }
@@ -3690,7 +3689,7 @@ void* UserEvents_QQuickContainerDown()
 {
     if ((UserEvents_QQuickContainerDown_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickContainerDown_local_static_guard = UserEvents_QQuickContainerDown_local_static_guard | 1;
+        UserEvents_QQuickContainerDown_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickContainerDown_QuickContainerDownStr, "QuickContainerDown");
         atexit_atonexit(atexit_UserEvents_QQuickContainerDown_QuickContainerDownStr);
     }
@@ -3710,7 +3709,7 @@ void* UserEvents_QQuickContainerPerk()
 {
     if ((UserEvents_QQuickContainerPerk_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickContainerPerk_local_static_guard = UserEvents_QQuickContainerPerk_local_static_guard | 1;
+        UserEvents_QQuickContainerPerk_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickContainerPerk_QuickContainerPerkStr, "QuickContainerPerk");
         atexit_atonexit(atexit_UserEvents_QQuickContainerPerk_QuickContainerPerkStr);
     }
@@ -3730,7 +3729,7 @@ void* UserEvents_QQuickContainerUp()
 {
     if ((UserEvents_QQuickContainerUp_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickContainerUp_local_static_guard = UserEvents_QQuickContainerUp_local_static_guard | 1;
+        UserEvents_QQuickContainerUp_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickContainerUp_QuickContainerUpStr, "QuickContainerUp");
         atexit_atonexit(atexit_UserEvents_QQuickContainerUp_QuickContainerUpStr);
     }

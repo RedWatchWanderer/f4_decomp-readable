@@ -2319,9 +2319,7 @@ extern uint8_t CombatProjectileAimController_CalculateFireLocationOffset(uint64_
 
 uint8_t CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex(uint64_t apActor, uint64_t aEquipIndex, uint64_t arStance, NiPoint3* arActorLocation, uint64_t arActorRotation, uint64_t arAimAngles, NiPoint3* arFireLocation)
 {
-  uint32_t calculateFireLocationOffset;
-
-  calculateFireLocationOffset = CombatProjectileAimController_CalculateFireLocationOffset(apActor, aEquipIndex, arStance, arAimAngles, (uint64_t)arFireLocation);
+  uint32_t calculateFireLocationOffset = CombatProjectileAimController_CalculateFireLocationOffset(apActor, aEquipIndex, arStance, arAimAngles, (uint64_t)arFireLocation);
   ActorUtils_ApplyActorRotation(arActorRotation, (uint64_t)arFireLocation);
   *arFireLocation += *arActorLocation;
   return calculateFireLocationOffset;
@@ -5068,8 +5066,6 @@ void BSFixedString_ctor_2(uint64_t, uint64_t);
 uint64_t * CombatProjectileAimController_ctor_CombatAimController(uint64_t *self,int64_t argument2)
 
 {
-  int64_t value1;
-
   *(uint32_t *)(self + 1) = 0;
   *self = (uint64_t)NiRefObject_vftable;
   _InterlockedIncrement((long *)(&NiRefObject_ms_uiObjects));
@@ -5113,7 +5109,7 @@ uint64_t * CombatProjectileAimController_ctor_CombatAimController(uint64_t *self
   *(uint64_t *)((int64_t)self + 0xac) = *(uint64_t *)(argument2 + 0xac);
   *(uint32_t *)&((fields::CombatProjectileAimController *)self)->fAimVariance = *(uint32_t *)(argument2 + 0xb4);
   self[0x17] = *(uint64_t *)(argument2 + 0xb8);
-  value1 = *(int64_t *)(argument2 + 0xb8);
+  int64_t value1 = *(int64_t *)(argument2 + 0xb8);
   if (value1 != 0) {
         _InterlockedIncrement((long *)((int *)(value1 + 8)));
   }

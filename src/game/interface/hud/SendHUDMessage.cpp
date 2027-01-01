@@ -667,10 +667,10 @@ extern float HUDMarkerData_fMarkerFullAlphaDistanceSqr;
 void HUDMenuUtils_InitializeMarkerDistances()
 {
     int a = iMapMarkerFadeStartDistance_uValue_str;
-    a = a * a;
+    a *= a;
     HUDMarkerData_fMarkerRevealDistSqr = (float)a;
     int b = iMapMarkerFullAlphaDistance_uValue_str;
-    b = b * b;
+    b *= b;
     HUDMarkerData_fMarkerFullAlphaDistanceSqr = (float)b;
 }
 }   // namespace ns_HUDMenuUtils_InitializeMarkerDistances

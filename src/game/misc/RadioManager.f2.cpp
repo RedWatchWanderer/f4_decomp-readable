@@ -622,10 +622,9 @@ extern float fRadioMinSignalLevel_uValue_str;
 
 float CalcSignalLevel(float x, float aInnerRad, float aOuterRad)
 {
-    float f;
     float result;
     float f2;
-    f = (x - aOuterRad) / (aInnerRad - aOuterRad);
+    float f = (x - aOuterRad) / (aInnerRad - aOuterRad);
     if (!(f <= (float)0)) {
         result = 1.0f;
         if (f < result) goto done;

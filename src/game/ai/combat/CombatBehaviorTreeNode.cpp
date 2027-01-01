@@ -597,8 +597,7 @@ void CombatBehaviorTreeRootNode_Enter(const CombatBehaviorTreeRootNode* apArg1, 
     int value = apThread->Stack_uiSize + 8;
     void* __restrict value2 = apThread->pPreviousNode;
     CombatBehaviorStack_CheckBuffer(apThread, 8 + (&apThread->Stack_uiSize)[0]);
-    int value3;
-    value3 = (&apThread->Stack_uiSize)[0];
+    int value3 = (&apThread->Stack_uiSize)[0];
     apThread->Stack_uiSize = value;
     Object2* __restrict sub = (Object2*)((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)value3));
     sub->m0 = value2;
@@ -632,7 +631,6 @@ void CombatBehaviorTreeRootNode_Abort(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->Update();
-    return;
 }
 
 // @f4 0x1410cbde0  game/ai/combat/CombatBehaviorTreeNode.cpp:146
@@ -799,7 +797,7 @@ void* CombatBehaviorTreeLinkNode_GetType()
 {
     if ((CombatBehaviorTreeLinkNode_GetClassType_local_static_guard & 1) == 0)
     {
-        CombatBehaviorTreeLinkNode_GetClassType_local_static_guard = CombatBehaviorTreeLinkNode_GetClassType_local_static_guard | 1;
+        CombatBehaviorTreeLinkNode_GetClassType_local_static_guard |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeLinkNode_GetClassType_type, "CombatBehaviorTreeLinkNode");
         atexit_atonexit(atexit_CombatBehaviorTreeLinkNode_GetClassType_type);
     }
@@ -988,7 +986,7 @@ void* CombatBehaviorTreeLinkNode_GetClassType()
 {
     if ((CombatBehaviorTreeLinkNode_GetClassType_local_static_guard & 1) == 0)
     {
-        CombatBehaviorTreeLinkNode_GetClassType_local_static_guard = CombatBehaviorTreeLinkNode_GetClassType_local_static_guard | 1;
+        CombatBehaviorTreeLinkNode_GetClassType_local_static_guard |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeLinkNode_GetClassType_type, "CombatBehaviorTreeLinkNode");
         atexit_atonexit(atexit_CombatBehaviorTreeLinkNode_GetClassType_type);
     }
@@ -1007,7 +1005,7 @@ void* CombatBehaviorTreeRootNode_GetClassType()
 {
     if ((CombatBehaviorTreeRootNode_GetClassType_local_static_guard & 1) == 0)
     {
-        CombatBehaviorTreeRootNode_GetClassType_local_static_guard = CombatBehaviorTreeRootNode_GetClassType_local_static_guard | 1;
+        CombatBehaviorTreeRootNode_GetClassType_local_static_guard |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeRootNode_GetClassType_type, "CombatBehaviorTreeRootNode");
         atexit_atonexit(atexit_CombatBehaviorTreeRootNode_GetClassType_type);
     }

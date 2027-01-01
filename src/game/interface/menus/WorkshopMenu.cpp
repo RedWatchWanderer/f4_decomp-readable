@@ -124,7 +124,6 @@ void Workshop_RequestExitWorkshop();
 void WorkshopMenu_CloseWorkshop(void)
 {
     Workshop_RequestExitWorkshop();
-    return;
 }
 
 // @f4 0x140befe40  game/interface/menus/WorkshopMenu.cpp:989
@@ -2968,9 +2967,8 @@ uint64_t WorkshopMenu_lambda_6041d409_operator_call(uint64_t *self,void *apForm)
   uint16_t u1;
   {
   int64_t l2;
-  char c3;
 
-  c3 = (char)((**(code_t **)(*(int64_t *)((int64_t)apForm + 0x70) + 8)) ((int64_t)apForm + 0x70,**(uint64_t **)*self,0));
+  char c3 = (char)((**(code_t **)(*(int64_t *)((int64_t)apForm + 0x70) + 8)) ((int64_t)apForm + 0x70,**(uint64_t **)*self,0));
   if ((c3 & c3) != '\0') {
     u1 = *(uint16_t *)self[4];
     *(uint16_t *)self[4] = u1 + 1;
@@ -3110,9 +3108,8 @@ uint64_t WorkshopMenu_lambda_0ff4a838_operator_call(uint64_t *self,void *apForm)
   uint16_t u1;
   {
   int64_t l2;
-  char c3;
 
-  c3 = (char)((**(code_t **)(*(int64_t *)((int64_t)apForm + 0x70) + 8)) ((int64_t)apForm + 0x70,**(uint64_t **)*self,0));
+  char c3 = (char)((**(code_t **)(*(int64_t *)((int64_t)apForm + 0x70) + 8)) ((int64_t)apForm + 0x70,**(uint64_t **)*self,0));
   if ((c3 & c3) != '\0') {
     u1 = *(uint16_t *)self[4];
     *(uint16_t *)self[4] = u1 + 1;
@@ -8000,7 +7997,7 @@ void* UserEvents_QAlternateControlsKey()
 {
     if ((UserEvents_QAlternateControlsKey_local_static_guard & 1) == 0)
     {
-        UserEvents_QAlternateControlsKey_local_static_guard = UserEvents_QAlternateControlsKey_local_static_guard | 1;
+        UserEvents_QAlternateControlsKey_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QAlternateControlsKey_AlternateControlsKeyStr, "AlternateControlsKey");
         atexit_atonexit(atexit_UserEvents_QAlternateControlsKey_AlternateControlsKeyStr);
     }
@@ -8020,7 +8017,7 @@ void* UserEvents_QCloseMenu()
 {
     if ((UserEvents_QCloseMenu_local_static_guard & 1) == 0)
     {
-        UserEvents_QCloseMenu_local_static_guard = UserEvents_QCloseMenu_local_static_guard | 1;
+        UserEvents_QCloseMenu_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QCloseMenu_CloseMenuStr, "CloseMenu");
         atexit_atonexit(atexit_UserEvents_QCloseMenu_CloseMenuStr);
     }

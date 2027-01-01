@@ -375,12 +375,11 @@ void PipboyQuestData_PopulateObjectivesData(uint64_t self,int aiQuestId,unsigned
 {
   bool value1;
   char validForJournal;
-  TESForm* formByNumericID;
   int64_t *value4;
   int64_t *value5;
   int64_t objInst[2];
 
-  formByNumericID = nullptr;
+  TESForm* formByNumericID = nullptr;
   if ((aiQuestId == 0) && (aiInstanceId == 0)) {
     value1 = true;
   }
@@ -395,14 +394,14 @@ void PipboyQuestData_PopulateObjectivesData(uint64_t self,int aiQuestId,unsigned
     }
   }
   if (*(int *)(pPlayer + 0x7e8) == 0) {
-    value5 = (int64_t *)0x0;
+    value5 = nullptr;
   }
   else {
     value5 = *(int64_t **)(pPlayer + 0x7d8);
   }
   while( true ) {
     if (*(uint32_t *)(pPlayer + 0x7e8) == 0) {
-      value4 = (int64_t *)0x0;
+      value4 = nullptr;
     }
     else {
       value4 = (int64_t *)
@@ -414,13 +413,12 @@ void PipboyQuestData_PopulateObjectivesData(uint64_t self,int aiQuestId,unsigned
     objInst[1] = value5[1];
     validForJournal = (char)QuestMenuUtils_IsValidForJournal((uint64_t)(objInst));
     if ((validForJournal != '\0') &&
-       (((*(int64_t *)(objInst[0] + 8) == reinterpret_cast<int64_t>(formByNumericID) && ((int)objInst[1] == aiInstanceId)) ||
-        ((value1 && (*(char *)(*(int64_t *)(objInst[0] + 8) + 0xf7) == '\x06')))))) {
+       ((*(int64_t *)(objInst[0] + 8) == reinterpret_cast<int64_t>(formByNumericID) && ((int)objInst[1] == aiInstanceId)) ||
+        (value1 && (*(char *)(*(int64_t *)(objInst[0] + 8) + 0xf7) == '\x06')))) {
       PipboyQuestData_AddObjectiveToQuest((uint64_t)(self), (uint64_t)(objInst), (uint64_t)(apObjectiveArray));
     }
-    value5 = value5 + 2;
+    value5 += 2;
   }
-  return;
 }
 }   // namespace ns_PipboyQuestData_PopulateObjectivesData
 
@@ -2480,7 +2478,6 @@ void PipboyValue_SetDirty();
 void PipboyPrimitiveValue_BSFixedString_OnValueChanged(void)
 {
     PipboyValue_SetDirty();
-    return;
 }
 
 // @f4 0x140c3a560  bscore/BSTObjectArena.h:66
@@ -2706,11 +2703,10 @@ uint64_t BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(ui
 uint64_t BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective(layout::BSTScatterTableBase_BSTTuple_TESQuest_BSTArray_BGSInstancedQuestObjective* self, uint64_t aKey, uint64_t aValue)
 {
     uint32_t outputValue1;
-    uint64_t outputValue2;
     BSCRC32_GenerateCRC(reinterpret_cast<uintptr_t>(&outputValue1), aKey, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10), 0);
     const uint32_t value2 = outputValue1;
     layout::BSTScatterTableEntry_BSTTuple_TESQuest* value3 = self->pTable;
-    outputValue2 = aValue;
+    uint64_t outputValue2 = aValue;
     const uint64_t callResult2 = BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(reinterpret_cast<uint64_t>(self), value3, value2, aKey, reinterpret_cast<uintptr_t>(&outputValue2));
     return callResult2;
 }

@@ -1798,9 +1798,7 @@ uint64_t ReceiverData_ActivelyReceives(uint64_t, uint64_t);
 bool RadioManager_lambda_5d8f05d7_operator_call(lambda_5d8f05d7* self,uint64_t argument2,uint64_t apRcvrData)
 
 {
-  char activelyReceives;
-
-  activelyReceives = (char)(ReceiverData_ActivelyReceives((uint64_t)(apRcvrData),(uint64_t)(*(uint64_t *)self->ptransData)));
+  char activelyReceives = (char)(ReceiverData_ActivelyReceives((uint64_t)(apRcvrData),(uint64_t)(*(uint64_t *)self->ptransData)));
   if (activelyReceives != '\0') {
     *(uint64_t *)self->pretval = apRcvrData;
   }
@@ -2818,9 +2816,8 @@ uint32_t TrySyncPlayback(char* arNewRcvr)
         void* f8;
     };
     Local20 out1;
-    bool bsynced;
     out1.f0 = arNewRcvr;
-    bsynced = false;
+    bool bsynced = false;
     out1.f8 = &bsynced;
     BSTScatterTableBase_ForEachImpl_lambda_8f3db67f(TransmitterMap_at_8, &out1);
     uint8_t value2 = bsynced;
@@ -2960,9 +2957,8 @@ void RadioManager_lambda_a048067f_operator_call(uint32_t, uint32_t*, void*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void RadioManager_lambda_a048067f_helper_func_cdecl(layout::BSPointerHandle_TESObjectREFR* ahTransRef, void* apTransData)
 {
-    uint32_t out1;
     uint32_t value1 = ahTransRef->iBits;
-    out1 = value1;
+    uint32_t out1 = value1;
     RadioManager_lambda_a048067f_operator_call(0, &out1, apTransData);
 }
 }   // namespace ns_RadioManager_lambda_a048067f_helper_func_cdecl
@@ -3915,9 +3911,8 @@ void RadioManager_lambda_298336ac_operator_call(uint32_t, uint32_t*, void*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void RadioManager_lambda_298336ac_helper_func_cdecl(layout::BSPointerHandle_TESObjectREFR* ahTransRef, void* apTransData)
 {
-    uint32_t out1;
     uint32_t value1 = ahTransRef->iBits;
-    out1 = value1;
+    uint32_t out1 = value1;
     RadioManager_lambda_298336ac_operator_call(0, &out1, apTransData);
 }
 }   // namespace ns_RadioManager_lambda_298336ac_helper_func_cdecl
@@ -4227,14 +4222,13 @@ uint32_t RadioManager_lambda_140beac6_operator_call(lambda_140beac6* self, uint6
     uint8_t* a2_in = (uint8_t*)apChannel;
     uint64_t l28[4];
     uint8_t h8;
-    uint64_t t0;
     apChannel = (uint64_t)a2_in;
     *(uint64_t*)(l28) = reinterpret_cast<uint64_t>(self->ahTransRef);
     *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)(uint8_t*)&h8;
     h8 = (uint8_t)0x0;
     *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)(uint8_t*)&apChannel;
     BSTScatterTableBase_ConditionalRemoveImpl_SceneChannel((a2_in + 0x8), ((uint8_t*)l28));
-    t0 = apChannel;
+    uint64_t t0 = apChannel;
     if (*(uint32_t*)(t0 + 0xc) - *(uint32_t*)(t0 + 0x10) == 0) {
         *(uint8_t*)((uint8_t*)(uint8_t*)arbRemoveChannel) = (uint8_t)0x1;
         StaticObjectCache_SceneChannel_32_Release(SceneChannelCache, (uint8_t*)t0);
@@ -11253,10 +11247,9 @@ void RadioManager_lambda_11b8970e_operator_call(char*, uint32_t*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void BSTSetBase_SetForEachConstShimFunctor_lambda_11b8970e_operator_call(char* self, char* akKey)
 {
-    uint32_t out1;
     uint32_t value1 = *reinterpret_cast<uint32_t*>(akKey);
     char* value2 = *reinterpret_cast<char**>(self);
-    out1 = value1;
+    uint32_t out1 = value1;
     RadioManager_lambda_11b8970e_operator_call(value2, &out1);
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_11b8970e_operator_call
@@ -11352,10 +11345,9 @@ void RadioManager_lambda_689284be_operator_call(char*, uint32_t*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void BSTSetBase_SetForEachConstShimFunctor_lambda_689284be_operator_call(char* self, char* akKey)
 {
-    uint32_t out1;
     uint32_t value1 = *reinterpret_cast<uint32_t*>(akKey);
     char* value2 = *reinterpret_cast<char**>(self);
-    out1 = value1;
+    uint32_t out1 = value1;
     RadioManager_lambda_689284be_operator_call(value2, &out1);
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_689284be_operator_call
@@ -14162,7 +14154,7 @@ TableSlot* TakeFreeTableSlot(TableFreeList* list, TableSlot* apTable)
             if (presult != nullptr)
                 break;
         }
-        list->uiFree = list->uiFree - 1;
+        --list->uiFree;
     }
     return presult;
 }

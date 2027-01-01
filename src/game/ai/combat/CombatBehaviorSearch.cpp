@@ -1162,83 +1162,73 @@ void CombatBehaviorSearchTakeCover_LoadGame(uint8_t* self, uint8_t* apLoadGameBu
     uint8_t* v2;
     uint8_t* v3;
     uint8_t* v4;
-    uint8_t* combatObjectSaveLoadManager;
-    uint64_t t1;
-    uint8_t* combatObjectSaveLoadManager2;
-    uint64_t t4;
-    uint8_t* combatObjectSaveLoadManager3;
-    uint64_t t7;
-    uint8_t* combatObjectSaveLoadManager4;
-    uint64_t t10;
-    uint8_t* combatObjectSaveLoadManager5;
-    uint64_t t13;
-    combatObjectSaveLoadManager = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    t1 = *(uint64_t*)(self);
-    if ((t1 != (uint64_t)combatObjectSaveLoadManager)) {
-        if (((uint64_t)combatObjectSaveLoadManager != (uint64_t)0)) {
+    uint8_t* combatObjectSaveLoadManager = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    uint64_t t1 = *(uint64_t*)(self);
+    if (t1 != (uint64_t)combatObjectSaveLoadManager) {
+        if ((uint64_t)combatObjectSaveLoadManager != (uint64_t)0) {
             _InterlockedIncrement((long*)(combatObjectSaveLoadManager + 0x8));
             v0 = combatObjectSaveLoadManager;
         } else {
             v0 = 0;
         }
         *(uint64_t*)(self) = (uint64_t)v0;
-        if ((t1 != (uint64_t)0)) {
+        if (t1 != (uint64_t)0) {
             ((NiRefObject *)t1)->DecRefCount();
         }
     }
-    combatObjectSaveLoadManager2 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    t4 = *(uint64_t *)&((fields::CombatBehaviorSearchTakeCover *)self)->spCoverSearch_m_pObject;
-    if ((t4 != (uint64_t)combatObjectSaveLoadManager2)) {
-        if (((uint64_t)combatObjectSaveLoadManager2 != (uint64_t)0)) {
+    uint8_t* combatObjectSaveLoadManager2 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    uint64_t t4 = *(uint64_t *)&((fields::CombatBehaviorSearchTakeCover *)self)->spCoverSearch_m_pObject;
+    if (t4 != (uint64_t)combatObjectSaveLoadManager2) {
+        if ((uint64_t)combatObjectSaveLoadManager2 != (uint64_t)0) {
             _InterlockedIncrement((long*)(combatObjectSaveLoadManager2 + 0x8));
             v1 = combatObjectSaveLoadManager2;
         } else {
             v1 = 0;
         }
         *(uint64_t *)&((fields::CombatBehaviorSearchTakeCover *)self)->spCoverSearch_m_pObject = (uint64_t)v1;
-        if ((t4 != (uint64_t)0)) {
+        if (t4 != (uint64_t)0) {
             ((NiRefObject *)t4)->DecRefCount();
         }
     }
-    combatObjectSaveLoadManager3 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    t7 = *(uint64_t *)&((fields::CombatBehaviorSearchTakeCover *)self)->spCoverSearchResult_m_pObject;
-    if ((t7 != (uint64_t)combatObjectSaveLoadManager3)) {
-        if (((uint64_t)combatObjectSaveLoadManager3 != (uint64_t)0)) {
+    uint8_t* combatObjectSaveLoadManager3 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    uint64_t t7 = *(uint64_t *)&((fields::CombatBehaviorSearchTakeCover *)self)->spCoverSearchResult_m_pObject;
+    if (t7 != (uint64_t)combatObjectSaveLoadManager3) {
+        if ((uint64_t)combatObjectSaveLoadManager3 != (uint64_t)0) {
             _InterlockedIncrement((long*)(combatObjectSaveLoadManager3 + 0x8));
             v2 = combatObjectSaveLoadManager3;
         } else {
             v2 = 0;
         }
         *(uint64_t *)&((fields::CombatBehaviorSearchTakeCover *)self)->spCoverSearchResult_m_pObject = (uint64_t)v2;
-        if ((t7 != (uint64_t)0)) {
+        if (t7 != (uint64_t)0) {
             ((NiRefObject *)t7)->DecRefCount();
         }
     }
-    combatObjectSaveLoadManager4 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    t10 = *(uint64_t *)&((fields::CombatBehaviorSearchTakeCover *)self)->spCoverLocation_m_pObject;
-    if ((t10 != (uint64_t)combatObjectSaveLoadManager4)) {
-        if (((uint64_t)combatObjectSaveLoadManager4 != (uint64_t)0)) {
+    uint8_t* combatObjectSaveLoadManager4 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    uint64_t t10 = *(uint64_t *)&((fields::CombatBehaviorSearchTakeCover *)self)->spCoverLocation_m_pObject;
+    if (t10 != (uint64_t)combatObjectSaveLoadManager4) {
+        if ((uint64_t)combatObjectSaveLoadManager4 != (uint64_t)0) {
             _InterlockedIncrement((long*)(combatObjectSaveLoadManager4 + 0x8));
             v3 = combatObjectSaveLoadManager4;
         } else {
             v3 = 0;
         }
         *(uint64_t *)&((fields::CombatBehaviorSearchTakeCover *)self)->spCoverLocation_m_pObject = (uint64_t)v3;
-        if ((t10 != (uint64_t)0)) {
+        if (t10 != (uint64_t)0) {
             ((NiRefObject *)t10)->DecRefCount();
         }
     }
-    combatObjectSaveLoadManager5 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    t13 = *(uint64_t *)&((fields::CombatBehaviorSearchTakeCover *)self)->spAimController_m_pObject;
-    if ((t13 != (uint64_t)combatObjectSaveLoadManager5)) {
-        if (((uint64_t)combatObjectSaveLoadManager5 != (uint64_t)0)) {
+    uint8_t* combatObjectSaveLoadManager5 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    uint64_t t13 = *(uint64_t *)&((fields::CombatBehaviorSearchTakeCover *)self)->spAimController_m_pObject;
+    if (t13 != (uint64_t)combatObjectSaveLoadManager5) {
+        if ((uint64_t)combatObjectSaveLoadManager5 != (uint64_t)0) {
             _InterlockedIncrement((long*)(combatObjectSaveLoadManager5 + 0x8));
             v4 = combatObjectSaveLoadManager5;
         } else {
             v4 = 0;
         }
         *(uint64_t *)&((fields::CombatBehaviorSearchTakeCover *)self)->spAimController_m_pObject = (uint64_t)v4;
-        if ((t13 != (uint64_t)0)) {
+        if (t13 != (uint64_t)0) {
             ((NiRefObject *)t13)->DecRefCount();
         }
     }
@@ -2831,7 +2821,6 @@ void CombatBehaviorMemberFunc1_operator_cast_bool_bool_CombatGroup(uint64_t self
     const uint64_t callResult2 = CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(self + 0x8);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     reinterpret_cast<HelperCallback_31>(value3)(callResult1, callResult2);
-    return;
 }
 }   // namespace ns_CombatBehaviorMemberFunc1_operator_cast_bool_bool_CombatGroup
 
@@ -6190,7 +6179,6 @@ void CombatPath_GetPathRequest(uint64_t self)
     const uint64_t callResult1 = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyInvestigateLocation();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x80);
     reinterpret_cast<HelperCallback_2b>(value3)(self, static_cast<uint32_t>(callResult1));
-    return;
 }
 }   // namespace ns_CombatPath_GetPathRequest
 
@@ -6243,13 +6231,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorSearch(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatBehaviorSearch();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_30;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -6279,13 +6265,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorSearch_2(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_26;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -6315,13 +6299,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorSearch_3(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatBehaviorSearch_2();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_28;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -6351,13 +6333,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorSearch(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatBehaviorSearch();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_29;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -6387,13 +6367,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorSearch_2(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_25;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -6423,13 +6401,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorSearch_3(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_27;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -6459,13 +6435,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatBehaviorSearch(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_14;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -6495,13 +6469,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_12;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -6531,13 +6503,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_13;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -6567,13 +6537,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatPath_10;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -6603,13 +6571,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_CombatPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -6639,13 +6605,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_CombatPath_CombatPathingGoalPolicySearchWander_CombatPathDestinationNone;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -9014,9 +8978,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyInve
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicyInvestigateLocation;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -9056,9 +9019,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicySear
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicySearch;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -9098,9 +9060,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicySear
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -9746,9 +9707,8 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyInvestigateLocation_Comba
     (&apArg1->GoalLocation_pSearch)[0] = apArg1;
     CombatPathingGoalPolicyLocation_SetupGoal(&apArg1->GoalLocation_pSearch, value7->spRequest);
     CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(sub, apArg1);
-    float result6;
     auto t1 = sub->m0->spRequest;
-    result6 = CombatTunnelPathController_CalculateTunnelCost(t1);
+    float result6 = CombatTunnelPathController_CalculateTunnelCost(t1);
     (&sub->m1c)[0] = 0;
     (&sub->m18)[0] = result6;
     return apArg1;
@@ -10205,7 +10165,7 @@ uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorSearch(CombatPathRequestGen
     CombatPathingRequest* value1 = arg2->spRequest.pPtr;
     self->spRequest.pPtr = value1;
     CombatPathingRequest* value61 = arg2->spRequest.pPtr;
-    if (!(value61 == 0)) {
+    if (value61 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value61)->value);
     }
     CombatNavmeshSearch* value181 = arg2->GoalData.pSearch;
@@ -10213,7 +10173,7 @@ uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorSearch(CombatPathRequestGen
     CombatCoverSearch* value261 = arg2->GoalData.spCoverSearch.m_pObject;
     self->GoalData.spCoverSearch.m_pObject = value261;
     CombatCoverSearch* value341 = arg2->GoalData.spCoverSearch.m_pObject;
-    if (!(value341 == 0)) {
+    if (value341 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value);
     }
     self->GoalData.spCoverSearch.m_pObject = value341;
@@ -12194,7 +12154,7 @@ uint64_t CombatPathingRequestGeneric_ctor_CombatBehaviorSearch_5(CombatPathingRe
     BSPathingLOSGridMap* value581 = arGoalPolicy->spLOSGridMap.pPtr;
     self->GoalData.spLOSGridMap.pPtr = value581;
     BSPathingLOSGridMap* value691 = arGoalPolicy->spLOSGridMap.pPtr;
-    if (!(value691 == 0)) {
+    if (value691 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At80*>(value691)->value);
     }
     const uint32_t value851 = *reinterpret_cast<uint32_t*>(&arGoalPolicy->WanderLocation.x);
@@ -12206,7 +12166,7 @@ uint64_t CombatPathingRequestGeneric_ctor_CombatBehaviorSearch_5(CombatPathingRe
     BSPathingLOSMap* value1121 = arGoalPolicy->spLOSMap.pPtr;
     self->GoalData.spLOSMap.pPtr = value1121;
     BSPathingLOSMap* value1231 = arGoalPolicy->spLOSMap.pPtr;
-    if (!(value1231 == 0)) {
+    if (value1231 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At70*>(value1231)->value);
     }
     CombatNavmeshSearch* value1361 = arSearchPolicy->pSearch;
@@ -13263,7 +13223,7 @@ CombatPathingGoalPolicySearch* CombatPathingGoalPolicySearch_ctor(CombatPathingG
     BSPathingLOSGridMap* value281 = arg2->spLOSGridMap.pPtr;
     self->spLOSGridMap.pPtr = value281;
     BSPathingLOSGridMap* value361 = arg2->spLOSGridMap.pPtr;
-    if (!(value361 == 0)) {
+    if (value361 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At80*>(value361)->value);
     }
     BSTArray_NiPoint3_BSTArrayHeapAllocator_ctor_CombatCoverUtilities((reinterpret_cast<uint64_t>(&self->IgnoreLocationArray)), (reinterpret_cast<uint64_t>(&arg2->IgnoreLocationArray)));
@@ -13282,7 +13242,7 @@ CombatPathingGoalPolicySearch* CombatPathingGoalPolicySearch_ctor(CombatPathingG
     BSPathingLOSMap* value1011 = arg2->spLOSMap.pPtr;
     self->spLOSMap.pPtr = value1011;
     BSPathingLOSMap* value1091 = arg2->spLOSMap.pPtr;
-    if (!(value1091 == 0)) {
+    if (value1091 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At70*>(value1091)->value);
     }
     return self;
@@ -13334,9 +13294,8 @@ extern unsigned char CombatSearchLockData_vftable[];
 
 uint64_t CombatSearchLockData_ctor_BSPointerHandle(uint64_t self, layout::BSPointerHandle_Actor* ahActor)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = ahActor->iBits;
-    outputValue1 = value1;
+    uint32_t outputValue1 = value1;
     PathingLockData_ctor_BSPointerHandle(self, reinterpret_cast<uintptr_t>(&outputValue1), 1);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatSearchLockData_vftable);
     return self;

@@ -571,8 +571,7 @@ void CombatEquipment::Clear()
         NiPointer_CombatInventoryItem* value7 = (NiPointer_CombatInventoryItem*)ItemArray_pBuffer;
         if (ItemArray_iSize)
         {
-            NiPointer_CombatInventoryItem* cur;
-            cur = (NiPointer_CombatInventoryItem*)(ItemArray_pBuffer);
+            NiPointer_CombatInventoryItem* cur = (NiPointer_CombatInventoryItem*)(ItemArray_pBuffer);
             unsigned __int64 cur2 = (unsigned int)((&ItemArray_iSize)[0]);
             do
             {
@@ -586,7 +585,7 @@ void CombatEquipment::Clear()
                     }
                 }
                 cur = (NiPointer_CombatInventoryItem*)(0x8 + (uint8_t*)cur);
-                cur2 = cur2 - 1;
+                --cur2;
             } while (0 != (cur2));
             value7 = cur;
         }
@@ -1858,9 +1857,9 @@ void CombatInventory_ForceEquipmentUpdate(uint64_t self, uint64_t arg2, uint64_t
             uint64_t loopValue3 = static_cast<uint64_t>(value371);
             for (;;) {
                 const uint64_t value541 = *reinterpret_cast<const uint64_t*>(loopValue2);
-                if (!(value541 == 0)) {
+                if (value541 != 0) {
                     const uint32_t atomicValue621 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value541)->value));
-                    if (!(atomicValue621 != 0)) {
+                    if (atomicValue621 == 0) {
                         const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value541);
                         loopValue1 = value681;
                         const uint64_t callResult711 = reinterpret_cast<NiRefObject*>(value541)->DeleteThis();
@@ -4447,12 +4446,12 @@ uint32_t CombatInventory_lambda_cd692fed_operator_call(uint8_t* self, uint8_t* a
     uint32_t t1;
     uint64_t t2;
     uint64_t t3;
-    if (((uint64_t)apContObj != (uint64_t)0)) {
+    if ((uint64_t)apContObj != (uint64_t)0) {
         t0 = *(uint64_t*)(self);
         t1 = *(uint32_t*)(apContObj);
         *(uint64_t*)((uint8_t*)(uint8_t*)t0) = *(uint64_t *)&((fields::ContainerObject *)apContObj)->pObj;
         t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8);
-        if ((t2 != (uint64_t)0)) {
+        if (t2 != (uint64_t)0) {
             *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) = ((t1 < 1) ? 1 : t1);
             v0 = t2;
         } else {
@@ -8641,7 +8640,7 @@ struct RefCounted {
 extern "C" bool FindEquippedItemFunctor2_operator_call(void* a, layout::CombatEquippedItem* arEquippedItem, layout::BGSObjectInstance* arItem)
 {
     void* out[2];
-    BGSObjectInstance_ctor(out, &(reinterpret_cast<layout::CombatInventoryItem*>(arEquippedItem->spItem.m_pObject))->Item);
+    BGSObjectInstance_ctor(out, &reinterpret_cast<layout::CombatInventoryItem*>(arEquippedItem->spItem.m_pObject)->Item);
     bool result;
     if (reinterpret_cast<void*>(arItem->pObject) == out[0] && reinterpret_cast<void*>(arItem->spInstanceData.pPtr) == out[1]) {
         result = true;

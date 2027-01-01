@@ -174,16 +174,13 @@ void BSResource_EntryBucketQueue_Process_lambda_f0b46634(void*, void**);
 void MemoryLevelManager_FreeReleasedObjects(int unusedArg1)
 {
     void* __restrict base;
-    void* current;
-    uint64_t count;
-    Object* waterForms;
 
     DeferredDeleter_DeleteAll();
     BShkbHkxDB_PurgeCache(true);
     BGSMaterialObject_ReleaseAllProperties();
     ShadowSceneNode_ProcessQueuedRemovals(BSShaderManager_St);
 
-    waterForms = (Object*)BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+    Object* waterForms = (Object*)BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     for (void** waterPtr = waterForms->waters.begin(), **waterEnd = waterForms->waters.end(); waterPtr != waterEnd; ++waterPtr)
     {
         if (*waterPtr != 0)
@@ -195,10 +192,10 @@ void MemoryLevelManager_FreeReleasedObjects(int unusedArg1)
     NiObjectGarbage_ClearAll(0);
     ModelLoader_ClearUnusedModels(BSTSingletonSDMBase_pinstanceS_ModelLoader, 1);
 
-    count = 0x80;
+    uint64_t count = 0x80;
     auto t3 = (uint8_t*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
     base = t3 + 0x100;
-    current = (uint8_t*)base + 0x13600;
+    void* current = (uint8_t*)base + 0x13600;
     do
     {
         BSResource_EntryBucketQueue_Process_lambda_f9a5821f(current, (void**)&base);
@@ -346,7 +343,6 @@ finish:
     BSGraphics_Renderer_Lock((uint64_t)(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer)));
   }
   aFreeData->bLockedRenderer = abLockRenderer;
-  return;
 }
 }   // namespace ns_MemoryLevelManager_BeginMemoryFree
 

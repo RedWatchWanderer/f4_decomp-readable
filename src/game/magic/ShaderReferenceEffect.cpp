@@ -506,9 +506,9 @@ void ShaderReferenceEffect_Suspend(ShaderReferenceEffect* apThis)
 {
     Object2* sptarget;
     int tmp2;
-    if ((((uint8_t)(apThis->uiFlags >> 5) & 1)) == 0)
+    if (((uint8_t)(apThis->uiFlags >> 5) & 1) == 0)
     {
-        apThis->uiFlags = apThis->uiFlags | 0x20;
+        apThis->uiFlags |= 0x20;
         if (apThis->pEffectData != 0 && apThis->pEffectShaderData != 0)
         {
             int value2 = apThis->hTarget_iBits;
@@ -519,10 +519,10 @@ void ShaderReferenceEffect_Suspend(ShaderReferenceEffect* apThis)
             if (sptarget != 0)
             {
                 void* value8 = sptarget;
-                if ((((uint8_t)(sptarget->m10 >> 11) & 1)) == 0)
+                if (((uint8_t)(sptarget->m10 >> 11) & 1) == 0)
                 {
                     void* value7 = sptarget;
-                    if ((((uint8_t)(sptarget->m10 >> 5) & 1)) == 0)
+                    if (((uint8_t)(sptarget->m10 >> 5) & 1) == 0)
                     {
                         void* value4 = sptarget;
                         void* result2 = apThis->GetAttachRoot();
@@ -986,7 +986,6 @@ void ReferenceEffect_FinishLoadGame();
 void ShaderReferenceEffect_FinishLoadGame(void)
 {
     ReferenceEffect_FinishLoadGame();
-    return;
 }
 
 // @f4 0x140c812a0  game/magic/ShaderReferenceEffect.cpp:143
@@ -995,12 +994,11 @@ void ShaderReferenceEffect_ClearEffectShaderData(uint32_t*, char*, char*, char*)
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ShaderReferenceEffect_QueuedClear(char* arTask)
 {
-    uint32_t out1;
     uint32_t value1 = *reinterpret_cast<uint32_t*>((arTask + 0x8));
     char* value2 = *reinterpret_cast<char**>((arTask + 0x20));
     char* value3 = *reinterpret_cast<char**>((arTask + 0x18));
     char* value4 = *reinterpret_cast<char**>((arTask + 0x10));
-    out1 = value1;
+    uint32_t out1 = value1;
     ShaderReferenceEffect_ClearEffectShaderData(&out1, value4, value3, value2);
 }
 
@@ -1725,13 +1723,12 @@ void CombinedNodeFilterFunction();
 // src: PC_PDB_2019 0x140c81af0
 void ShaderReferenceEffect::StartParticleShaders()
 {
-    TESObjectREFR* target;
     TESObjectREFR* matched = 0;
     BSPointerHandleSmartPointer sptarget;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(targetHandle, sptarget);
 
     NiObject* root = GetAttachRoot();
-    target = sptarget.m_pObject;
+    TESObjectREFR* target = sptarget.m_pObject;
 
     if (Particles.bHasData && root)
     {

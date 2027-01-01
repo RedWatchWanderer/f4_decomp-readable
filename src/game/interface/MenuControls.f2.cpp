@@ -541,30 +541,30 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* apEvent)
     uint64_t r22;
     uint64_t t23;
     bool loadingAllowed3;
-    if ((0.0f == ((fields::ButtonEvent *)apEvent)->fValue)) {
+    if (0.0f == ((fields::ButtonEvent *)apEvent)->fValue) {
         if (!(0.0f > ((fields::ButtonEvent *)apEvent)->fHeldDownSecs)) {
             instance = BSGameStreamUtility_QInstance();
             r2 = ((BSGameStreamUtility *)instance)->doGetAllGameDataAvailable();
-            if (((uint8_t)r2 != (uint8_t)0x0)) {
+            if ((uint8_t)r2 != (uint8_t)0x0) {
                 quicksave = UserEvents_QQuicksave();
                 r5 = (uint64_t)(&((ButtonEvent *)apEvent)->QUserEvent());
-                if ((*(uint64_t*)((uint8_t*)(uint8_t*)r5) == *(uint64_t*)(quicksave))) {
+                if (*(uint64_t*)((uint8_t*)(uint8_t*)r5) == *(uint64_t*)(quicksave)) {
                     t6 = pSaveLoadManager;
                     savingAllowed = BGSSaveLoadManager_IsSavingAllowed((uint8_t*)t6);
-                    if (((uint8_t)savingAllowed != (uint8_t)0x0)) {
+                    if ((uint8_t)savingAllowed != (uint8_t)0x0) {
                         t8 = pPlayer;
                         difficultyLevel = PlayerCharacter_GetDifficultyLevel((uint8_t*)t8);
-                        if (((uint32_t)difficultyLevel != 6)) {
+                        if ((uint32_t)difficultyLevel != 6) {
                             BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, ::BGSSaveLoadManager::QUEUED_QUICK_SAVE);
                             BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, ::BGSSaveLoadManager::QUEUED_REFRESH_SCREENSHOT);
                             v0 = quicksave;
                         } else {
                             quickload = UserEvents_QQuickload();
                             r12 = (uint64_t)(&((ButtonEvent *)apEvent)->QUserEvent());
-                            if ((*(uint64_t*)((uint8_t*)(uint8_t*)r12) == *(uint64_t*)(quickload))) {
+                            if (*(uint64_t*)((uint8_t*)(uint8_t*)r12) == *(uint64_t*)(quickload)) {
                                 t13 = pSaveLoadManager;
                                 loadingAllowed = BGSSaveLoadManager_IsLoadingAllowed((uint8_t*)t13);
-                                if (((uint8_t)loadingAllowed != (uint8_t)0x0)) {
+                                if ((uint8_t)loadingAllowed != (uint8_t)0x0) {
                                     BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, ::BGSSaveLoadManager::QUEUED_QUICK_LOAD);
                                 }
                             }
@@ -574,10 +574,10 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* apEvent)
                     } else {
                         quickload2 = UserEvents_QQuickload();
                         r17 = (uint64_t)(&((ButtonEvent *)apEvent)->QUserEvent());
-                        if ((*(uint64_t*)((uint8_t*)(uint8_t*)r17) == *(uint64_t*)(quickload2))) {
+                        if (*(uint64_t*)((uint8_t*)(uint8_t*)r17) == *(uint64_t*)(quickload2)) {
                             t18 = pSaveLoadManager;
                             loadingAllowed2 = BGSSaveLoadManager_IsLoadingAllowed((uint8_t*)t18);
-                            if (((uint8_t)loadingAllowed2 != (uint8_t)0x0)) {
+                            if ((uint8_t)loadingAllowed2 != (uint8_t)0x0) {
                                 BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, ::BGSSaveLoadManager::QUEUED_QUICK_LOAD);
                             }
                         }
@@ -587,10 +587,10 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* apEvent)
                 } else {
                     quickload3 = UserEvents_QQuickload();
                     r22 = (uint64_t)(&((ButtonEvent *)apEvent)->QUserEvent());
-                    if ((*(uint64_t*)((uint8_t*)(uint8_t*)r22) == *(uint64_t*)(quickload3))) {
+                    if (*(uint64_t*)((uint8_t*)(uint8_t*)r22) == *(uint64_t*)(quickload3)) {
                         t23 = pSaveLoadManager;
                         loadingAllowed3 = BGSSaveLoadManager_IsLoadingAllowed((uint8_t*)t23);
-                        if (((uint8_t)loadingAllowed3 != (uint8_t)0x0)) {
+                        if ((uint8_t)loadingAllowed3 != (uint8_t)0x0) {
                             BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, ::BGSSaveLoadManager::QUEUED_QUICK_LOAD);
                         }
                     }

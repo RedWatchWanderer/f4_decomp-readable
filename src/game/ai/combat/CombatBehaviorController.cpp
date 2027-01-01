@@ -511,7 +511,7 @@ void CombatBehaviorController::Abort()
             }
         }
         v1 = *(uint8_t **)(self + 0x60);
-        if (v1 != (uint8_t *)0x0) {
+        if (v1 != nullptr) {
             CombatBehaviorThread_dtor(v1);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
@@ -520,7 +520,6 @@ void CombatBehaviorController::Abort()
         }
         *(uint64_t *)(self + 0x60) = 0;
     }
-    return;
 }
 }   // namespace ns_CombatBehaviorController_Abort
 

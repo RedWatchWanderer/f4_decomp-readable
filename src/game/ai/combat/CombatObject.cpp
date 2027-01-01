@@ -2729,10 +2729,9 @@ void BSCRC32_GenerateCRC_uint64(void*, void*, int);
 
 void CombatObjectSaveLoadManager::SetObject(void* auiCombatObjectID, CombatObjectBase* apArg3)
 {
-    void* tmp;
     int tmp2;
     int8_t tmp3;
-    tmp = apArg3;
+    void* tmp = apArg3;
     if (0 != apArg3)
     {
         _InterlockedIncrement((long*)&apArg3->m_uiRefCount);

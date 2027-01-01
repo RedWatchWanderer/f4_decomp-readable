@@ -1111,7 +1111,6 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 apKnowled
         __int64 unused;
         __int64 second;
     } spmember;
-    int enewPriority;
     unsigned int value2;
     __int64 value3;
     __int64 value4;
@@ -1123,7 +1122,7 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 apKnowled
     __int64 ptr;
     __int64 ptr2;
     __int64 value10;
-    enewPriority = 0;
+    int enewPriority = 0;
     if (*(__int64 *)&((fields::CombatGroupDetectionListener *)obj)->pCombatGroup != 0) {
         value2 = *(int *)&((fields::ActorKnowledge *)apKnowledge)->hOwner_iBits;
         value3 = (__int64)&value5;
@@ -2057,8 +2056,7 @@ void CombatGroup::RemoveAllMembers()
     unsigned int tmp2;
     if (0 != MemberArray_iSize)
     {
-        uint32_t value;
-        value = MemberArray_iSize;
+        uint32_t value = MemberArray_iSize;
         unsigned __int64 cur = (unsigned int)value;
         __int64 cur2 = 0;
         void* value11;
@@ -2075,17 +2073,16 @@ void CombatGroup::RemoveAllMembers()
             if (0 != spmember.spObject)
             {
                 Object2* __restrict value6 = (Object2*)spmember.spObject;
-                NiRefObject* sub;
                 CombatManager_NotifyCombatGroupRemovedMember(BSTSingletonSDMBase_pinstanceS_CombatManager, this, ((spmember.spObject)));
-                sub = (NiRefObject*)&value6->m20;
+                NiRefObject* sub = (NiRefObject*)&value6->m20;
                 if ((((_InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1)) - 0x1) & 0x3ff) == 0)
                 {
                     sub->DeleteThis();
                     value11 = value6;
                 }
             }
-            cur2 = cur2 + 0x18;
-            cur = cur - 1;
+            cur2 += 0x18;
+            --cur;
         } while (0 != (cur));
     }
     Object5* value19 = (Object5*)MemberArray_pBuffer;
@@ -2094,8 +2091,7 @@ void CombatGroup::RemoveAllMembers()
         Object5* value18 = (Object5*)MemberArray_pBuffer;
         if (MemberArray_iSize)
         {
-            Object5* cur3;
-            cur3 = (Object5*)(&MemberArray_pBuffer->spCluster);
+            Object5* cur3 = (Object5*)(&MemberArray_pBuffer->spCluster);
             unsigned __int64 cur4 = (uint32_t)((&MemberArray_iSize)[0]);
             do
             {
@@ -2109,7 +2105,7 @@ void CombatGroup::RemoveAllMembers()
                     }
                 }
                 cur3 = (Object5*)(((uint8_t*)cur3) + 0x18u);
-                cur4 = cur4 - 1;
+                --cur4;
             } while ((cur4) != 0);
             value18 = cur3;
         }
@@ -4362,8 +4358,7 @@ uint64_t CombatGroup_ForEachMemberT_lambda_22b9f726(uint64_t, uint64_t, uint32_t
 
 bool CombatGroup_IsActorInCombatWithGroup(uint64_t self, uint64_t arActor)
 {
-    uint64_t outputValue1;
-    outputValue1 = arActor;
+    uint64_t outputValue1 = arActor;
     const uint64_t callResult1 = CombatGroup_ForEachMemberT_lambda_22b9f726(self, reinterpret_cast<uintptr_t>(&outputValue1), 0);
     return static_cast<uint32_t>(callResult1) == 0;
 }
@@ -5200,11 +5195,10 @@ uint8_t CombatGroup_GetCombatGroupIsAggressor(int64_t self)
 {
   int i2;
   int64_t l3;
-  uint8_t baggressor;
   uint32_t h8[2];
   int64_t spmember[2];
 
-  baggressor = 0;
+  uint8_t baggressor = 0;
   if (((fields::CombatGroup *)self)->MemberArray_iSize > 0) {
     h8[0] = **(uint32_t* *)&((fields::CombatGroup *)self)->MemberArray_pBuffer;
     spmember[0] = 0;
@@ -7651,7 +7645,6 @@ uint32_t BSTArray_Add_CombatTarget(int64_t a1, uint64_t a2, int64_t* __restrict 
 
 int CombatGroup_lambda_23519efa_operator_call(lambda_23519efa* self, layout::CombatTarget* arTarget)
 {
-    uint64_t l6;
     int i2;
     unsigned char c4;
     uint32_t h10[2];
@@ -7662,7 +7655,7 @@ int CombatGroup_lambda_23519efa_operator_call(lambda_23519efa* self, layout::Com
     h10[0] = static_cast<int32_t>(arTarget->hActor.iBits);
     sptarget[0] = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((uint64_t)(h10), (uint64_t)(sptarget));
-    l6 = sptarget[0];
+    uint64_t l6 = sptarget[0];
     if (0 != sptarget[0]) {
         c4 = Actor_IsFleeing(sptarget[0]);
         if (c4 == 0) {
@@ -8040,9 +8033,8 @@ int32_t CombatGroup_lambda_670f9290_operator_call(void*, void*);
 
 int32_t CombatGroup_lambda_71bcb00b_operator_call(Object** self, layout::BSPointerHandle_Actor* ahMember)
 {
-    uint32_t handle;
     CombatHandlePtr_Actor spmember;
-    handle = (uint32_t)ahMember->iBits;
+    uint32_t handle = (uint32_t)ahMember->iBits;
     spmember.spObject = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &spmember);
     void* smartPtr = spmember.spObject;
@@ -14159,89 +14151,47 @@ struct CombatTarget   // the members used here
 };
 
 CombatTarget* CombatTarget_ctor_CombatGroup(CombatTarget* self,CombatTarget* argument2)
-
 {
-
   self->hActor.iBits = argument2->hActor.iBits;
-
   *reinterpret_cast<uint32_t*>(&self->fWeightedDPS) = *reinterpret_cast<uint32_t*>(&argument2->fWeightedDPS);
-
   *reinterpret_cast<uint32_t*>(&self->fCombatStrength) = *reinterpret_cast<uint32_t*>(&argument2->fCombatStrength);
-
   self->Flags.Flags = argument2->Flags.Flags;
-
   *reinterpret_cast<uint32_t*>(&self->DetectionLevel) = *reinterpret_cast<uint32_t*>(&argument2->DetectionLevel);
-
   *reinterpret_cast<uint32_t*>(&self->fStealthPoints) = *reinterpret_cast<uint32_t*>(&argument2->fStealthPoints);
-
   *reinterpret_cast<uint32_t*>(&self->LastKnownLocation.Point.x) = *reinterpret_cast<uint32_t*>(&argument2->LastKnownLocation.Point.x);
-
   *reinterpret_cast<uint32_t*>(&self->LastKnownLocation.Point.y) = *reinterpret_cast<uint32_t*>(&argument2->LastKnownLocation.Point.y);
-
   *reinterpret_cast<uint32_t*>(&self->LastKnownLocation.Point.z) = *reinterpret_cast<uint32_t*>(&argument2->LastKnownLocation.Point.z);
-
   self->LastKnownLocation.pSpace = argument2->LastKnownLocation.pSpace;
-
   *reinterpret_cast<uint32_t*>(&self->LastDetectedLocation.Point.x) = *reinterpret_cast<uint32_t*>(&argument2->LastDetectedLocation.Point.x);
-
   *reinterpret_cast<uint32_t*>(&self->LastDetectedLocation.Point.y) = *reinterpret_cast<uint32_t*>(&argument2->LastDetectedLocation.Point.y);
-
   *reinterpret_cast<uint32_t*>(&self->LastDetectedLocation.Point.z) = *reinterpret_cast<uint32_t*>(&argument2->LastDetectedLocation.Point.z);
-
   self->LastDetectedLocation.pSpace = argument2->LastDetectedLocation.pSpace;
-
   *reinterpret_cast<uint32_t*>(&self->LastSeenLocation.Point.x) = *reinterpret_cast<uint32_t*>(&argument2->LastSeenLocation.Point.x);
-
   *reinterpret_cast<uint32_t*>(&self->LastSeenLocation.Point.y) = *reinterpret_cast<uint32_t*>(&argument2->LastSeenLocation.Point.y);
-
   *reinterpret_cast<uint32_t*>(&self->LastSeenLocation.Point.z) = *reinterpret_cast<uint32_t*>(&argument2->LastSeenLocation.Point.z);
-
   self->LastSeenLocation.pSpace = argument2->LastSeenLocation.pSpace;
-
   *reinterpret_cast<uint32_t*>(&self->LastVisibleLocation.Point.x) = *reinterpret_cast<uint32_t*>(&argument2->LastVisibleLocation.Point.x);
-
   *reinterpret_cast<uint32_t*>(&self->LastVisibleLocation.Point.y) = *reinterpret_cast<uint32_t*>(&argument2->LastVisibleLocation.Point.y);
-
   *reinterpret_cast<uint32_t*>(&self->LastVisibleLocation.Point.z) = *reinterpret_cast<uint32_t*>(&argument2->LastVisibleLocation.Point.z);
-
   self->LastVisibleLocation.pSpace = argument2->LastVisibleLocation.pSpace;
-
   *reinterpret_cast<uint32_t*>(&self->LastAttackLocation.Point.x) = *reinterpret_cast<uint32_t*>(&argument2->LastAttackLocation.Point.x);
-
   *reinterpret_cast<uint32_t*>(&self->LastAttackLocation.Point.y) = *reinterpret_cast<uint32_t*>(&argument2->LastAttackLocation.Point.y);
-
   *reinterpret_cast<uint32_t*>(&self->LastAttackLocation.Point.z) = *reinterpret_cast<uint32_t*>(&argument2->LastAttackLocation.Point.z);
-
   self->LastAttackLocation.pSpace = argument2->LastAttackLocation.pSpace;
-
   *reinterpret_cast<uint32_t*>(&self->LastDetectedEventLocation.Point.x) = *reinterpret_cast<uint32_t*>(&argument2->LastDetectedEventLocation.Point.x);
-
   *reinterpret_cast<uint32_t*>(&self->LastDetectedEventLocation.Point.y) = *reinterpret_cast<uint32_t*>(&argument2->LastDetectedEventLocation.Point.y);
-
   *reinterpret_cast<uint32_t*>(&self->LastDetectedEventLocation.Point.z) = *reinterpret_cast<uint32_t*>(&argument2->LastDetectedEventLocation.Point.z);
-
   self->LastDetectedEventLocation.pSpace = argument2->LastDetectedEventLocation.pSpace;
-
   *reinterpret_cast<uint32_t*>(&self->fLastSeenTimeStamp.fTimeStamp) = *reinterpret_cast<uint32_t*>(&argument2->fLastSeenTimeStamp.fTimeStamp);
-
   *reinterpret_cast<uint32_t*>(&self->fLastDetectedTimeStamp.fTimeStamp) = *reinterpret_cast<uint32_t*>(&argument2->fLastDetectedTimeStamp.fTimeStamp);
-
   *reinterpret_cast<uint32_t*>(&self->fLastKnownTimeStamp.fTimeStamp) = *reinterpret_cast<uint32_t*>(&argument2->fLastKnownTimeStamp.fTimeStamp);
-
   *reinterpret_cast<uint32_t*>(&self->fLastAttackTimeStamp.fTimeStamp) = *reinterpret_cast<uint32_t*>(&argument2->fLastAttackTimeStamp.fTimeStamp);
-
   *reinterpret_cast<uint32_t*>(&self->fLastDetectedEventTimeStamp.fTimeStamp) = *reinterpret_cast<uint32_t*>(&argument2->fLastDetectedEventTimeStamp.fTimeStamp);
-
   *reinterpret_cast<uint32_t*>(&self->fSuspectedTimeStamp.fTimeStamp) = *reinterpret_cast<uint32_t*>(&argument2->fSuspectedTimeStamp.fTimeStamp);
-
   *reinterpret_cast<uint32_t*>(&self->fLostTimeStamp.fTimeStamp) = *reinterpret_cast<uint32_t*>(&argument2->fLostTimeStamp.fTimeStamp);
-
   self->hDetectingMember.iBits = argument2->hDetectingMember.iBits;
-
   self->usAttackerCount = argument2->usAttackerCount;
-
   return self;
-
 }
 }   // namespace ns_CombatTarget_ctor_CombatGroup
 
@@ -14987,7 +14937,6 @@ void CombatCluster_dtor(uint64_t self)
   BSTArrayBase_dtor((uint64_t)(allocPtr + 0x10));
   BSTArrayHeapAllocator_dtor(allocPtr);
   CombatObjectBase_dtor(self);
-  return;
 }
 }   // namespace ns_CombatCluster_dtor
 
@@ -15141,89 +15090,47 @@ struct CombatTarget   // the members used here
 };
 
 CombatTarget* CombatTarget_operator_assign(CombatTarget* argument1,CombatTarget* argument2)
-
 {
-
   argument1->hActor.iBits = argument2->hActor.iBits;
-
   *reinterpret_cast<uint32_t*>(&argument1->fWeightedDPS) = *reinterpret_cast<uint32_t*>(&argument2->fWeightedDPS);
-
   *reinterpret_cast<uint32_t*>(&argument1->fCombatStrength) = *reinterpret_cast<uint32_t*>(&argument2->fCombatStrength);
-
   argument1->Flags.Flags = argument2->Flags.Flags;
-
   *reinterpret_cast<uint32_t*>(&argument1->DetectionLevel) = *reinterpret_cast<uint32_t*>(&argument2->DetectionLevel);
-
   *reinterpret_cast<uint32_t*>(&argument1->fStealthPoints) = *reinterpret_cast<uint32_t*>(&argument2->fStealthPoints);
-
   *reinterpret_cast<uint32_t*>(&argument1->LastKnownLocation.Point.x) = *reinterpret_cast<uint32_t*>(&argument2->LastKnownLocation.Point.x);
-
   *reinterpret_cast<uint32_t*>(&argument1->LastKnownLocation.Point.y) = *reinterpret_cast<uint32_t*>(&argument2->LastKnownLocation.Point.y);
-
   *reinterpret_cast<uint32_t*>(&argument1->LastKnownLocation.Point.z) = *reinterpret_cast<uint32_t*>(&argument2->LastKnownLocation.Point.z);
-
   argument1->LastKnownLocation.pSpace = argument2->LastKnownLocation.pSpace;
-
   *reinterpret_cast<uint32_t*>(&argument1->LastDetectedLocation.Point.x) = *reinterpret_cast<uint32_t*>(&argument2->LastDetectedLocation.Point.x);
-
   *reinterpret_cast<uint32_t*>(&argument1->LastDetectedLocation.Point.y) = *reinterpret_cast<uint32_t*>(&argument2->LastDetectedLocation.Point.y);
-
   *reinterpret_cast<uint32_t*>(&argument1->LastDetectedLocation.Point.z) = *reinterpret_cast<uint32_t*>(&argument2->LastDetectedLocation.Point.z);
-
   argument1->LastDetectedLocation.pSpace = argument2->LastDetectedLocation.pSpace;
-
   *reinterpret_cast<uint32_t*>(&argument1->LastSeenLocation.Point.x) = *reinterpret_cast<uint32_t*>(&argument2->LastSeenLocation.Point.x);
-
   *reinterpret_cast<uint32_t*>(&argument1->LastSeenLocation.Point.y) = *reinterpret_cast<uint32_t*>(&argument2->LastSeenLocation.Point.y);
-
   *reinterpret_cast<uint32_t*>(&argument1->LastSeenLocation.Point.z) = *reinterpret_cast<uint32_t*>(&argument2->LastSeenLocation.Point.z);
-
   argument1->LastSeenLocation.pSpace = argument2->LastSeenLocation.pSpace;
-
   *reinterpret_cast<uint32_t*>(&argument1->LastVisibleLocation.Point.x) = *reinterpret_cast<uint32_t*>(&argument2->LastVisibleLocation.Point.x);
-
   *reinterpret_cast<uint32_t*>(&argument1->LastVisibleLocation.Point.y) = *reinterpret_cast<uint32_t*>(&argument2->LastVisibleLocation.Point.y);
-
   *reinterpret_cast<uint32_t*>(&argument1->LastVisibleLocation.Point.z) = *reinterpret_cast<uint32_t*>(&argument2->LastVisibleLocation.Point.z);
-
   argument1->LastVisibleLocation.pSpace = argument2->LastVisibleLocation.pSpace;
-
   *reinterpret_cast<uint32_t*>(&argument1->LastAttackLocation.Point.x) = *reinterpret_cast<uint32_t*>(&argument2->LastAttackLocation.Point.x);
-
   *reinterpret_cast<uint32_t*>(&argument1->LastAttackLocation.Point.y) = *reinterpret_cast<uint32_t*>(&argument2->LastAttackLocation.Point.y);
-
   *reinterpret_cast<uint32_t*>(&argument1->LastAttackLocation.Point.z) = *reinterpret_cast<uint32_t*>(&argument2->LastAttackLocation.Point.z);
-
   argument1->LastAttackLocation.pSpace = argument2->LastAttackLocation.pSpace;
-
   *reinterpret_cast<uint32_t*>(&argument1->LastDetectedEventLocation.Point.x) = *reinterpret_cast<uint32_t*>(&argument2->LastDetectedEventLocation.Point.x);
-
   *reinterpret_cast<uint32_t*>(&argument1->LastDetectedEventLocation.Point.y) = *reinterpret_cast<uint32_t*>(&argument2->LastDetectedEventLocation.Point.y);
-
   *reinterpret_cast<uint32_t*>(&argument1->LastDetectedEventLocation.Point.z) = *reinterpret_cast<uint32_t*>(&argument2->LastDetectedEventLocation.Point.z);
-
   argument1->LastDetectedEventLocation.pSpace = argument2->LastDetectedEventLocation.pSpace;
-
   *reinterpret_cast<uint32_t*>(&argument1->fLastSeenTimeStamp.fTimeStamp) = *reinterpret_cast<uint32_t*>(&argument2->fLastSeenTimeStamp.fTimeStamp);
-
   *reinterpret_cast<uint32_t*>(&argument1->fLastDetectedTimeStamp.fTimeStamp) = *reinterpret_cast<uint32_t*>(&argument2->fLastDetectedTimeStamp.fTimeStamp);
-
   *reinterpret_cast<uint32_t*>(&argument1->fLastKnownTimeStamp.fTimeStamp) = *reinterpret_cast<uint32_t*>(&argument2->fLastKnownTimeStamp.fTimeStamp);
-
   *reinterpret_cast<uint32_t*>(&argument1->fLastAttackTimeStamp.fTimeStamp) = *reinterpret_cast<uint32_t*>(&argument2->fLastAttackTimeStamp.fTimeStamp);
-
   *reinterpret_cast<uint32_t*>(&argument1->fLastDetectedEventTimeStamp.fTimeStamp) = *reinterpret_cast<uint32_t*>(&argument2->fLastDetectedEventTimeStamp.fTimeStamp);
-
   *reinterpret_cast<uint32_t*>(&argument1->fSuspectedTimeStamp.fTimeStamp) = *reinterpret_cast<uint32_t*>(&argument2->fSuspectedTimeStamp.fTimeStamp);
-
   *reinterpret_cast<uint32_t*>(&argument1->fLostTimeStamp.fTimeStamp) = *reinterpret_cast<uint32_t*>(&argument2->fLostTimeStamp.fTimeStamp);
-
   argument1->hDetectingMember.iBits = argument2->hDetectingMember.iBits;
-
   argument1->usAttackerCount = argument2->usAttackerCount;
-
   return argument1;
-
 }
 }   // namespace ns_CombatTarget_operator_assign
 
@@ -15835,7 +15742,6 @@ uintptr_t* AdvanceChunkIteratorBy10ToBoundary200(uintptr_t* fields) {
 void CombatDelegate_void_cdecl_CombatActorKilledEvent_operator_call(__int64 self)
 {
     ((void (*)(__int64))(*(__int64*)((char*)((__int64)(self)) + 16)))((__int64)((__int64)(self)));
-    return;
 }
 
 // @f4 0x141039d80  game/ai/combat/combatdelegate.h:87

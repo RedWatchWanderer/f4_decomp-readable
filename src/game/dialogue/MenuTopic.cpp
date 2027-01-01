@@ -390,12 +390,11 @@ int MenuTopicManager_ProcessEvent_MenuOpenCloseEvent(MenuTopicManager* manager, 
 {
     MenuTopicTarget* pspeaker = nullptr;
     MenuTopicTarget* temp = nullptr;
-    bool isTarget;
 
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&manager->hSpeaker_iBits, &temp);
     if (temp != nullptr && temp->unk1a == 0x41)
         pspeaker = temp;
-    isTarget = pspeaker != nullptr;
+    bool isTarget = pspeaker != nullptr;
     if (temp != nullptr)
     {
         MenuTopicRefCounted* ref = &temp->ref;

@@ -153,19 +153,16 @@ extern void BSFixedString_dtor(uint64_t);
 
 void CombatBehaviorSequence_LoadGame(CombatBehaviorSequence* self,uint64_t apLoadGameBuffer)
 {
-  uint64_t value1;
-  uint32_t childIndex;
   uint8_t buffer8 [8];
 
-  value1 = *(uint64_t *)
+  uint64_t value1 = *(uint64_t *)
            (*(int64_t *)
              &CombatBehaviorController_pCurrentThread + 0x138);
   BSFixedString_ctor((uint64_t)(buffer8));
   BGSLoadGameBuffer_LoadStringA_BSFixedString((uint64_t)(apLoadGameBuffer), (uint64_t)(buffer8));
-  childIndex = CombatBehaviorTreeNode_FindChildIndex((uint64_t)(value1), (uint64_t)(buffer8));
+  uint32_t childIndex = CombatBehaviorTreeNode_FindChildIndex((uint64_t)(value1), (uint64_t)(buffer8));
   self->uiCurrentChild = childIndex;
   BSFixedString_dtor((uint64_t)(buffer8));
-  return;
 }
 }   // namespace ns_CombatBehaviorSequence_LoadGame
 
@@ -793,36 +790,32 @@ inline uint32_t acc_8_1(uint8_t *r) { return *(uint32_t *)(r + 8); }
 
 void CombatBehaviorParallel_Enter(uint8_t *self)
 {
-    uint32_t *v1;
     uint64_t *v2;
-    int64_t v3;
     uint32_t addUninitialized;
     uint8_t *v5;
-    uint32_t v6;
     struct { uint8_t **f0; uint8_t *f1; } m_s38;
 
-    v3 = *(int64_t *)(CombatBehaviorController_pCurrentThread + 0x138);
-    v6 = *(int *)&((fields::CombatBehaviorParallel *)self)->ChildThreadArray_iSize + *(int *)(v3 + 0x20);
+    int64_t v3 = *(int64_t *)(CombatBehaviorController_pCurrentThread + 0x138);
+    uint32_t v6 = *(int *)&((fields::CombatBehaviorParallel *)self)->ChildThreadArray_iSize + *(int *)(v3 + 0x20);
     if (v6 > ((fields::CombatBehaviorParallel *)self)->ChildThreadArray_iAllocSize) {
         m_s38.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s38.f1 = self;
         BSTArrayBase_SetAllocSize((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0,((fields::CombatBehaviorParallel *)self)->ChildThreadArray_iAllocSize, v6,8);
     }
-    for (v6 = 0; v6 < *(uint32_t *)(v3 + 0x20); v6 = v6 + 1) {
+    for (v6 = 0; v6 < *(uint32_t *)(v3 + 0x20); ++v6) {
         v5 = ((uint8_t *)(((CombatBehavior *)(self))->CreateChildThread(v6, false)));
         m_s38.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s38.f1 = self;
         addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0, acc_8_1((uint8_t *)(self)),8);
         m_s38.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
-        if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v2 != (uint64_t *)0x0)) {
+        if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v2 != nullptr)) {
             *v2 = (uint64_t)(v5);
         }
     }
     v3 = CombatBehaviorController_pCurrentThread;
     CombatBehaviorController_AddThreads(*(uint8_t **)(v3 + 0x158), self);
-    v1 = (uint32_t *)(v3 + 0x150);
-    *v1 = *v1 | 1;
-    return;
+    uint32_t *v1 = (uint32_t *)(v3 + 0x150);
+    *v1 |= 1;
 }
 }   // namespace ns_CombatBehaviorParallel_Enter
 
@@ -1156,33 +1149,30 @@ inline uint32_t acc_8_0(uint8_t *r) { return *(uint32_t *)(r + 8); }
 void CombatBehaviorSpawnParallel::Enter()
 {
     uint8_t *self = (uint8_t *)this;
-    uint32_t *v1;
     uint64_t *v2;
-    int64_t v3;
     uint32_t addUninitialized;
     uint8_t *v5;
     uint32_t i;
     uint32_t j;
     struct { uint8_t **f0; uint8_t *f1; } m_s38;
 
-    v3 = *(int64_t *)(CombatBehaviorController_pCurrentThread + 0x138);
-    for (j = 0; j < *(uint32_t *)(self + 0x20); j = j + 1) {
-        for (i = 0; i < *(uint32_t *)(v3 + 0x20); i = i + 1) {
+    int64_t v3 = *(int64_t *)(CombatBehaviorController_pCurrentThread + 0x138);
+    for (j = 0; j < *(uint32_t *)(self + 0x20); ++j) {
+        for (i = 0; i < *(uint32_t *)(v3 + 0x20); ++i) {
             v5 = ((uint8_t *)(((CombatBehavior *)(self))->CreateChildThread(i, false)));
             m_s38.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
             m_s38.f1 = self;
             addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0, acc_8_0((uint8_t *)(self)),8);
             m_s38.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
-            if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v2 != (uint64_t *)0x0)) {
+            if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v2 != nullptr)) {
                 *v2 = (uint64_t)(v5);
             }
         }
     }
     v3 = CombatBehaviorController_pCurrentThread;
     CombatBehaviorController_AddThreads(*(uint8_t **)(v3 + 0x158), self);
-    v1 = (uint32_t *)(v3 + 0x150);
-    *v1 = *v1 | 1;
-    return;
+    uint32_t *v1 = (uint32_t *)(v3 + 0x150);
+    *v1 |= 1;
 }
 }   // namespace ns_CombatBehaviorSpawnParallel_Enter
 
@@ -1507,8 +1497,7 @@ void CombatBehaviorDynamicConditionalNode::LoadGame(unsigned __int64 apLoadGameB
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x198, 0, false);
-	unsigned __int64 v1;
-	v1 = r2;
+	unsigned __int64 v1 = r2;
 	if (r2)
 	{
 	unsigned __int64 r3 = CombatBehaviorThread_ctor(r2, pcurrentThread->u158, pcurrentThread);
@@ -1735,7 +1724,6 @@ void AITimer_SaveGame();
 void CombatBehaviorIdle_SaveGame(void)
 {
     AITimer_SaveGame();
-    return;
 }
 }   // namespace ns_CombatBehaviorIdle_SaveGame
 
@@ -1746,7 +1734,6 @@ void AITimer_LoadGame();
 void CombatBehaviorIdle_LoadGame(void)
 {
     AITimer_LoadGame();
-    return;
 }
 }   // namespace ns_CombatBehaviorIdle_LoadGame
 
@@ -1757,11 +1744,9 @@ extern __declspec(thread) int64_t CombatBehaviorController_pCurrentThread;
 void CombatBehaviorPause_Enter(void)
 
 {
-  uint32_t *destination1;
-  destination1 = (uint32_t *)(CombatBehaviorController_pCurrentThread
+  uint32_t *destination1 = (uint32_t *)(CombatBehaviorController_pCurrentThread
                    + 0x150);
-  *destination1 = *destination1 | 1;
-  return;
+  *destination1 |= 1;
 }
 }   // namespace ns_CombatBehaviorPause_Enter
 

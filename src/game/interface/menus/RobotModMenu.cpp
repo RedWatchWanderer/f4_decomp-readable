@@ -1063,9 +1063,8 @@ void* WorkbenchMenuBase_UpdateMenu(void*);
 void RobotModMenu_UpdateMenu(RobotModMenu* apThis)
 {
     int tmp;
-    TESObjectREFR* sprobot;
     void* result = BuildABot_QBuildRobot(&tmp);
-    sprobot = 0;
+    TESObjectREFR* sprobot = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(result, &sprobot);
     Object5* value8 = (Object5*)sprobot;
     if (BuildABot_pCurrentModNode != 0)
@@ -1075,7 +1074,7 @@ void RobotModMenu_UpdateMenu(RobotModMenu* apThis)
         if (result3 != 0)
         {
             Object3* result4 = value3->Get3D();
-            if ((((uint8_t)(result4->m108 >> 37) & 1)) != 0)
+            if (((uint8_t)(result4->m108 >> 37) & 1) != 0)
             {
                 WorkbenchMenuBase_UpdateMenu(apThis);
                 if (apThis->bBotInitialized == 0)
@@ -1607,16 +1606,13 @@ void WorkbenchMenuBase_RemoveItemFromWorkshopContainers(__int64, TESBoundObject*
 
 int RobotModMenu_lambda_8feaaf77_operator_call(lambda_8feaaf77* obj, layout::BGSInventoryItem* obj2)
 {
-    TESBoundObject* pobj;
-    layout::BGSInventoryItem_Stack* ptr2;
-    unsigned int value;
     unsigned int modRank;
     RobotModMenu* ptr3;
     __int64 ptr4;
     RobotModMenu* ptr5;
-    pobj = obj2->pObject;
-    ptr2 = obj2->spStackData.pPtr;
-    value = 0;
+    TESBoundObject* pobj = obj2->pObject;
+    layout::BGSInventoryItem_Stack* ptr2 = obj2->spStackData.pPtr;
+    unsigned int value = 0;
     again:
     if (ptr2 != 0) {
         modRank = ExtraDataList_GetModRank(ptr2->spExtra.pPtr);

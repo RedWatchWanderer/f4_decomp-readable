@@ -91,9 +91,8 @@ void DisableHeavyItemsFunc_FindEncumbrance(void*, uint32_t*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void DisableHeavyItemsFunc_SetContainerRef(DisableHeavyItemsFunc* self, layout::BSPointerHandle_TESObjectREFR* arContainerRef)
 {
-    uint32_t l38;
     uint32_t v1 = arContainerRef->iBits;
-    l38 = v1;
+    uint32_t l38 = v1;
     DisableHeavyItemsFunc_FindEncumbrance(self, &l38);
 }
 }   // namespace ns_DisableHeavyItemsFunc_SetContainerRef
@@ -387,15 +386,13 @@ extern uint64_t IMenu_ShouldHandleEvent(uint64_t, uint64_t);
 
 uint8_t ContainerMenuBase_ShouldHandleEvent(int64_t self,int64_t *apEvent)
 {
-  int64_t *rightStick;
-  int64_t *value2;
   char value3;
 
   if ((*(char *)(self + 0x41d) != '\0') || (*(char *)(self + 0x41c) != '\0')) {
     return 0;
   }
-  rightStick = (int64_t *)UserEvents_QRightStick();
-  value2 = (int64_t *)(uint64_t)(&((InputEvent *)apEvent)->QUserEvent());
+  int64_t *rightStick = (int64_t *)UserEvents_QRightStick();
+  int64_t *value2 = (int64_t *)(uint64_t)(&((InputEvent *)apEvent)->QUserEvent());
   if ((*value2 == *rightStick) || (value3 = (char)(IMenu_ShouldHandleEvent((uint64_t)(self), (uint64_t)(apEvent))), value3 != '\0')) {
     return 1;
   }
@@ -984,8 +981,8 @@ uint32_t ContainerMenuBase_lambda_617a4a14_operator_call(uint64_t self, uint64_t
     uint32_t result;
     const uint64_t pname1 = BGSInventoryItem_GetDisplayFullName_uint(apItem1, static_cast<uint32_t>(auiStackID1));
     const uint64_t pname2 = BGSInventoryItem_GetDisplayFullName_uint(apItem2, static_cast<uint32_t>(auiStackID2));
-    if (!(pname1 == 0)) {
-        if (!(pname2 == 0)) {
+    if (pname1 != 0) {
+        if (pname2 != 0) {
             result = static_cast<uint32_t>(strncmp(reinterpret_cast<const char*>(pname1), reinterpret_cast<const char*>(pname2), static_cast<size_t>(0x104)));
         } else {
             result = (static_cast<uint32_t>(pname2) | 0xffffffffu);
@@ -1041,7 +1038,7 @@ int ContainerMenuBase_lambda_0a5a10cb_operator_call(void* apArg1, void* apItem1,
         unsigned int count1 = pstack1->uiCount;
         if (count2 > count1)
         {
-            iretVal = iretVal + 1;
+            ++iretVal;
         }
         else
         {
@@ -3289,7 +3286,7 @@ void* UserEvents_QRightStick()
 {
     if ((UserEvents_QRightStick_local_static_guard & 1) == 0)
     {
-        UserEvents_QRightStick_local_static_guard = UserEvents_QRightStick_local_static_guard | 1;
+        UserEvents_QRightStick_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QRightStick_RightStickStr, "RightStick");
         atexit_atonexit(atexit_UserEvents_QRightStick_RightStickStr);
     }

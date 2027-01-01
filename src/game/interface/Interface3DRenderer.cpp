@@ -721,19 +721,16 @@ void ShadowSceneNode_RemoveAllLights(void*);
 
 void Renderer::MainScreen_ClearLights()
 {
-    Object3* value11;
-    value11 = (Object3*)MainLightsA_pBuffer;
+    Object3* value11 = (Object3*)MainLightsA_pBuffer;
     if (MainLightsA_pBuffer)
     {
         Object3* value9 = (Object3*)MainLightsA_pBuffer;
         if (MainLightsA_iSize != 0)
         {
-            void* value;
-            Object3* cur;
-            value = &MainLightsA_pBuffer->spLookAtObject;
+            void* value = &MainLightsA_pBuffer->spLookAtObject;
             auto t2 = MainLightsA_iSize;
             unsigned __int64 cur2 = (unsigned int)(t2);
-            cur = (Object3*)value;
+            Object3* cur = (Object3*)value;
             do
             {
                 if (0 != cur->m8)
@@ -754,8 +751,8 @@ void Renderer::MainScreen_ClearLights()
                         value7->DeleteThis();
                     }
                 }
-                cur2 = cur2 - 1;
-                cur = (Object3*)((((uint8_t*)cur)) + 0x28);
+                --cur2;
+                cur = (Object3*)(((uint8_t*)cur) + 0x28);
             } while (0 != (cur2));
             value9 = cur;
             value11 = value9;
@@ -1140,7 +1137,7 @@ void Renderer::Offscreen_ClearLights()
                         value7->DeleteThis();
                     }
                 }
-                cur2 = cur2 - 1;
+                --cur2;
                 cur = (Object3*)(((uint8_t*)cur) + 0x28);
             } while ((cur2) != 0);
             value9 = cur;
@@ -3193,7 +3190,7 @@ void Renderer::DisableDisplays()
                     }
                 }
                 cur2 = (Object4*)((uint8_t*)cur2 + 0x8);
-                cur3 = cur3 - 1;
+                --cur3;
             } while ((cur3) != 0);
             value11 = cur3;
             value12 = cur2;

@@ -319,13 +319,10 @@ void* Actor_InitCommandedActor(void*, void*, void*);
 
 void CommandEffect_FinishLoadGame(CommandEffect* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    void* spcommanded;
-    void* spcaster;
-    int tmp3;
-    spcommanded = 0;
+    void* spcommanded = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&apThis->m98, &spcommanded);
-    tmp3 = apThis->hCaster_iBits;
-    spcaster = 0;
+    int tmp3 = apThis->hCaster_iBits;
+    void* spcaster = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp3, &spcaster);
     void* value7 = spcommanded;
     Object2* value8 = (Object2*)spcaster;

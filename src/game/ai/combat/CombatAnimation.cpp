@@ -124,7 +124,6 @@ void CombatAnimation_Execute(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->DoIt();
-    return;
 }
 
 // @f4 0x140ff98e0  game/ai/combat/CombatAnimation.cpp:141
@@ -1238,7 +1237,6 @@ void CombatAnimation_LoadClipData();
 void CombatAnimation_lambda_0dd91ace_helper_func_cdecl(void)
 {
     CombatAnimation_LoadClipData();
-    return;
 }
 
 // @f4 0x140ffaa90  game/ai/combat/CombatAnimation.cpp:356

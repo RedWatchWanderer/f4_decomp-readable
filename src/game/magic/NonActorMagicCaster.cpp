@@ -367,7 +367,6 @@ void NonActorMagicCaster_GetCasterObjectReference(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->GetCasterStatsObject();
-    return;
 }
 
 // @f4 0x140c77520  game/magic/NonActorMagicCaster.cpp:205

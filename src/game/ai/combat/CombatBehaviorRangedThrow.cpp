@@ -2223,7 +2223,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorContextThrow(
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextThrow & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextThrow = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextThrow | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextThrow |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextThrow, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextThrow);
     }
@@ -2243,7 +2243,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorThrow & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorThrow = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorThrow | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorThrow |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorThrow);
     }
@@ -2300,7 +2300,7 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextThrow()
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextThrow & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextThrow = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextThrow | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextThrow |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextThrow, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextThrow);
     }

@@ -1799,83 +1799,73 @@ void CombatBehaviorFindCover_LoadGame(uint8_t* self, uint8_t* apLoadGameBuffer)
     uint8_t* v2;
     uint8_t* v3;
     uint8_t* v4;
-    uint8_t* combatObjectSaveLoadManager;
-    uint64_t t1;
-    uint8_t* combatObjectSaveLoadManager2;
-    uint64_t t4;
-    uint8_t* combatObjectSaveLoadManager3;
-    uint64_t t7;
-    uint8_t* combatObjectSaveLoadManager4;
-    uint64_t t10;
-    uint8_t* combatObjectSharedSaveLoadManager;
-    uint64_t t13;
-    combatObjectSaveLoadManager = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    t1 = *(uint64_t*)(self);
-    if ((t1 != (uint64_t)combatObjectSaveLoadManager)) {
-        if (((uint64_t)combatObjectSaveLoadManager != (uint64_t)0)) {
+    uint8_t* combatObjectSaveLoadManager = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    uint64_t t1 = *(uint64_t*)(self);
+    if (t1 != (uint64_t)combatObjectSaveLoadManager) {
+        if ((uint64_t)combatObjectSaveLoadManager != (uint64_t)0) {
             _InterlockedIncrement((long*)(combatObjectSaveLoadManager + 0x8));
             v0 = combatObjectSaveLoadManager;
         } else {
             v0 = 0;
         }
         *(uint64_t*)(self) = (uint64_t)v0;
-        if ((t1 != (uint64_t)0)) {
+        if (t1 != (uint64_t)0) {
             ((NiRefObject *)t1)->DecRefCount();
         }
     }
-    combatObjectSaveLoadManager2 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    t4 = *(uint64_t *)&((fields::CombatBehaviorFindCover *)self)->spCoverSearch_m_pObject;
-    if ((t4 != (uint64_t)combatObjectSaveLoadManager2)) {
-        if (((uint64_t)combatObjectSaveLoadManager2 != (uint64_t)0)) {
+    uint8_t* combatObjectSaveLoadManager2 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    uint64_t t4 = *(uint64_t *)&((fields::CombatBehaviorFindCover *)self)->spCoverSearch_m_pObject;
+    if (t4 != (uint64_t)combatObjectSaveLoadManager2) {
+        if ((uint64_t)combatObjectSaveLoadManager2 != (uint64_t)0) {
             _InterlockedIncrement((long*)(combatObjectSaveLoadManager2 + 0x8));
             v1 = combatObjectSaveLoadManager2;
         } else {
             v1 = 0;
         }
         *(uint64_t *)&((fields::CombatBehaviorFindCover *)self)->spCoverSearch_m_pObject = (uint64_t)v1;
-        if ((t4 != (uint64_t)0)) {
+        if (t4 != (uint64_t)0) {
             ((NiRefObject *)t4)->DecRefCount();
         }
     }
-    combatObjectSaveLoadManager3 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    t7 = *(uint64_t *)&((fields::CombatBehaviorFindCover *)self)->spCoverSearchResult_m_pObject;
-    if ((t7 != (uint64_t)combatObjectSaveLoadManager3)) {
-        if (((uint64_t)combatObjectSaveLoadManager3 != (uint64_t)0)) {
+    uint8_t* combatObjectSaveLoadManager3 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    uint64_t t7 = *(uint64_t *)&((fields::CombatBehaviorFindCover *)self)->spCoverSearchResult_m_pObject;
+    if (t7 != (uint64_t)combatObjectSaveLoadManager3) {
+        if ((uint64_t)combatObjectSaveLoadManager3 != (uint64_t)0) {
             _InterlockedIncrement((long*)(combatObjectSaveLoadManager3 + 0x8));
             v2 = combatObjectSaveLoadManager3;
         } else {
             v2 = 0;
         }
         *(uint64_t *)&((fields::CombatBehaviorFindCover *)self)->spCoverSearchResult_m_pObject = (uint64_t)v2;
-        if ((t7 != (uint64_t)0)) {
+        if (t7 != (uint64_t)0) {
             ((NiRefObject *)t7)->DecRefCount();
         }
     }
-    combatObjectSaveLoadManager4 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    t10 = *(uint64_t *)&((fields::CombatBehaviorFindCover *)self)->spCoverLocation_m_pObject;
-    if ((t10 != (uint64_t)combatObjectSaveLoadManager4)) {
-        if (((uint64_t)combatObjectSaveLoadManager4 != (uint64_t)0)) {
+    uint8_t* combatObjectSaveLoadManager4 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    uint64_t t10 = *(uint64_t *)&((fields::CombatBehaviorFindCover *)self)->spCoverLocation_m_pObject;
+    if (t10 != (uint64_t)combatObjectSaveLoadManager4) {
+        if ((uint64_t)combatObjectSaveLoadManager4 != (uint64_t)0) {
             _InterlockedIncrement((long*)(combatObjectSaveLoadManager4 + 0x8));
             v3 = combatObjectSaveLoadManager4;
         } else {
             v3 = 0;
         }
         *(uint64_t *)&((fields::CombatBehaviorFindCover *)self)->spCoverLocation_m_pObject = (uint64_t)v3;
-        if ((t10 != (uint64_t)0)) {
+        if (t10 != (uint64_t)0) {
             ((NiRefObject *)t10)->DecRefCount();
         }
     }
-    combatObjectSharedSaveLoadManager = CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(apLoadGameBuffer);
-    t13 = *(uint64_t *)&((fields::CombatBehaviorFindCover *)self)->spSuppressiveFireBehavior_m_pObject;
-    if ((t13 != (uint64_t)combatObjectSharedSaveLoadManager)) {
-        if (((uint64_t)combatObjectSharedSaveLoadManager != (uint64_t)0)) {
+    uint8_t* combatObjectSharedSaveLoadManager = CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(apLoadGameBuffer);
+    uint64_t t13 = *(uint64_t *)&((fields::CombatBehaviorFindCover *)self)->spSuppressiveFireBehavior_m_pObject;
+    if (t13 != (uint64_t)combatObjectSharedSaveLoadManager) {
+        if ((uint64_t)combatObjectSharedSaveLoadManager != (uint64_t)0) {
             _InterlockedIncrement((long*)(combatObjectSharedSaveLoadManager + 0x8));
             v4 = combatObjectSharedSaveLoadManager;
         } else {
             v4 = 0;
         }
         *(uint64_t *)&((fields::CombatBehaviorFindCover *)self)->spSuppressiveFireBehavior_m_pObject = (uint64_t)v4;
-        if ((t13 != (uint64_t)0)) {
+        if (t13 != (uint64_t)0) {
             ((NiRefObject *)t13)->DecRefCount();
         }
     }
@@ -4063,7 +4053,6 @@ extern uint64_t CombatPathingGoalPolicyFindFlankCover_CheckAngle(uint64_t, uint6
 uint64_t CombatPathingGoalPolicyFindFlankCover_IsGoal(uint64_t self,CombatNavmeshSearchNode* arNode)
 {
   char checkAngle;
-  uint64_t goal;
 
   if (static_cast<char>(arNode->ucGoalIndex) != '\x01') {
     checkAngle = (char)(CombatPathingGoalPolicyFindFlankCover_CheckAngle((uint64_t)(self), (uint64_t)(&arNode->Location)));
@@ -4071,7 +4060,7 @@ uint64_t CombatPathingGoalPolicyFindFlankCover_IsGoal(uint64_t self,CombatNavmes
       return CombatPathingGoalPolicy::NONE;
     }
   }
-  goal = CombatPathingGoalPolicyFindCover_IsGoal((uint64_t)(self), (uint64_t)(arNode));
+  uint64_t goal = CombatPathingGoalPolicyFindCover_IsGoal((uint64_t)(self), (uint64_t)(arNode));
   return goal;
 }
 }   // namespace ns_CombatPathingGoalPolicyFindFlankCover_IsGoal
@@ -9028,13 +9017,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorUseCover(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatBehaviorUseCover();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_32;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -9064,13 +9051,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorUseCover(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_31;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -9100,13 +9085,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatBehaviorUseCover(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_15;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -9136,13 +9119,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatPath_11;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -10321,9 +10302,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFind
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -13340,10 +13320,9 @@ struct CombatBehaviorFindCover
 
 void CombatBehaviorFindCover::CombatBehaviorFindCover_dtor()
 {
-  NiRefObject* object;
   long remaining;
 
-  object = spSuppressiveFireBehavior;
+  NiRefObject* object = spSuppressiveFireBehavior;
   if (object != nullptr)
   {
     remaining = _InterlockedDecrement(&object->m_uiRefCount);

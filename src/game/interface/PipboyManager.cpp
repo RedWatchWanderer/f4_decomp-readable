@@ -586,7 +586,6 @@ void PipboyManager::PlayPipboyLoadHolotapeAnim(BGSNote* apHolotape, bool abNoAni
     void* result2;
     void* result3;
     void* result4;
-    BSFixedString* result5;
     BSFixedString* result6;
     void* result7;
     void* result8;
@@ -595,10 +594,6 @@ void PipboyManager::PlayPipboyLoadHolotapeAnim(BGSNote* apHolotape, bool abNoAni
     void* result11;
     void* result12;
     void* result13;
-    void* result14;
-    void* value17;
-    void* result15;
-    void* result16;
     void* result17;
     void* result18;
     void* result19;
@@ -606,7 +601,7 @@ void PipboyManager::PlayPipboyLoadHolotapeAnim(BGSNote* apHolotape, bool abNoAni
     void* result21;
     if ((S4_PipboyManager & 1) == 0)
     {
-        S4_PipboyManager = S4_PipboyManager | 1;
+        S4_PipboyManager |= 1;
         result = BSFixedString_ctor_char(strholotapeLoaded, "holotapeLoaded");
         result2 = atexit_atonexit(atexit_PipboyManager_PlayPipboyLoadHolotapeAnim_strholotapeLoaded);
     }
@@ -617,11 +612,11 @@ void PipboyManager::PlayPipboyLoadHolotapeAnim(BGSNote* apHolotape, bool abNoAni
     pHolotapeToLoad = apHolotape;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         result3 = BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         result4 = atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    result5 = BGSNote_GetNoteProgram(apHolotape);
+    BSFixedString* result5 = BGSNote_GetNoteProgram(apHolotape);
     void* value14;
     if (result5->pData != BSFixedString_QEmptyString_empty)
     {
@@ -653,10 +648,10 @@ void PipboyManager::PlayPipboyLoadHolotapeAnim(BGSNote* apHolotape, bool abNoAni
     }
     result13 = BSFixedString_operator_assign(&m190, value14);
     L_fd: ;
-    result14 = PlayerCamera_StartPipboyMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
-    value17 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    result15 = InterfaceStrings_QSitWaitMenu();
-    result16 = UIMessageQueue_AddMessage(value17, result15, UIMT_UPDATE);
+    void* result14 = PlayerCamera_StartPipboyMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
+    void* value17 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+    void* result15 = InterfaceStrings_QSitWaitMenu();
+    void* result16 = UIMessageQueue_AddMessage(value17, result15, UIMT_UPDATE);
     if (abNoAnim == 0)
     {
         result17 = BSFixedString_operator_assign(&m198, strholotapeLoaded);
@@ -788,7 +783,7 @@ void*PipboyManager::OnPipboyOpenAnim()
     PipboyManager_InitPipboy(this);
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -1628,21 +1623,21 @@ void PipboyManager::OnPipboyCloseAnimFailed()
     pTerminalToLoad = 0;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&m190, BSFixedString_QEmptyString_empty);
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&m198, BSFixedString_QEmptyString_empty);
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -1731,7 +1726,6 @@ void InterfaceStrings_QPipboyMenu();
 void PipboyManager_Get3DRendererName(void)
 {
     InterfaceStrings_QPipboyMenu();
-    return;
 }
 }   // namespace ns_PipboyManager_Get3DRendererName
 
@@ -1871,12 +1865,12 @@ uint64_t PipboyManager_HandleEvent(uint64_t self, layout::ButtonEvent* apEvent)
 {
     const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     const uint64_t callResult291 = (*reinterpret_cast<const MemberCallback_1d*>(value151 + 0x8))((self + 0x38));
-    if (!(static_cast<uint8_t>(callResult291) == 0)) {
+    if (static_cast<uint8_t>(callResult291) != 0) {
         const uint64_t value361 = *reinterpret_cast<const uint64_t*>(self + 0x38);
         return (*reinterpret_cast<const MemberCallback_3e*>(value361 + 0x40))(self + 0x38, reinterpret_cast<uint64_t>(apEvent));
     } else {
         const uint8_t value661 = *reinterpret_cast<const uint8_t*>(self + 0x1bc);
-        if (!(value661 == 0)) {
+        if (value661 != 0) {
             apEvent->eHandled = 2;
         }
         return callResult291;
@@ -1913,7 +1907,7 @@ uint64_t PipboyManager_GetRendererEnabled()
 {
     const uint64_t callResult1 = InterfaceStrings_QPipboyMenu();
     layout::Interface3D_Renderer* prenderer = Interface3D_Renderer_GetByName(callResult1);
-    if (!(prenderer == 0)) {
+    if (prenderer != 0) {
         const uint8_t value3 = prenderer->bEnabled;
         return static_cast<uint64_t>(static_cast<uint32_t>(value3));
     }
@@ -2962,7 +2956,7 @@ int PipboyManager_ProcessEvent(PipboyManager* apArg1, BSAnimationGraphEvent* arE
 {
     if ((S5_PipboyManager & 1) == 0)
     {
-        S5_PipboyManager = S5_PipboyManager | 1;
+        S5_PipboyManager |= 1;
         BSFixedString_ctor_char(&strLowerPipboy_S, "pipboyLowered");
         atexit_atonexit(atexit_PipboyManager_ProcessEvent_strLowerPipboy_S);
     }

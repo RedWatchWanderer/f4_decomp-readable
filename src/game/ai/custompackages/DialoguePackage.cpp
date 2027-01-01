@@ -139,7 +139,6 @@ void TESForm_Copy();
 void DialoguePackage_Copy(void)
 {
     TESForm_Copy();
-    return;
 }
 
 // @f4 0x140f52b00  game/ai/custompackages/DialoguePackage.cpp:82
@@ -328,7 +327,6 @@ void TESForm_InitLoadGame();
 void DialoguePackage_InitLoadGame(void)
 {
     TESForm_InitLoadGame();
-    return;
 }
 
 // @f4 0x140f52d20  game/ai/custompackages/DialoguePackage.cpp:120

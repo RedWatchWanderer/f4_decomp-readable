@@ -1750,11 +1750,10 @@ extern uint32_t Actor_CanFly(void);
 
 bool ShouldAttackerTakeOff(int64_t apAttacker)
 {
-  char canFly;
   uint32_t value2;
   uint64_t value3;
 
-  canFly = Actor_CanFly();
+  char canFly = Actor_CanFly();
   if (canFly != '\0') {
     value2 = *(uint32_t *)(apAttacker + 0x130) >> 0xe & 7;
     value3 = 0;
@@ -6176,10 +6175,9 @@ struct CombatBehaviorLand {
 
 void CombatBehaviorLand::CombatBehaviorLand_dtor()
 {
-    NiRefObject* object;
     long remaining;
 
-    object = spDisableActionController;
+    NiRefObject* object = spDisableActionController;
     if (object != nullptr)
     {
         remaining = _InterlockedDecrement(&object->m_uiRefCount);
@@ -8468,8 +8466,8 @@ void BSTArray_BSPathingGoal_BSScrapArrayAllocator_Clear(BSTArray_BSPathingGoal_B
       value2 = (uint64_t)self->iSize;
       do {
         BSPathingLocation_dtor((uint64_t)(value1));
-        value1 = value1 + 0x50;
-        value2 = value2 - 1;
+        value1 += 0x50;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -8477,7 +8475,6 @@ void BSTArray_BSPathingGoal_BSScrapArrayAllocator_Clear(BSTArray_BSPathingGoal_B
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_Clear
 
@@ -8903,16 +8900,12 @@ extern void CombatBehaviorThread_Descend_uint(uint64_t, uint64_t);
 
 void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorRepeat(int64_t self,int64_t *apThread)
 {
-  uint32_t stack_uiSize;
-  uint32_t *value2;
-  int value3;
-
-  value3 = *(int *)&((fields::CombatBehaviorThread *)apThread)->Stack_uiSize + 0x10;
+  int value3 = *(int *)&((fields::CombatBehaviorThread *)apThread)->Stack_uiSize + 0x10;
   CombatBehaviorStack_CheckBuffer((uint64_t)(apThread), (uint32_t)(value3));
-  stack_uiSize = ((fields::CombatBehaviorThread *)apThread)->Stack_uiSize;
+  uint32_t stack_uiSize = ((fields::CombatBehaviorThread *)apThread)->Stack_uiSize;
   *(int *)&((fields::CombatBehaviorThread *)apThread)->Stack_uiSize = value3;
-  value2 = (uint32_t *)((uint64_t)stack_uiSize + *apThread);
-  if (value2 != (uint32_t *)0x0) {
+  uint32_t *value2 = (uint32_t *)((uint64_t)stack_uiSize + *apThread);
+  if (value2 != nullptr) {
     *value2 = *(uint32_t *)(self + 0x28);
     value2[1] = 0x3a83126f;
     value2[2] = 0xff7fffff;
@@ -8920,7 +8913,6 @@ void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorRepeat(int64_t self,int64
   }
   CombatBehaviorThread_Descend_uint((uint64_t)(*(uint64_t *)
                  &CombatBehaviorController_pCurrentThread), (uint64_t)(0));
-  return;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorRepeat
 
@@ -9933,7 +9925,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_FLY_STATE()
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_FLY_STATE & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_FLY_STATE = CombatBehaviorTreeConditionalNode_local_static_guard_FLY_STATE | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_FLY_STATE |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_FLY_STATE, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_FLY_STATE);
     }
@@ -9953,7 +9945,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorUnaryExpressi
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorUnaryExpression_CombatBehaviorFunc2 & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorUnaryExpression_CombatBehaviorFunc2 = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorUnaryExpression_CombatBehaviorFunc2 | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorUnaryExpression_CombatBehaviorFunc2 |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBehaviorUnaryExpression_CombatBehaviorFunc2, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorUnaryExpression_CombatBehaviorFunc2);
     }
@@ -9973,7 +9965,7 @@ void* CombatBehaviorTreeNodeCondition_GetClassType()
 {
     if ((CombatBehaviorTreeNodeCondition_local_static_guard & 1) == 0)
     {
-        CombatBehaviorTreeNodeCondition_local_static_guard = CombatBehaviorTreeNodeCondition_local_static_guard | 1;
+        CombatBehaviorTreeNodeCondition_local_static_guard |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeCondition_type, "CombatBehaviorTreeNodeCondition");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeCondition_type);
     }
@@ -9993,7 +9985,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_WeightedRandomChildSelector(
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_WeightedRandomChildSelector & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_WeightedRandomChildSelector = CombatBehaviorTreeNodeObjectBase_local_static_guard_WeightedRandomChildSelector | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_WeightedRandomChildSelector |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_WeightedRandomChildSelector, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_WeightedRandomChildSelector);
     }
@@ -10013,7 +10005,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorDiveBomb_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorDiveBomb & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorDiveBomb = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorDiveBomb | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorDiveBomb |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDiveBomb, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDiveBomb);
     }
@@ -10033,7 +10025,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlyingAttack_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlyingAttack & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlyingAttack = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlyingAttack | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlyingAttack |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlyingAttack, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlyingAttack);
     }
@@ -10075,7 +10067,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorHover & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorHover = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorHover | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorHover |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorHover);
     }
@@ -10095,7 +10087,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorLand & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorLand = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorLand | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorLand |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLand);
     }
@@ -10115,7 +10107,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorLandNearby_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorLandNearby & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorLandNearby = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorLandNearby | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorLandNearby |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLandNearby, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLandNearby);
     }
@@ -10135,7 +10127,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbit_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorOrbit & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorOrbit = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorOrbit | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorOrbit |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbit_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorOrbit);
     }
@@ -10155,7 +10147,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbitDistant_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorOrbitDistant & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorOrbitDistant = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorOrbitDistant | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorOrbitDistant |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorOrbitDistant, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorOrbitDistant);
     }
@@ -10175,7 +10167,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorPerchAttack_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPerchAttack & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPerchAttack = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPerchAttack | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPerchAttack |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPerchAttack, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPerchAttack);
     }
@@ -10195,7 +10187,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorTakeoff_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorTakeoff & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorTakeoff = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorTakeoff | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorTakeoff |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorTakeoff_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorTakeoff);
     }
@@ -10245,7 +10237,7 @@ void* CombatBehaviorTreeConditionalNode_GetType_FLY_STATE()
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_FLY_STATE & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_FLY_STATE = CombatBehaviorTreeConditionalNode_local_static_guard_FLY_STATE | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_FLY_STATE |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_FLY_STATE, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_FLY_STATE);
     }
@@ -10265,7 +10257,7 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorUnaryExpression_Co
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorUnaryExpression_CombatBehaviorFunc2 & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorUnaryExpression_CombatBehaviorFunc2 = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorUnaryExpression_CombatBehaviorFunc2 | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorUnaryExpression_CombatBehaviorFunc2 |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBehaviorUnaryExpression_CombatBehaviorFunc2, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorUnaryExpression_CombatBehaviorFunc2);
     }
@@ -10315,7 +10307,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_WeightedRandomChildSelector()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_WeightedRandomChildSelector & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_WeightedRandomChildSelector = CombatBehaviorTreeNodeObjectBase_local_static_guard_WeightedRandomChildSelector | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_WeightedRandomChildSelector |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_WeightedRandomChildSelector, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_WeightedRandomChildSelector);
     }
@@ -10358,7 +10350,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlyingAttack_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlyingAttack & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlyingAttack = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlyingAttack | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlyingAttack |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlyingAttack, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlyingAttack);
     }
@@ -10400,7 +10392,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorHover & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorHover = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorHover | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorHover |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorHover);
     }
@@ -10419,7 +10411,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorLand & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorLand = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorLand | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorLand |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLand);
     }
@@ -10439,7 +10431,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorLandNearby_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorLandNearby & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorLandNearby = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorLandNearby | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorLandNearby |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLandNearby, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLandNearby);
     }
@@ -10459,7 +10451,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbit_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorOrbit & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorOrbit = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorOrbit | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorOrbit |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbit_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorOrbit);
     }
@@ -10479,7 +10471,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbitDistant_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorOrbitDistant & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorOrbitDistant = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorOrbitDistant | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorOrbitDistant |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorOrbitDistant, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorOrbitDistant);
     }
@@ -10499,7 +10491,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorPerchAttack_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPerchAttack & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPerchAttack = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPerchAttack | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPerchAttack |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPerchAttack, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPerchAttack);
     }
@@ -10519,7 +10511,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorTakeoff_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorTakeoff & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorTakeoff = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorTakeoff | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorTakeoff |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorTakeoff_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorTakeoff);
     }
@@ -10579,7 +10571,7 @@ typedef uint64_t (*MemberCallback14115add0_1a)(uint64_t);
 uint32_t CombatBehaviorTreeValueNodeT_GetValue_Actor_ActorState(uint64_t self)
 {
     const uint64_t callResult91 = CombatBehaviorController_GetCurrentAttacker();
-    if (!(callResult91 == 0)) {
+    if (callResult91 != 0) {
         const uint64_t callResult261 = (*reinterpret_cast<const MemberCallback14115add0_1a*>(self + 0x30))(callResult91 + 0x128);
         return static_cast<uint32_t>(static_cast<uint8_t>(callResult261));
     } else {

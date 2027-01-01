@@ -995,17 +995,17 @@ uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 uint32_t FindMaxMagnitudeVisitor_operator_call(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-        if (!(value1 == value2)) {
+        if (value1 != value2) {
             const uint64_t callResult1 = ActiveEffect_QEffectSetting(value1);
             const uint32_t value4 = *reinterpret_cast<const uint32_t*>(callResult1 + 0xd0);
-            if (!(value4 != 0x20)) {
+            if (value4 == 0x20) {
                 const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2);
                 const uint64_t callResult2 = BSTSingletonImplicit_ActorValue_QInstance();
                 const uint64_t value7 = *reinterpret_cast<const uint64_t*>(callResult2 + 0x270);
                 const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value5 + 0x98);
-                if (!(value8 != value7)) {
+                if (value8 == value7) {
                     const float value9 = *reinterpret_cast<const float*>(value5 + 0xac);
                     const float value10 = *reinterpret_cast<const float*>(arg1 + 0x8);
                     if (!(!(value9 > value10))) {

@@ -782,11 +782,10 @@ void DialogueMenuUtils_SetButtonText(uint8_t byButtonID,layout::BSStringT_char_D
         w_self.v = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         v3 = ((uint8_t *)&(InterfaceStrings::QDialogueMenu()));
         UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData (w_self.v,v3,UIMT_USER_EVENT, (uint8_t *)pdata);
-        if (pdata[0] != (uint64_t *)0x0) {
+        if (pdata[0] != nullptr) {
             delete (DialogueMenuUtils::DialogueMessageData *)pdata[0];
         }
     }
-    return;
 }
 }   // namespace ns_DialogueMenuUtils_SetButtonText
 

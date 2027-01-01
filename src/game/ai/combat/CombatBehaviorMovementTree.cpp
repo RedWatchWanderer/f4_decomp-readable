@@ -2445,7 +2445,6 @@ void CombatBehaviorMovementIdle_Enter();
 void CombatBehaviorComposite_Enter_CombatBehaviorTrackTarget(void)
 {
     CombatBehaviorMovementIdle_Enter();
-    return;
 }
 }   // namespace ns_CombatBehaviorComposite_Enter_CombatBehaviorTrackTarget
 
@@ -2659,7 +2658,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorWaitForConditi
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForCondition & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForCondition = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForCondition | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForCondition |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForCondition, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForCondition);
     }
@@ -2706,7 +2705,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorTrackTarget()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard = CombatBehaviorTreeNodeObjectBase_local_static_guard | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_CombatBehaviorTrackTarget, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_CombatBehaviorTrackTarget);
     }
@@ -2726,7 +2725,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitForCondition_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForCondition & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForCondition = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForCondition | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForCondition |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForCondition, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForCondition);
     }
@@ -3140,7 +3139,6 @@ void CombatBehaviorIdle_Update();
 void CombatBehaviorComposite_Update_CombatBehaviorTrackTarget(void)
 {
     CombatBehaviorIdle_Update();
-    return;
 }
 }   // namespace ns_CombatBehaviorComposite_Update_CombatBehaviorTrackTarget
 

@@ -1857,8 +1857,6 @@ void BSFixedString_dtor(uint8_t *);
 
 uint64_t BuildABot_lambda_f1e3f634_operator_call(uint64_t *self,int64_t *apParent)
 {
-    int *v1;
-    uint32_t v2;
     char *v3;
     char *psuffix;
     uint64_t v5;
@@ -1866,12 +1864,12 @@ uint64_t BuildABot_lambda_f1e3f634_operator_call(uint64_t *self,int64_t *apParen
     struct { char *f0; uint64_t f1; int *f2; uint64_t f3; } m_s138;
     char childNameTemp [256];
 
-    v2 = ((BSFixedString *)((uint8_t *)(*apParent + 0x10)))->QLength();
+    uint32_t v2 = ((BSFixedString *)((uint8_t *)(*apParent + 0x10)))->QLength();
     if (2 < v2) {
         v3 = ((char *)(((BSFixedString *)((uint8_t *)(*apParent + 0x10)))->QString()));
-        v3 = v3 + 2;
+        v3 += 2;
         psuffix = strrchr(v3,0x7c);
-        if (psuffix != (char *)0x0) {
+        if (psuffix != nullptr) {
             v5 = strlen(psuffix);
             if ((1 < v5) && (index = atoi(psuffix + 1), index != 0)) {
                 childNameTemp[0] = '\0';
@@ -1886,8 +1884,8 @@ uint64_t BuildABot_lambda_f1e3f634_operator_call(uint64_t *self,int64_t *apParen
             }
         }
     }
-    v1 = (int *)*apParent;
-    if (v1 != (int *)0x0) {
+    int *v1 = (int *)*apParent;
+    if (v1 != nullptr) {
         if (_InterlockedDecrement((long *)&*v1) == 0) {
             BSFixedString_dtor((uint8_t *)(v1 + 4));
             BSFixedString_dtor((uint8_t *)(v1 + 2));
@@ -3455,25 +3453,22 @@ uint32_t BuildABot_lambda_0d46497f_operator_call(uint64_t self, uint8_t* apAVObj
 {
     uint8_t* v0;
     uint8_t* v1;
-    uint64_t t0;
-    uint64_t r1;
-    uint8_t* t2;
     uint8_t* pchildOrg;
     uint32_t t4;
     uint8_t* pgeomMod;
     uint64_t r7;
     uint64_t t8;
     uint8_t* reserve;
-    t0 = *(uint64_t*)(apAVObj);
-    r1 = (uint64_t)((NiAVObject *)apAVObj)->IsGeometry();
-    t2 = *(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x40);
-    if ((r1 != (uint64_t)0)) {
+    uint64_t t0 = *(uint64_t*)(apAVObj);
+    uint64_t r1 = (uint64_t)((NiAVObject *)apAVObj)->IsGeometry();
+    uint8_t* t2 = *(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x40);
+    if (r1 != (uint64_t)0) {
         pchildOrg = NiObjectNET_GetExtraData((uint8_t*)r1, BSConnectPoint_ChildOrigin_TagS);
-        if (((uint64_t)pchildOrg != (uint64_t)0)) {
+        if ((uint64_t)pchildOrg != (uint64_t)0) {
             t4 = *(uint32_t*)(pchildOrg + 0x28);
             pgeomMod = BGSObjectInstanceExtra_GetModFromID(t4);
-            if (((uint64_t)pgeomMod == *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8)))) {
-                if ((*(uint8_t*)(pchildOrg + 0x2c) == (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8) + 0x8))) {
+            if ((uint64_t)pgeomMod == *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8))) {
+                if (*(uint8_t*)(pchildOrg + 0x2c) == (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8) + 0x8)) {
                     BSTObjectArena_Add_BSGeometry(*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x10), r1);
                     return BSVisit::Continue;
                 } else {
@@ -3487,10 +3482,10 @@ uint32_t BuildABot_lambda_0d46497f_operator_call(uint64_t self, uint8_t* apAVObj
         }
     } else {
         r7 = (uint64_t)((NiAVObject *)apAVObj)->IsFadeNode();
-        if ((r7 != (uint64_t)0)) {
+        if (r7 != (uint64_t)0) {
             t8 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18);
             reserve = BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_Reserve((uint8_t*)t8);
-            if (((uint64_t)reserve != (uint64_t)0)) {
+            if ((uint64_t)reserve != (uint64_t)0) {
                 *(uint64_t*)(reserve) = (uint64_t)apAVObj;
                 _InterlockedIncrement((long*)(apAVObj + 0x8));
                 v0 = reserve;
@@ -4464,8 +4459,6 @@ uint32_t BuildABot_lambda_0180d530_operator_call(lambda_0180d530* self, layout::
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    uint64_t pkeywordBase;
-    uint64_t localState3;
     const uint64_t value1 = reinterpret_cast<uint64_t>(arEquippedItem->pEquipSlot);
     if (value1 == 0) {
         return BSContainer::Continue;
@@ -4484,14 +4477,14 @@ uint32_t BuildABot_lambda_0180d530_operator_call(lambda_0180d530* self, layout::
     if (callResult2 == 0) {
         return BSContainer::Continue;
     }
-    pkeywordBase = (callResult2 + 8);
+    uint64_t pkeywordBase = (callResult2 + 8);
     if ((callResult2 + 8) == 0) {
         return BSContainer::Continue;
     }
     const uint64_t value8 = reinterpret_cast<uint64_t>(self->hasEquippedWeapWithHint);
     localState1.value1 = value8;
     localState1.value2 = reinterpret_cast<uintptr_t>(&pkeywordBase);
-    localState3 = reinterpret_cast<uintptr_t>(&localState1);
+    uint64_t localState3 = reinterpret_cast<uintptr_t>(&localState1);
     BSTScatterTableBase_ForEachImpl_lambda_5b65a8b5(reinterpret_cast<uintptr_t>(BuildABot_EquipWeapFirstKeywords_at_8), reinterpret_cast<uintptr_t>(&localState3));
     return BSContainer::Continue;
 }
@@ -8570,8 +8563,7 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_e651b510(layout::BGSTyped
         if (bGSModelMaterialSwap) {
             uint64_t rax2 = *(uint64_t*)(rdi + 2);
             uint8_t sil = *(uint8_t*)rax2;
-            uint64_t rax3;
-            rax3 = *(uint64_t*)(rdi + 1);
+            uint64_t rax3 = *(uint64_t*)(rdi + 1);
             uint64_t rbp = *(uint64_t*)rax3;
             if ((BuildABot_FindModTreeNode_BGSKeyword(rbp, typedKeywordByIndex, sil)) == 0) {
                 BuildABot_ModTreeNode_AddChild(rbp, typedKeywordByIndex, sil, 1);
@@ -10870,7 +10862,7 @@ bool BSTSetBase_SetForEachConstShimFunctor_lambda_a2667641_operator_call(uint64_
     const uint64_t value151 = *reinterpret_cast<const uint64_t*>(value61);
     const uint64_t value181 = *reinterpret_cast<const uint64_t*>(value151);
     const uint64_t callResult311 = reinterpret_cast<BGSKeywordForm*>((value181 + 0x158))->GetFormComponentType(value91, 0);
-    if (!(static_cast<uint8_t>(callResult311) == 0)) {
+    if (static_cast<uint8_t>(callResult311) != 0) {
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value61);
         const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value61 + 0x8);
         BSTArray_TESBoundObject_BSScrapArrayAllocator_Insert(value411, 0, value381);
@@ -13247,7 +13239,7 @@ void* UserEvents_QLShoulder()
 {
     if ((UserEvents_QLShoulder_local_static_guard & 1) == 0)
     {
-        UserEvents_QLShoulder_local_static_guard = UserEvents_QLShoulder_local_static_guard | 1;
+        UserEvents_QLShoulder_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QLShoulder_LShoulderStr, "LShoulder");
         atexit_atonexit(atexit_UserEvents_QLShoulder_LShoulderStr);
     }
@@ -13267,7 +13259,7 @@ void* UserEvents_QLTrigger()
 {
     if ((UserEvents_QLTrigger_local_static_guard & 1) == 0)
     {
-        UserEvents_QLTrigger_local_static_guard = UserEvents_QLTrigger_local_static_guard | 1;
+        UserEvents_QLTrigger_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QLTrigger_LTriggerStr, "LTrigger");
         atexit_atonexit(atexit_UserEvents_QLTrigger_LTriggerStr);
     }
@@ -13286,7 +13278,7 @@ void* UserEvents_QRTrigger()
 {
     if ((UserEvents_QRTrigger_local_static_guard & 1) == 0)
     {
-        UserEvents_QRTrigger_local_static_guard = UserEvents_QRTrigger_local_static_guard | 1;
+        UserEvents_QRTrigger_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QRTrigger_RTriggerStr, "RTrigger");
         atexit_atonexit(atexit_UserEvents_QRTrigger_RTriggerStr);
     }
@@ -13305,7 +13297,7 @@ void* UserEvents_QRotateLeft()
 {
     if ((UserEvents_QRotateLeft_local_static_guard & 1) == 0)
     {
-        UserEvents_QRotateLeft_local_static_guard = UserEvents_QRotateLeft_local_static_guard | 1;
+        UserEvents_QRotateLeft_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QRotateLeft_RotateLeftStr, "RotateLeft");
         atexit_atonexit(atexit_UserEvents_QRotateLeft_RotateLeftStr);
     }
@@ -13325,7 +13317,7 @@ void* UserEvents_QRotateRight()
 {
     if ((UserEvents_QRotateRight_local_static_guard & 1) == 0)
     {
-        UserEvents_QRotateRight_local_static_guard = UserEvents_QRotateRight_local_static_guard | 1;
+        UserEvents_QRotateRight_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QRotateRight_RotateRightStr, "RotateRight");
         atexit_atonexit(atexit_UserEvents_QRotateRight_RotateRightStr);
     }

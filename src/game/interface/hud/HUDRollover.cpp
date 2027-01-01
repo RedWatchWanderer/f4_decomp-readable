@@ -1670,12 +1670,11 @@ uint64_t ShowRolloverParameters_operator_assign();
 
 BSTOptional_ShowRolloverParameters* BSTOptional_ShowRolloverParameters_operator_assign(BSTOptional_ShowRolloverParameters* self, BSTOptional_ShowRolloverParameters* arRHS)
 {
-    BSTOptional_ShowRolloverParameters* result;
-    if (!(arRHS == self)) {
+    if (arRHS != self) {
         const uint8_t value141 = arRHS->hasValue;
-        if (!(value141 == 0)) {
+        if (value141 != 0) {
             const uint8_t value201 = self->hasValue;
-            if (!(value201 == 0)) {
+            if (value201 != 0) {
                 ShowRolloverParameters_operator_assign();
             } else {
                 ShowRolloverParameters_ctor_HUDRollover();
@@ -1683,7 +1682,7 @@ BSTOptional_ShowRolloverParameters* BSTOptional_ShowRolloverParameters_operator_
             }
         } else {
             const uint8_t value581 = self->hasValue;
-            if (!(value581 == 0)) {
+            if (value581 != 0) {
                 BSFixedString_dtor((reinterpret_cast<uint64_t>(self) + 16));
                 BSFixedString_dtor(reinterpret_cast<uint64_t>(self) + 0x8);
                 BSFixedString_dtor(reinterpret_cast<uint64_t>(self));
@@ -1691,7 +1690,7 @@ BSTOptional_ShowRolloverParameters* BSTOptional_ShowRolloverParameters_operator_
             }
         }
     }
-    result = self;
+    BSTOptional_ShowRolloverParameters* result = self;
     return result;
 }
 }   // namespace ns_BSTOptional_ShowRolloverParameters_operator_assign

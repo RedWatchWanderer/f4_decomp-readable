@@ -633,7 +633,6 @@ void Projectile_InitLoadGame();
 void BarrierProjectile_InitLoadGame(void)
 {
     Projectile_InitLoadGame();
-    return;
 }
 
 // @f4 0x140fa34e0  game/ai/combat/BarrierProjectile.cpp:129
@@ -642,7 +641,6 @@ void Projectile_FinishLoadGame();
 void BarrierProjectile_FinishLoadGame(void)
 {
     Projectile_FinishLoadGame();
-    return;
 }
 
 // @f4 0x140fa34f0  game/ai/combat/BarrierProjectile.cpp:136
@@ -1206,41 +1204,22 @@ namespace ns_Projectile_RemoveImpacts {
 void Projectile_ImpactData_dtor(uint64_t);
 
 void Projectile_RemoveImpacts(int64_t self)
-
 {
-
-  int64_t value1;
-
   uint64_t value2;
-
-  value1 = *(int64_t *)&((fields::Projectile *)self)->ImpactsA_pBuffer;
+  int64_t value1 = *(int64_t *)&((fields::Projectile *)self)->ImpactsA_pBuffer;
 
   if (value1 != 0) {
-
     if (((fields::Projectile *)self)->ImpactsA_iSize != 0) {
-
       value2 = (uint64_t)((fields::Projectile *)self)->ImpactsA_iSize;
-
       do {
-
         Projectile_ImpactData_dtor((uint64_t)(value1));
-
-        value1 = value1 + 0x60;
-
-        value2 = value2 - 1;
-
+        value1 += 0x60;
+        --value2;
       } while (value2 != 0);
-
     }
-
     ((fields::Projectile *)self)->ImpactsA_iSize = 0;
-
   }
-
-  *(uint64_t *)&((fields::Projectile *)self)->uiFlags = *(uint64_t *)&((fields::Projectile *)self)->uiFlags & 0xffffff7fffbfffff;
-
-  return;
-
+  *(uint64_t *)&((fields::Projectile *)self)->uiFlags &= 0xffffff7fffbfffff;
 }
 }   // namespace ns_Projectile_RemoveImpacts
 

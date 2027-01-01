@@ -187,14 +187,14 @@ uint64_t ValueModifierEffect_ModifyActorValue(uint64_t, uint64_t, float, uint64_
 
 uint32_t StimpakEffect_lambda_f958ac1b_operator_call(lambda_f958ac1b* self, uint64_t apForm)
 {
-    if (!(apForm == 0)) {
+    if (apForm != 0) {
         const uint64_t value1 = reinterpret_cast<uint64_t>(self->aeType);
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1);
-        if (!(value2 == 10)) {
+        if (value2 != 10) {
             const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apForm + 0x170);
-            if (!(value3 != value2)) {
+            if (value3 == value2) {
                 const uint32_t value4 = *reinterpret_cast<const uint32_t*>(apForm + 0x16c);
-                if (!((static_cast<uint8_t>((value4 >> 1)) & 1) != 0)) {
+                if ((static_cast<uint8_t>((value4 >> 1)) & 1) == 0) {
                     const uint64_t value5 = reinterpret_cast<uint64_t>(self->arFunctor);
                     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + 0x8);
                     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value5 + 0x10);
@@ -209,7 +209,7 @@ uint32_t StimpakEffect_lambda_f958ac1b_operator_call(lambda_f958ac1b* self, uint
             return BSContainer::Continue;
         }
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apForm + 0x16c);
-        if (!((static_cast<uint8_t>((value3 >> 1)) & 1) != 0)) {
+        if ((static_cast<uint8_t>((value3 >> 1)) & 1) == 0) {
             const uint64_t value4 = reinterpret_cast<uint64_t>(self->arFunctor);
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x8);
             const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value4 + 0x10);

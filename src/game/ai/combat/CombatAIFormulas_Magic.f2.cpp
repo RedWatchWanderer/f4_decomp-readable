@@ -28,7 +28,7 @@ float CombatAIFormulas::CalcCastOffensiveImmediateMagicHoldTime(Actor* apActor, 
     float extents = CombatUtilities::GetAttackerTargetExtents(apActor, apTarget);
     float distSq = CombatUtilities::CalculateDistanceSquared(apActor, apTarget);
     float threshold = extents + constVal + (distSq - distSq);
-    threshold = threshold * threshold;
+    threshold *= threshold;
     float val = modifiedMult;
     if (!(distSq >= threshold)) {
         val = 1.0f;

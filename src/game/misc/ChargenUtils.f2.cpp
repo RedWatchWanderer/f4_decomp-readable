@@ -157,16 +157,13 @@ typedef uint64_t code_t(...);
 
 float BGSChargenUtils_GetBodyMorphOffsetFromTriangleCoord(NiPoint2* aTriCoord)
 {
-  float f1;
-  float f2;
-
-  f2 = aTriCoord->x;
+  float f2 = aTriCoord->x;
   if (!(0.5 < f2)) {
     f2 = (float)(f2 - aTriCoord->y * 0.25);
   } else {
     f2 = (float)((f2 * 1.5 - aTriCoord->y * 0.25) - 0.25);
   }
-  f1 = 1.0;
+  float f1 = 1.0;
   if ((f2 <= 1.0) && (f1 = 0.0, 0.0 <= f2)) {
     f1 = f2;
   }

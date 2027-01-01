@@ -128,7 +128,7 @@ void* nsFlashCrosshair_QCSrequestedState()
 {
     if ((S20_HUDCrosshair & 1) == 0)
     {
-        S20_HUDCrosshair = S20_HUDCrosshair | 1;
+        S20_HUDCrosshair |= 1;
         BSFixedStringCS_ctor_char(requestedStateStr, "requestedState");
         atexit_atonexit(atexit_nsFlashCrosshair_QCSrequestedState_requestedStateStr);
     }
@@ -148,7 +148,7 @@ void* nsFlashCrosshair_QCSNone()
 {
     if ((S21_HUDCrosshair & 1) == 0)
     {
-        S21_HUDCrosshair = S21_HUDCrosshair | 1;
+        S21_HUDCrosshair |= 1;
         BSFixedStringCS_ctor_char(NoneStr, "None");
         atexit_atonexit(atexit_nsFlashCrosshair_QCSNone_NoneStr);
     }
@@ -168,7 +168,7 @@ void* nsFlashCrosshair_QCSStandard()
 {
     if ((S22_HUDCrosshair & 1) == 0)
     {
-        S22_HUDCrosshair = S22_HUDCrosshair | 1;
+        S22_HUDCrosshair |= 1;
         BSFixedStringCS_ctor_char(StandardStr, "Standard");
         atexit_atonexit(atexit_nsFlashCrosshair_QCSStandard_StandardStr);
     }
@@ -188,7 +188,7 @@ void* nsFlashCrosshair_QCSActivate()
 {
     if ((S23_HUDCrosshair & 1) == 0)
     {
-        S23_HUDCrosshair = S23_HUDCrosshair | 1;
+        S23_HUDCrosshair |= 1;
         BSFixedStringCS_ctor_char(ActivateStr, "Activate");
         atexit_atonexit(atexit_nsFlashCrosshair_QCSActivate_ActivateStr);
     }
@@ -208,7 +208,7 @@ void* nsFlashCrosshair_QCSCommand()
 {
     if ((S24_HUDCrosshair & 1) == 0)
     {
-        S24_HUDCrosshair = S24_HUDCrosshair | 1;
+        S24_HUDCrosshair |= 1;
         BSFixedStringCS_ctor_char(CommandStr, "Command");
         atexit_atonexit(atexit_nsFlashCrosshair_QCSCommand_CommandStr);
     }
@@ -227,7 +227,7 @@ void* nsFlashCrosshair_QCSDot()
 {
     if ((S25_HUDCrosshair & 1) == 0)
     {
-        S25_HUDCrosshair = S25_HUDCrosshair | 1;
+        S25_HUDCrosshair |= 1;
         BSFixedStringCS_ctor_char(DotStr, "Dot");
         atexit_atonexit(atexit_nsFlashCrosshair_QCSDot_DotStr);
     }

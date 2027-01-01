@@ -2133,7 +2133,6 @@ namespace ns_VATSMenuPrivate_VatsMenuObj_CycleTarget {
 
 namespace VATSMenuPrivate
 {
-
 class VatsMenuObj
 {
 public:
@@ -2144,7 +2143,6 @@ public:
     uint8_t unknown234[0xFFC];
     int32_t uiHeadingTargetIndex;
 };
-
 }
 
 void VATSMenuPrivate_VatsMenuObj_SetMenuState(void* object, int state);
@@ -2159,7 +2157,7 @@ void VATSMenuPrivate::VatsMenuObj::CycleTarget(bool abDirection)
         if (index < 0)
             index = count - ((-1 - index) % count) - 1;
         else if (index >= count)
-            index = index % count;
+            index %= count;
     }
     VATSMenuPrivate_VatsMenuObj_SetMenuState(this, ::VATSMenuPrivate::STATE_TARGET_SELECT);
     VATSMenuPrivate_VatsMenuObj_SelectTarget(this, (unsigned int)index);
@@ -2715,7 +2713,7 @@ bool VATSMenuPrivate_VatsMenuObj_ShouldHandleEvent(void* apArg1, InputEvent* apE
 {
     if ((UserEvents_QLook_local_static_guard & 1) == 0)
     {
-        UserEvents_QLook_local_static_guard = UserEvents_QLook_local_static_guard | 1;
+        UserEvents_QLook_local_static_guard |= 1;
         BSFixedString_ctor_char(&UserEvents_QLook_LookStr, "Look");
         atexit_atonexit(atexit_UserEvents_QLook_LookStr);
     }
@@ -2724,7 +2722,7 @@ bool VATSMenuPrivate_VatsMenuObj_ShouldHandleEvent(void* apArg1, InputEvent* apE
     {
         if ((UserEvents_QChangePart_local_static_guard & 1) == 0)
         {
-            UserEvents_QChangePart_local_static_guard = UserEvents_QChangePart_local_static_guard | 1;
+            UserEvents_QChangePart_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QChangePart_ChangePartStr, "ChangePart");
             atexit_atonexit(atexit_UserEvents_QChangePart_ChangePartStr);
         }
@@ -3365,10 +3363,9 @@ uint32_t VATSMenu_lambda_1d21f37d_operator_call(char* self, char* arREFR)
         void* f8;
     };
     Local20 out1;
-    uint8_t out2;
     char* value1 = *reinterpret_cast<char**>(self);
     out1.f0 = arREFR;
-    out2 = 0x0;
+    uint8_t out2 = 0x0;
     out1.f8 = &out2;
     BSTArray_ForEach_lambda_b157552f((value1 + 0x6A0), &out1);
     uint8_t value3 = out2;
@@ -3457,13 +3454,10 @@ void* BSTArray_ForEach_lambda_b157552f(void*, void*, int);
 
 int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, VATSMenuPrivate_PotentialVATSTarget* apArg2)
 {
-    void* sptarget;
     unsigned char tmp2;
     StackObj20 tmp3;
     void* tmp4;
     Object8* value12;
-    void* result;
-    Object6* value6;
     int value2;
     Object4* __restrict value3;
     void* value4;
@@ -3476,9 +3470,9 @@ int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, VATSMenuPrivate_Pote
     NiRefObject* sub;
     long result5;
     void* result6;
-    sptarget = 0;
-    result = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(apArg2, &sptarget);
-    value6 = (Object6*)sptarget;
+    void* sptarget = 0;
+    void* result = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(apArg2, &sptarget);
+    Object6* value6 = (Object6*)sptarget;
     if (apArg2->bVisible == 0 && apArg2->hTarget != apArg1->hcurrentTarget->iBits)
     {
         if (sptarget == 0)
@@ -3987,7 +3981,6 @@ struct ActionInfo
 
 int VATSMenu_lambda_3b9b62ad_operator_call(void* apThis, ActionInfo* arAction)
 {
-    void* allocation;
     VATSCommand* command;
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -3995,7 +3988,7 @@ int VATSMenu_lambda_3b9b62ad_operator_call(void* apThis, ActionInfo* arAction)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
 
-    allocation = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x130, 0, 0);
+    void* allocation = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x130, 0, 0);
     if (allocation != 0)
     {
         command = VATSCommand_ctor(allocation);
@@ -4179,7 +4172,6 @@ struct BSPointerHandleSmartPointer
 
 class Projectile
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -4403,8 +4395,7 @@ unsigned int VATSMenu_lambda_0e8115cd_operator_call(Object* apThis, BSPointerHan
 	if (v0)
 	{
 	unsigned char r0 = v0->IsGrenadeProjectile();
-	unsigned __int64 v1;
-	v1 = r0;
+	unsigned __int64 v1 = r0;
 	if ((unsigned char)r0)
 	{
 	unsigned __int64 handle = TESObjectREFR_GetHandle(aspProjectile->m_pObject, &kLocal8);
@@ -4723,7 +4714,6 @@ struct BSPointerHandleSmartPointer
 
 class Projectile
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -4954,13 +4944,11 @@ unsigned int VATSMenu_lambda_95bba1a9_operator_call(Object* apThis, BSPointerHan
 	{
 	Type3_0* v0 = apThis->arFunctor;
 	Projectile* v1 = aspProjectile->m_pObject;
-	unsigned __int64 v3;
-	v3 = projectileCellAttached;
+	unsigned __int64 v3 = projectileCellAttached;
 	if (v1)
 	{
 	unsigned char r1 = v1->IsGrenadeProjectile();
-	unsigned __int64 v2;
-	v2 = r1;
+	unsigned __int64 v2 = r1;
 	if ((unsigned char)r1)
 	{
 	unsigned __int64 handle = TESObjectREFR_GetHandle(aspProjectile->m_pObject, &kLocal18);
@@ -8362,9 +8350,7 @@ BSTFunction_VATSMenuPrivate_VatsMenuObj_ctor(uint64_t *self,int64_t arParentObje
              uint64_t arFlashTarget)
 
 {
-  int64_t value1;
-
-  value1 = arParentObject;
+  int64_t value1 = arParentObject;
   if (arParentObject != 0) {
     value1 = arParentObject + 0x28;
   }
@@ -11294,7 +11280,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_26_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_26_Deallocate
 
@@ -11304,7 +11289,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_896_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 
 // @f4 0x140be6410  bscore/BSTSmallArray.inl:59
@@ -11314,7 +11298,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_168_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_168_Deallocate
 
@@ -11325,7 +11308,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_2944_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_2944_Deallocate
 
@@ -12734,7 +12716,7 @@ void* UserEvents_QApplyCritical()
 {
     if ((UserEvents_QApplyCritical_local_static_guard & 1) == 0)
     {
-        UserEvents_QApplyCritical_local_static_guard = UserEvents_QApplyCritical_local_static_guard | 1;
+        UserEvents_QApplyCritical_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QApplyCritical_ApplyCriticalStr, "ApplyCritical");
         atexit_atonexit(atexit_UserEvents_QApplyCritical_ApplyCriticalStr);
     }
@@ -12754,7 +12736,7 @@ void* UserEvents_QChangePart()
 {
     if ((UserEvents_QChangePart_local_static_guard & 1) == 0)
     {
-        UserEvents_QChangePart_local_static_guard = UserEvents_QChangePart_local_static_guard | 1;
+        UserEvents_QChangePart_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QChangePart_ChangePartStr, "ChangePart");
         atexit_atonexit(atexit_UserEvents_QChangePart_ChangePartStr);
     }
@@ -12774,7 +12756,7 @@ void* UserEvents_QClick()
 {
     if ((UserEvents_QClick_local_static_guard & 1) == 0)
     {
-        UserEvents_QClick_local_static_guard = UserEvents_QClick_local_static_guard | 1;
+        UserEvents_QClick_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QClick_ClickStr, "Click");
         atexit_atonexit(atexit_UserEvents_QClick_ClickStr);
     }
@@ -12794,7 +12776,7 @@ void* UserEvents_QCursor()
 {
     if ((UserEvents_QCursor_local_static_guard & 1) == 0)
     {
-        UserEvents_QCursor_local_static_guard = UserEvents_QCursor_local_static_guard | 1;
+        UserEvents_QCursor_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QCursor_CursorStr, "Cursor");
         atexit_atonexit(atexit_UserEvents_QCursor_CursorStr);
     }
@@ -12814,7 +12796,7 @@ void* UserEvents_QNextPart()
 {
     if ((UserEvents_QNextPart_local_static_guard & 1) == 0)
     {
-        UserEvents_QNextPart_local_static_guard = UserEvents_QNextPart_local_static_guard | 1;
+        UserEvents_QNextPart_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QNextPart_NextPartStr, "NextPart");
         atexit_atonexit(atexit_UserEvents_QNextPart_NextPartStr);
     }
@@ -12833,7 +12815,7 @@ void* UserEvents_QNextTarget()
 {
     if ((UserEvents_QNextTarget_local_static_guard & 1) == 0)
     {
-        UserEvents_QNextTarget_local_static_guard = UserEvents_QNextTarget_local_static_guard | 1;
+        UserEvents_QNextTarget_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QNextTarget_NextTargetStr, "NextTarget");
         atexit_atonexit(atexit_UserEvents_QNextTarget_NextTargetStr);
     }
@@ -12852,7 +12834,7 @@ void* UserEvents_QPick()
 {
     if ((UserEvents_QPick_local_static_guard & 1) == 0)
     {
-        UserEvents_QPick_local_static_guard = UserEvents_QPick_local_static_guard | 1;
+        UserEvents_QPick_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QPick_PickStr, "Pick");
         atexit_atonexit(atexit_UserEvents_QPick_PickStr);
     }
@@ -12872,7 +12854,7 @@ void* UserEvents_QPrevPart()
 {
     if ((UserEvents_QPrevPart_local_static_guard & 1) == 0)
     {
-        UserEvents_QPrevPart_local_static_guard = UserEvents_QPrevPart_local_static_guard | 1;
+        UserEvents_QPrevPart_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QPrevPart_PrevPartStr, "PrevPart");
         atexit_atonexit(atexit_UserEvents_QPrevPart_PrevPartStr);
     }
@@ -12892,7 +12874,7 @@ void* UserEvents_QPrevTarget()
 {
     if ((UserEvents_QPrevTarget_local_static_guard & 1) == 0)
     {
-        UserEvents_QPrevTarget_local_static_guard = UserEvents_QPrevTarget_local_static_guard | 1;
+        UserEvents_QPrevTarget_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QPrevTarget_PrevTargetStr, "PrevTarget");
         atexit_atonexit(atexit_UserEvents_QPrevTarget_PrevTargetStr);
     }

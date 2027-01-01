@@ -200,10 +200,9 @@ extern "C" void PipboyObject_Clear(void*);
 
 void PipboyStatsData_DoClearData(PipboyStatsData* a)
 {
-    Object2* entry;
     int count;
     a->pActiveEffectsArray = nullptr;
-    entry = (&a->ActiveEffectsMap_pTable)[0];
+    Object2* entry = (&a->ActiveEffectsMap_pTable)[0];
     if (entry != nullptr)
     {
         count = a->ActiveEffectsMap_uiSize;

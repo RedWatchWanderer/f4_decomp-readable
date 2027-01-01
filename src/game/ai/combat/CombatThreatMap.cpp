@@ -907,7 +907,7 @@ static __forceinline void Help_3(int32_t& l2, int64_t * sub90)
 
 bool Cond_2(uint8_t c3)
 {
-    return !('\0' == c3);
+    return '\0' != c3;
 }
 
 void CombatThreatProjectile_CalculateCachedLinearVelocity(int64_t self, int64_t *apThreat)
@@ -922,18 +922,16 @@ void CombatThreatProjectile_CalculateCachedLinearVelocity(int64_t self, int64_t 
       int64_t *pl4;
 
       Help_2(pl4, apThreat, c3);
-      if (!(c3 == '\0')) {
+      if (c3 != '\0') {
         h10[0] = (unsigned int)pl4[0x35];
-        (&spshooter)[0] = (int64_t *)0x0;
+        (&spshooter)[0] = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(h10,(&spshooter));
         pl4 = (int64_t*)((&spshooter)[0]);
-        if ((&spshooter)[0] != (int64_t *)0x0) {
+        if ((&spshooter)[0] != nullptr) {
           Help_1(spshooter, self);
           int64_t *sub90 = (int64_t *)(4 + pl4);
           interlockedExchangeAdd = _InterlockedExchangeAdd((long *)(sub90 + 1), -1);
           if (((int)interlockedExchangeAdd - 1U & 0x3ff) == 0) {
-
-
             (**(code_t **)(*sub90 + 8u))(sub90);
             return;
           }
@@ -943,7 +941,6 @@ void CombatThreatProjectile_CalculateCachedLinearVelocity(int64_t self, int64_t 
       }
     }
     }
-  return;
 }
 }   // namespace ns_CombatThreatProjectile_CalculateCachedLinearVelocity
 
@@ -1220,25 +1217,24 @@ void CombatThreatMap::RemoveAllThreats()
     uint8_t *self = (uint8_t *)this;
     int64_t *v1;
     int64_t *v2;
-    uint32_t *v3;
     int v4;
 
-    v3 = *(uint32_t **)(self + 0x30);
-    if (v3 != (uint32_t *)0x0) {
+    uint32_t *v3 = *(uint32_t **)(self + 0x30);
+    if (v3 != nullptr) {
         v4 = *(int *)(self + 0x14);
         while (v4 != 0) {
-            v4 = v4 + -1;
+            --v4;
             if (*(int64_t *)(v3 + 4) != 0) {
                 BSTScatterTableKernel_NoOpFunctor_CombatThreat(v3,(uint8_t *)(v3 + 2));
                 v2 = *(int64_t **)(v3 + 2);
                 v3[4] = 0;
                 v3[5] = 0;
-                if (v2 != (int64_t *)0x0) {
+                if (v2 != nullptr) {
                     v1 = v2 + 1;
                     decref_17(v1, v2);
                 }
             }
-            v3 = v3 + 6;
+            v3 += 6;
         }
     }
     else {
@@ -1246,7 +1242,6 @@ void CombatThreatMap::RemoveAllThreats()
     }
     *(uint32_t *)(self + 0x18) = *(uint32_t *)(self + 0x14);
     *(uint32_t *)(self + 0x1c) = *(uint32_t *)(self + 0x14);
-    return;
 }
 }   // namespace ns_CombatThreatMap_RemoveAllThreats
 
@@ -2328,7 +2323,7 @@ float CombatThreatMap::CalculateThreatScore(Actor* apActor, const Shape& arShape
                     if (_InterlockedDecrement(&t->m_uiRefCount) == 0)
                         t->FUN_v1();
                 }
-                p = p + 1;
+                ++p;
             } while (--n);
         }
         BSScrapArrayAllocator_Deallocate(threats);
@@ -5387,14 +5382,8 @@ void BSTScatterTableBase_Rehash_CombatObjectBase_512(BSTStaticHashMapBase_Scatte
 void* AutoRegisterCombatObject_CombatThreatProjectile_ctor(void* self)
 {
     NoOpPreviousValueFunctor keepPreviousValue;
-    unsigned int key;
     unsigned int crc;
-    const void* value;
     unsigned int classType;
-    unsigned int hash;
-    FactoryManager* manager;
-    BSTStaticHashMapBase_ScatterTableType* table;
-    FactoryScatterEntry* entries;
 
     // Class types are generated once and cached.
     if ((CombatThreatProjectile_GetClassType_local_static_guard & 1) == 0)
@@ -5408,16 +5397,16 @@ void* AutoRegisterCombatObject_CombatThreatProjectile_ctor(void* self)
         classType = CombatThreatProjectile_GetClassType_uiclassType;
     }
 
-    key = classType;
-    value = self;
+    unsigned int key = classType;
+    const void* value = self;
     *(void**)self = &AutoRegisterFactory_vftable_CombatThreatProjectile;
 
-    manager = (FactoryManager*)BSTSingletonImplicit_QInstance_CombatObjectBase();
-    table = &manager->factories;
+    FactoryManager* manager = (FactoryManager*)BSTSingletonImplicit_QInstance_CombatObjectBase();
+    BSTStaticHashMapBase_ScatterTableType* table = &manager->factories;
     BSCRC32_GenerateCRC_2(&crc, classType, 0);
-    hash = crc;
+    unsigned int hash = crc;
 
-    entries = table->pTable;
+    FactoryScatterEntry* entries = table->pTable;
     // Insert the pair, growing the table until a free bucket takes it.
     while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(table, entries, hash, &key, &value, &keepPreviousValue))
     {

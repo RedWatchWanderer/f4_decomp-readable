@@ -362,8 +362,7 @@ struct TESObjectARMO { VTable* vtbl; };
 // src: PC_PDB_2019 0x140c0aae0
 bool PipboyInventoryUtils_DoSlotsOverlap(TESObjectARMO* apArmor1, TESObjectARMO* apArmor2)
 {
-    bool overlap;
-    overlap = false;
+    bool overlap = false;
     if (apArmor1 && apArmor2)
     {
         overlap = 0 != (((&apArmor1->vtbl)[0]->GetFlag(apArmor1)) & ((&apArmor2->vtbl)[0]->GetFlag(apArmor2)));
@@ -2382,18 +2381,18 @@ void PipboyInventoryData_UpdateMergeableData(uint8_t* self, layout::BGSInventory
     int8_t quickkeyIdx;
     PipboyPrimitiveValue_int* pquickkeyValue;
     uint64_t t4;
-    if (((uint64_t)apStack != (uint64_t)0)) {
-        if (((uint64_t)apData != (uint64_t)0)) {
+    if ((uint64_t)apStack != (uint64_t)0) {
+        if ((uint64_t)apData != (uint64_t)0) {
             pcountValue = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(apData, PipboyInventoryData_CountKeySC);
-            if ((pcountValue->Value != (apStack->uiCount + pcountValue->Value))) {
+            if (pcountValue->Value != (apStack->uiCount + pcountValue->Value)) {
                 pcountValue->Value = (apStack->uiCount + pcountValue->Value);
                 ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(pcountValue) + 0x28))(reinterpret_cast<uint8_t*>(pcountValue));
             }
             t1 = apStack->spExtra.pPtr;
             quickkeyIdx = ExtraDataList_GetQuickkeyIndex((uint8_t*)t1);
-            if (((int8_t)quickkeyIdx >= (int8_t)0x0)) {
+            if ((int8_t)quickkeyIdx >= (int8_t)0x0) {
                 pquickkeyValue = PipboyObject_GetMember_PipboyPrimitiveValue_int(apData, PipboyInventoryData_FavoriteKeySC);
-                if ((static_cast<uint32_t>(pquickkeyValue->Value) != (uint32_t)(int32_t)(int8_t)(uint8_t)quickkeyIdx)) {
+                if (static_cast<uint32_t>(pquickkeyValue->Value) != (uint32_t)(int32_t)(int8_t)(uint8_t)quickkeyIdx) {
                     t4 = *(uint64_t*)(pquickkeyValue);
                     pquickkeyValue->Value = (uint32_t)(int32_t)(int8_t)(uint8_t)quickkeyIdx;
                     ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x28))(reinterpret_cast<uint8_t*>(pquickkeyValue));
@@ -4292,21 +4291,21 @@ uint32_t PipboyInventoryData_lambda_b561313f_operator_call(lambda_b561313f* self
     BSScrapArray_PipboyInventoryData_StackEntry_ptr* t5;
     uint32_t t6;
     uint32_t addUninitialized;
-    if (((uint32_t)arItem->pObject->cFormType == *(uint32_t*)((uint8_t*)(uint8_t*)self->aItemTypeID))) {
+    if ((uint32_t)arItem->pObject->cFormType == *(uint32_t*)((uint8_t*)(uint8_t*)self->aItemTypeID)) {
         uint = BGSInventoryItem_IsEquipped(arItem, 0);
-        if (((uint8_t)uint != (uint8_t)0x0)) {
+        if ((uint8_t)uint != (uint8_t)0x0) {
             equippedStackID = BGSInventoryItem_GetEquippedStackID(arItem);
             stackAt = BGSInventoryItem_GetStackAt(arItem, equippedStackID);
             t3 = self->__this;
             mergeableStackEntry = PipboyInventoryData_GetMergeableStackEntry((uint8_t*)t3, arItem, stackAt);
-            if (((uint64_t)mergeableStackEntry != (uint64_t)0)) {
+            if ((uint64_t)mergeableStackEntry != (uint64_t)0) {
                 t5 = self->aComparisonItems;
                 t6 = t5->uiAllocSize;
                 *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 *(uint64_t*)((uint8_t*)l18 + 0x8) = reinterpret_cast<uint64_t>(t5);
                 addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(reinterpret_cast<uint64_t>(t5) + (uint64_t)0x18), ((uint8_t*)l18), t6, 8);
-                if ((addUninitialized != 0xffffffffu)) {
-                    if (((reinterpret_cast<uint64_t>(t5->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
+                if (addUninitialized != 0xffffffffu) {
+                    if ((reinterpret_cast<uint64_t>(t5->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0) {
                         *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t5->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)mergeableStackEntry;
                         return BSContainer::Continue;
                     } else {
@@ -4536,46 +4535,41 @@ struct Context {
 
 uint64_t Context::PipboyInventoryData_lambda_4ce1469b_operator_call(uint8_t *apForm,uint32_t aCount)
 {
-    uint8_t PVar1;
-    uint8_t *self;
-    char *v2;
-    uint8_t *v3;
-    uint8_t *v4;
     uint64_t home_8;
 
-    if ((apForm == (uint8_t *)0x0) || (apForm[0x1a] != (uint8_t)0x8)) {
-        apForm = (uint8_t *)0x0;
+    if ((apForm == nullptr) || (apForm[0x1a] != (uint8_t)0x8)) {
+        apForm = nullptr;
     }
-    self = PipboyArray_CreateElement_PipboyObject(componentArray);
-    v2 = (char *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)(apForm + 0x68) + 0x40)))(apForm + 0x68);
-    v3 = (uint8_t *)BSFixedStringCS_ctor_char((uint8_t *)&home_8,v2);
+    uint8_t *self = PipboyArray_CreateElement_PipboyObject(componentArray);
+    char *v2 = (char *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)(apForm + 0x68) + 0x40)))(apForm + 0x68);
+    uint8_t *v3 = (uint8_t *)BSFixedStringCS_ctor_char((uint8_t *)&home_8,v2);
     PipboyObject_CreateMember_BSFixedStringCS(self,(uint8_t *)&PipboyInventoryData_TextKeySC,v3);
     BSFixedStringCS_dtor((uint8_t *)&home_8);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState((char *)(&MemoryManager_Instance_cbuffer),(uint32_t *)&MemoryManager_Instance_uiinitFence);
     }
-    v4 = MemoryManager_Allocate((uint8_t *)&MemoryManager_Instance_cbuffer,0x20,0,false);
-    if (v4 != (uint8_t *)0x0) {
+    uint8_t *v4 = MemoryManager_Allocate((uint8_t *)&MemoryManager_Instance_cbuffer,0x20,0,false);
+    if (v4 != nullptr) {
         PipboyValue_ctor(v4,(uint64_t)self);
         *(uint32_t *)(v4 + 0x18) = aCount;
         *(uint8_t ***)v4 = (uint8_t **)(&PipboyPrimitiveValue_unsigned_int_vftable);
     }
     else {
-        v4 = (uint8_t *)0x0;
+        v4 = nullptr;
     }
     PipboyObject_AddMember(self,(uint8_t *)&PipboyInventoryData_CountKeySC,v4);
-    PVar1 = (uint8_t)FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager,apForm);
+    uint8_t PVar1 = (uint8_t)FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager,apForm);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState((char *)(&MemoryManager_Instance_cbuffer),(uint32_t *)&MemoryManager_Instance_uiinitFence);
     }
     v4 = MemoryManager_Allocate((uint8_t *)&MemoryManager_Instance_cbuffer,0x20,0,false);
-    if (v4 != (uint8_t *)0x0) {
+    if (v4 != nullptr) {
         PipboyValue_ctor(v4,(uint64_t)self);
         v4[0x18] = PVar1;
         *(uint8_t ***)v4 = (uint8_t **)(&PipboyPrimitiveValue_bool_vftable);
     }
     else {
-        v4 = (uint8_t *)0x0;
+        v4 = nullptr;
     }
     PipboyObject_AddMember(self,(uint8_t *)&PipboyInventoryData_TaggedForSearchKeySC,v4);
     return BSContainer::Continue;
@@ -9000,10 +8994,9 @@ void InventoryInterface_Handle_ctor_TESBoundObject(char*, uint32_t*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* PipboyInventoryData_StackEntry_ctor(char* self, char* ahItemOwner)
 {
-    uint32_t out1;
     *reinterpret_cast<char**>(self) = 0;
     uint32_t value1 = *reinterpret_cast<uint32_t*>(ahItemOwner);
-    out1 = value1;
+    uint32_t out1 = value1;
     InventoryInterface_Handle_ctor_TESBoundObject((self + 0x8), &out1);
     return self;
 }
@@ -10545,7 +10538,6 @@ void PipboyValue_SetDirty();
 void PipboyPrimitiveValue_int_OnValueChanged(void)
 {
     PipboyValue_SetDirty();
-    return;
 }
 }   // namespace ns_PipboyPrimitiveValue_int_OnValueChanged
 
@@ -10556,7 +10548,6 @@ void PipboyValue_SetDirty();
 void PipboyPrimitiveValue_unsigned_int_OnValueChanged(void)
 {
     PipboyValue_SetDirty();
-    return;
 }
 }   // namespace ns_PipboyPrimitiveValue_unsigned_int_OnValueChanged
 
@@ -10567,7 +10558,6 @@ void PipboyValue_SetDirty();
 void PipboyPrimitiveValue_float_OnValueChanged(void)
 {
     PipboyValue_SetDirty();
-    return;
 }
 }   // namespace ns_PipboyPrimitiveValue_float_OnValueChanged
 
@@ -10578,7 +10568,6 @@ void PipboyValue_SetDirty();
 void PipboyPrimitiveValue_BSFixedStringCS_OnValueChanged(void)
 {
     PipboyValue_SetDirty();
-    return;
 }
 }   // namespace ns_PipboyPrimitiveValue_BSFixedStringCS_OnValueChanged
 
@@ -10589,7 +10578,6 @@ void PipboyValue_SetDirty();
 void PipboyPrimitiveValue_bool_OnValueChanged(void)
 {
     PipboyValue_SetDirty();
-    return;
 }
 }   // namespace ns_PipboyPrimitiveValue_bool_OnValueChanged
 

@@ -468,15 +468,13 @@ void DisarmEffect_Update(DisarmEffect* apArg1, float apArg2)
     uint32_t local;
     if (ptargetActor)
     {
-        uint64_t flags;
-        flags = ptargetActor->m134;
+        uint64_t flags = ptargetActor->m134;
         if (((uint8_t)(flags >> 9) & 1) != 0)
         {
             uint64_t actorHandle;
             local = apArg1->hCaster;
             void* taskQueue = TaskQueueInterface_pInstance;
-            void* handle;
-            handle = Actor_GetActorHandle(ptargetActor, &actorHandle);
+            void* handle = Actor_GetActorHandle(ptargetActor, &actorHandle);
             TaskQueueInterface_QueueActorDisarm(taskQueue, handle, &local);
             ActiveEffect_Dispel(apArg1, 0);
         }

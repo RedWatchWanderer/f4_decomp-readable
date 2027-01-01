@@ -296,7 +296,7 @@ void* MovementPlannerAgentWarp_GetAgentType()
 {
     if ((S19_MovementPlannerAgentWarp & 1) == 0)
     {
-        S19_MovementPlannerAgentWarp = S19_MovementPlannerAgentWarp | 1;
+        S19_MovementPlannerAgentWarp |= 1;
         BSFixedString_ctor_char(typeString_MovementPlannerAgentWarp, "FailSafe Warp");
         atexit_atonexit(atexit_MovementPlannerAgentWarp_QClassAgentType_typeString);
     }
@@ -316,7 +316,7 @@ void* MovementPlannerAgentWarp_QClassAgentType()
 {
     if ((S19_MovementPlannerAgentWarp & 1) == 0)
     {
-        S19_MovementPlannerAgentWarp = S19_MovementPlannerAgentWarp | 1;
+        S19_MovementPlannerAgentWarp |= 1;
         BSFixedString_ctor_char(typeString_MovementPlannerAgentWarp, "FailSafe Warp");
         atexit_atonexit(atexit_MovementPlannerAgentWarp_QClassAgentType_typeString);
     }

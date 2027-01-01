@@ -649,9 +649,8 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatManager;
 
 void CombatManager_QueueCombatJobs(uint64_t self, uint64_t arJobList)
 {
-    uint64_t outputValue1;
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_CombatManager;
-    outputValue1 = arJobList;
+    uint64_t outputValue1 = arJobList;
     CombatManager_ForEachCombatant_lambda_0170166f(value1, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_CombatManager_QueueCombatJobs
@@ -806,39 +805,22 @@ void SpectatorPackage_AddThreatFromActorToCombatTarget(uint64_t, uint64_t);
 void CombatManager_AddLocalActor(uint64_t, uint64_t);
 
 void CombatManager_AddSpectatorForCombatGroup(uint64_t self,Actor* apSpectator,int64_t apCombatant)
-
 {
-
   AIProcess* pproc;
-
   TESPackage* ppack;
 
   if (reinterpret_cast<int64_t>(apSpectator) != apCombatant) {
-
     pproc = apSpectator->pCurrentProcess;
-
     ppack = pproc->CurrentPackage.pPackage;
-
     if ((ppack == 0) || (ppack->PackData.cPackType != '\x18')) {
-
       Actor_InitiateSpectator((uint64_t)(apSpectator),(uint64_t)(apCombatant));
-
       ppack = pproc->CurrentPackage.pPackage;
-
     }
-
     if ((ppack != 0) && (ppack->PackData.cPackType == '\x18')) {
-
       SpectatorPackage_AddThreatFromActorToCombatTarget((uint64_t)(ppack),(uint64_t)(apCombatant));
-
     }
-
     CombatManager_AddLocalActor((uint64_t)(self),(uint64_t)(apSpectator));
-
   }
-
-  return;
-
 }
 }   // namespace ns_CombatManager_AddSpectatorForCombatGroup
 
@@ -867,19 +849,16 @@ static inline int64_t GetSmartPointer(uint32_t handle)
 
 bool CombatManager_GetWantToHelpTarget(uint64_t self, uint64_t apActor, int64_t *apAttacker)
 {
-  uint32_t itargetCount;
   int64_t l4;
   char c5;
-  int64_t l6;
   int64_t index;
-  uint32_t i;
 
-  l6 = (**(code_t **)(*apAttacker + 0x790))(apAttacker);
+  int64_t l6 = (**(code_t **)(*apAttacker + 0x790))(apAttacker);
   if (l6 == 0) {
     return 0;
   }
-  itargetCount = *(uint32_t *)(l6 + 0x18);
-  i = 0;
+  uint32_t itargetCount = *(uint32_t *)(l6 + 0x18);
+  uint32_t i = 0;
   if (itargetCount != 0) {
     index = 0;
     do {
@@ -900,8 +879,8 @@ bool CombatManager_GetWantToHelpTarget(uint64_t self, uint64_t apActor, int64_t 
           (**(code_t **)(*sub91 + 8))(sub91);
         }
       }
-      i = i + 1;
-      index = index + 0xd0;
+      ++i;
+      index += 0xd0;
     } while (i < itargetCount);
   }
   return 0;

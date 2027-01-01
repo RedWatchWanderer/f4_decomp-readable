@@ -637,7 +637,6 @@ void BSGFxObject_InvokeT_char(uint64_t self, uint64_t apMemberName, uint64_t aAr
     const uint64_t value32 = pargsA.value3;
     const uint64_t value12 = pargsA.value1;
     Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value12, reinterpret_cast<uintptr_t>(&pargsA), value32);
-    return;
 }
 }   // namespace ns_BSGFxObject_InvokeT_char
 
@@ -1142,9 +1141,7 @@ BSTFunction_HUDPerkVaultBoy_ctor(uint64_t *self,int64_t arParentObject,uint64_t 
              uint64_t arFlashTarget)
 
 {
-  int64_t value1;
-
-  value1 = arParentObject;
+  int64_t value1 = arParentObject;
   if (arParentObject != 0) {
     value1 = arParentObject + 0x28;
   }

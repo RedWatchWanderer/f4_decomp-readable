@@ -854,7 +854,6 @@ void SummonCreatureEffect_LoadGame(uint8_t *self,uint8_t *apLoadGameBuffer)
     int64_t *spSummonVisual_m_pObject2;
     uint8_t *this_00;
     int64_t *summonCreatureEffect;
-    bool bvisualExists;
 
     MemoryContextScope ctx0(0x5c);
     ((ActiveEffect *)(self))->ActiveEffect::LoadGame((BGSLoadFormBuffer *)(apLoadGameBuffer));
@@ -864,18 +863,18 @@ void SummonCreatureEffect_LoadGame(uint8_t *self,uint8_t *apLoadGameBuffer)
     ((BGSLoadGameBuffer *)(apLoadGameBuffer))->LoadDataEndian((void *)(self + 0x98), 0xc, 4);
     ((BGSLoadGameBuffer *)(apLoadGameBuffer))->LoadDataEndian((void *)(self + 0xa4), 0xc, 4);
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5 (apLoadGameBuffer, (uint8_t *)(self + 0xb0));
-    bvisualExists = '\0';
+    bool bvisualExists = '\0';
     ((BGSLoadGameBuffer *)(apLoadGameBuffer))->LoadDataEndian((void *)((uint8_t *)&bvisualExists), 1, 1);
     if (bvisualExists != '\0') {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }
         this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0xa0, 0, false)));
-        if (this_00 != (uint8_t *)0x0) {
+        if (this_00 != nullptr) {
             summonCreatureEffect = (int64_t *)SummonPlacementEffect_ctor_SummonCreatureEffect(this_00);
         }
         else {
-            summonCreatureEffect = (int64_t *)0x0;
+            summonCreatureEffect = nullptr;
         }
         (*(vfunc_t *)(*(vfunc_t **)(*summonCreatureEffect + 0x188)))(summonCreatureEffect,apLoadGameBuffer);
         summonCreatureEffect[6] = (int64_t)(self + 0x10);
@@ -883,12 +882,11 @@ void SummonCreatureEffect_LoadGame(uint8_t *self,uint8_t *apLoadGameBuffer)
         if (spSummonVisual_m_pObject2 != summonCreatureEffect) {
             _InterlockedIncrement((long *)&*(int *)(summonCreatureEffect + 1));
             *(int64_t * *)&((fields::SummonCreatureEffect *)self)->spSummonVisual_m_pObject = summonCreatureEffect;
-            if (spSummonVisual_m_pObject2 != (int64_t *)0x0) {
+            if (spSummonVisual_m_pObject2 != nullptr) {
                 DecRef(spSummonVisual_m_pObject2);
             }
         }
         return;
     }
-    return;
 }
 }   // namespace ns_SummonCreatureEffect_LoadGame

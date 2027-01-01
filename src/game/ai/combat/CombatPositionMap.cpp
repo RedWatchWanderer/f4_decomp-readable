@@ -1169,18 +1169,15 @@ static __forceinline void DecRefCount(uint8_t *obj)
 
 uint64_t CombatPositionMap_lambda_522c9eb8_operator_call(uint64_t *a1,uint32_t *positionKey,uint8_t *position)
 {
-    uint8_t *self;
     struct { uint8_t *v; } w_v3;
-    uint32_t home_8;
-    uint8_t *home_10;
 
-    home_8 = *positionKey;
-    self = *(uint8_t **)*a1;
-    home_10 = (uint8_t *)0x0;
+    uint32_t home_8 = *positionKey;
+    uint8_t *self = *(uint8_t **)*a1;
+    uint8_t *home_10 = nullptr;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((uint8_t *)&home_8, (uint8_t *)&home_10);
     w_v3.v = home_10;
     ((BGSSaveGameBuffer *)(self))->SaveFormID((TESForm const *)(home_10), 0);
-    if (w_v3.v != (uint8_t *)0x0) {
+    if (w_v3.v != nullptr) {
         DecRefCount(w_v3.v + 0x20);
     }
     ((BGSSaveGameBuffer *)(*(uint8_t **)*a1))->SaveDataEndian((void const *)((uint8_t *)(positionKey + 1)), 4, 4, 0);
@@ -2594,10 +2591,9 @@ void BSTHashMapBase_QContainsKey_CombatPositionMap(Object* apArg1)
 // @f4 0x1408c3df0  bscore/BSTScatterTable.h:360
 unsigned char BSTScatterTableKernel_QContainsKey_CombatPositionMap(__int64 obj, __int64 value, int value2, __int64 obj2)
 {
-    __int64 value3;
     __int64 ptr;
     unsigned int value4;
-    value3 = 0;
+    __int64 value3 = 0;
     if (value != 0) {
         ptr = (((__int64)((unsigned int)*(int*)(obj + 4) - 1) & (unsigned int)value2) << 5) + value;
         if (ptr != 0 && *(__int64*)(ptr + 0x18) != value3) {
@@ -2643,8 +2639,7 @@ char BSTScatterTableBase_QContainsKeyImpl_CombatPositionMap(BSTScatterTableBase*
 {
     uint32_t hash[2];
     BSCRC32_GenerateCRC_uint64(hash, *(uint64_t*)aKey, 0);
-    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* found;
-    found = nullptr;
+    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* found = nullptr;
     if (map->pTable)
     {
         BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* e = (BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition*)(map->pTable + (((uint64_t)hash[0] & (uint64_t)(map->uiSize - 1)) << 5));

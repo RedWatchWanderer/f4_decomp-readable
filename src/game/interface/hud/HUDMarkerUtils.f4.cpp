@@ -407,7 +407,7 @@ void CalculateCompassMarkersFunctor::UpdateLocationMarkers()
     {
         for (size_t n = 10; n; --n)
         {
-            uiLocationUpdateIndex = uiLocationUpdateIndex % worldLocations.size;
+            uiLocationUpdateIndex %= worldLocations.size;
             NiPointer<TESObjectREFR> spmarker;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(*worldLocations.Get(uiLocationUpdateIndex), spmarker);
             if (spmarker.m_pObject)

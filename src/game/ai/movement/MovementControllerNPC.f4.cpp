@@ -304,7 +304,6 @@ void MovementControllerNPC::SetAIDriven()
         }
         reinterpret_cast<IMovementMotionDrivenControl*>(v4)->SetAnimationDriven();
     }
-    return;
 }
 }   // namespace ns_MovementControllerNPC_SetAIDriven
 
@@ -345,7 +344,6 @@ void MovementControllerNPC::SetControlsDriven()
         }
         reinterpret_cast<IMovementMotionDrivenControl*>(v4)->SetAnimationDriven();
     }
-    return;
 }
 }   // namespace ns_MovementControllerNPC_SetControlsDriven
 

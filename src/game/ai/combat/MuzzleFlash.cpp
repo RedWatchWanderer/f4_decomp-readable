@@ -624,7 +624,6 @@ void MuzzleFlash_DetachLight(MuzzleFlash* self)
         return;
     }
     reinterpret_cast<NiRefObject*>(value4)->DeleteThis();
-    return;
 }
 }   // namespace ns_MuzzleFlash_DetachLight
 

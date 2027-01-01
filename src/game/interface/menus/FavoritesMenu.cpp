@@ -5308,7 +5308,7 @@ void* UserEvents_QQuickkey10()
 {
     if ((UserEvents_QQuickkey10_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkey10_local_static_guard = UserEvents_QQuickkey10_local_static_guard | 1;
+        UserEvents_QQuickkey10_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkey10_Quickkey10Str, "Quickkey10");
         atexit_atonexit(atexit_UserEvents_QQuickkey10_Quickkey10Str);
     }
@@ -5328,7 +5328,7 @@ void* UserEvents_QQuickkey11()
 {
     if ((UserEvents_QQuickkey11_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkey11_local_static_guard = UserEvents_QQuickkey11_local_static_guard | 1;
+        UserEvents_QQuickkey11_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkey11_Quickkey11Str, "Quickkey11");
         atexit_atonexit(atexit_UserEvents_QQuickkey11_Quickkey11Str);
     }
@@ -5376,7 +5376,7 @@ void* UserEvents_QQuickkey1()
 {
     if ((UserEvents_QQuickkey1_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkey1_local_static_guard = UserEvents_QQuickkey1_local_static_guard | 1;
+        UserEvents_QQuickkey1_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkey1_Quickkey1Str, "Quickkey1");
         atexit_atonexit(atexit_UserEvents_QQuickkey1_Quickkey1Str);
     }
@@ -5396,7 +5396,7 @@ void* UserEvents_QQuickkey2()
 {
     if ((UserEvents_QQuickkey2_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkey2_local_static_guard = UserEvents_QQuickkey2_local_static_guard | 1;
+        UserEvents_QQuickkey2_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkey2_Quickkey2Str, "Quickkey2");
         atexit_atonexit(atexit_UserEvents_QQuickkey2_Quickkey2Str);
     }
@@ -5416,7 +5416,7 @@ void* UserEvents_QQuickkey3()
 {
     if ((UserEvents_QQuickkey3_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkey3_local_static_guard = UserEvents_QQuickkey3_local_static_guard | 1;
+        UserEvents_QQuickkey3_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkey3_Quickkey3Str, "Quickkey3");
         atexit_atonexit(atexit_UserEvents_QQuickkey3_Quickkey3Str);
     }
@@ -5436,7 +5436,7 @@ void* UserEvents_QQuickkey4()
 {
     if ((UserEvents_QQuickkey4_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkey4_local_static_guard = UserEvents_QQuickkey4_local_static_guard | 1;
+        UserEvents_QQuickkey4_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkey4_Quickkey4Str, "Quickkey4");
         atexit_atonexit(atexit_UserEvents_QQuickkey4_Quickkey4Str);
     }
@@ -5478,7 +5478,7 @@ void* UserEvents_QQuickkey6()
 {
     if ((UserEvents_QQuickkey6_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkey6_local_static_guard = UserEvents_QQuickkey6_local_static_guard | 1;
+        UserEvents_QQuickkey6_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkey6_Quickkey6Str, "Quickkey6");
         atexit_atonexit(atexit_UserEvents_QQuickkey6_Quickkey6Str);
     }
@@ -5498,7 +5498,7 @@ void* UserEvents_QQuickkey7()
 {
     if ((UserEvents_QQuickkey7_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkey7_local_static_guard = UserEvents_QQuickkey7_local_static_guard | 1;
+        UserEvents_QQuickkey7_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkey7_Quickkey7Str, "Quickkey7");
         atexit_atonexit(atexit_UserEvents_QQuickkey7_Quickkey7Str);
     }
@@ -5539,7 +5539,7 @@ void* UserEvents_QQuickkey9()
 {
     if ((UserEvents_QQuickkey9_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkey9_local_static_guard = UserEvents_QQuickkey9_local_static_guard | 1;
+        UserEvents_QQuickkey9_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkey9_Quickkey9Str, "Quickkey9");
         atexit_atonexit(atexit_UserEvents_QQuickkey9_Quickkey9Str);
     }
@@ -5559,7 +5559,7 @@ void* UserEvents_QQuickkeyDown()
 {
     if ((UserEvents_QQuickkeyDown_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkeyDown_local_static_guard = UserEvents_QQuickkeyDown_local_static_guard | 1;
+        UserEvents_QQuickkeyDown_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkeyDown_QuickkeyDownStr, "QuickkeyDown");
         atexit_atonexit(atexit_UserEvents_QQuickkeyDown_QuickkeyDownStr);
     }
@@ -5601,7 +5601,7 @@ void* UserEvents_QQuickkeyRight()
 {
     if ((UserEvents_QQuickkeyRight_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkeyRight_local_static_guard = UserEvents_QQuickkeyRight_local_static_guard | 1;
+        UserEvents_QQuickkeyRight_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkeyRight_QuickkeyRightStr, "QuickkeyRight");
         atexit_atonexit(atexit_UserEvents_QQuickkeyRight_QuickkeyRightStr);
     }
@@ -5621,7 +5621,7 @@ void* UserEvents_QQuickkeyUp()
 {
     if ((UserEvents_QQuickkeyUp_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkeyUp_local_static_guard = UserEvents_QQuickkeyUp_local_static_guard | 1;
+        UserEvents_QQuickkeyUp_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkeyUp_QuickkeyUpStr, "QuickkeyUp");
         atexit_atonexit(atexit_UserEvents_QQuickkeyUp_QuickkeyUpStr);
     }
@@ -5641,7 +5641,7 @@ void* UserEvents_QQuickkeys()
 {
     if ((UserEvents_QQuickkeys_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkeys_local_static_guard = UserEvents_QQuickkeys_local_static_guard | 1;
+        UserEvents_QQuickkeys_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkeys_QuickkeysStr, "Quickkeys");
         atexit_atonexit(atexit_UserEvents_QQuickkeys_QuickkeysStr);
     }

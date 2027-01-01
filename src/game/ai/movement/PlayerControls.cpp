@@ -428,7 +428,7 @@ uint64_t PlayerControls_SetupHeldStatesForForceRelease(uint64_t);
 uint32_t PlayerControls_ProcessEvent_MenuModeChangeEvent(uint64_t self, const MenuModeChangeEvent* arEvent)
 {
     const uint8_t value1 = arEvent->bEnteringMenuMode;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         PlayerControls_SetupHeldStatesForForceRelease((self + 0xffffffffffffffe8ULL));
         return Continue;
     }
@@ -445,9 +445,9 @@ uint32_t PlayerControls_ProcessEvent_TESFurnitureEvent(uint64_t self, uint64_t a
 {
     const uint64_t value1 = pPlayer;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arEvent);
-    if (!(value2 != value1)) {
+    if (value2 == value1) {
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arEvent + 0x10);
-        if (!(value3 != 0)) {
+        if (value3 == 0) {
             *reinterpret_cast<uint8_t*>(self + 0x68) = static_cast<uint8_t>(0);
             return Continue;
         }
@@ -1579,9 +1579,8 @@ public:
 void PlayerControls::RegisterHandler(PlayerInputHandler* apHandler, bool abIsHeldStateHandler)
 {
     uint32_t foundA = 0xffffffff;
-    uint32_t indexA;
     PtrArray* handlers = (PtrArray*)((uint8_t*)this + 0x90);
-    indexA = 0;
+    uint32_t indexA = 0;
     uint32_t countA = handlers->size;
     for (uint32_t i = 0; i < countA; i++) {
         if (0xffffffff != foundA)
@@ -5077,7 +5076,7 @@ void* UserEvents_QAutoMove()
 {
     if ((UserEvents_QAutoMove_local_static_guard & 1) == 0)
     {
-        UserEvents_QAutoMove_local_static_guard = UserEvents_QAutoMove_local_static_guard | 1;
+        UserEvents_QAutoMove_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QAutoMove_AutoMoveStr, "AutoMove");
         atexit_atonexit(atexit_UserEvents_QAutoMove_AutoMoveStr);
     }
@@ -5121,7 +5120,7 @@ void* UserEvents_QForceRelease()
 {
     if ((UserEvents_QForceRelease_local_static_guard & 1) == 0)
     {
-        UserEvents_QForceRelease_local_static_guard = UserEvents_QForceRelease_local_static_guard | 1;
+        UserEvents_QForceRelease_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QForceRelease_ForceReleaseStr, "ForceRelease");
         atexit_atonexit(atexit_UserEvents_QForceRelease_ForceReleaseStr);
     }
@@ -5141,7 +5140,7 @@ void* UserEvents_QMelee()
 {
     if ((UserEvents_QMelee_local_static_guard & 1) == 0)
     {
-        UserEvents_QMelee_local_static_guard = UserEvents_QMelee_local_static_guard | 1;
+        UserEvents_QMelee_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QMelee_MeleeStr, "Melee");
         atexit_atonexit(atexit_UserEvents_QMelee_MeleeStr);
     }
@@ -5161,7 +5160,7 @@ void* UserEvents_QPrimaryAttack()
 {
     if ((UserEvents_QPrimaryAttack_local_static_guard & 1) == 0)
     {
-        UserEvents_QPrimaryAttack_local_static_guard = UserEvents_QPrimaryAttack_local_static_guard | 1;
+        UserEvents_QPrimaryAttack_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QPrimaryAttack_PrimaryAttackStr, "PrimaryAttack");
         atexit_atonexit(atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr);
     }
@@ -5181,7 +5180,7 @@ void* UserEvents_QRun()
 {
     if ((UserEvents_QRun_local_static_guard & 1) == 0)
     {
-        UserEvents_QRun_local_static_guard = UserEvents_QRun_local_static_guard | 1;
+        UserEvents_QRun_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QRun_RunStr, "Run");
         atexit_atonexit(atexit_UserEvents_QRun_RunStr);
     }
@@ -5201,7 +5200,7 @@ void* UserEvents_QSecondaryAttack()
 {
     if ((UserEvents_QSecondaryAttack_local_static_guard & 1) == 0)
     {
-        UserEvents_QSecondaryAttack_local_static_guard = UserEvents_QSecondaryAttack_local_static_guard | 1;
+        UserEvents_QSecondaryAttack_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QSecondaryAttack_SecondaryAttackStr, "SecondaryAttack");
         atexit_atonexit(atexit_UserEvents_QSecondaryAttack_SecondaryAttackStr);
     }
@@ -5221,7 +5220,7 @@ void* UserEvents_QSneak()
 {
     if ((UserEvents_QSneak_local_static_guard & 1) == 0)
     {
-        UserEvents_QSneak_local_static_guard = UserEvents_QSneak_local_static_guard | 1;
+        UserEvents_QSneak_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QSneak_SneakStr, "Sneak");
         atexit_atonexit(atexit_UserEvents_QSneak_SneakStr);
     }
@@ -5241,7 +5240,7 @@ void* UserEvents_QSprint()
 {
     if ((UserEvents_QSprint_local_static_guard & 1) == 0)
     {
-        UserEvents_QSprint_local_static_guard = UserEvents_QSprint_local_static_guard | 1;
+        UserEvents_QSprint_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QSprint_SprintStr, "Sprint");
         atexit_atonexit(atexit_UserEvents_QSprint_SprintStr);
     }
@@ -5261,7 +5260,7 @@ void* UserEvents_QToggleAlwaysRun()
 {
     if ((UserEvents_QToggleAlwaysRun_local_static_guard & 1) == 0)
     {
-        UserEvents_QToggleAlwaysRun_local_static_guard = UserEvents_QToggleAlwaysRun_local_static_guard | 1;
+        UserEvents_QToggleAlwaysRun_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QToggleAlwaysRun_ToggleAlwaysRunStr, "ToggleAlwaysRun");
         atexit_atonexit(atexit_UserEvents_QToggleAlwaysRun_ToggleAlwaysRunStr);
     }
@@ -6248,7 +6247,7 @@ bool MovementHandler_ShouldHandleEvent(MovementHandler* apArg1, InputEvent* apEv
 {
     if ((UserEvents_QForward_local_static_guard & 1) == 0)
     {
-        UserEvents_QForward_local_static_guard = UserEvents_QForward_local_static_guard | 1;
+        UserEvents_QForward_local_static_guard |= 1;
         BSFixedString_ctor_char(&UserEvents_QForward_ForwardStr, "Forward");
         atexit_atonexit(atexit_UserEvents_QForward_ForwardStr);
     }
@@ -6257,7 +6256,7 @@ bool MovementHandler_ShouldHandleEvent(MovementHandler* apArg1, InputEvent* apEv
     {
         if ((UserEvents_QBack_local_static_guard & 1) == 0)
         {
-            UserEvents_QBack_local_static_guard = UserEvents_QBack_local_static_guard | 1;
+            UserEvents_QBack_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QBack_BackStr, "Back");
             atexit_atonexit(atexit_UserEvents_QBack_BackStr);
         }

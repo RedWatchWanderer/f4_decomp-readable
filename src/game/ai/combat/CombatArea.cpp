@@ -1285,8 +1285,7 @@ void CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGame
     if (value2 != 0)
     {
         int tmp2;
-        unsigned __int64 cur;
-        cur = (unsigned int)value2;
+        unsigned __int64 cur = (unsigned int)value2;
 
         Object4* value13;
         __int64 cur2 = 0;
@@ -1313,8 +1312,8 @@ void CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGame
                     sub2->DeleteThis();
                 }
             }
-            cur2 = cur2 + 0xb8;
-            cur = cur - 1;
+            cur2 += 0xb8;
+            --cur;
         } while ((cur) != 0);
     }
     AITimer_SaveGame(&apArg1->m100, apSaveGameBuffer);
@@ -1323,8 +1322,7 @@ void CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGame
     int value23 = apArg1->iActiveAreaIndex;
     if (((unsigned int)(apSaveGameBuffer->iBufferPosition + 4)) > apSaveGameBuffer->iBufferSize)
     {
-        int value19;
-        value19 = apSaveGameBuffer->iBufferPosition + 4;
+        int value19 = apSaveGameBuffer->iBufferPosition + 4;
         int value20 = apArg1->iActiveAreaIndex;
         Help_1(apSaveGameBuffer, value22, value19, value23, value20);
     }
@@ -4060,10 +4058,9 @@ void CombatArea_lambda_7ac1b119_operator_call(char*, uint32_t*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void BSTSetBase_SetForEachConstShimFunctor_lambda_7ac1b119_operator_call(char* self, char* akKey)
 {
-    uint32_t out1;
     uint32_t value1 = *reinterpret_cast<uint32_t*>(akKey);
     char* value2 = *reinterpret_cast<char**>(self);
-    out1 = value1;
+    uint32_t out1 = value1;
     CombatArea_lambda_7ac1b119_operator_call(value2, &out1);
 }
 

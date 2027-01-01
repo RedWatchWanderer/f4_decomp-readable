@@ -2226,7 +2226,7 @@ IDEvent* IDEvent_ctor(IDEvent* apArg1)
     apArg1->m0 = IDEvent_vftable;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -3092,7 +3092,7 @@ void* UserEvents_QDown()
 {
     if ((UserEvents_QDown_local_static_guard & 1) == 0)
     {
-        UserEvents_QDown_local_static_guard = UserEvents_QDown_local_static_guard | 1;
+        UserEvents_QDown_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QDown_DownStr, "Down");
         atexit_atonexit(atexit_UserEvents_QDown_DownStr);
     }
@@ -3112,7 +3112,7 @@ void* UserEvents_QKeyDown()
 {
     if ((UserEvents_QKeyDown_local_static_guard & 1) == 0)
     {
-        UserEvents_QKeyDown_local_static_guard = UserEvents_QKeyDown_local_static_guard | 1;
+        UserEvents_QKeyDown_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QKeyDown_KeyDownStr, "KeyDown");
         atexit_atonexit(atexit_UserEvents_QKeyDown_KeyDownStr);
     }
@@ -3132,7 +3132,7 @@ void* UserEvents_QKeyLeft()
 {
     if ((UserEvents_QKeyLeft_local_static_guard & 1) == 0)
     {
-        UserEvents_QKeyLeft_local_static_guard = UserEvents_QKeyLeft_local_static_guard | 1;
+        UserEvents_QKeyLeft_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QKeyLeft_KeyLeftStr, "KeyLeft");
         atexit_atonexit(atexit_UserEvents_QKeyLeft_KeyLeftStr);
     }
@@ -3152,7 +3152,7 @@ void* UserEvents_QKeyRight()
 {
     if ((UserEvents_QKeyRight_local_static_guard & 1) == 0)
     {
-        UserEvents_QKeyRight_local_static_guard = UserEvents_QKeyRight_local_static_guard | 1;
+        UserEvents_QKeyRight_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QKeyRight_KeyRightStr, "KeyRight");
         atexit_atonexit(atexit_UserEvents_QKeyRight_KeyRightStr);
     }
@@ -3191,7 +3191,7 @@ void* UserEvents_QLeft()
 {
     if ((UserEvents_QLeft_local_static_guard & 1) == 0)
     {
-        UserEvents_QLeft_local_static_guard = UserEvents_QLeft_local_static_guard | 1;
+        UserEvents_QLeft_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QLeft_LeftStr, "Left");
         atexit_atonexit(atexit_UserEvents_QLeft_LeftStr);
     }
@@ -3211,7 +3211,7 @@ void* UserEvents_QRight()
 {
     if ((UserEvents_QRight_local_static_guard & 1) == 0)
     {
-        UserEvents_QRight_local_static_guard = UserEvents_QRight_local_static_guard | 1;
+        UserEvents_QRight_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QRight_RightStr, "Right");
         atexit_atonexit(atexit_UserEvents_QRight_RightStr);
     }
@@ -3231,7 +3231,7 @@ void* UserEvents_QUp()
 {
     if ((UserEvents_QUp_local_static_guard & 1) == 0)
     {
-        UserEvents_QUp_local_static_guard = UserEvents_QUp_local_static_guard | 1;
+        UserEvents_QUp_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QUp_UpStr, "Up");
         atexit_atonexit(atexit_UserEvents_QUp_UpStr);
     }
@@ -3269,7 +3269,7 @@ void* InputEvent_QUserEvent()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -3371,8 +3371,7 @@ void BSTEventSource_LooksMenuEvent_Notify(char*, uint32_t*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void LooksMenuEventHelper_SendEvent(char* self, uint32_t aeType)
 {
-    uint32_t event;
-    event = aeType;
+    uint32_t event = aeType;
     BSTEventSource_LooksMenuEvent_Notify((self + 0x8), &event);
 }
 }   // namespace ns_LooksMenuEventHelper_SendEvent

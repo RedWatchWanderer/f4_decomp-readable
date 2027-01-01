@@ -300,8 +300,6 @@ void* SpectatorThreatInfo_Update(void*);
 void SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(Actor* aSource)
 {
     int tmp;
-    void* spsource;
-    void* sptarget;
     int value2;
     if (aSource != 0 && (aSource->m_uiRefCount & 0x3ff) == 0)
     {
@@ -315,9 +313,9 @@ void SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(Actor* aSource)
     }
     hSource_iBits = value2;
     hTarget_iBits = aSource->hCurrentCombatTarget;
-    spsource = 0;
+    void* spsource = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(this, &spsource);
-    sptarget = 0;
+    void* sptarget = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&hTarget_iBits, &sptarget);
     bHasSource = (spsource != 0);
     bHasTarget = (sptarget != 0);

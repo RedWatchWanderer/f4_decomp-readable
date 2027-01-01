@@ -515,7 +515,7 @@ Explosion* Explosion_ctor(Explosion* apExplosion)
     (&apExplosion->vt48)[0] = Explosion_vftable_IAnimationGraphManagerHolder;
     apExplosion->vt50 = Explosion_vftable_IKeywordFormBase;
     (&apExplosion->vt58)[0] = Explosion_vftable_ActorValueOwner;
-    hknpClosestUniqueBodyIdHitCollector_ctor(0x110 + (((((int8_t*)apExplosion)))));
+    hknpClosestUniqueBodyIdHitCollector_ctor(0x110 + (((int8_t*)apExplosion)));
     apExplosion->hExplosionDBHandle = 0;
     apExplosion->fAge = 0;
     apExplosion->f3dLifetime = 0;
@@ -528,7 +528,7 @@ Explosion* Explosion_ctor(Explosion* apExplosion)
     apExplosion->TargetList_m_item = 0;
     (&apExplosion->TargetList_m_pkNext)[0] = 0;
     *(uint32_t*)(0x558 + ((bool*)apExplosion)) = 0x80000000;
-    BSTArrayBase_ctor(0x580 + ((((((uint8_t*)apExplosion))))));
+    BSTArrayBase_ctor(0x580 + (((uint8_t*)apExplosion)));
     apExplosion->spLight = 0;
     (&apExplosion->hOwner)[0] = 0;
     (&apExplosion->hCreatedRef)[0] = 0;
@@ -7125,7 +7125,6 @@ int BSTBTreePolicy_SetAtImpl_hknpBodyId_BSTScrapSet(BSTBTreePolicy* apArg1, void
     char tmp;
     BSTBTreePolicy_PreviousValueInvokedDetect tmp2;
     BSTBTreePolicy_EntryAccum tmp3;
-    int tmp4;
     if (apArg1->pRoot == 0)
     {
         Object3* value4;
@@ -7148,7 +7147,7 @@ int BSTBTreePolicy_SetAtImpl_hknpBodyId_BSTScrapSet(BSTBTreePolicy* apArg1, void
     void* value5 = apArg1->pRoot;
     tmp2.rHandler = &tmp;
     tmp3.pNode = 0;
-    tmp4 = 0;
+    int tmp4 = 0;
     tmp2.uiUniqueKey = 1;
     unsigned char result2 = BSTBTreePolicy_InsertEntry_hknpBodyId_PreviousValueInvokedDetect(apArg1, value5, &tmp4, &tmp3, arKey, arValue, &tmp2, 0);
     if (tmp4 != 0)

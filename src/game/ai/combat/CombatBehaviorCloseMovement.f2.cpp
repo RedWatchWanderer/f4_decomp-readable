@@ -892,7 +892,7 @@ public:
         return x == o.x && y == o.y && z == o.z;
     }
     __forceinline bool operator!=(const NiPoint3& o) const {
-        return !(*this == o);
+        return *this != o;
     }
 };
 
@@ -1042,7 +1042,7 @@ public:
         return x == o.x && y == o.y && z == o.z;
     }
     __forceinline bool operator!=(const NiPoint3& o) const {
-        return !(*this == o);
+        return *this != o;
     }
 };
 

@@ -2214,7 +2214,7 @@ void* InterfaceStrings_QRobotModMenu()
 {
     if ((InterfaceStrings_QRobotModMenu_local_static_guard & 1) == 0)
     {
-        InterfaceStrings_QRobotModMenu_local_static_guard = InterfaceStrings_QRobotModMenu_local_static_guard | 1;
+        InterfaceStrings_QRobotModMenu_local_static_guard |= 1;
         BSFixedString_ctor_char(InterfaceStrings_QRobotModMenu_RobotModMenuStr, "RobotModMenu");
         atexit_atonexit(atexit_InterfaceStrings_QRobotModMenu_RobotModMenuStr);
     }

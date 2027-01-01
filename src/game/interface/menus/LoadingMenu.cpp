@@ -940,9 +940,7 @@ void BSSoundHandle_Stop(uint64_t);
 void LoadingMenu_UpdateSounds(int64_t self,unsigned __int64 aTime,bool aAutoRotating)
 
 {
-  char valid;
-
-  valid = (char)(BSSoundHandle_IsValid((uint64_t)(self + 0x238)));
+  char valid = (char)(BSSoundHandle_IsValid((uint64_t)(self + 0x238)));
   if (valid != '\0') {
     if (((aAutoRotating == '\0') || (bLoadingModel_PlaySoundLoopDuringAutoSpin_uValue_str != '\0')) &&
        ((uint64_t)(aTime - *(int64_t *)&((fields::LoadingMenu *)self)->LastRotationTime) < (uint64_t)uLoadingModel_DelayBeforeSoundLoopEnds_uValue_str)) {
@@ -962,7 +960,6 @@ void LoadingMenu_UpdateSounds(int64_t self,unsigned __int64 aTime,bool aAutoRota
       BSSoundHandle_Stop((uint64_t)(self + 0x240));
     }
   }
-  return;
 }
 }   // namespace ns_LoadingMenu_UpdateSounds
 
@@ -2055,7 +2052,7 @@ void* UserEvents_QVATS()
 {
     if ((UserEvents_QVATS_local_static_guard & 1) == 0)
     {
-        UserEvents_QVATS_local_static_guard = UserEvents_QVATS_local_static_guard | 1;
+        UserEvents_QVATS_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QVATS_VATSStr, "VATS");
         atexit_atonexit(atexit_UserEvents_QVATS_VATSStr);
     }

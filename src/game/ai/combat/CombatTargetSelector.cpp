@@ -996,23 +996,19 @@ inline uint8_t * acc_0x40_0(uint8_t *r) { return *(uint8_t * *)(r + 0x40); }
 void CombatTargetSelectorFixed::Update()
 {
     uint8_t *self = (uint8_t *)this;
-    uint8_t *v3;
-    bool v4;
-    uint32_t home_8;
     uint8_t *sptarget [2];
 
-    home_8 = *(uint32_t *)(self + 0x18);
-    sptarget[0] = (uint8_t *)0x0;
+    uint32_t home_8 = *(uint32_t *)(self + 0x18);
+    sptarget[0] = nullptr;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((uint8_t *)&home_8, (uint8_t *)sptarget);
-    v3 = sptarget[0];
-    v4 = ((CombatGroup *)(acc_0x40_0((uint8_t *)(*(int64_t *)(self + 0x10)))))->CheckTargetValid((Actor *)(sptarget[0]));
+    uint8_t *v3 = sptarget[0];
+    bool v4 = ((CombatGroup *)(acc_0x40_0((uint8_t *)(*(int64_t *)(self + 0x10)))))->CheckTargetValid((Actor *)(sptarget[0]));
     if (!v4) {
-        *(uint32_t *)(self + 0x20) = *(uint32_t *)(self + 0x20) | 2;
+        *(uint32_t *)(self + 0x20) |= 2;
     }
-    if (v3 != (uint8_t *)0x0) {
+    if (v3 != nullptr) {
         DecRefCount(v3 + 0x20);
     }
-    return;
 }
 }   // namespace ns_CombatTargetSelectorFixed_Update
 

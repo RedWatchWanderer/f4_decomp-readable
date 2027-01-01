@@ -785,8 +785,8 @@ void ReadConsoleFiles(uint8_t *apUserName)
       value3 = ConsoleMacroArray;
       do {
         ConsoleMacro_dtor((uint64_t)(value3));
-        value3 = value3 + 0x30;
-        value2 = value2 - 1;
+        value3 += 0x30;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(&ConsoleMacroArray));
@@ -798,19 +798,18 @@ void ReadConsoleFiles(uint8_t *apUserName)
       value3 = ConsoleHotkeyArray;
       do {
         ConsoleHotkey_dtor((uint64_t)(value3));
-        value3 = value3 + 0x30;
-        value2 = value2 - 1;
+        value3 += 0x30;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(&ConsoleHotkeyArray));
     ConsoleHotkeyArray_iSize = 0;
   }
-  while ((apUserName != (uint8_t *)0x0 && (value1 = (char)BSStringUtilities_IsWhitespace((uint64_t)(*apUserName)), value1 != '\0'))) {
-    apUserName = apUserName + 1;
+  while (apUserName != nullptr && (value1 = (char)BSStringUtilities_IsWhitespace((uint64_t)(*apUserName)), value1 != '\0')) {
+    ++apUserName;
   }
   ReadConsoleFile_2((uint64_t)(sConsoleDefaultINIFile_uValue_str), (uint64_t)(apUserName), (uint8_t)(1));
   ReadConsoleFile_2((uint64_t)(sConsoleINIFile_uValue_str), (uint64_t)(apUserName), (uint8_t)(0));
-  return;
 }
 }   // namespace ns_ReadConsoleFiles
 
@@ -1220,10 +1219,9 @@ extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocati
 
 unsigned char Console_lambda_8a87c8c0_operator_call(void* apArg1, void* ahRef, void* apArg3)
 {
-    Object* spref;
     NiRefObject* sub;
     long result2;
-    spref = 0;
+    Object* spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &spref);
     unsigned char value3;
     if (spref != 0)
@@ -1276,11 +1274,10 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 
 unsigned char Console_lambda_8a87c8c0_helper_func_cdecl(void* ahRef, void* apArg2)
 {
-    Object* tmp;
     NiRefObject* sub;
     long result2;
     void* result3;
-    tmp = 0;
+    Object* tmp = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &tmp);
     unsigned char value3;
     if (tmp != 0)
@@ -2827,18 +2824,17 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_ConsoleCommand_BSTArrayHeapAllocator_dtor(BSTArray_ConsoleCommand* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         Script_dtor((uint64_t)(value1 + 0x80));
         Script_dtor((uint64_t)(value1));
-        value1 = value1 + 0x100;
-        value2 = value2 - 1;
+        value1 += 0x100;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -2846,7 +2842,6 @@ void BSTArray_ConsoleCommand_BSTArrayHeapAllocator_dtor(BSTArray_ConsoleCommand*
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_dtor
 
@@ -2862,17 +2857,16 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_dtor(BSTArray* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         ConsoleHotkey_dtor((uint64_t)(value1));
-        value1 = value1 + 0x30;
-        value2 = value2 - 1;
+        value1 += 0x30;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -2880,7 +2874,6 @@ void BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_dtor(BSTArray* self)
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_dtor
 
@@ -2896,17 +2889,16 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_ConsoleMacro_BSTArrayHeapAllocator_dtor(BSTArray* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         ConsoleMacro_dtor((uint64_t)(value1));
-        value1 = value1 + 0x30;
-        value2 = value2 - 1;
+        value1 += 0x30;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -2914,7 +2906,6 @@ void BSTArray_ConsoleMacro_BSTArrayHeapAllocator_dtor(BSTArray* self)
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_dtor
 
@@ -3791,7 +3782,7 @@ void* UserEvents_QPickPrevious()
 {
     if ((UserEvents_QPickPrevious_local_static_guard & 1) == 0)
     {
-        UserEvents_QPickPrevious_local_static_guard = UserEvents_QPickPrevious_local_static_guard | 1;
+        UserEvents_QPickPrevious_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QPickPrevious_PickPreviousStr, "PickPrevious");
         atexit_atonexit(atexit_UserEvents_QPickPrevious_PickPreviousStr);
     }

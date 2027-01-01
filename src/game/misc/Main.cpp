@@ -476,11 +476,10 @@ void BSTArray_Clear_BSInputEnableLayer(BSTArray* self,char abFreeMemory)
 {
   int64_t value1;
   int value2;
-  int64_t *value3;
   uint64_t value4;
 
-  value3 = (int64_t *)self->pBuffer;
-  if (value3 != (int64_t *)0x0) {
+  int64_t *value3 = (int64_t *)self->pBuffer;
+  if (value3 != nullptr) {
     if (self->iSize != 0) {
       value4 = (uint64_t)self->iSize;
       do {
@@ -491,8 +490,8 @@ void BSTArray_Clear_BSInputEnableLayer(BSTArray* self,char abFreeMemory)
           }
           MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
         }
-        value3 = value3 + 1;
-        value4 = value4 - 1;
+        ++value3;
+        --value4;
       } while (value4 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -500,7 +499,6 @@ void BSTArray_Clear_BSInputEnableLayer(BSTArray* self,char abFreeMemory)
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_Clear_BSInputEnableLayer
 
@@ -608,9 +606,9 @@ void BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Clear(BSTArray_HelpM
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        BSFixedString_dtor((uint64_t)(value1 + -8));
-        value1 = value1 + 0x40;
-        value2 = value2 - 1;
+        BSFixedString_dtor((uint64_t)(value1 - 8));
+        value1 += 0x40;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -618,7 +616,6 @@ void BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Clear(BSTArray_HelpM
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Clear
 
@@ -2144,25 +2141,22 @@ void BSPointerHandleManager_BSUntypedPointerHandle_21_5_InitSDM(void)
 
 {
   uint32_t value1;
-  uint32_t value2;
-  uint32_t *destination3;
 
   BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead = 0;
   memset_2((uint64_t)(reinterpret_cast<uintptr_t>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries)),(uint64_t)(0),(uint64_t)(0x2000000));
-  destination3 = (uint32_t *)reinterpret_cast<uintptr_t>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries);
-  value2 = 0;
+  uint32_t *destination3 = (uint32_t *)reinterpret_cast<uintptr_t>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries);
+  uint32_t value2 = 0;
   do {
     value1 = value2 + 1;
     if (value1 < 0x200000) {
       value2 = value1;
     }
-    *destination3 = *destination3 & 0xffe00000;
-    *destination3 = *destination3 | value2 & 0x1fffff;
-    destination3 = destination3 + 4;
+    *destination3 &= 0xffe00000;
+    *destination3 |= value2 & 0x1fffff;
+    destination3 += 4;
     value2 = value1;
   } while (value1 < 0x200000);
   BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail = 0x1fffff;
-  return;
 }
 }   // namespace ns_BSPointerHandleManager_BSUntypedPointerHandle_21_5_InitSDM
 

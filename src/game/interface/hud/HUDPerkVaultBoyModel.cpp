@@ -97,11 +97,9 @@ HUDPerkVaultBoyModel* HUDPerkVaultBoyModel_ctor(HUDPerkVaultBoyModel* self)
 {
     uint8_t* zero = 0;
     void* vftable = HUDPerkVaultBoyModel_vftable;
-    BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32* arena;
-    void* eventSource;
 
     self->vftable = vftable;
-    arena = &self->DisplayDataA;
+    BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32* arena = &self->DisplayDataA;
     arena->pHead = zero;
     arena->ppTail = arena;
     arena->pCurr = zero;
@@ -118,7 +116,7 @@ HUDPerkVaultBoyModel* HUDPerkVaultBoyModel_ctor(HUDPerkVaultBoyModel* self)
     self->CooldownTimer.IsActive = (uint8_t)zero;
     (&self->DataLock.m0)[0] = (uint32_t)zero;
     (&self->DataLock.m4)[0] = (uint32_t)zero;
-    eventSource = (void*)self->DataLock.both;
+    void* eventSource = (void*)self->DataLock.both;
     eventSource = BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
     if (!eventSource)
     {

@@ -527,7 +527,6 @@ transcode: {
         UTFString.GetBuffer()[iUTFSize] = '\0';
         arMovie.CreateString(apDestVal, UTFString.GetBuffer());
     }
-    return;
 }
 }
 }   // namespace ns_UIUtils_CreateManagedString

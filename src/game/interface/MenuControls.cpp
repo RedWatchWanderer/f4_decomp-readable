@@ -3009,7 +3009,7 @@ void* UserEvents_QCameraPath()
 {
     if ((UserEvents_QCameraPath_local_static_guard & 1) == 0)
     {
-        UserEvents_QCameraPath_local_static_guard = UserEvents_QCameraPath_local_static_guard | 1;
+        UserEvents_QCameraPath_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QCameraPath_CameraPathStr, "CameraPath");
         atexit_atonexit(atexit_UserEvents_QCameraPath_CameraPathStr);
     }
@@ -3028,7 +3028,7 @@ void* UserEvents_QConsole()
 {
     if ((UserEvents_QConsole_local_static_guard & 1) == 0)
     {
-        UserEvents_QConsole_local_static_guard = UserEvents_QConsole_local_static_guard | 1;
+        UserEvents_QConsole_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QConsole_ConsoleStr, "Console");
         atexit_atonexit(atexit_UserEvents_QConsole_ConsoleStr);
     }
@@ -3047,7 +3047,7 @@ void* UserEvents_QConsoleToggles()
 {
     if ((UserEvents_QConsoleToggles_local_static_guard & 1) == 0)
     {
-        UserEvents_QConsoleToggles_local_static_guard = UserEvents_QConsoleToggles_local_static_guard | 1;
+        UserEvents_QConsoleToggles_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QConsoleToggles_ConsoleTogglesStr, "ConsoleToggles");
         atexit_atonexit(atexit_UserEvents_QConsoleToggles_ConsoleTogglesStr);
     }
@@ -3067,7 +3067,7 @@ void* UserEvents_QLand()
 {
     if ((UserEvents_QLand_local_static_guard & 1) == 0)
     {
-        UserEvents_QLand_local_static_guard = UserEvents_QLand_local_static_guard | 1;
+        UserEvents_QLand_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QLand_LandStr, "Land");
         atexit_atonexit(atexit_UserEvents_QLand_LandStr);
     }
@@ -3087,7 +3087,7 @@ void* UserEvents_QPageDown()
 {
     if ((UserEvents_QPageDown_local_static_guard & 1) == 0)
     {
-        UserEvents_QPageDown_local_static_guard = UserEvents_QPageDown_local_static_guard | 1;
+        UserEvents_QPageDown_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QPageDown_PageDownStr, "PageDown");
         atexit_atonexit(atexit_UserEvents_QPageDown_PageDownStr);
     }
@@ -3107,7 +3107,7 @@ void* UserEvents_QPageUp()
 {
     if ((UserEvents_QPageUp_local_static_guard & 1) == 0)
     {
-        UserEvents_QPageUp_local_static_guard = UserEvents_QPageUp_local_static_guard | 1;
+        UserEvents_QPageUp_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QPageUp_PageUpStr, "PageUp");
         atexit_atonexit(atexit_UserEvents_QPageUp_PageUpStr);
     }
@@ -3127,7 +3127,7 @@ void* UserEvents_QPause()
 {
     if ((UserEvents_QPause_local_static_guard & 1) == 0)
     {
-        UserEvents_QPause_local_static_guard = UserEvents_QPause_local_static_guard | 1;
+        UserEvents_QPause_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QPause_PauseStr, "Pause");
         atexit_atonexit(atexit_UserEvents_QPause_PauseStr);
     }
@@ -3147,7 +3147,7 @@ void* UserEvents_QQuickload()
 {
     if ((UserEvents_QQuickload_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickload_local_static_guard = UserEvents_QQuickload_local_static_guard | 1;
+        UserEvents_QQuickload_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickload_QuickloadStr, "Quickload");
         atexit_atonexit(atexit_UserEvents_QQuickload_QuickloadStr);
     }
@@ -3167,7 +3167,7 @@ void* UserEvents_QQuicksave()
 {
     if ((UserEvents_QQuicksave_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuicksave_local_static_guard = UserEvents_QQuicksave_local_static_guard | 1;
+        UserEvents_QQuicksave_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuicksave_QuicksaveStr, "Quicksave");
         atexit_atonexit(atexit_UserEvents_QQuicksave_QuicksaveStr);
     }
@@ -3186,7 +3186,7 @@ void* UserEvents_QScreenshot()
 {
     if ((UserEvents_QScreenshot_local_static_guard & 1) == 0)
     {
-        UserEvents_QScreenshot_local_static_guard = UserEvents_QScreenshot_local_static_guard | 1;
+        UserEvents_QScreenshot_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QScreenshot_ScreenshotStr, "Screenshot");
         atexit_atonexit(atexit_UserEvents_QScreenshot_ScreenshotStr);
     }
@@ -3233,7 +3233,7 @@ bool CameraZoomHandler_ShouldHandleEvent(CameraZoomHandler* apArg1, InputEvent* 
 {
     if ((UserEvents_QZoomIn_local_static_guard & 1) == 0)
     {
-        UserEvents_QZoomIn_local_static_guard = UserEvents_QZoomIn_local_static_guard | 1;
+        UserEvents_QZoomIn_local_static_guard |= 1;
         BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, "ZoomIn");
         atexit_atonexit(atexit_UserEvents_QZoomIn_ZoomInStr);
     }
@@ -3242,7 +3242,7 @@ bool CameraZoomHandler_ShouldHandleEvent(CameraZoomHandler* apArg1, InputEvent* 
     {
         if ((UserEvents_QZoomOut_local_static_guard & 1) == 0)
         {
-            UserEvents_QZoomOut_local_static_guard = UserEvents_QZoomOut_local_static_guard | 1;
+            UserEvents_QZoomOut_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QZoomOut_ZoomOutStr, "ZoomOut");
             atexit_atonexit(atexit_UserEvents_QZoomOut_ZoomOutStr);
         }
@@ -3322,7 +3322,7 @@ unsigned char GFxConvertHandler_ShouldHandleEvent(void*, InputEvent* apEvent)
 	Type* v1 = BSTSingletonSDMBase_pinstanceS_ControlMap;
 	if (u102 != 3 || BSTSingletonSDMBase_pinstanceS_ControlMap->u140 <= 0)
 	{
-	if ((u102 & 0xfffffffb))
+	if (u102 & 0xfffffffb)
 	{
 	return 0;
 	}
@@ -3383,7 +3383,7 @@ bool MenuOpenHandler_ShouldHandleEvent(MenuOpenHandler* apArg1, InputEvent* apEv
 {
     if ((UserEvents_QCameraPath_local_static_guard & 1) == 0)
     {
-        UserEvents_QCameraPath_local_static_guard = UserEvents_QCameraPath_local_static_guard | 1;
+        UserEvents_QCameraPath_local_static_guard |= 1;
         BSFixedString_ctor_char(&UserEvents_QCameraPath_CameraPathStr, "CameraPath");
         atexit_atonexit(atexit_UserEvents_QCameraPath_CameraPathStr);
     }
@@ -3392,7 +3392,7 @@ bool MenuOpenHandler_ShouldHandleEvent(MenuOpenHandler* apArg1, InputEvent* apEv
     {
         if ((UserEvents_QPause_local_static_guard & 1) == 0)
         {
-            UserEvents_QPause_local_static_guard = UserEvents_QPause_local_static_guard | 1;
+            UserEvents_QPause_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QPause_PauseStr, "Pause");
             atexit_atonexit(atexit_UserEvents_QPause_PauseStr);
         }
@@ -3595,7 +3595,7 @@ bool QuickSaveLoadHandler_ShouldHandleEvent(QuickSaveLoadHandler* apArg1, InputE
     {
         if ((UserEvents_QQuicksave_local_static_guard & 1) == 0)
         {
-            UserEvents_QQuicksave_local_static_guard = UserEvents_QQuicksave_local_static_guard | 1;
+            UserEvents_QQuicksave_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QQuicksave_QuicksaveStr, "Quicksave");
             atexit_atonexit(atexit_UserEvents_QQuicksave_QuicksaveStr);
         }
@@ -3655,7 +3655,7 @@ bool ScreenshotHandler_ShouldHandleEvent(ScreenshotHandler* apArg1, InputEvent* 
 {
     if ((UserEvents_QScreenshot_local_static_guard & 1) == 0)
     {
-        UserEvents_QScreenshot_local_static_guard = UserEvents_QScreenshot_local_static_guard | 1;
+        UserEvents_QScreenshot_local_static_guard |= 1;
         BSFixedString_ctor_char(&UserEvents_QScreenshot_ScreenshotStr, "Screenshot");
         atexit_atonexit(atexit_UserEvents_QScreenshot_ScreenshotStr);
     }

@@ -236,7 +236,7 @@ template <class K, class V> struct BlackboardTable {
     if (entries) {
       Entry *e = entries + (hash & (capacity - 1));
       if (e && e->next) {
-        while (e && !(e->key == key)) {
+        while (e && e->key != key) {
           Entry *next = e->next;
           e = (next && next != sentinel) ? next : 0;
         }

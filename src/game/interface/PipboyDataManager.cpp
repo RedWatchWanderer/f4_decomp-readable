@@ -328,9 +328,8 @@ void PipboyThrottleManager_dtor(void*);
 
 void PipboyDataManager_dtor(PipboyDataManager* apThis)
 {
-    Object2* cur;
     __int64 cur2 = 0xa;
-    cur = (Object2*)&apThis->md10;
+    Object2* cur = (Object2*)&apThis->md10;
     do
     {
         PipboyDataGroup_Clear(cur->m0);

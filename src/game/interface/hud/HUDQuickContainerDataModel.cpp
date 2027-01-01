@@ -245,18 +245,18 @@ uint8_t QuickContainerStateData_operator_eq(QuickContainerStateData* argument1,Q
   if (((((static_cast<int>(argument1->hContainerRef.iBits) == static_cast<int>(arRHS->hContainerRef.iBits)) &&
         (static_cast<int>(argument1->hInventoryRef.iBits) == static_cast<int>(arRHS->hInventoryRef.iBits))) &&
        (argument1->AButtonText.pData == arRHS->AButtonText.pData)) &&
-      (((argument1->ContainerName.pData == arRHS->ContainerName.pData &&
+      ((argument1->ContainerName.pData == arRHS->ContainerName.pData &&
         (argument1->PerkButtonText.pData == arRHS->PerkButtonText.pData)) &&
-       ((argument1->SelectedClipIndex == arRHS->SelectedClipIndex &&
-        ((argument1->eMode == arRHS->eMode &&
-         (static_cast<char>(argument1->PerkButtonEnabled) == static_cast<char>(arRHS->PerkButtonEnabled))))))))) &&
-     ((static_cast<char>(argument1->IsNewContainer) == static_cast<char>(arRHS->IsNewContainer) &&
-      (((((static_cast<char>(argument1->AddedDroppedItems) == static_cast<char>(arRHS->AddedDroppedItems) &&
+       (argument1->SelectedClipIndex == arRHS->SelectedClipIndex &&
+        (argument1->eMode == arRHS->eMode &&
+         (static_cast<char>(argument1->PerkButtonEnabled) == static_cast<char>(arRHS->PerkButtonEnabled)))))) &&
+     (static_cast<char>(argument1->IsNewContainer) == static_cast<char>(arRHS->IsNewContainer) &&
+      ((((static_cast<char>(argument1->AddedDroppedItems) == static_cast<char>(arRHS->AddedDroppedItems) &&
           (static_cast<char>(argument1->IsLocked) == static_cast<char>(arRHS->IsLocked))) &&
          (static_cast<char>(argument1->ButtonAEnabled) == static_cast<char>(arRHS->ButtonAEnabled))) &&
-        ((static_cast<char>(argument1->ButtonXEnabled) == static_cast<char>(arRHS->ButtonXEnabled) &&
-         (static_cast<char>(argument1->RefreshContainerSize) == static_cast<char>(arRHS->RefreshContainerSize))))) &&
-       (static_cast<char>(argument1->ContainerActivated) == static_cast<char>(arRHS->ContainerActivated))))))) {
+        (static_cast<char>(argument1->ButtonXEnabled) == static_cast<char>(arRHS->ButtonXEnabled) &&
+         (static_cast<char>(argument1->RefreshContainerSize) == static_cast<char>(arRHS->RefreshContainerSize)))) &&
+       (static_cast<char>(argument1->ContainerActivated) == static_cast<char>(arRHS->ContainerActivated))))) {
     inventoryItemDisplayData = (char)(UIUtils_ArraysEqual_InventoryItemDisplayData());
     if (inventoryItemDisplayData != '\0') {
       return static_cast<uint8_t>(1);
@@ -1416,15 +1416,14 @@ unsigned __int64 BGSOpenCloseForm_SetOpenState(TESObjectREFR*, unsigned char, un
 unsigned __int64 OpenContainer(TESObjectREFR* apThis)
 {
 	Local8 kLocal8;
-	unsigned __int64 v2;
-	v2 = (unsigned __int64)apThis->data_pObjectReference;
+	unsigned __int64 v2 = (unsigned __int64)apThis->data_pObjectReference;
 	if (apThis->data_pObjectReference->cFormType == 0x1f)
 	{
 	unsigned int currentOpenState = BGSOpenCloseForm_GetOpenState();
 	unsigned int v0 = (unsigned int)currentOpenState - 3;
-	if ((v0))
+	if (v0)
 	{
-	if ((v0 - 1))
+	if (v0 - 1)
 	{
 	return v0 - 1;
 	}
@@ -3518,18 +3517,17 @@ uint32_t BSTArrayBase_AddUninitialized(uint8_t*, uint8_t*, uint32_t, uint32_t);
 uint32_t HUDQuickContainerDataModel_lambda_9bc426d7_operator_call(uint64_t self, uint64_t arEntry)
 {
     uint64_t l18[2];
-    bool validHandle;
     uint64_t t1;
     uint32_t t2;
     uint32_t addUninitialized;
-    validHandle = BGSInventoryInterface_IsValidHandle((uint8_t*)arEntry);
-    if (((uint8_t)validHandle != (uint8_t)0x0)) {
+    bool validHandle = BGSInventoryInterface_IsValidHandle((uint8_t*)arEntry);
+    if ((uint8_t)validHandle != (uint8_t)0x0) {
         t1 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
         t2 = *(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x10);
         *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         *(uint64_t*)((uint8_t*)l18 + 0x8) = t1;
         addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t1 + (uint64_t)0x18), ((uint8_t*)l18), t2, 8);
-        if (((*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
+        if ((*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0) {
             *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8))) = arEntry;
             return BSContainer::Continue;
         } else {
@@ -3810,13 +3808,12 @@ uint64_t TESFurniture_IsWorkbench(uint64_t, uint64_t);
 uint8_t HUDQuickContainerDataModel_lambda_d6589927_operator_call(uint64_t *self)
 
 {
-  char *destination1;
   int64_t value2;
   uint64_t *value3;
   int64_t *value4;
   char value5;
 
-  destination1 = (char *)*self;
+  char *destination1 = (char *)*self;
   if (destination1[1] == '\0') {
     value3 = (uint64_t *)BSTCachedCalculation_lambda_511d3e05_operator_call((uint64_t)(*(uint64_t *)(destination1 + 8)));
     value5 = (char)(TESObjectREFR_IsFurniture((uint64_t)(*value3)));
@@ -4103,11 +4100,9 @@ unsigned char UIMessageQueue_HasMessage_BSTArray(void*, void*, int);
 
 bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
 {
-    Object2* value4;
     Object2* value;
     unsigned int value2;
     bool value3;
-    void* value51;
     Object4* value7;
     Object4* value5;
     bool value6;
@@ -4153,7 +4148,7 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
     Object15* value36;
     Object15* value34;
     unsigned char result10;
-    value4 = apArg1->inIronSights;
+    Object2* value4 = apArg1->inIronSights;
     if (apArg1->inIronSights->hasValue == 0)
     {
         value = apArg1->inIronSights;
@@ -4163,7 +4158,7 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
         value->hasValue = 1;
         value4 = value;
     }
-    value51 = apArg1;
+    void* value51 = apArg1;
     if (value4->AlignedBuffer == 0)
     {
         value7 = apArg1->playerIsGrabbing;
@@ -11793,7 +11788,7 @@ uint64_t BSTCachedCalculation_lambda_511d3e05_operator_call(uint64_t, uint64_t, 
 uint64_t BSTCachedCalculation_lambda_0aa34b34_operator_call(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x4);
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t callResult1 = BSTCachedCalculation_lambda_511d3e05_operator_call(value2, arg2, arg3, arg4);
         const uint8_t value4 = *reinterpret_cast<const uint8_t*>(self + 0x4);
@@ -11801,7 +11796,7 @@ uint64_t BSTCachedCalculation_lambda_0aa34b34_operator_call(uint64_t self, uint6
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + 0xe0);
         const uint8_t value7 = *reinterpret_cast<const uint8_t*>(value6 + 0x1a);
         *reinterpret_cast<uint32_t*>(self) = static_cast<uint32_t>(value7);
-        if (!(value4 != 0)) {
+        if (value4 == 0) {
             *reinterpret_cast<uint8_t*>(self + 0x4) = 1;
             return self;
         }
@@ -12157,13 +12152,13 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 uint64_t BSTCachedCalculation_lambda_1f69866f_operator_call(BSTCachedCalculation* self)
 {
     const uint8_t value61 = self->hasValue;
-    if (!(value61 != 0)) {
+    if (value61 == 0) {
         const uint64_t value201 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         const uint64_t callResult271 = InterfaceStrings_QSitWaitMenu();
         const uint64_t callResult381 = UI_GetMenuOpen_BSFixedString(value201, callResult271);
         const uint8_t value431 = self->hasValue;
         *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(callResult381);
-        if (!(value431 != 0)) {
+        if (value431 == 0) {
             self->hasValue = true;
         }
     }
@@ -12559,7 +12554,7 @@ Object* BSTCachedCalculation_lambda_511d3e05_operator_call(Object* apArg1)
         value = apArg1->m10;
         tmp = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(value, &tmp);
-        result = (void*)0;
+        result = nullptr;
         if (apArg1->m8 != 0)
         {
             if (apArg1->m0 != (void*)tmp)
@@ -14339,7 +14334,7 @@ uint64_t HealthiestBatteryCollector_operator_call_Stack(HealthiestBatteryCollect
     const BGSInventoryItem* value101 = arg1->pCurrItem;
     TESBoundObject* value201 = value101->pObject;
     const uint64_t callResult231 = PowerArmor_IsPowerArmorBattery(value201);
-    if (!(static_cast<uint8_t>(callResult231) == 0)) {
+    if (static_cast<uint8_t>(callResult231) != 0) {
         ExtraDataList* value321 = arStack->spExtra.pPtr;
         const float callResult361 = ExtraDataList_GetHealthPerc(value321);
         if (callResult361 >= _mm_cvtss_f32(_mm_setzero_ps())) {

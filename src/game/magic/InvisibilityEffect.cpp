@@ -235,7 +235,6 @@ void ValueModifierEffect_Update();
 void InvisibilityEffect_Update(void)
 {
     ValueModifierEffect_Update();
-    return;
 }
 
 // @f4 0x140c60120  game/magic/InvisibilityEffect.cpp:46

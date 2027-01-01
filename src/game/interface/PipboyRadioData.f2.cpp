@@ -42,7 +42,7 @@ class PipboyPrimitiveValue : public PipboyValue {
 public:
     __declspec(nothrow) void SetValue(const T& aValue)
     {
-        if (!(Value == aValue)) {
+        if (Value != aValue) {
             Value = aValue;
             SetDirty();
         }

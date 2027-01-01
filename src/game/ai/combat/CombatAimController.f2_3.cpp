@@ -101,7 +101,7 @@ void CombatProjectileAimController::CalculateFireLocation(
         }
         else
         {
-            dot = dot - fforwardLength;
+            dot -= fforwardLength;
             NiPoint3 corrected = offsetVector - headingVector * dot;
             arFireLocation.y = corrected.y;
             arFireLocation.z = corrected.z;

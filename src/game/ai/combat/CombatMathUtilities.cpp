@@ -2639,7 +2639,6 @@ void CombatMathUtilities_CalculateIntersection_Line_Box();
 void CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Box(void)
 {
     CombatMathUtilities_CalculateIntersection_Line_Box();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Box
 
@@ -2684,7 +2683,6 @@ void CombatMathUtilities_CalculateIntersection_Line_HalfSpace();
 void CombatMathUtilities_CalculateLineIntersection_HalfSpace(void)
 {
     CombatMathUtilities_CalculateIntersection_Line_HalfSpace();
-    return;
 }
 
 // @f4 0x14091d0c0  game/ai/combat/CombatMathUtilities.cpp:2026
@@ -2711,7 +2709,6 @@ void CombatMathUtilities_CalculateIntersection_Line_Sphere();
 void CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Sphere(void)
 {
     CombatMathUtilities_CalculateIntersection_Line_Sphere();
-    return;
 }
 
 // @f4 0x14091d0f0  game/ai/combat/CombatMathUtilities.cpp:2038
@@ -3016,7 +3013,6 @@ void CombatMathUtilities_CalculateIntersection_LineSegment_Box();
 void CombatMathUtilities_CalculateSegmentIntersection_CombatMathUtilities_Box(void)
 {
     CombatMathUtilities_CalculateIntersection_LineSegment_Box();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_CombatMathUtilities_Box
 
@@ -3061,7 +3057,6 @@ void CombatMathUtilities_CalculateIntersection_LineSegment_HalfSpace();
 void CombatMathUtilities_CalculateSegmentIntersection_HalfSpace(void)
 {
     CombatMathUtilities_CalculateIntersection_LineSegment_HalfSpace();
-    return;
 }
 
 // @f4 0x14091d330  game/ai/combat/CombatMathUtilities.cpp:2038
@@ -3088,7 +3083,6 @@ void CombatMathUtilities_CalculateIntersection_LineSegment_Sphere();
 void CombatMathUtilities_CalculateSegmentIntersection_Sphere(void)
 {
     CombatMathUtilities_CalculateIntersection_LineSegment_Sphere();
-    return;
 }
 
 // @f4 0x14091d360  game/ai/combat/CombatMathUtilities.cpp:1625
@@ -17019,7 +17013,6 @@ NiPoint3 ComputeSupportDiff(const ShapeA& arShape1, const void* arShape2, const 
 
 // @f4 0x140939ba0  game/ai/combat/CombatMathUtilities.cpp:1611
 namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box {
-
 struct CombatMathUtilities_SweptShape_CombatMathUtilities_Box
 {
     char pad00[0x10];
@@ -17035,7 +17028,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box(const Comb
     if (arSweptShape->Translation_x * arDirection->x + arSweptShape->Translation_y * arDirection->y + arSweptShape->Translation_z * arDirection->z > 0.0f)
     {
         result.x = arSweptShape->Translation_x + result.x;
-        result.y = result.y + arSweptShape->Translation_y;
+        result.y += arSweptShape->Translation_y;
         result.z = arSweptShape->Translation_z + result.z;
     }
     return result;

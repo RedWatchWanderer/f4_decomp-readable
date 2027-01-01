@@ -373,9 +373,8 @@ Factory* AutoRegisterPathing_ctor_MovementMessageActorCollision(Factory* factory
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessageActorCollision;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
@@ -792,7 +791,6 @@ void MovementMessage_GetMessageType(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->GetType();
-    return;
 }
 
 // @f4 0x140f3b9c0  bscore/BSTScatterTable.h:236

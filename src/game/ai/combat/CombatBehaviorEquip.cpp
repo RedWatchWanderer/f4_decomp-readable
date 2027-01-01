@@ -345,21 +345,21 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 uint32_t CombatBehaviorEquipContext_GetEquipmentType(uint64_t self)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value61 == 0)) {
+    if (value61 != 0) {
         const uint64_t value401 = CombatBehaviorController_pCurrentThread;
         const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value401 + 0x158);
         const uint64_t value511 = *reinterpret_cast<const uint64_t*>(value441 + 0x68);
         const uint64_t value551 = *reinterpret_cast<const uint64_t*>(value511 + 0x50);
         const uint32_t value591 = *reinterpret_cast<const uint32_t*>(self);
         const uint64_t callResult611 = CombatInventory_GetEquipSlot(value551, value591);
-        if (!(callResult611 == 0)) {
+        if (callResult611 != 0) {
             const uint64_t value711 = *reinterpret_cast<const uint64_t*>(self + 0x8);
             const uint64_t callResult821 = CombatInventoryItemSlot_GetSlotIndex(value711 + 0x28, callResult611);
-            if (!(static_cast<uint32_t>(callResult821) != 0)) {
+            if (static_cast<uint32_t>(callResult821) == 0) {
                 const uint32_t value911 = *reinterpret_cast<const uint32_t*>(value711 + 0x24);
                 return (static_cast<uint32_t>((static_cast<int32_t>(value911) >> 8)) & 15);
             } else {
-                if (!(static_cast<uint32_t>(callResult821) != 1)) {
+                if (static_cast<uint32_t>(callResult821) == 1) {
                     const uint32_t value1111 = *reinterpret_cast<const uint32_t*>(value711 + 0x24);
                     return (static_cast<uint32_t>((static_cast<int32_t>(value1111) >> 12)) & 15);
                 } else {
@@ -469,7 +469,6 @@ void CombatBehaviorEquipObject_Enter();
 void CombatBehaviorEquipRangedWeapon_Enter(void)
 {
     CombatBehaviorEquipObject_Enter();
-    return;
 }
 
 // @f4 0x1411069a0  game/ai/combat/CombatBehaviorEquip.cpp:195

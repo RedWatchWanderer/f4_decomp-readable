@@ -26,43 +26,40 @@ void Calendar::Update(float afSeconds)
     float v1;
     uint16_t sDaysInMonth;
     uint8_t *this_00;
-    uint8_t *this_01;
-    float fHour;
     float fDay;
     float fMonth;
     uint32_t home_10;
 
-    fHour = afSeconds * *(float *)(*(int64_t *)(self + 0x30) + 0x30) * 0.00027777778f + *(float *)(*(int64_t *)(self + 0x20) + 0x30);
+    float fHour = afSeconds * *(float *)(*(int64_t *)(self + 0x30) + 0x30) * 0.00027777778f + *(float *)(*(int64_t *)(self + 0x20) + 0x30);
     if (fHour > 24.0f) {
         fDay = *(float *)(*(int64_t *)(self + 0x18) + 0x30);
         fMonth = *(float *)(*(int64_t *)(self + 0x10) + 0x30);
         v1 = *(float *)(*(int64_t *)(self + 8) + 0x30);
         sDaysInMonth = Date_GetDaysInMonth((int)(char)(int)fMonth);
         do {
-            fHour = fHour + -24.0f;
-            fDay = fDay + 1.0f;
+            fHour += -24.0f;
+            fDay += 1.0f;
         } while (24.0f < fHour);
         if (fDay > (float)sDaysInMonth) {
-            fMonth = fMonth + 1.0f;
-            fDay = fDay - (float)sDaysInMonth;
+            fMonth += 1.0f;
+            fDay -= (float)sDaysInMonth;
             if (fMonth >= 13.0f) {
-                fMonth = fMonth + -12.0f;
+                fMonth += -12.0f;
                 *(float *)(*(int64_t *)(self + 8) + 0x30) = v1 + 1.0f;
             }
             *(float *)(*(int64_t *)(self + 0x10) + 0x30) = fMonth;
         }
         home_10 = 1;
         *(float *)(*(int64_t *)(self + 0x18) + 0x30) = fDay;
-        *(int *)(self + 0x38) = *(int *)(self + 0x38) + 1;
+        ++*(int *)(self + 0x38);
         this_00 = ((uint8_t *)(GetEventSource()));
         BSTEventSource_DaysPassed_Event_Notify(this_00,(uint8_t *)&home_10);
-        *(float *)(self + 0x3c) = *(float *)(self + 0x3c) + 1.0f;
+        *(float *)(self + 0x3c) += 1.0f;
     }
     *(float *)(*(int64_t *)(self + 0x28) + 0x30) = fHour * 0.041666668f + *(float *)(self + 0x3c);
     *(float *)(*(int64_t *)(self + 0x20) + 0x30) = fHour;
-    this_01 = ((uint8_t *)(LocalGetEventSource()));
+    uint8_t *this_01 = ((uint8_t *)(LocalGetEventSource()));
     BSTEventSource_HourPassed_Event_Notify(this_01,(uint8_t *)&home_10);
-    return;
 }
 
 // @f4 0x140d1db40  game/misc/Calendar.cpp:313
@@ -330,18 +327,13 @@ extern __int64 pGSTimeSpan_2_pEnd;
 
 int FindTimeSpanForHour(float afHour, __int64 unused, int value)
 {
-    __int64 ptr;
-    __int64 ptr2;
-    unsigned int result;
-    int i;
-    __int64 cursor;
     float f;
     float f2;
-    ptr = pGSTimeSpan_2_pEnd;
-    ptr2 = pGSTimeSpan_0_pStart;
-    result = value | (unsigned int)-1;
-    i = 0;
-    cursor = (__int64)pGSTimeSpan_0_pEnd;
+    __int64 ptr = pGSTimeSpan_2_pEnd;
+    __int64 ptr2 = pGSTimeSpan_0_pStart;
+    unsigned int result = value | (unsigned int)-1;
+    int i = 0;
+    __int64 cursor = (__int64)pGSTimeSpan_0_pEnd;
     again:
     if (result == -1) {
         if (i >= 0) {

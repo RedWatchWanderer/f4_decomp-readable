@@ -3646,9 +3646,8 @@ void BSTScatterTableBase_ForEachImpl_lambda_5856d309(void* object, Argument** co
 
 int TESAudio_lambda_f0a1b286_helper_func_cdecl(Argument argument, Holder* holder)
 {
-    Argument* context;
     memset(&argument.unknown000, 0, 1);
-    context = &argument;
+    Argument* context = &argument;
     BSTScatterTableBase_ForEachImpl_lambda_5856d309(&holder->pPtr->unknown010, &context);
     return BSContainer::Continue;
 }
@@ -7041,7 +7040,6 @@ void BSTArray_ForEach_TESAudio();
 void BSTBinaryHeap_ForEachImpl(void)
 {
     BSTArray_ForEach_TESAudio();
-    return;
 }
 }   // namespace ns_BSTBinaryHeap_ForEachImpl
 
@@ -9578,7 +9576,6 @@ void TESAudio_DuckingMgmt_DuckingAttenManager_Update_lambda_71af7551(uint16_t *s
     }
     *self = aNewAtten;
   }
-  return;
 }
 }   // namespace ns_TESAudio_DuckingMgmt_DuckingAttenManager_Update_lambda_71af7551
 
@@ -11611,8 +11608,7 @@ unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_2eb0e3dc_operator_call
 	Local8 kLocal8;
 	unsigned __int64 v0 = akKey->u0;
 	Type2_0* v1 = apThis->p0;
-	unsigned __int64 v2;
-	v2 = v0;
+	unsigned __int64 v2 = v0;
 	if (v0)
 	{
 	v2 = v0 + 0x30;
@@ -13118,7 +13114,7 @@ void BSTArray_Clear_TESAudio(BSTArray* apArg1, unsigned char abFreeMemory)
                     value6 = value5;
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }

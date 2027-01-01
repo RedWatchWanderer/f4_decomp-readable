@@ -839,7 +839,7 @@ void* UserEvents_QQuickData()
 {
     if ((UserEvents_QQuickData_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickData_local_static_guard = UserEvents_QQuickData_local_static_guard | 1;
+        UserEvents_QQuickData_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickData_QuickDataStr, "QuickData");
         atexit_atonexit(atexit_UserEvents_QQuickData_QuickDataStr);
     }
@@ -858,7 +858,7 @@ void* UserEvents_QQuickInventory()
 {
     if ((UserEvents_QQuickInventory_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickInventory_local_static_guard = UserEvents_QQuickInventory_local_static_guard | 1;
+        UserEvents_QQuickInventory_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickInventory_QuickInventoryStr, "QuickInventory");
         atexit_atonexit(atexit_UserEvents_QQuickInventory_QuickInventoryStr);
     }
@@ -878,7 +878,7 @@ void* UserEvents_QQuickMap()
 {
     if ((UserEvents_QQuickMap_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickMap_local_static_guard = UserEvents_QQuickMap_local_static_guard | 1;
+        UserEvents_QQuickMap_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickMap_QuickMapStr, "QuickMap");
         atexit_atonexit(atexit_UserEvents_QQuickMap_QuickMapStr);
     }
@@ -898,7 +898,7 @@ void* UserEvents_QQuickRadio()
 {
     if ((UserEvents_QQuickRadio_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickRadio_local_static_guard = UserEvents_QQuickRadio_local_static_guard | 1;
+        UserEvents_QQuickRadio_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickRadio_QuickRadioStr, "QuickRadio");
         atexit_atonexit(atexit_UserEvents_QQuickRadio_QuickRadioStr);
     }
@@ -918,7 +918,7 @@ void* UserEvents_QQuickStats()
 {
     if ((UserEvents_QQuickStats_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickStats_local_static_guard = UserEvents_QQuickStats_local_static_guard | 1;
+        UserEvents_QQuickStats_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickStats_QuickStatsStr, "QuickStats");
         atexit_atonexit(atexit_UserEvents_QQuickStats_QuickStatsStr);
     }
@@ -938,7 +938,7 @@ void* UserEvents_QSelect()
 {
     if ((UserEvents_QSelect_local_static_guard & 1) == 0)
     {
-        UserEvents_QSelect_local_static_guard = UserEvents_QSelect_local_static_guard | 1;
+        UserEvents_QSelect_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QSelect_SelectStr, "Select");
         atexit_atonexit(atexit_UserEvents_QSelect_SelectStr);
     }

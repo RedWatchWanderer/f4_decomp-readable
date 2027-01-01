@@ -336,9 +336,8 @@ void* MemoryManager_UpdateInitState(void*, void*);
 
 void ContainerMenu::AddTempFusionCore()
 {
-    void* spcontainer;
     unsigned char newItem[16];
-    spcontainer = 0;
+    void* spcontainer = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&m428, &spcontainer);
     void* value15 = 0;
     void* value16 = spcontainer;

@@ -315,10 +315,9 @@ void BSGFxDisplayObjectScopedUpdate_dtor(uint64_t);
 uint64_t * PowerArmorHUDCompass_ctor(uint64_t *self,uint64_t arFlashObject,uint64_t apMemberName)
 
 {
-  uint64_t value1;
   uint8_t value2 [464];
 
-  value1 = nsHUDModes_QPowerArmorGeometryModesA();
+  uint64_t value1 = nsHUDModes_QPowerArmorGeometryModesA();
   HUDCompassBase_ctor((uint64_t)(self),(uint64_t)(arFlashObject),(uint64_t)(apMemberName),(uint64_t)(value1));
   *self = (uint64_t)PowerArmorHUDCompass_vftable_BSGFxDisplayObject;
   self[10] = (uint64_t)PowerArmorHUDCompass_vftable_BSTEventSink;

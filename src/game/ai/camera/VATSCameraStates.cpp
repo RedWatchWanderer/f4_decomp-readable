@@ -148,7 +148,6 @@ extern "C" void VATSCamera_ModFuncLookAtObject_Execute(StateOutput& arOutput, co
 
 // @f4 0x14083e940  game/ai/camera/VATSCameraStates.cpp:168
 namespace ns_VATSCamera_ModFuncLookAtEuler_Execute {
-
 namespace VATSCamera {
     struct StateOutput {
         NiMatrix3 Rotation;
@@ -184,9 +183,9 @@ void VATSCamera::ModFuncLookAtEuler::Execute(StateOutput& arOutput, const NiPoin
         PlayerCamera_Get1stPersonCameraPosition(BSTSingletonSDMBase_pinstanceS_PlayerCamera, (NiPoint3*)((uint8_t*)output + 0x30));
         Actor* actor = pPlayer;
         NiPoint3* translation = (NiPoint3*)((uint8_t*)output + 0x30);
-        translation->x = translation->x + actor->x;
-        translation->y = translation->y + actor->y;
-        translation->z = translation->z + actor->z;
+        translation->x += actor->x;
+        translation->y += actor->y;
+        translation->z += actor->z;
     }
 }
 }   // namespace ns_VATSCamera_ModFuncLookAtEuler_Execute
@@ -652,8 +651,7 @@ void VATSCamera_LookAtCameraState_dtor(LookAtCameraState* apArg1)
     apArg1->m0 = VATSCamera_LookAtCameraState_vftable;
     if (apArg1->spLookAtPart != 0)
     {
-        NiAVObject* value;
-        value = apArg1->spLookAtPart;
+        NiAVObject* value = apArg1->spLookAtPart;
         long count0 = _InterlockedDecrement((long*)&apArg1->spLookAtPart->m_uiRefCount);
         if (count0 == 0)
         {

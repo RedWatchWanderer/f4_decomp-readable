@@ -608,8 +608,7 @@ void* UIMessageDataFactory_CreateT_InventoryUpdateData(std_unique_ptr_InventoryU
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    InventoryUpdateData* result2;
-    result2 = (InventoryUpdateData*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+    InventoryUpdateData* result2 = (InventoryUpdateData*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
     if (0 != result2)
     {
         UIMessage_ctor(result2);

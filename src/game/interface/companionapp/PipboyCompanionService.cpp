@@ -366,38 +366,26 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
     uint64_t settingsObject[5];
     uint8_t* v0;
     uint8_t* v1;
-    uint8_t* string;
-    uint8_t* versionNumber;
-    uint8_t* jsoncpp;
-    uint8_t* jsoncpp2;
-    uint64_t t4;
-    uint8_t* string2;
-    uint8_t* jsoncpp3;
-    uint8_t* jsoncpp4;
-    uint8_t* r8;
-    uint64_t t9;
-    uint64_t r10;
     uint64_t t11;
-    uint64_t t12;
     uint64_t t13;
     Json_Value_ctor_ValueType(((uint8_t*)settingsObject), Json::nullValue);
-    string = BSFixedStringCS_QString(PipboyCompanionService_SettingsVersionKeySC);
-    versionNumber = BGSVersion_GetVersionNumber();
-    jsoncpp = Json_Value_ctor_char_jsoncpp_2(((uint8_t*)l88), versionNumber);
-    jsoncpp2 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)settingsObject), string);
+    uint8_t* string = BSFixedStringCS_QString(PipboyCompanionService_SettingsVersionKeySC);
+    uint8_t* versionNumber = BGSVersion_GetVersionNumber();
+    uint8_t* jsoncpp = Json_Value_ctor_char_jsoncpp_2(((uint8_t*)l88), versionNumber);
+    uint8_t* jsoncpp2 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)settingsObject), string);
     Json_Value_operator_assign(jsoncpp2, jsoncpp);
-    t4 = sLanguage_uValue_str;
-    string2 = BSFixedStringCS_QString(PipboyCompanionService_SettingsLangKeySC);
-    jsoncpp3 = Json_Value_ctor_char_jsoncpp_2(((uint8_t*)l88), (uint8_t*)t4);
-    jsoncpp4 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)settingsObject), string2);
+    uint64_t t4 = sLanguage_uValue_str;
+    uint8_t* string2 = BSFixedStringCS_QString(PipboyCompanionService_SettingsLangKeySC);
+    uint8_t* jsoncpp3 = Json_Value_ctor_char_jsoncpp_2(((uint8_t*)l88), (uint8_t*)t4);
+    uint8_t* jsoncpp4 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)settingsObject), string2);
     Json_Value_operator_assign(jsoncpp4, jsoncpp3);
-    r8 = Json_FastWriter_ctor(((uint8_t*)l60));
-    t9 = *(uint64_t*)(r8);
-    r10 = ((uint64_t (*)(uint8_t*, uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t9 + 0x8))(r8, ((uint8_t*)l88), ((uint8_t*)settingsObject));
+    uint8_t* r8 = Json_FastWriter_ctor(((uint8_t*)l60));
+    uint64_t t9 = *(uint64_t*)(r8);
+    uint64_t r10 = ((uint64_t (*)(uint8_t*, uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t9 + 0x8))(r8, ((uint8_t*)l88), ((uint8_t*)settingsObject));
     std_basic_string_operator_assign_PipboyCompanionService((self + 0x20), (uint8_t*)r10);
-    if ((*(uint64_t*)((uint8_t*)l88 + 0x18) >= (uint64_t)0x10)) {
+    if (*(uint64_t*)((uint8_t*)l88 + 0x18) >= (uint64_t)0x10) {
         t11 = *(uint64_t*)(l88);
-        if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t11, false);
@@ -405,14 +393,14 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
     } else {
         v0 = jsoncpp3;
     }
-    t12 = *(uint64_t*)((uint8_t*)l60 + 0x20);
+    uint64_t t12 = *(uint64_t*)((uint8_t*)l60 + 0x20);
     *(uint64_t*)((uint8_t*)l88 + 0x18) = (uint64_t)0xf;
     *(uint64_t*)((uint8_t*)l88 + 0x10) = (uint64_t)0;
     *(uint8_t*)(l88) = (uint8_t)0x0;
     *(uint64_t*)(l60) = (uint64_t)Json_FastWriter_vftable;
-    if ((t12 >= (uint64_t)0x10)) {
+    if (t12 >= (uint64_t)0x10) {
         t13 = *(uint64_t*)((uint8_t*)l60 + 0x8);
-        if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t13, false);

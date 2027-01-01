@@ -72,12 +72,12 @@ public:
             if (((pEntry->hSndHandle_iSoundID >> 26) & 1) == 0 || (pEntry->hSndHandle_iSoundID & 0x3e00000) != uiAgeBits || (spSmartPointerOut->NiRefObject::GetRefCount() >> 11) != uiIndex)
             {
                 aHandle.iBits = 0;
-                spSmartPointerOut = (T*)0;
+                spSmartPointerOut = nullptr;
             }
         }
         else
-            spSmartPointerOut = (T*)0;
-        return spSmartPointerOut != (T*)0;
+            spSmartPointerOut = nullptr;
+        return spSmartPointerOut != nullptr;
     }
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
 };

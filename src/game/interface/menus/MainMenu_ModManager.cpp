@@ -993,12 +993,11 @@ static inline uint8_t compute_y(int r, int g, int b)
 uint8_t* convert_format(uint8_t* data, int img_n, int req_comp, unsigned int x, unsigned int y)
 {
     int i, j;
-    uint8_t* good;
 
     if (req_comp == img_n)
         return data;
 
-    good = (uint8_t*)stbi_malloc(req_comp * x * y);
+    uint8_t* good = (uint8_t*)stbi_malloc(req_comp * x * y);
     if (good == 0) {
         stbi_free(data);
         stbi_g_failure_reason_MainMenu_ModManager = "outofmem";
@@ -1202,7 +1201,6 @@ inline void* GameHeapRealloc(void* memory, size_t size)
 // stbi__zexpand: makes room for n more output bytes, doubling the buffer as needed.
 int stbi_zexpand_MainMenu_ModManager(stbi__zbuf* z, char* zout, int n)
 {
-    char* q;
     int cur, limit;
     z->zout = zout;
     if (!z->z_expandable)
@@ -1214,7 +1212,7 @@ int stbi_zexpand_MainMenu_ModManager(stbi__zbuf* z, char* zout, int n)
     limit = (int)(z->zout_end - z->zout_start);
     while (cur + n > limit)
         limit *= 2;
-    q = (char*)GameHeapRealloc(z->zout_start, limit);
+    char* q = (char*)GameHeapRealloc(z->zout_start, limit);
     if (q == 0)
     {
         stbi_g_failure_reason_MainMenu_ModManager = "outofmem";
@@ -1229,8 +1227,6 @@ int stbi_zexpand_MainMenu_ModManager(stbi__zbuf* z, char* zout, int n)
 
 // @f4 0x140b61770  sdk/stb/stb_image.h:3629
 namespace ns_stbi_parse_huffman_block_MainMenu_ModManager {
-
-
 extern const char* stbi_g_failure_reason_MainMenu_ModManager;  // stbi__g_failure_reason
 extern int stbi_zlength_base_MainMenu_ModManager[31];      // stbi__zlength_base
 extern int stbi_zlength_extra_MainMenu_ModManager[31];      // stbi__zlength_extra
@@ -1261,10 +1257,9 @@ static void FillBits(stbi__zbuf* z)
 // stbi__zreceive (stbi_inline)
 __forceinline uint32_t ZReceive(stbi__zbuf* z, int n)
 {
-    uint32_t k;
     if (z->num_bits < n)
         FillBits(z);
-    k = z->code_buffer & ((1 << n) - 1);
+    uint32_t k = z->code_buffer & ((1 << n) - 1);
     z->code_buffer >>= n;
     z->num_bits -= n;
     return k;
@@ -1315,7 +1310,6 @@ int stbi_parse_huffman_block_MainMenu_ModManager(stbi__zbuf* a)
         }
         else
         {
-            uint8_t* p;
             int len, dist;
             if (z == 256)
             {
@@ -1340,7 +1334,7 @@ int stbi_parse_huffman_block_MainMenu_ModManager(stbi__zbuf* a)
                     return 0;
                 zout = a->zout;
             }
-            p = (uint8_t*)(zout - dist);
+            uint8_t* p = (uint8_t*)(zout - dist);
             if (dist == 1)
             {
                 uint8_t v = *p;
@@ -1412,9 +1406,8 @@ static void stbi__fill_bits(stbi__zbuf* z)
 
 __forceinline static unsigned int stbi__zreceive(stbi__zbuf* z, int n)
 {
-    unsigned int k;
     if (z->num_bits < n) stbi__fill_bits(z);
-    k = z->code_buffer & ((1 << n) - 1);
+    unsigned int k = z->code_buffer & ((1 << n) - 1);
     z->code_buffer >>= n;
     z->num_bits -= n;
     return k;
@@ -1484,7 +1477,6 @@ int stbi_compute_huffman_codes_MainMenu_ModManager(stbi__zbuf* a)
 
 // @f4 0x140b61ec0  sdk/stb/stb_image.h:3717
 namespace ns_stbi_parse_uncomperssed_block_MainMenu_ModManager {
-
 extern const char* stbi_g_failure_reason_MainMenu_ModManager;  // stbi__g_failure_reason
 
 int stbi_zexpand_MainMenu_ModManager(stbi__zbuf* z, char* zout, int n);  // stbi__zexpand
@@ -1510,10 +1502,9 @@ static void FillBits(stbi__zbuf* z)
 // stbi__zreceive (stbi_inline): takes the next n bits.
 __forceinline uint32_t ZReceive(stbi__zbuf* z, int n)
 {
-    uint32_t k;
     if (z->num_bits < n)
         FillBits(z);
-    k = z->code_buffer & ((1 << n) - 1);
+    uint32_t k = z->code_buffer & ((1 << n) - 1);
     z->code_buffer >>= n;
     z->num_bits -= n;
     return k;
@@ -1614,8 +1605,6 @@ void stbi_init_zdefaults_MainMenu_ModManager()
 
 // @f4 0x140b621b0  sdk/stb/stb_image.h:3772
 namespace ns_stbi_parse_zlib_MainMenu_ModManager {
-
-
 extern uint8_t stbi_zdefault_length_MainMenu_ModManager[288];  // stbi__zdefault_length
 extern uint8_t stbi_zdefault_distance_MainMenu_ModManager[32];   // stbi__zdefault_distance
 
@@ -1647,10 +1636,9 @@ static void FillBits(stbi__zbuf* z)
 // stbi__zreceive (stbi_inline)
 __forceinline uint32_t ZReceive(stbi__zbuf* z, int n)
 {
-    uint32_t k;
     if (z->num_bits < n)
         FillBits(z);
-    k = z->code_buffer & ((1 << n) - 1);
+    uint32_t k = z->code_buffer & ((1 << n) - 1);
     z->code_buffer >>= n;
     z->num_bits -= n;
     return k;
@@ -2552,11 +2540,10 @@ int stbi_parse_png_file_MainMenu_ModManager(stbi__png *z, int scan, int req_comp
             if (scan == 2) { s->img_n = pal_img_n; return 1; }
             if ((int)(ioff + c.length) < (int)ioff) return 0;
             if (ioff + c.length > idata_limit) {
-                stbi_uc *p;
                 if (idata_limit == 0) idata_limit = c.length > 4096 ? c.length : 4096;
                 while (ioff + c.length > idata_limit)
                     idata_limit *= 2;
-                p = (stbi_uc *)ourRealloc(z->idata, idata_limit);
+                stbi_uc *p = (stbi_uc *)ourRealloc(z->idata, idata_limit);
                 if (p == 0) return stbi__err("outofmem", "Out of memory");
                 z->idata = p;
             }
@@ -7908,7 +7895,7 @@ BSUserContent::~BSUserContent()
             {
                 BSPlatform_BSUserContent_ReleaseNote_dtor(cur);
                 cur = (uint8_t*)cur + 0x58;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }
@@ -8168,10 +8155,8 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void ModManager_DownloadImageRequest_dtor(uint64_t *self)
 
 {
-  int64_t value1;
-
   *self = (uint64_t)ModManager_DownloadImageRequest_vftable;
-  value1 = self[4];
+  int64_t value1 = self[4];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
@@ -8182,7 +8167,6 @@ void ModManager_DownloadImageRequest_dtor(uint64_t *self)
     return;
   }
   *self = (uint64_t)ModManager_AsyncModRequest_vftable;
-  return;
 }
 }   // namespace ns_ModManager_DownloadImageRequest_dtor
 
@@ -8198,10 +8182,8 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void ModManager_DownloadModRequest_dtor(uint64_t *self)
 
 {
-  int64_t value1;
-
   *self = (uint64_t)ModManager_DownloadModRequest_vftable;
-  value1 = self[4];
+  int64_t value1 = self[4];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
@@ -8212,7 +8194,6 @@ void ModManager_DownloadModRequest_dtor(uint64_t *self)
     return;
   }
   *self = (uint64_t)ModManager_AsyncModRequest_vftable;
-  return;
 }
 }   // namespace ns_ModManager_DownloadModRequest_dtor
 
@@ -8425,10 +8406,8 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void ModManager_StringStringRequest_dtor(uint64_t *self)
 
 {
-  int64_t value1;
-
   *self = (uint64_t)ModManager_StringStringRequest_vftable;
-  value1 = self[6];
+  int64_t value1 = self[6];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
@@ -8445,7 +8424,6 @@ void ModManager_StringStringRequest_dtor(uint64_t *self)
     self[4] = 0;
   }
   *self = (uint64_t)ModManager_AsyncModRequest_vftable;
-  return;
 }
 }   // namespace ns_ModManager_StringStringRequest_dtor
 
@@ -8587,15 +8565,14 @@ uint64_t ModManager_DoReportMod(uint64_t, uint32_t);
 
 void ModManager_ReportMod_CategoryCallback_operator_call(uint64_t arg1, uint64_t acButtonPressed)
 {
-    if (!(static_cast<uint8_t>(acButtonPressed) != 7)) {
+    if (static_cast<uint8_t>(acButtonPressed) == 7) {
         ModManager_DoReportMod((arg1 + 16), BSPlatform::BSUserContent_AbuseType::UGC_GENERAL_ABUSE);
         return;
     }
-    if (!(static_cast<uint8_t>(acButtonPressed) == 8)) {
+    if (static_cast<uint8_t>(acButtonPressed) != 8) {
         ModManager_DoReportMod((arg1 + 16), (static_cast<uint32_t>(static_cast<int32_t>(static_cast<int8_t>(static_cast<uint8_t>(acButtonPressed)))) + 1));
         return;
     }
-    return;
 }
 
 // @f4 0x140b78760

@@ -554,20 +554,17 @@ void ScopeMenu::OnEnteringFade()
     Object4* value6;
     ImageSpaceModifierInstance* value10;
     void* value5;
-    void* result;
     void* result2;
-    void* result3;
-    void* result4;
     void* result5;
     void* result6;
     void* result7;
-    result = IMenu_SetMenuCanBeVisible(this, true);
+    void* result = IMenu_SetMenuCanBeVisible(this, true);
     if (0 != bWasIn3rdPerson)
     {
         result2 = PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
     }
-    result3 = TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
-    result4 = Actor_GetCurrentWeapon(pPlayer, &weapon, BGSEquipIndex_DEFAULT);
+    void* result3 = TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
+    void* result4 = Actor_GetCurrentWeapon(pPlayer, &weapon, BGSEquipIndex_DEFAULT);
     if (weapon.pObject != 0)
     {
         if (weapon.spInstanceData != 0)
@@ -637,8 +634,6 @@ void IMenu_SetMenuCanBeVisible(uint8_t*, bool);
 
 void ScopeMenu_OnExitingFade(uint8_t* self)
 {
-    uint64_t t0;
-    bool cameraEquals;
     uint64_t t2;
     uint8_t* vATSMenu;
     bool bSFixedString;
@@ -646,17 +641,17 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
     uint64_t r7;
     uint64_t t8;
     IMenu_SetMenuCanBeVisible(self, false);
-    t0 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-    cameraEquals = PlayerCamera_QCameraEquals((uint8_t*)t0, 0xc);
-    if (((uint8_t)cameraEquals == (uint8_t)0x0)) {
+    uint64_t t0 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+    bool cameraEquals = PlayerCamera_QCameraEquals((uint8_t*)t0, 0xc);
+    if ((uint8_t)cameraEquals == (uint8_t)0x0) {
         t2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         vATSMenu = InterfaceStrings_QVATSMenu();
         bSFixedString = UI_GetMenuOpen_BSFixedString((uint8_t*)t2, vATSMenu);
-        if (((uint8_t)bSFixedString == (uint8_t)0x0)) {
+        if ((uint8_t)bSFixedString == (uint8_t)0x0) {
             t5 = pPlayer;
             r7 = ((PlayerCharacter *)t5)->IsDead(false);
-            if (((uint8_t)r7 == (uint8_t)0x0)) {
-                if ((*(uint8_t *)&((fields::ScopeMenu *)self)->bWasIn3rdPerson != (uint8_t)0x0)) {
+            if ((uint8_t)r7 == (uint8_t)0x0) {
+                if (*(uint8_t *)&((fields::ScopeMenu *)self)->bWasIn3rdPerson != (uint8_t)0x0) {
                     PlayerCamera_Force3rdPerson((uint8_t*)BSTSingletonSDMBase_pinstanceS_PlayerCamera);
                 } else {
                     TaskQueueInterface_QueueCullPlayerGeometry((uint8_t*)TaskQueueInterface_pInstance, true, false);
@@ -664,10 +659,10 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
             }
         }
     }
-    if ((*(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject != (uint64_t)0)) {
+    if (*(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject != (uint64_t)0) {
         ImageSpaceModifierInstance_Stop((uint8_t*)*(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject);
         t8 = *(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject;
-        if ((t8 != (uint64_t)0)) {
+        if (t8 != (uint64_t)0) {
             *(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject = (uint64_t)0;
             ((NiRefObject *)t8)->DecRefCount();
         }
@@ -1155,7 +1150,7 @@ void* UserEvents_QSteady()
 {
     if ((UserEvents_QSteady_local_static_guard & 1) == 0)
     {
-        UserEvents_QSteady_local_static_guard = UserEvents_QSteady_local_static_guard | 1;
+        UserEvents_QSteady_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QSteady_SteadyStr, "Steady");
         atexit_atonexit(atexit_UserEvents_QSteady_SteadyStr);
     }

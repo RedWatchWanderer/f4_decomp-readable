@@ -1486,8 +1486,8 @@ CombatObject*CombatCoverSearchData::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer
         do
         {
             BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (uint8_t*)SecondaryThreatArray_pBuffer + cur, 4 + 8, 4);
-            cur = cur + 0xc;
-            cur2 = cur2 - 1;
+            cur += 0xc;
+            --cur2;
         } while ((cur2) != 0);
         value25 = cur2;
     }
@@ -1796,7 +1796,6 @@ void CombatCoverSearch_StartedSearch(CombatCoverSearch* self)
         return;
     }
     reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
-    return;
 }
 }   // namespace ns_CombatCoverSearch_StartedSearch
 
@@ -2103,7 +2102,6 @@ char CombatCoverSearch::CombatCoverSearch_CheckSearchArea(NiPoint3* arLocation, 
     if (searchArea != 0)
     {
         StackObj20 tmp;
-        void* tmp2;
         float value2 = arLocation->x;
         float value3 = arLocation->y;
         tmp.m0 = 0;
@@ -2111,7 +2109,7 @@ char CombatCoverSearch::CombatCoverSearch_CheckSearchArea(NiPoint3* arLocation, 
         tmp.m4 = value2;
         tmp.m8 = value3;
         tmp.m2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType;
-        tmp2 = &tmp;
+        void* tmp2 = &tmp;
         tmp.mc = value4;
         tmp.m3 = 0;
         return BSTArray_ForEach_lambda_162f7a33(((uint8_t*)searchArea) + 0x10, &tmp2) == BSContainer::Continue;
@@ -2514,10 +2512,10 @@ void CombatObjectBase_dtor(CombatCoverLocation*);
 void CombatCoverLocation_dtor(CombatCoverLocation* apThis)
 {
 	apThis->pVtable = CombatCoverLocation_vftable;
-	if (((unsigned char)(apThis->Flags >> 0xc) & 1))
+	if ((unsigned char)(apThis->Flags >> 0xc) & 1)
 	{
 	CombatCoverMap_UnreserveCover(BSTSingletonSDMBase_pinstanceS_CombatCoverMap, apThis);
-	apThis->Flags = apThis->Flags & 0xffffefff;
+	apThis->Flags &= 0xffffefff;
 	}
 	CombatObjectBase_dtor(apThis);
 }
@@ -3502,7 +3500,6 @@ float ComputeCoverSamplePoints(const CombatCoverEdge* arCoverEdge, const CombatC
 
 // @f4 0x141010c20  game/ai/combat/CombatCoverUtilities.cpp:2249
 namespace ns_CombatCoverUtilities_CheckThreatLOS {
-
 template <class T>
 struct BSTArray
 {
@@ -3535,9 +3532,9 @@ bool CombatCoverUtilities::CheckThreatLOS(BSPathingLocation& arCoverLocation, co
             float dx = threat.x - arCoverLocation.Location.x;
             float dy = threat.y - arCoverLocation.Location.y;
             float dz = threat.z - arCoverLocation.Location.z;
-            dx = dx * dx;
-            dy = dy * dy;
-            dz = dz * dz;
+            dx *= dx;
+            dy *= dy;
+            dz *= dz;
             float distSq = dy + dx + dz;
             if (!(distSq >= maxDistSq) && CombatUtilities_CheckNavmeshLineOfSight(arCoverLocation, threat))
             {
@@ -4672,7 +4669,6 @@ void CombatEnterCoverPathController_Finish(int64_t self,int64_t apPath)
 {
   uint32_t *pu2;
   int i3;
-  int64_t l4;
   char c5;
   uint32_t h10 [2];
   uint64_t spactor [2];
@@ -4681,12 +4677,12 @@ void CombatEnterCoverPathController_Finish(int64_t self,int64_t apPath)
   h10[0] = ((fields::CombatPath *)apPath)->hActor_iBits;
   spactor[0] = 0;
   BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((uint64_t)(h10),(uint64_t)(spactor));
-  l4 = spactor[0];
+  int64_t l4 = spactor[0];
   if (0 != spactor[0]) {
     if ((((fields::CombatEnterCoverPathController *)self)->fEnterCoverDistance < 0.0 && ((fields::CombatEnterCoverPathController *)self)->fEnterCoverDistance != 0.0) || (c5 = CombatEnterCoverPathController_EnterCoverLocation(self,spactor[0],path), c5 != '\0')) {
       CombatCoverActorUtilities_SetCoverAimAngles(l4,*(uint64_t *)&((fields::CombatEnterCoverPathController *)self)->spCoverLocation_m_pObject);
       pu2 = (uint32_t *)(*(int64_t *)(0x18 + self) + 0xac);
-      *pu2 = *pu2 | 0x2000;
+      *pu2 |= 0x2000;
     }
     int64_t *sub90 = (int64_t *)(l4 + 0x20);
     i3 = _InterlockedExchangeAdd((long *)(sub90 + 1), -1);
@@ -4695,7 +4691,6 @@ void CombatEnterCoverPathController_Finish(int64_t self,int64_t apPath)
     }
     return;
   }
-  return;
 }
 }   // namespace ns_CombatEnterCoverPathController_Finish
 
@@ -5283,8 +5278,7 @@ void CombatCoverSearchDebugData_LoadGame(CombatCoverSearchDebugData* apArg1, BGS
             }
         }
     }
-    CombatObject* result4;
-    result4 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    CombatObject* result4 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     if (apArg1->spPathingDebugData != (void*)result4)
     {
         CombatPathingDebugData* value8 = apArg1->spPathingDebugData;
@@ -5306,12 +5300,10 @@ void CombatCoverSearchDebugData_LoadGame(CombatCoverSearchDebugData* apArg1, BGS
     CombatObject* result6 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     if (apArg1->spSearchArea != (void*)result6)
     {
-        CombatPathingSearchArea* value12;
-        value12 = apArg1->spSearchArea;
+        CombatPathingSearchArea* value12 = apArg1->spSearchArea;
         if (result6)
         {
-            void* value11;
-            value11 = apArg1->spSearchArea;
+            void* value11 = apArg1->spSearchArea;
             value12 = (CombatPathingSearchArea*)value11;
             _InterlockedIncrement((long*)&result6->m_uiRefCount);
         }
@@ -5337,9 +5329,9 @@ void CombatCoverSearchDebugData_LoadGame(CombatCoverSearchDebugData* apArg1, BGS
             BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (int8_t*)apArg1->ResultArray_pBuffer + cur, 4 + 0x14, 4);
             BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &edgeData->m18, 4, 4);
             BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &edgeData->m1c, 4, 4);
-            cur2 = cur2 - 1;
+            --cur2;
             BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &edgeData->m20, 4, 4);
-            cur = cur + 0x24;
+            cur += 0x24;
         } while ((cur2) != 0);
     }
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apArg1->m40, 4 + 8, 4);
@@ -7610,7 +7602,7 @@ int CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyStandard()
 {
     if ((CombatPathBuilderStandard_GetClassType_local_static_guard & 1) == 0)
     {
-        CombatPathBuilderStandard_GetClassType_local_static_guard = CombatPathBuilderStandard_GetClassType_local_static_guard | 1;
+        CombatPathBuilderStandard_GetClassType_local_static_guard |= 1;
         int result;
         BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "CombatPathBuilderStandard", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathBuilderStandard_GetClassType_uiclassType = result;
@@ -8486,11 +8478,10 @@ extern uint64_t BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
 uint8_t BSPathingStreamRead_Read_BSNavmeshEdgeHandle(uint64_t self, uint64_t arRetVal)
 {
-    uint32_t outputValue1;
-    outputValue1 = 0;
+    uint32_t outputValue1 = 0;
     reinterpret_cast<BSPathingStreamRead*>(self)->DoReadNumericID(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
-    if (!(value4 == 0)) {
+    if (value4 != 0) {
         const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
         const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
@@ -8548,11 +8539,10 @@ extern uint64_t BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
 uint8_t BSPathingStreamRead_Read_BSNavmeshTriHandle(uint64_t self, BSNavmeshTriHandle* arRetVal)
 {
-    uint32_t outputValue1;
-    outputValue1 = 0;
+    uint32_t outputValue1 = 0;
     reinterpret_cast<BSPathingStreamRead*>(self)->DoReadNumericID(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
-    if (!(value4 == 0)) {
+    if (value4 != 0) {
         const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
         const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
@@ -9126,7 +9116,6 @@ class BSPathingStreamWrite;
 
 class BSPathingStreamWrite
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -9147,8 +9136,7 @@ public:
 unsigned char BSPathingStreamWrite::Write(BSNavmeshEdgeHandle* arVal)
 {
 	BSNavmeshInfo* v0 = arVal->pNavMeshInfo;
-	unsigned int v1;
-	v1 = 0;
+	unsigned int v1 = 0;
 	if (v0)
 	{
 	v1 = v0->NavMeshID;
@@ -9210,13 +9198,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatCoverUtilities(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_6;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -9246,13 +9232,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatCoverUtilities(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_5;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -9282,13 +9266,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_3;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -9318,13 +9300,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_CombatPath_CombatPathingGoalPolicyFindCover_CombatPathDestinationNone;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -11109,9 +11089,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFind
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindCover;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -11789,13 +11768,11 @@ void CombatPathingRequest_ctor();
 uint64_t * CombatPathingRequestGeneric_ctor_CombatCoverUtilities(uint64_t *self,uint64_t *arGoalPolicy,uint64_t *arSearchPolicy)
 
 {
-  int64_t value1;
-
   CombatPathingRequest_ctor();
   *self = (uint64_t)CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindCover;
   self[0x2d] = *arGoalPolicy;
   self[0x2e] = arGoalPolicy[1];
-  value1 = arGoalPolicy[1];
+  int64_t value1 = arGoalPolicy[1];
   if (value1 != 0) {
         _InterlockedIncrement((long *)((int *)(value1 + 8)));
   }
@@ -17741,22 +17718,17 @@ uint64_t BSTArray_ForEach_lambda_162f7a33(uint8_t*, uint8_t*);
 bool CombatPathingSearchArea_CheckLocation_CombatCoverUtilities(uint8_t* self, NiPoint3* arLocation)
 {
     uint64_t point[2];
-    uint64_t h8;
-    float t0;
-    float t1;
-    float t2;
-    uint64_t r3;
-    t0 = arLocation->x;
-    t1 = arLocation->y;
+    float t0 = arLocation->x;
+    float t1 = arLocation->y;
     *(uint8_t*)((uint8_t*)point + 0x2) = (uint8_t)CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType;
     *(float*)((uint8_t*)point + 0x4) = t0;
-    t2 = arLocation->z;
+    float t2 = arLocation->z;
     *(float*)((uint8_t*)point + 0x8) = t1;
-    h8 = (uint64_t)(point);
+    uint64_t h8 = (uint64_t)(point);
     *(float*)((uint8_t*)point + 0xc) = t2;
     *(uint16_t*)(point) = (uint16_t)0x0;
     *(uint8_t*)((uint8_t*)point + 0x3) = (uint8_t)0x0;
-    r3 = BSTArray_ForEach_lambda_162f7a33((self + 0x10), (uint8_t*)&h8);
+    uint64_t r3 = BSTArray_ForEach_lambda_162f7a33((self + 0x10), (uint8_t*)&h8);
     return ((uint32_t)r3 == 1);
 }
 }   // namespace ns_CombatPathingSearchArea_CheckLocation_CombatCoverUtilities
@@ -19462,7 +19434,6 @@ void CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyFindCover(
 void CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyFindCover(void)
 {
     CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyFindCover();
-    return;
 }
 
 // @f4 0x14101df20  game/ai/combat/CombatCoverUtilities.h:177

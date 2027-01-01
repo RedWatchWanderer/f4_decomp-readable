@@ -283,11 +283,8 @@ void* CombatDialogueManager_FindDialogue(void*, void*, void*, int, int, bool, fl
 
 bool CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(void* object, void* apSpeaker, void* apTarget, int aiDialogueType, int aiDialogueTopic, bool abInterrupt, float afOverrideTimer)
 {
-    bool found;
-    void* pdialogue;
-
-    pdialogue = CombatDialogueManager_FindDialogue(object, apSpeaker, apTarget, aiDialogueType, aiDialogueTopic, abInterrupt, afOverrideTimer);
-    found = CombatDialogueManager_StartDialogue_TESTopicInfo(object, apSpeaker, apTarget, aiDialogueType, aiDialogueTopic, pdialogue, -1.0);
+    void* pdialogue = CombatDialogueManager_FindDialogue(object, apSpeaker, apTarget, aiDialogueType, aiDialogueTopic, abInterrupt, afOverrideTimer);
+    bool found = CombatDialogueManager_StartDialogue_TESTopicInfo(object, apSpeaker, apTarget, aiDialogueType, aiDialogueTopic, pdialogue, -1.0);
     return found;
 }
 

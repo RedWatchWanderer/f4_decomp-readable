@@ -164,7 +164,7 @@ TrespassPackage_ctor_Actor(uint64_t *self,uint64_t apCriminal,uint64_t apOwner,u
   *self = (uint64_t)TrespassPackage_vftable;
   self[0x1a] = apOwner;
   TESPackage_SetPackType((uint64_t)(self),(uint64_t)(0x17));
-  *(uint32_t *)(self + 4) = *(uint32_t *)(self + 4) | 6;
+  *(uint32_t *)(self + 4) |= 6;
   PackageLocation_ctor((uint64_t)(loc));
   PackageLocation_SetLocReference((uint64_t)(loc),(uint64_t)(apCriminal));
   TESPackage_SetPackageLocation((uint64_t)(self),(uint64_t)(loc));

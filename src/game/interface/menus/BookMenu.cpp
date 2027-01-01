@@ -1611,7 +1611,7 @@ void* UserEvents_QNextPage()
 {
     if ((UserEvents_QNextPage_local_static_guard & 1) == 0)
     {
-        UserEvents_QNextPage_local_static_guard = UserEvents_QNextPage_local_static_guard | 1;
+        UserEvents_QNextPage_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QNextPage_NextPageStr, "NextPage");
         atexit_atonexit(atexit_UserEvents_QNextPage_NextPageStr);
     }

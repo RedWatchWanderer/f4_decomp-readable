@@ -313,7 +313,6 @@ void GameUIModel_OnIdle_PollControls()
     }
     const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
     BSInputEventQueue_StartInputProcessing(value5, value4);
-    return;
 }
 }   // namespace ns_GameUIModel_OnIdle_PollControls
 

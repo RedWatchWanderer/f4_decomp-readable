@@ -223,9 +223,8 @@ void CombatTunnelPathController_ProcessEvent_CombatPathTeleportEvent(void* __res
 {
     uint64_t spactorValue;
     {
-        uint32_t handle;
         CombatHandlePtr_Actor spactor;
-        handle = ((fields::CombatTunnelPathController *)ctrl)->hActor_iBits;
+        uint32_t handle = ((fields::CombatTunnelPathController *)ctrl)->hActor_iBits;
         spactor.spObject = 0;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &spactor);
         spactorValue = (uint64_t)spactor.spObject;

@@ -1297,9 +1297,9 @@ void ActorMagicCaster_AttachCastingArt(uint8_t* self)
 {
     uint8_t* v0;
     uint8_t* getbhkWorld;
-    if (((uint8_t)((uint8_t)(((fields::ActorMagicCaster *)self)->uiFlags >> (uint8_t)0x3) & (uint8_t)0x1) == (uint8_t)0x0)) {
-        if ((*(uint64_t *)&((fields::ActorMagicCaster *)self)->CastingArtData_spAttaching_m_pObject != (uint64_t)0)) {
-            if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ActorMagicCaster *)self)->pCasterActor + 0xb8) != (uint64_t)0)) {
+    if ((uint8_t)((uint8_t)(((fields::ActorMagicCaster *)self)->uiFlags >> (uint8_t)0x3) & (uint8_t)0x1) == (uint8_t)0x0) {
+        if (*(uint64_t *)&((fields::ActorMagicCaster *)self)->CastingArtData_spAttaching_m_pObject != (uint64_t)0) {
+            if (*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ActorMagicCaster *)self)->pCasterActor + 0xb8) != (uint64_t)0) {
                 getbhkWorld = TESObjectCELL_GetbhkWorld((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ActorMagicCaster *)self)->pCasterActor + 0xb8));
                 v0 = getbhkWorld;
             } else {
@@ -1308,7 +1308,7 @@ void ActorMagicCaster_AttachCastingArt(uint8_t* self)
             *(uint64_t *)&((fields::ActorMagicCaster *)self)->CastingArtData_pHavokWorld = (uint64_t)v0;
             BGSAttachTechniques_AttachItem((self + 0x68));
             ActorMagicCaster_AttachLight(self);
-            if ((*(uint64_t *)&((fields::ActorMagicCaster *)self)->CastingArtData_pHavokWorld != (uint64_t)0)) {
+            if (*(uint64_t *)&((fields::ActorMagicCaster *)self)->CastingArtData_pHavokWorld != (uint64_t)0) {
                 bhkWorld_EnableCollision((uint8_t*)*(uint64_t *)&((fields::ActorMagicCaster *)self)->CastingArtData_spAttaching_m_pObject, true, true, false);
             }
             ActorMagicCaster_AttachEnchantmentVisuals(self);
@@ -1349,7 +1349,6 @@ struct ActorMagicCaster
 
 class BGSArtObjectCloneTask
 {
-
 public:
 	virtual ~BGSArtObjectCloneTask();
 	char pad08[0x28];
@@ -1366,11 +1365,11 @@ void IOManager_TryCancelTask(unsigned __int64, BGSArtObjectCloneTask*, unsigned 
 
 void ActorMagicCaster::DetachCastingArt(bool abClearData)
 {
-	if (((unsigned char)(uiFlags >> 3) & 1))
+	if ((unsigned char)(uiFlags >> 3) & 1)
 	{
 	ActorMagicCaster_DetachLight();
 	BGSAttachTechniques_DetachItem(&CastingArtData);
-	uiFlags = uiFlags & 0xfffffff7;
+	uiFlags &= 0xfffffff7;
 	}
 	if ((unsigned char)((unsigned char)abClearData))
 	{
@@ -3485,16 +3484,15 @@ struct SoundHandle {
 uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,BSAnimationGraphEvent* arEventC, uint8_t *a2)
 {
     uint32_t v1;
-    uint8_t *v2;
     uint8_t *v3;
     uint8_t *instance;
     char *v5;
     float fdistance;
 
-    v2 = ((uint8_t *)&(BGSAnimSoundStateManager::QStopTag()));
+    uint8_t *v2 = ((uint8_t *)&(BGSAnimSoundStateManager::QStopTag()));
     if ((*(int64_t *)v2 == reinterpret_cast<int64_t>(arEventC->TagC.pData)) && (v1 = ((BSFixedString *)((uint8_t *)(&arEventC->PayloadC)))->QLength(), v1 != 0)) {
         v3 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(**(int64_t * *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject + 0x460)))(*(int64_t * *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject);
-        if (!((v3 == (uint8_t *)0x0) || (*(int64_t *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject == TESObjectREFR_pPlayerRefr))) {
+        if (!((v3 == nullptr) || (*(int64_t *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject == TESObjectREFR_pPlayerRefr))) {
             instance = (uint8_t *)BSAudioManager_QInstance();
             fdistance = ((BSAudioManager *)(instance))->GetListenerDistance(*(NiPoint3 const *)((uint8_t *)(v3 + 0xa0)));
         }

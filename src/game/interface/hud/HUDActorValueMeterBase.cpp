@@ -124,11 +124,10 @@ struct HUDActorValueMeterBase {
 
 void HUDActorValueMeterBase_BeginFlashingMeterBar(int64_t *self)
 {
-  char value1;
   int value2;
   uint64_t value3;
 
-  value1 = (char)(((Callback0R)(*(uint64_t *)(*self + 0x78)))());
+  char value1 = (char)(((Callback0R)(*(uint64_t *)(*self + 0x78)))());
   if ((value1 != '\0') && (value2 = (int)BSFixedString_QLength((uint64_t)(self + 0x7c)), value2 != 0)) {
     value3 = BSFixedString_QString((uint64_t)(self + 0x7c));
     UIUtils_PlayMenuSound_char((uint64_t)(value3));
@@ -137,7 +136,6 @@ void HUDActorValueMeterBase_BeginFlashingMeterBar(int64_t *self)
     BSGFxDisplayObject_GotoAndPlay((uint64_t)(self + 0x66), (uint64_t)("Start"));
   }
                      reinterpret_cast<HUDActorValueMeterBase*>(self)->OnBeginFlashingMeter();
-  return;
 }
 }   // namespace ns_HUDActorValueMeterBase_BeginFlashingMeterBar
 
@@ -267,7 +265,6 @@ void HUDActorValueMeterBase_onBarFlashingDone(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((HUDActorValueMeterBase*)((__int64)(self)))->OnFinishedFlashingMeter();
-    return;
 }
 }   // namespace ns_HUDActorValueMeterBase_onBarFlashingDone
 
@@ -359,7 +356,6 @@ void HUDActorValueMeterBase_CanPlaySoundEffects(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((HUDComponentBase*)((__int64)(self)))->CanBeVisible();
-    return;
 }
 }   // namespace ns_HUDActorValueMeterBase_CanPlaySoundEffects
 
@@ -602,9 +598,7 @@ BSTFunction_HUDActorValueMeterBase_ctor(uint64_t *self,int64_t arParentObject,ui
              uint64_t arFlashTarget)
 
 {
-  int64_t value1;
-
-  value1 = arParentObject;
+  int64_t value1 = arParentObject;
   if (arParentObject != 0) {
     value1 = arParentObject + 0x28;
   }

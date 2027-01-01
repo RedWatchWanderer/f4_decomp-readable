@@ -714,14 +714,9 @@ void* ProcessLists_AddTempEffect(void*, void*);
 
 void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Actor* spsummonedCreature;
-    int tmp2;
     int tmp3;
     Object6* value18;
-    void* result;
     Object4* result2;
-    int value5;
-    void* result3;
     void* result4;
     void* result5;
     void* value9;
@@ -729,10 +724,8 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
     void* result7;
     void* value14;
     void* result8;
-    NiRefObject* sub;
-    long result9;
     void* result10;
-    result = ActiveEffect_FinishLoadGame(apThis, apLoadGameBuffer);
+    void* result = ActiveEffect_FinishLoadGame(apThis, apLoadGameBuffer);
     Object4* value4;
     if (apThis->pTarget != 0)
     {
@@ -743,10 +736,10 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
     {
         value4 = 0;
     }
-    tmp2 = apThis->hSummonedCreature_iBits;
-    value5 = apThis->hSummonedCreature_iBits;
-    spsummonedCreature = 0;
-    result3 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spsummonedCreature);
+    int tmp2 = apThis->hSummonedCreature_iBits;
+    int value5 = apThis->hSummonedCreature_iBits;
+    Actor* spsummonedCreature = 0;
+    void* result3 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spsummonedCreature);
     void* value17;
     if (apThis->spSummonVisual_m_pObject != 0)
     {
@@ -792,8 +785,8 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
     }
     value18 = (Object6*)value17;
     L_ed: ;
-    sub = (NiRefObject*)&value18->m20;
-    result9 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+    NiRefObject* sub = (NiRefObject*)&value18->m20;
+    long result9 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
     if (((result9 - 1) & 0x3ff) == 0)
     {
         result10 = sub->DeleteThis();
@@ -1089,7 +1082,7 @@ public:
 uint8_t SummonPlacementEffect_Init(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
         const float callResult1 = reinterpret_cast<ReferenceEffectController*>(value1)->GetElapsedTime();
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x30);
@@ -1098,7 +1091,7 @@ uint8_t SummonPlacementEffect_Init(uint64_t self)
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value4)->GetEffectPersists();
         *reinterpret_cast<uint8_t*>(self + 0x40) = static_cast<uint8_t>(static_cast<uint8_t>(callResult2) == 0);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x68);
-        if (!(value9 == 0)) {
+        if (value9 != 0) {
             BGSArtObjectCloneTask_Create(self + 0x90, value9);
             SummonPlacementEffect_CheckArtReady(self);
             return 1;
@@ -1106,7 +1099,7 @@ uint8_t SummonPlacementEffect_Init(uint64_t self)
         return 0;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x68);
-    if (!(value2 == 0)) {
+    if (value2 != 0) {
         const uint64_t callResult1 = BGSArtObjectCloneTask_Create(self + 0x90, value2);
         const uint64_t callResult2 = SummonPlacementEffect_CheckArtReady(self);
         return 1;
@@ -1767,23 +1760,21 @@ struct SoundHandle {
 
 uint32_t SummonPlacementEffect_ProcessEvent(uint8_t *self,uint8_t *arEventC, uint8_t *a2)
 {
-    int64_t *v1;
     int64_t v2;
     uint32_t v3;
-    uint8_t *v4;
     uint8_t *instance;
     char *v6;
     float fdistance;
 
-    v1 = *(int64_t **)(self + -0x30);
-    if (v1 != (int64_t *)0x0) {
+    int64_t *v1 = *(int64_t **)(self - 0x30);
+    if (v1 != nullptr) {
         (*(vfunc_t *)(*(vfunc_t **)(*v1 + 8)))(v1,arEventC + 8);
     }
     if (*(int64_t *)(arEventC + 8) == FixedStrings_strEndAnim) {
-        *(uint64_t *)(self + -0x30) = 0;
+        *(uint64_t *)(self - 0x30) = 0;
         self[0x38] = (uint8_t)0x1;
     }
-    v4 = ((uint8_t *)&(BGSAnimSoundStateManager::QStopTag()));
+    uint8_t *v4 = ((uint8_t *)&(BGSAnimSoundStateManager::QStopTag()));
     if (*(int64_t *)v4 == *(int64_t *)(arEventC + 8)) {
         v3 = ((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QLength();
         if (v3 != 0) {

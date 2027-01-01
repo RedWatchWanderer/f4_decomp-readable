@@ -219,7 +219,7 @@ MovementControllerNPC::~MovementControllerNPC()
             {
                 BSPathingLocation_dtor(cur);
                 cur = (uint8_t*)cur + 0x40;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value18 = cur;
         }
@@ -862,7 +862,7 @@ void MovementControllerNPC::SetCrippled(bool abCrippled)
 {
     if ((IMovementSetSprinting_QClassType_local_static_guard & 1) == 0)
     {
-        IMovementSetSprinting_QClassType_local_static_guard = IMovementSetSprinting_QClassType_local_static_guard | 1;
+        IMovementSetSprinting_QClassType_local_static_guard |= 1;
         BSFixedString_ctor_char(IMovementSetSprinting_QClassType_typeString, "IMovementSetSprinting");
         atexit_atonexit(atexit_IMovementSetSprinting_QClassType_typeString);
     }
@@ -1247,7 +1247,7 @@ uint64_t Actor_FreezeGraphLocomotionChannel(uint64_t, bool);
 void MovementControllerNPC_SetAnimationDrivenMotionFeedbackAllowed(uint64_t self, uint64_t abAllowFeedback)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x68);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         Actor_FreezeGraphLocomotionChannel(value1, static_cast<uint8_t>(abAllowFeedback) == 0);
     }
 }
@@ -3662,8 +3662,7 @@ unsigned char MovementControllerNPC_GetGraphMovementDelta(const MovementControll
 	arOutDelta.z = v1;
 	unsigned __int64 u3002 = apThis->p48->u300;
 	kLocal8.f0 = 0.0f;
-	unsigned __int64 v3;
-	v3 = (unsigned __int64)apThis->p48;
+	unsigned __int64 v3 = (unsigned __int64)apThis->p48;
 	if (u3002)
 	{
 	unsigned char animationGraphDelta = AIProcess_GetAnimationGraphDelta(u3002, v0, &kLocal8);
@@ -6076,8 +6075,7 @@ public:
 // src: PC_PDB_2019 0x140f2dcb0
 int LoadAgent::operator()(BSPathingStreamRead& arReadBuffer)
 {
-    int result;
-    result = 1;
+    int result = 1;
     BSFixedString agentType;
     uint8_t ucagentType;
     arReadBuffer.DoRead(&ucagentType);
@@ -6674,7 +6672,7 @@ uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 uint32_t BSTObjectArena_Add_IdleResultMovementData(BSTObjectArena* self, IdleResultMovementData* arElem)
 {
     const uint64_t callResult1 = BSTObjectArena_Reserve_IdleResultMovementData();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         IdleMovementData_ctor_MovementControllerNPC(callResult1, reinterpret_cast<uint64_t>(arElem));
         BSFixedString_ctor_2(callResult1 + 0xd0, reinterpret_cast<uint64_t>(&arElem->DynamicAnimationFilename));
         const uint32_t value4 = arElem->IdleFormID;
@@ -9203,8 +9201,8 @@ bool BSPathingStream_Trait_Write_BSTArray_OptWarpToMessage(BSPathingStreamWrite*
             arStream->vf1(element->m34);
             arStream->vf1(element->m38);
             arStream->DoWrite(element->m3c);
-            offset = offset + 0x40;
-            count = count - 1;
+            offset += 0x40;
+            --count;
         } while (count != 0);
     }
     return true;

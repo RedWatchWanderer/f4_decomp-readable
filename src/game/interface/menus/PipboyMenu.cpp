@@ -286,7 +286,6 @@ void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
 {
     NiRect_float PipboyRenderArea;
     NiRect_float PipboyRenderAreaPowerArmor;
-    void* tmp5;
     GameMenuBase_ctor(apThis);
     apThis->m0 = PipboyMenu_vftable_SWFToCodeFunctionHandler;
     apThis->m10 = PipboyMenu_vftable_BSInputEventUser;
@@ -320,8 +319,7 @@ void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
       __declspec(align(8)) Object3* sub2 = (Object3*)&apThis->m70;
       unsigned int value20 = apThis->ShaderFXObjectsA_iAllocSize;
       StackObj60 tmp;
-      void* value21;
-      value21 = apThis->pFilterHolder__Myptr;
+      void* value21 = apThis->pFilterHolder__Myptr;
       (&tmp.m0)[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
       tmp.m8 = sub2;
       uint32_t result18 = BSTArrayBase_AddUninitialized(&sub2->m10, &tmp, value20, 8);
@@ -349,9 +347,8 @@ void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
     PipboyManager_AddMenuToPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, apThis, &PipboyRenderArea, &PipboyRenderAreaPowerArmor);
     PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &apThis->m240, PipboyDataManager::PLAYER_INFO);
     apThis->PerformFastTravelCheck = !TESObjectREFR_GetInterior(pPlayer) && PlayerCharacter_GetDifficultyLevel(pPlayer) != 6;
-    uint32_t tmp4;
-    tmp4 = 0;
-    tmp5 = &tmp4;
+    uint32_t tmp4 = 0;
+    void* tmp5 = &tmp4;
     BSTArray_ForEach_lambda_08aa2a5f(&pPlayer->m738, &tmp5);
     return apThis;
 }
@@ -497,7 +494,7 @@ void PipboyMenu_dtor(PipboyMenu* apThis)
     apThis->m130 = BSTEventSink_PipboyValueChangedEvent_vftable;
     apThis->m110 = BSTEventSink_PipboyValueChangedEvent_vftable;
     Scaleform_GFx_Value* sub = (Scaleform_GFx_Value*)&apThis->mf0;
-    if ((((uint8_t)(sub->Type >> 6) & 1)) != 0)
+    if (((uint8_t)(sub->Type >> 6) & 1) != 0)
     {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(sub->pObjectInterface, sub, sub->mValue);
         sub->pObjectInterface = 0;
@@ -2367,8 +2364,7 @@ void* TravelMarkerStateChange_NotifyOfChange(void*, void*, int, int);
 
 int PipboyMenu_lambda_08aa2a5f_operator_call(Object* apArg1, void* aMapMarker)
 {
-    void* spref;
-    spref = 0;
+    void* spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(aMapMarker, &spref);
     void* value8 = spref;
     if (spref != 0)

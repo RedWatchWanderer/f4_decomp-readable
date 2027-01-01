@@ -1133,14 +1133,11 @@ uint64_t ControlMap_GetButtonNameFromUserEvent(uint64_t, uint64_t, uint64_t, uin
 void UIUtils_GetAllButtonsForUserEvent(uint64_t arEventName,uint64_t arOutPCKey,uint64_t arOutGamepadButton)
 
 {
-  char buttonNameFromUserEvent;
-
-  buttonNameFromUserEvent = (char)(ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(arEventName),(uint64_t)(0),(uint32_t)(0xffffffff),(uint64_t)(arOutPCKey)));
+  char buttonNameFromUserEvent = (char)(ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(arEventName),(uint64_t)(0),(uint32_t)(0xffffffff),(uint64_t)(arOutPCKey)));
   if (buttonNameFromUserEvent == '\0') {
     ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(arEventName),(uint64_t)(1),(uint32_t)(0xffffffff),(uint64_t)(arOutPCKey));
   }
   ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(arEventName),(uint64_t)(2),(uint32_t)(0xffffffff),(uint64_t)(arOutGamepadButton));
-  return;
 }
 
 // @f4 0x1412c0b80  game/interface/UIUtils.cpp:1048
@@ -1628,19 +1625,18 @@ extern uint64_t pPlayer;
 
 bool UIUtils_lambda_d5ef2ffd_operator_call(lambda_d5ef2ffd* self, BGSInventoryItem* arItem)
 {
-    bool result;
     TESBoundObject* value101 = arItem->pObject;
     const uint8_t value191 = value101->cFormType;
     const uint64_t value231 = reinterpret_cast<uint64_t>(self->bhasWeap);
     *reinterpret_cast<uint8_t*>(value231) = static_cast<uint8_t>(value191 == 0x2b);
     const uint64_t value331 = reinterpret_cast<uint64_t>(self->bhasWeap);
     const uint8_t value361 = *reinterpret_cast<const uint8_t*>(value331);
-    if (!(value361 == 0)) {
+    if (value361 != 0) {
         TESBoundObject* value411 = arItem->pObject;
         const uint64_t callResult491 = TESForm_GetFormComponent_2(reinterpret_cast<uint64_t>(value411), 0x41505041, value191 == 0x2b);
-        if (!(callResult491 == 0)) {
+        if (callResult491 != 0) {
             const uint32_t value591 = *reinterpret_cast<const uint32_t*>(callResult491 + 0x10);
-            if (!(value591 == 0)) {
+            if (value591 != 0) {
                 const uint64_t value651 = reinterpret_cast<uint64_t>(self->apWorkbenchRef);
                 const uint64_t value691 = pPlayer;
                 const uint64_t value791 = *reinterpret_cast<const uint64_t*>(value651);
@@ -1658,7 +1654,7 @@ bool UIUtils_lambda_d5ef2ffd_operator_call(lambda_d5ef2ffd* self, BGSInventoryIt
     }
     const uint64_t value1031 = reinterpret_cast<uint64_t>(self->bhasWeap);
     const uint8_t value1131 = *reinterpret_cast<const uint8_t*>(value1031);
-    result = value1131 == static_cast<uint8_t>(0);
+    bool result = value1131 == static_cast<uint8_t>(0);
     return result;
 }
 }   // namespace ns_UIUtils_lambda_d5ef2ffd_operator_call
@@ -2047,7 +2043,7 @@ unsigned int UIUtils_lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apFo
     unsigned char params[112];
     if (apForm != 0 && apForm->cFormType == 0x8f)
     {
-        if ((((uint8_t)(apForm->iFormFlags >> 5) & 1)) == 0)
+        if (((uint8_t)(apForm->iFormFlags >> 5) & 1) == 0)
         {
             void* value15 = apForm->m60;
             if ((value15 != 0 && apForm->m60->cFormType == 0x90) && apArg1->apStack->m0 != 0)
@@ -2282,14 +2278,11 @@ int UIUtils_lambda_e4d29559_operator_call(Object* apArg1, Object6* apForm)
 {
     int ret_p2;
     void* value5;
-    unsigned char canBeUsedOnForm;
-    void* result2;
     void* result3;
-    void* value8;
     void* hoist0 = apArg1->apItem->m0->m8->m18;
     void* hoist1 = apArg1->apItem->m0->m0;
-    canBeUsedOnForm = BGSMod_Attachment_Mod_CanBeUsedOnForm(apForm, hoist1, hoist0);
-    result2 = BGSMod_Attachment_Mod_GetLooseMod(apForm);
+    unsigned char canBeUsedOnForm = BGSMod_Attachment_Mod_CanBeUsedOnForm(apForm, hoist1, hoist0);
+    void* result2 = BGSMod_Attachment_Mod_GetLooseMod(apForm);
     int value6;
     if (result2 == apArg1->pobj->m0)
     {
@@ -2307,7 +2300,7 @@ int UIUtils_lambda_e4d29559_operator_call(Object* apArg1, Object6* apForm)
         L_63: ;
         value6 = 0;
     }
-    value8 = apArg1->bretVal;
+    void* value8 = apArg1->bretVal;
     apArg1->bretVal->m0 = value6;
     if (canBeUsedOnForm != 0 && apArg1->bretVal->m0 != 0)
     {
@@ -3849,15 +3842,15 @@ int32_t UpdateHPGainFunctor_operator_call(UpdateHPGainFunctor* self, layout::BST
     float t7;
     float effectHPGain;
         v0 = (arspEffect->pPtr != (uint64_t)0) ? ((const Acc50_uint64_t*)(arspEffect->pPtr))->Get() : (uint64_t)0;
-    if ((v0 != (uint64_t)0)) {
-        if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10) + 0x70) >> (uint8_t)0xf) & (uint8_t)0x1) == (uint8_t)0x0)) {
+    if (v0 != (uint64_t)0) {
+        if ((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10) + 0x70) >> (uint8_t)0xf) & (uint8_t)0x1) == (uint8_t)0x0) {
             t0 = pPlayer;
             tESObjectREFR = TESCondition_IsTrue_TESObjectREFR((uint8_t*)(v0 + (uint64_t)0x20), (uint8_t*)t0, (uint8_t*)t0);
-            if (((uint8_t)tESObjectREFR != (uint8_t)0x0)) {
+            if ((uint8_t)tESObjectREFR != (uint8_t)0x0) {
                 t2 = pPlayer;
                 t3 = *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10);
                 checkConditions = EffectSetting_CheckConditions((uint8_t*)t3, (uint8_t*)t2, (uint8_t*)t2);
-                if (((uint8_t)checkConditions != (uint8_t)0x0)) {
+                if ((uint8_t)checkConditions != (uint8_t)0x0) {
                     t5 = arspEffect->pPtr;
                     t6 = t5->pSpell;
                     t7 = t5->fElapsedSeconds;

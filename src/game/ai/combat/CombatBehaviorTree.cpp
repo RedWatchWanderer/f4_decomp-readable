@@ -184,10 +184,9 @@ void CombatBehaviorTree_TreeBuilder_ctor(uint64_t, uint64_t);
 uint64_t CombatBehaviorTree_AddNode(uint64_t argument1,uint64_t apName,int64_t apNode)
 
 {
-  uint64_t value1;
   uint8_t auStackX_8 [8];
 
-  value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
+  uint64_t value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
   BSFixedString_operator_assign_2((uint64_t)(apNode + 8),(uint64_t)(value1));
   BSFixedString_dtor((uint64_t)(auStackX_8));
   CombatBehaviorTree_TreeBuilder_ctor((uint64_t)(argument1),(uint64_t)(apNode));

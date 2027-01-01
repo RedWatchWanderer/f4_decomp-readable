@@ -353,37 +353,20 @@ namespace ns_ConeProjectile_Process3D {
 extern uint8_t NiNode_ms_RTTI[];
 
 void ConeProjectile_Process3D(int64_t *self)
-
 {
-
-  int64_t *value1;
-
   int64_t value2;
+  int64_t *value1 = (int64_t *)reinterpret_cast<ConeProjectile*>(self)->Get3D();
 
-  value1 = (int64_t *)reinterpret_cast<ConeProjectile*>(self)->Get3D();
-
-  if ((value1 != (int64_t *)0x0) && (value2 = reinterpret_cast<uint64_t>(reinterpret_cast<NiAVObject*>(value1)->GetRTTI()), value2 != 0)) {
-
+  if ((value1 != nullptr) && (value2 = reinterpret_cast<uint64_t>(reinterpret_cast<NiAVObject*>(value1)->GetRTTI()), value2 != 0)) {
     do {
-
       if (value2 == reinterpret_cast<uintptr_t>(NiNode_ms_RTTI)) {
-
         reinterpret_cast<NiAVObject*>(value1)->SetAppCulled(false);
-
         return;
-
       }
-
       value2 = *(int64_t *)(value2 + 8);
-
     } while (value2 != 0);
-
     return;
-
   }
-
-  return;
-
 }
 }   // namespace ns_ConeProjectile_Process3D
 
@@ -534,7 +517,6 @@ void Projectile_InitLoadGame();
 void ConeProjectile_InitLoadGame(void)
 {
     Projectile_InitLoadGame();
-    return;
 }
 
 // @f4 0x140fa7ec0  game/ai/combat/ConeProjectile.cpp:622
@@ -543,7 +525,6 @@ void Projectile_FinishLoadGame();
 void ConeProjectile_FinishLoadGame(void)
 {
     Projectile_FinishLoadGame();
-    return;
 }
 
 // @f4 0x140fa7ed0  game/ai/combat/ConeProjectile.cpp:629

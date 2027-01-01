@@ -317,7 +317,7 @@ void VATS::UpdateVATSLight(const NiPoint3& arAttackerPos, const NiPointer<TESObj
         if (intensity >= weight)
             weight = intensity;
     }
-    color = color * weight;
+    color *= weight;
     NiPoint3 offset = position - get3D(aspVictim)->m_kWorldBound.m_kCenter;
     float fradius = sqrtf(offset.Dot(offset)) * 2.0f;
 

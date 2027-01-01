@@ -565,7 +565,7 @@ void HandleBoundExit(TESObjectREFR& arRef)
     }
 
     if (SpaceStack.base.size == 1) {
-        if (((SpaceStack.capacity & 0x80000000u) ? &SpaceStack.local[0] : SpaceStack.heap))
+        if ((SpaceStack.capacity & 0x80000000u) ? &SpaceStack.local[0] : SpaceStack.heap)
             SpaceStack.base.size = 0;
     } else {
         uint32_t uiMove = SpaceStack.base.size - uiIndex - 1;

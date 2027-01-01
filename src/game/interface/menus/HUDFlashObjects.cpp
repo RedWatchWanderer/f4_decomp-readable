@@ -88,7 +88,6 @@ void HUDComponentBase_DisableWidgetDisplay();
 void FlashHitIndicator_onAnimationComplete(void)
 {
     HUDComponentBase_DisableWidgetDisplay();
-    return;
 }
 }   // namespace ns_FlashHitIndicator_onAnimationComplete
 
@@ -935,9 +934,7 @@ BSTFunction_FlashHitIndicator_ctor(uint64_t *self,int64_t arParentObject,uint64_
              uint64_t arFlashTarget)
 
 {
-  int64_t value1;
-
-  value1 = arParentObject;
+  int64_t value1 = arParentObject;
   if (arParentObject != 0) {
     value1 = arParentObject + 0x28;
   }

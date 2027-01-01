@@ -26,7 +26,7 @@ void GameMenuBase_ctor();
 ConsoleNativeUIMenu* ConsoleNativeUIMenu_ctor(ConsoleNativeUIMenu* apThis, const UIMessage&)
 {
 	GameMenuBase_ctor();
-	apThis->uiMenuFlags = apThis->uiMenuFlags | 1;
+	apThis->uiMenuFlags |= 1;
 	apThis->bShiftKeyUpDetected = 0;
 	apThis->pVtable = ConsoleNativeUIMenu_vftable_SWFToCodeFunctionHandler;
 	apThis->pVtable10 = ConsoleNativeUIMenu_vftable_BSInputEventUser;

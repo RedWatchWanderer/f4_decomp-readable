@@ -1636,15 +1636,13 @@ public:
     __forceinline static Actor* GetAttacker()
     {
         CombatActorPtr kAttacker;
-        Actor* pHeldAttacker;
-        Actor* pAttacker;
         const ActorHandle hController = GetAttackerHandle();
         CombatActorRef kRef;
         kRef.pActor = GetCachedAttacker();
         kRef.hActor = kRef.pActor ? BSUntypedPointerHandle_21_5_hNull : hController;
         kAttacker.spActor.m_pObject = 0;
-        pHeldAttacker = 0;
-        pAttacker = kRef.pActor;
+        Actor* pHeldAttacker = 0;
+        Actor* pAttacker = kRef.pActor;
         if (kRef.hActor.iBits)
         {
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, kAttacker.spActor);
@@ -2381,15 +2379,13 @@ public:
     __forceinline static Actor* GetAttacker()
     {
         CombatActorPtr kAttacker;
-        Actor* pHeldAttacker;
-        Actor* pAttacker;
         const ActorHandle hController = GetAttackerHandle();
         CombatActorRef kRef;
         kRef.pActor = GetCachedAttacker();
         kRef.hActor = kRef.pActor ? BSUntypedPointerHandle_21_5_hNull : hController;
         kAttacker.spActor.m_pObject = 0;
-        pHeldAttacker = 0;
-        pAttacker = kRef.pActor;
+        Actor* pHeldAttacker = 0;
+        Actor* pAttacker = kRef.pActor;
         if (kRef.hActor.iBits)
         {
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, kAttacker.spActor);

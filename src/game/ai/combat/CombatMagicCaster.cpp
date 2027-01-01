@@ -301,12 +301,9 @@ CombatInventoryItemMagic * CombatMagicItemData::CreateMagicItem(CombatInventoryI
     uint32_t a1 = (uint32_t)aeType;
     uint8_t * a2 = (uint8_t *)apItem;
     int v1;
-    uint8_t *pitem;
-    float v3;
     float v4;
-    float v5;
 
-    pitem = (uint8_t *)(*(uint64_t (**)(uint32_t, uint8_t *, float))(*(int64_t *)(self + 0x40) + 0x18))(a1,a2,afScore);
+    uint8_t *pitem = (uint8_t *)(*(uint64_t (**)(uint32_t, uint8_t *, float))(*(int64_t *)(self + 0x40) + 0x18))(a1,a2,afScore);
     if (self[0x4d] != (uint8_t)0x0) {
         v4 = 0.0f;
     }
@@ -315,11 +312,11 @@ CombatInventoryItemMagic * CombatMagicItemData::CreateMagicItem(CombatInventoryI
         v4 = (float)v1;
     }
     *(uint64_t *)(pitem + 0x38) = *(uint64_t *)(self + 0x30);
-    v5 = 1.0f;
+    float v5 = 1.0f;
     if (v4 > 1.0f) {
         v5 = v4;
     }
-    v3 = ((EffectItem *)(*(uint8_t **)(self + 0x30)))->GetMagnitude();
+    float v3 = ((EffectItem *)(*(uint8_t **)(self + 0x30)))->GetMagnitude();
     *(float *)(pitem + 0x44) = v3 * v5;
     *(float *)(pitem + 0x40) = v4;
     return (CombatInventoryItemMagic *)(pitem);
@@ -1075,7 +1072,6 @@ void CombatMagicCaster_CheckCost();
 void CombatMagicCaster_CheckStartCast(void)
 {
     CombatMagicCaster_CheckCost();
-    return;
 }
 
 // @f4 0x1410545a0  game/ai/combat/CombatMagicCaster.cpp:121
@@ -1210,14 +1206,14 @@ void CombatMagicCaster_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     CombatObjectT_LoadGame_CombatFormObject();
     const uint64_t callResult241 = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (!(value291 == callResult241)) {
-        if (!(callResult241 == 0)) {
+    if (value291 != callResult241) {
+        if (callResult241 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x10) = callResult241;
-        if (!(value291 == 0)) {
+        if (value291 != 0) {
             const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
-            if (!(atomicValue561 != 0)) {
+            if (atomicValue561 == 0) {
                 const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value291);
                 reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
             }

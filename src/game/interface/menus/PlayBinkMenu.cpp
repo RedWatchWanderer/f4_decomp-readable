@@ -181,7 +181,7 @@ void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void*, const char*, i
 __forceinline void Help_1(void* apArg2, int apArg1)
 {
     auto t1 = (void**)BSSysInfoSystemUtility_LanguageStringsA;
-    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(apArg2, ((((t1))))[(__int64)apArg1]);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(apArg2, ((t1))[(__int64)apArg1]);
 }
 
 __forceinline void Help_2(void*& apArg2, int& apArg1)

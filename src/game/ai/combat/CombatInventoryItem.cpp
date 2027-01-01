@@ -2501,11 +2501,11 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 uint8_t* CombatInventoryItemShield_Clone(uint8_t* self)
 {
-    if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+    if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
     uint8_t* allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)(0 + 0x40), 0, false);
-    if (((uint64_t)allocate != (uint64_t)0)) {
+    if ((uint64_t)allocate != (uint64_t)0) {
         CombatInventoryItem_ctor(allocate, self);
         *(uint64_t*)(allocate) = (uint64_t)CombatInventoryItemShield_vftable;
         *(uint32_t*)(allocate + 0x38) = *(uint32_t *)&((fields::CombatInventoryItemShield *)self)->fMaxRange;
@@ -2987,9 +2987,9 @@ uint64_t CombatInventoryItemTorch_ctor_TESForm(uint64_t self, uint64_t apItem, f
     *reinterpret_cast<uint32_t*>(self + 0x24) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x30) = 0;
-    if (!(value82 == 0)) {
+    if (value82 != 0) {
         const uint32_t atomicValue1131 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value82)->value));
-        if (!(atomicValue1131 != 0)) {
+        if (atomicValue1131 == 0) {
             const uint64_t value1191 = *reinterpret_cast<const uint64_t*>(value82);
             reinterpret_cast<TBO_InstanceData*>(value82)->Invoke(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1));
         }
@@ -4330,7 +4330,6 @@ public:
 
 void CombatInventoryItemMagic_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
-    uint32_t uieffectIndex;
     CombatObjectT_LoadGame_CombatFormObject();
     BGSObjectInstance_LoadGame_BGSLoadFormBuffer(self + 0x10, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x20, 4, 4);
@@ -4340,10 +4339,10 @@ void CombatInventoryItemMagic_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x40, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x44, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x48, 4, 4);
-    uieffectIndex = 0;
+    uint32_t uieffectIndex = 0;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&uieffectIndex), 4, 4);
     const uint64_t callResult11 = reinterpret_cast<CombatInventoryItemMagic*>(self)->GetMagic();
-    if (!(callResult11 == 0)) {
+    if (callResult11 != 0) {
         const uint32_t value14 = uieffectIndex;
         const uint32_t value15 = *reinterpret_cast<const uint32_t*>(callResult11 + 0xa8);
         if (!(value15 <= value14)) {
@@ -4356,7 +4355,6 @@ void CombatInventoryItemMagic_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
         return;
     }
     *reinterpret_cast<uint64_t*>(self + 0x38) = 0;
-    return;
 }
 }   // namespace ns_CombatInventoryItemMagic_LoadGame
 
@@ -4375,8 +4373,8 @@ uint32_t CombatInventoryItemMagic_GetEquipType(uint64_t self, uint64_t auiSlotIn
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x38);
-    if (!((value2 & 1) == 0)) {
-        if (!(static_cast<uint32_t>(auiSlotIndex) == 0)) {
+    if ((value2 & 1) != 0) {
+        if (static_cast<uint32_t>(auiSlotIndex) != 0) {
             return CombatInventoryItem::NONE;
         }
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x24);
@@ -4406,14 +4404,14 @@ uint64_t CombatInventoryItemStaff_GetMagic(uint64_t self)
     BGSObjectInstance_ctor(reinterpret_cast<uintptr_t>(&localState1), self + 0x10);
     const uint64_t value22 = localState1.value2;
     const uint64_t value12 = localState1.value1;
-    if (!(value22 == 0)) {
+    if (value22 != 0) {
         const uint32_t atomicValue351 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value22 + 0x8)->fetch_sub(1) - 1);
-        if (!(atomicValue351 != 0)) {
+        if (atomicValue351 == 0) {
             const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value22);
             reinterpret_cast<TBO_InstanceData*>(value22)->Invoke(1);
         }
     }
-    if (!(value12 == 0)) {
+    if (value12 != 0) {
         const uint64_t value561 = *reinterpret_cast<const uint64_t*>(value12 + 0xd0);
         result = value561;
     } else {

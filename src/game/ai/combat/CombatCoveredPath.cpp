@@ -467,9 +467,8 @@ void CombatPath_SetLastState(__int64, int);
 
 void CombatCoveredPath_Update(__int64 obj)
 {
-    unsigned int value;
-    value = ((fields::CombatCoveredPath *)obj)->eState;
-    if (value + -4 > 2) {
+    unsigned int value = ((fields::CombatCoveredPath *)obj)->eState;
+    if (value - 4 > 2) {
         CombatPath_SetLastState(obj, value);
         if ((((unsigned int)((fields::CombatCoveredPath *)obj)->eInternalState - 7) & -3) != 0) {
             if (*(__int64 *)&((fields::CombatCoveredPath *)obj)->spCoveredPath_m_pObject != 0) {
@@ -487,7 +486,6 @@ void CombatCoveredPath_Update(__int64 obj)
     if (value != 4) return;
     done:
     CombatPath_Update(obj);
-    return;
     return;
 }
 
@@ -608,7 +606,7 @@ void CombatCoveredPath_Start(CombatCoveredPath* apThis)
         if (apThis->eState == CombatPath::FOLLOWING)
         {
             result2 = apThis->GetRequest();
-            if (!((((uint8_t)(result2->m144 >> 1) & 1)) == 0 || ((*(unsigned char*)&result2->m144) & 1) == 0))
+            if (!(((uint8_t)(result2->m144 >> 1) & 1) == 0 || ((*(unsigned char*)&result2->m144) & 1) == 0))
             {
                 value3 = 2;
                 goto L_55;
@@ -1758,8 +1756,7 @@ void CombatCoveredPath::RetryPath()
 	{
 	unsigned char startRetryWaitTimer = CombatPath_StartRetryWaitTimer(this);
 	CombatPath::STATE estate = (unsigned char)startRetryWaitTimer ? CombatPath::REQUEUING : CombatPath::FAILED;
-	unsigned int u142;
-	u142 = 6;
+	unsigned int u142 = 6;
 	if ((estate) != CombatPath::FAILED)
 	{
 	u142 = eState;
@@ -2153,17 +2150,16 @@ void CombatPathRequestCovered::SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) co
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)apSaveGameBuffer;
     int *v1;
-    uint64_t *home_8;
     int64_t s28 [2];
     int64_t s18 [2];
 
     PathingStreamSaveGame_ctor((uint8_t *)s28,a1);
-    home_8 = *(uint64_t **)self;
-    if (home_8 != (uint64_t *)0x0) {
+    uint64_t *home_8 = *(uint64_t **)self;
+    if (home_8 != nullptr) {
         _InterlockedIncrement((long *)&*(int *)(home_8 + 1));
     }
     (*(void (**)(int64_t *, uint64_t * *))(s28[0] + 0x60))(s28,&home_8);
-    if (home_8 != (uint64_t *)0x0) {
+    if (home_8 != nullptr) {
         v1 = (int *)(home_8 + 1);
         decref_13(v1, home_8);
     }
@@ -2173,7 +2169,6 @@ void CombatPathRequestCovered::SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) co
     PathingStreamSaveGame_ctor((uint8_t *)s18,a1);
     (*(void (**)(int64_t *, uint8_t *))(s18[0] + 0x68))(s18,self + 0x10);
     PathingStreamSaveGame_dtor((uint8_t *)s18);
-    return;
 }
 
 // @f4 0x1408ad870  game/ai/combat/CombatCoveredPath.cpp:833
@@ -2200,14 +2195,14 @@ void CombatPathRequestCovered_LoadGame(uint64_t self, uint64_t apLoadGameBuffer,
     CombatPathRequest_CombatPathingRequestCovered_LoadGame(self, apLoadGameBuffer, arg3, arg4);
     const uint64_t callResult241 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value291 == callResult241)) {
-        if (!(callResult241 == 0)) {
+    if (value291 != callResult241) {
+        if (callResult241 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x8) = callResult241;
-        if (!(value291 == 0)) {
+        if (value291 != 0) {
             const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
-            if (!(atomicValue561 != 0)) {
+            if (atomicValue561 == 0) {
                 const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value291);
                 reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
             }
@@ -2311,7 +2306,6 @@ void CombatPathingRequest_FinishedSearch();
 void CombatPathingRequestCovered_FinishedSearch(void)
 {
     CombatPathingRequest_FinishedSearch();
-    return;
 }
 
 // @f4 0x1408adb00  game/ai/combat/CombatCoveredPath.cpp:969
@@ -2320,7 +2314,6 @@ void CombatPathingRequest_FinishedBuilding();
 void CombatPathingRequestCovered_FinishedBuilding(void)
 {
     CombatPathingRequest_FinishedBuilding();
-    return;
 }
 
 // @f4 0x1408adb10  game/ai/combat/CombatCoveredPath.cpp:930
@@ -2347,14 +2340,14 @@ public:
 void CombatPathingRequestCovered_SetData(CombatPathingRequestCovered* self, uint64_t apCoverSearch, uint64_t arspPath, CombatCoveredPathParameters* arParameters)
 {
     CombatCoverSearch* value181 = self->spCoverSearch.m_pObject;
-    if (!(reinterpret_cast<uint64_t>(value181) == apCoverSearch)) {
-        if (!(apCoverSearch == 0)) {
+    if (reinterpret_cast<uint64_t>(value181) != apCoverSearch) {
+        if (apCoverSearch != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apCoverSearch)->value);
         }
         self->spCoverSearch.m_pObject = reinterpret_cast<CombatCoverSearch*>(apCoverSearch);
-        if (!(value181 == 0)) {
+        if (value181 != 0) {
             const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value181)->value));
-            if (!(atomicValue571 != 0)) {
+            if (atomicValue571 == 0) {
                 const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value181);
                 reinterpret_cast<NiRefObject*>(value181)->DeleteThis();
             }
@@ -5113,13 +5106,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathRequestCovered(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_CombatPathRequestCovered;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -5569,9 +5560,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingRequestCovered
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_CombatPathingRequestCovered;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -6460,20 +6450,20 @@ uint64_t CombatPathT_ctor_CombatCoveredPath_CombatPathRequestCovered_CombatPathD
     *reinterpret_cast<uint32_t*>(&self->CoverTimer.fTargetTime) = 0xff7fffffu;
     self->spRequest.pPtr = value611;
     CombatPathingRequest* value821 = arRequest->spRequest.pPtr;
-    if (!(value821 == 0)) {
+    if (value821 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value821)->value);
     }
     CombatCoverSearch* value941 = arRequest->spCoverSearch.m_pObject;
     self->spCoverSearch.m_pObject = value941;
     CombatCoverSearch* value1051 = arRequest->spCoverSearch.m_pObject;
-    if (!(value1051 == 0)) {
+    if (value1051 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1051)->value);
     }
     self->spCoverSearch.m_pObject = value1051;
     layout::BSPathingSolution* value1251 = arRequest->spPath.pPtr;
     self->spPath.pPtr = value1251;
     layout::BSPathingSolution* value1361 = arRequest->spPath.pPtr;
-    if (!(value1361 == 0)) {
+    if (value1361 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value1361)->value);
     }
     const uint32_t value1481 = *reinterpret_cast<uint32_t*>(&arRequest->Parameters.fAdvanceDistance);
@@ -7522,15 +7512,15 @@ public:
 uint64_t CombatSuppressiveFireRequest_dtor(uint64_t self)
 {
     const uint64_t value91 = *reinterpret_cast<const uint64_t*>(self + 0x40);
-    if (!(value91 == 0)) {
+    if (value91 != 0) {
         const uint32_t atomicValue181 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value91 + 0x8)->fetch_sub(1) - 1);
-        if (!(atomicValue181 != 0)) {
+        if (atomicValue181 == 0) {
             const uint64_t value241 = *reinterpret_cast<const uint64_t*>(value91);
             reinterpret_cast<NiRefObject*>(value91)->DeleteThis();
         }
     }
     const uint64_t value301 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value301 == 0)) {
+    if (value301 != 0) {
         BSTArrayHeapAllocator_Deallocate(self);
         *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     }
@@ -10109,39 +10099,21 @@ void SmallArray::BSTArray_Clear_GenericShape(bool a_freeMemory)
 void BSPathingNode_dtor(uint64_t);
 
 void BSPathingSolution_ClearCurrentPathingNodes(int64_t self)
-
 {
-
-  int64_t value1;
-
   uint64_t value2;
-
-  value1 = *(int64_t *)&((fields::BSPathingSolution *)self)->CurrentPathingNodes_pBuffer;
+  int64_t value1 = *(int64_t *)&((fields::BSPathingSolution *)self)->CurrentPathingNodes_pBuffer;
 
   if (value1 != 0) {
-
     if (((fields::BSPathingSolution *)self)->CurrentPathingNodes_iSize != 0) {
-
       value2 = (uint64_t)((fields::BSPathingSolution *)self)->CurrentPathingNodes_iSize;
-
       do {
-
         BSPathingNode_dtor((uint64_t)(value1));
-
-        value1 = value1 + 0x48;
-
-        value2 = value2 - 1;
-
+        value1 += 0x48;
+        --value2;
       } while (value2 != 0);
-
     }
-
     ((fields::BSPathingSolution *)self)->CurrentPathingNodes_iSize = 0;
-
   }
-
-  return;
-
 }
 
 // @f4 0x1408b7040  game/ai/combat/CombatCoverUtilities.h:397
@@ -10498,20 +10470,18 @@ void BSTArray_ConstructDefaultItems_NiPointer_CombatCoverSearchDebugData(Cleared
 void BSTArray_ConstructDefaultItems_CombatNavmeshSearchNode(uint8_t *self,uint32_t aiStartIndex,uint32_t aiCount)
 {
     struct { uint64_t v; } w_v1;
-    int64_t ploc;
 
-    ploc = *(int64_t *)self + (uint64_t)aiStartIndex * 0x28;
+    int64_t ploc = *(int64_t *)self + (uint64_t)aiStartIndex * 0x28;
     if (aiCount != 0) {
         w_v1.v = (uint64_t)aiCount;
         do {
             if (ploc != 0) {
                 *(uint64_t *)(ploc + 0x20) = 0;
             }
-            ploc = ploc + 0x28;
-            w_v1.v = w_v1.v - 1;
+            ploc += 0x28;
+            --w_v1.v;
         } while (w_v1.v != 0);
     }
-    return;
 }
 
 // @f4 0x1408b73a0  bscore/BSTArray.inl:1313
@@ -10550,7 +10520,6 @@ void BSTArray_CopyTo_CombatMathUtilities();
 void CombatMathUtilities_ShapeCollection_CopyTo(void)
 {
     BSTArray_CopyTo_CombatMathUtilities();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_ShapeCollection_CopyTo
 
@@ -10652,13 +10621,11 @@ void CombatPathingRequest_ctor(uint64_t);
 uint64_t * BSTDerivedCreator_CombatPathingRequestCovered_BSPathingRequest_Create(void)
 
 {
-  uint64_t *destination1;
-
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
-  destination1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(400),(uint64_t)(0),(uint64_t)(0));
-  if (destination1 != (uint64_t *)0x0) {
+  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(400),(uint64_t)(0),(uint64_t)(0));
+  if (destination1 != nullptr) {
     CombatPathingRequest_ctor((uint64_t)(destination1));
     *destination1 = (uint64_t)CombatPathingRequestCovered_vftable;
     destination1[0x2d] = 0;
@@ -10902,7 +10869,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_320_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_320_Deallocate
 
@@ -11383,7 +11349,7 @@ int CombatPathingGoalPolicyCovered_GetClassType()
 {
     if ((CombatPathingGoalPolicyCovered_GetClassType_local_static_guard & 1) == 0)
     {
-        CombatPathingGoalPolicyCovered_GetClassType_local_static_guard = CombatPathingGoalPolicyCovered_GetClassType_local_static_guard | 1;
+        CombatPathingGoalPolicyCovered_GetClassType_local_static_guard |= 1;
         int result = 0;
         BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "CombatPathingGoalPolicyCovered", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathingGoalPolicyCovered_GetClassType_uiclassType = result;
@@ -11634,7 +11600,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered
 
@@ -11645,7 +11610,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestCove
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestCovered(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestCovered();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestCovered
 
@@ -11656,7 +11620,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestCovered_CombatP
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestCovered_CombatPathDestinationNone(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestCovered_CombatPathDestinationNone();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestCovered_CombatPathDestinationNone
 
@@ -11667,7 +11630,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestCovered_CombatPathDest
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone
 
@@ -11787,7 +11749,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathR
     int& flag = CombatPathRequestCovered_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
     {
-        flag = flag | 1;
+        flag |= 1;
         int result = CombatObjectBase_GenerateClassType("CoveredPath");
         CombatPathRequestCovered_GetClassType_uiclassType = result;
     }
@@ -11902,7 +11864,6 @@ void CombatSharedPathT_CombatCoveredPath_GetClassType();
 void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered(void)
 {
     CombatSharedPathT_CombatCoveredPath_GetClassType();
-    return;
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered
 
@@ -11913,7 +11874,6 @@ void CombatSharedPathT_CombatPath_GetClassType();
 void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestCovered(void)
 {
     CombatSharedPathT_CombatPath_GetClassType();
-    return;
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestCovered
 
@@ -15242,7 +15202,6 @@ void CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager();
 void CombatObjectT_SkipLoad(void)
 {
     CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager();
-    return;
 }
 }   // namespace ns_CombatObjectT_SkipLoad
 
@@ -15895,7 +15854,7 @@ void init_autoRegisterCombatPathingRequestCovered()
 {
     if ((CombatPathingRequestCovered_GetClassType_local_static_guard & 1) == 0)
     {
-        CombatPathingRequestCovered_GetClassType_local_static_guard = CombatPathingRequestCovered_GetClassType_local_static_guard | 1;
+        CombatPathingRequestCovered_GetClassType_local_static_guard |= 1;
         int local = 0;
         BSCRC32_GenerateCRC_char_ForceCaseMode(&local, "CombatPathingRequestCovered", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathingRequestCovered_GetClassType_uiclassType = local;
@@ -15919,7 +15878,7 @@ void init_autoRegisterCombatPathingRequestCoveredBuilder()
 {
     if ((CombatPathingRequestCovered_GetClassType_local_static_guard & 1) == 0)
     {
-        CombatPathingRequestCovered_GetClassType_local_static_guard = CombatPathingRequestCovered_GetClassType_local_static_guard | 1;
+        CombatPathingRequestCovered_GetClassType_local_static_guard |= 1;
         int local = 0;
         BSCRC32_GenerateCRC_char_ForceCaseMode(&local, "CombatPathingRequestCovered", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathingRequestCovered_GetClassType_uiclassType = local;

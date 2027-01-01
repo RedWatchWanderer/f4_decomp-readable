@@ -653,7 +653,6 @@ void CombatPath_Build(uint64_t self)
     }
     const uint64_t callResult1 = reinterpret_cast<CombatPath*>(self)->BuildPath();
     CombatPath_SetState(self, (static_cast<uint8_t>(callResult1) != 0) ? ::CombatPath::BUILT : ::CombatPath::FAILED);
-    return;
 }
 }   // namespace ns_CombatPath_Build
 
@@ -741,7 +740,7 @@ void CombatPath::Stop()
         {
             if (raw->pCombatController != 0)
             {
-                if ((((uint8_t)(this->Flags >> 4) & 1)) == 0)
+                if (((uint8_t)(this->Flags >> 4) & 1) == 0)
                 {
                     CombatPathStateChangeEvent ev;
                     ev.pAttacker = raw;
@@ -2408,14 +2407,14 @@ void CombatPath_LoadGame(layout::CombatPath* self, uint64_t apLoadGameBuffer)
     CombatFlagsT_int_LoadGame(reinterpret_cast<uint64_t>(&self->Flags), apLoadGameBuffer);
     const uint64_t callResult1351 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     CombatPathController* value1401 = self->spPathController.m_pObject;
-    if (!(reinterpret_cast<uint64_t>(value1401) == callResult1351)) {
-        if (!(callResult1351 == 0)) {
+    if (reinterpret_cast<uint64_t>(value1401) != callResult1351) {
+        if (callResult1351 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult1351)->value);
         }
         self->spPathController.m_pObject = reinterpret_cast<CombatPathController*>(callResult1351);
-        if (!(value1401 == 0)) {
+        if (value1401 != 0) {
             const uint32_t atomicValue1671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1401)->value));
-            if (!(atomicValue1671 != 0)) {
+            if (atomicValue1671 == 0) {
                 const uint64_t value1731 = *reinterpret_cast<const uint64_t*>(value1401);
                 reinterpret_cast<NiRefObject*>(value1401)->DeleteThis();
                 return;
@@ -2825,32 +2824,29 @@ static __forceinline void DecRefCount(uint8_t *obj)
 void CombatPath::StartPath()
 {
     uint8_t *self = (uint8_t *)this;
-    uint8_t *v2;
     int64_t *v4;
     int64_t *v5;
     uint8_t *movementControllerNPC;
-    uint32_t home_8;
     uint8_t *spactor [2];
 
-    home_8 = *(uint32_t *)(self + 0x10);
-    spactor[0] = (uint8_t *)0x0;
+    uint32_t home_8 = *(uint32_t *)(self + 0x10);
+    spactor[0] = nullptr;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((uint8_t *)&home_8, (uint8_t *)spactor);
-    v2 = spactor[0];
-    if (spactor[0] != (uint8_t *)0x0) {
+    uint8_t *v2 = spactor[0];
+    if (spactor[0] != nullptr) {
         if (!bit_5(*(uint32_t *)(self + 0x38))) {
             movementControllerNPC = Actor_QMovementControllerNPC(spactor[0]);
             ((MovementControllerNPC *)(*(uint8_t **)movementControllerNPC))->SetSprinting(*(int *)(self + 0x1c) == 7);
             v5 = *(int64_t **)(self + 0x30);
-            while (v5 != (int64_t *)0x0) {
+            while (v5 != nullptr) {
                 v4 = (int64_t *)v5[2];
                 (*(void (**)(int64_t *, uint8_t *))(*v5 + 0x30))(v5,self);
                 v5 = v4;
             }
-            *(uint32_t *)(self + 0x38) = *(uint32_t *)(self + 0x38) | 0x20;
+            *(uint32_t *)(self + 0x38) |= 0x20;
         }
         DecRefCount(v2 + 0x20);
     }
-    return;
 }
 }   // namespace ns_CombatPath_StartPath
 
@@ -4207,7 +4203,7 @@ void CombatPathDestinationLocations::SetupRequest(CombatPath* apPath)
     unsigned char tmp[48];
     unsigned char tmp2[48];
     Object2* prequest = apPath->GetRequest();
-    if ((((uint8_t)(prequest->m144 >> 1) & 1)) == 0)
+    if (((uint8_t)(prequest->m144 >> 1) & 1) == 0)
     {
         void* value3 = 0;
         void* value2 = 0;
@@ -4221,8 +4217,7 @@ void CombatPathDestinationLocations::SetupRequest(CombatPath* apPath)
         {
             do
             {
-                float weight;
-                weight = cur->m18;
+                float weight = cur->m18;
                 BSTArray_Add_CombatPathingLocationWeightedGoal(&prequest->m168, (BSPathingLocation_ctor_2(tmp2, (Pathing_MakePathingLocation_BGSWorldLocation(BSTSingletonSDMBase_pinstanceS_Pathing, tmp, cur)))), weight, 0.0f);
                 BSPathingLocation_dtor(tmp);
                 auto t1 = (uint8_t*)cur;
@@ -4264,10 +4259,9 @@ void CombatPathDestinationLocations::SaveGame(BGSSaveGameBuffer * apSaveGameBuff
     int64_t v2;
     uint32_t v3;
     uint64_t v4;
-    int64_t index;
 
-    index = 0;
-    if (self != (uint8_t *)0x0) {
+    int64_t index = 0;
+    if (self != nullptr) {
         v3 = *(uint32_t *)(self + 0x10);
     }
     else {
@@ -4284,13 +4278,12 @@ void CombatPathDestinationLocations::SaveGame(BGSSaveGameBuffer * apSaveGameBuff
             if (v3 > *(uint32_t *)(a1 + 0x10)) {
                 ((BGSSaveGameBuffer *)(a1))->ExpandBuffer(v3);
             }
-            index = index + 0x20;
+            index += 0x20;
             *(float *)((uint64_t)*(uint32_t *)(a1 + 0x14) + *(int64_t *)(a1 + 8)) = v1;
             *(uint32_t *)(a1 + 0x14) = v3;
-            v4 = v4 - 1;
+            --v4;
         } while (v4 != 0);
     }
-    return;
 }
 }   // namespace ns_CombatPathDestinationLocations_SaveGame
 
@@ -5441,22 +5434,19 @@ static __forceinline void DecRefCount(uint8_t *obj)
 
 bool CombatPathManager_QueuePath(uint8_t *self,uint8_t *apPath, uint8_t *arspRequest)
 {
-    uint8_t *v2;
-    bool v5;
     uint8_t *movementControllerNPC;
     int64_t *v7;
-    uint32_t home_10;
     uint8_t *spactor [2];
 
-    home_10 = ((fields::CombatPath *)apPath)->hActor_iBits;
-    v5 = false;
-    spactor[0] = (uint8_t *)0x0;
+    uint32_t home_10 = ((fields::CombatPath *)apPath)->hActor_iBits;
+    bool v5 = false;
+    spactor[0] = nullptr;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((uint8_t *)&home_10, (uint8_t *)spactor);
-    v2 = spactor[0];
-    if (spactor[0] != (uint8_t *)0x0) {
+    uint8_t *v2 = spactor[0];
+    if (spactor[0] != nullptr) {
         movementControllerNPC = Actor_QMovementControllerNPC(spactor[0]);
         v7 = (int64_t *)(*(MovementControllerNPC **)movementControllerNPC)->GetInterface(*(const BSFixedString *)&IMovementSetGoal_TypeString);
-        if (v7 != (int64_t *)0x0) {
+        if (v7 != nullptr) {
             ((BSPathingRequest *)(*(uint8_t **)arspRequest))->RemoveAvoidNodes((BSPathingAvoidNode::AVOID_NODE_TYPE)(2));
             (*(void (**)(int64_t *, uint8_t *))(*v7 + 0x10))(v7,arspRequest);
             v5 = CombatPathManager_QueueRequest(self,apPath,arspRequest);
@@ -5548,7 +5538,6 @@ extern "C" bool BSPathManager_BuildPath(void*, void*, void*, bool);
 
 bool CombatPathManager_QueueRequest(void* apArg1, void* apPath, BSTSmartPointer_BSPathingRequest* arspRequest)
 {
-    Object2* sppathQueue;
     CombatPathManager_QueuedPathData pathData;
     bool result = false;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -5571,14 +5560,14 @@ bool CombatPathManager_QueueRequest(void* apArg1, void* apPath, BSTSmartPointer_
     {
         value5 = 0;
     }
-    sppathQueue = (Object2*)value5;
+    Object2* sppathQueue = (Object2*)value5;
     if (value5 != 0)
     {
         _InterlockedIncrement((long*)&value5->m0);
     }
     if ((BSPathManager_QInstance_local_static_guard & 1) == 0)
     {
-        BSPathManager_QInstance_local_static_guard = BSPathManager_QInstance_local_static_guard | 1;
+        BSPathManager_QInstance_local_static_guard |= 1;
         BSPathManager_ctor((void*)((uint64_t)BSPathManager_QInstance_instance));
         atexit((void (__cdecl *)(void))(void*)atexit_BSPathManager_QInstance_instance);
     }
